@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
-import { classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
+import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { sendNotifications } from './notify.mjs';
@@ -269,36 +269,46 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 35 });
-  // 외부 응모 링크가 새로 추출된 항목은 응모 방식 태그 및 판매처(쿠팡/알리/아마존 등) 재정교화
-  for (const item of allItems) {
+  // 본문 확인 결과 품절/종료로 밝혀진 항목 즉시 제거 + 외부 링크 기준 응모 방식·조건 재정교화
+  const liveItems = allItems.filter((it) => !it.isEnded && !it.isExpired);
+  for (const item of liveItems) {
     const em = detectEntryMethod(item);
     item.entryMethod = em.key;
     item.entryMethodGroup = em.group;
     item.entryMethodLabel = em.label;
+    const conds = extractEventConditions(item);
+    item.isNewsArticle = conds.isNewsArticle;
+    item.requiresPurchase = conds.requiresPurchase;
+    item.requiresLogin = conds.requiresLogin;
+    item.noProxy = conds.noProxy;
+    item.isFirstCome = conds.isFirstCome;
+    item.conditions = conds.conditions;
     item.shopName = detectShopName(item.title, item.entryUrl || '');
     item.displayTitle = cleanDisplayTitle(item.title, item.shopName);
+    item.searchQuery = buildSearchKeyword(item.displayTitle);
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
-  const { history: nextHistory, stats: histStats } = applyPriceHistory(allItems, prevHistory, nowIso);
-  const affStats = await applyAffiliateLinks(allItems);
+  const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
+  const affStats = await applyAffiliateLinks(liveItems);
 
   const extraLogs = [];
+  if (enrichStats.endedFound) extraLogs.push(`품절 자동제거 ${enrichStats.endedFound}건`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
     `  🔗 직행/사진 추출: ${enrichStats.checked}건 확인 → 링크 ${enrichStats.found}건 · 사진 ${enrichStats.thumbsFound}건 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
   );
 
-  const ssalmeokCount = allItems.filter((i) => i.isSsalmeok && !i.isGame).length;
-  const gifticonCount = allItems.filter((i) => i.isGifticon).length;
-  const techHotCount = allItems.filter((i) => i.isHotTechDeal && !i.isGame).length;
-  const financeCount = allItems.filter((i) => i.isFinance).length;
-  const gameCount = allItems.filter((i) => i.isGame).length;
+  const ssalmeokCount = liveItems.filter((i) => i.isSsalmeok && !i.isGame).length;
+  const gifticonCount = liveItems.filter((i) => i.isGifticon).length;
+  const techHotCount = liveItems.filter((i) => i.isHotTechDeal && !i.isGame).length;
+  const financeCount = liveItems.filter((i) => i.isFinance).length;
+  const gameCount = liveItems.filter((i) => i.isGame).length;
 
   const payload = {
     updatedAt: nowIso,
     newBadgeMinutes: config.newBadgeMinutes || 120,
-    totalCount: allItems.length,
+    totalCount: liveItems.length,
     ssalmeokCount,
     gifticonCount,
     techHotCount,
@@ -306,7 +316,7 @@ export async function runUpdate() {
     gameCount,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
-    items: allItems,
+    items: liveItems,
   };
 
   await fs.mkdir(DOCS_DIR, { recursive: true });

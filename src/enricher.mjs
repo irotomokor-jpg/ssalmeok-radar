@@ -73,7 +73,14 @@ function extractFirstProductImage(chunk) {
   return '';
 }
 
+const SOLD_OUT_HTML_RE = /(?:end_icon\.(?:png|gif|svg)|판매\s*종료|종료된\s*(?:게시물|글|이벤트|딜)|마감된\s*(?:이벤트|글|딜)|품절\s*되었습니다|삭제된\s*(?:게시물|글)|블라인드\s*처리)/i;
+
+function detectEndedInHtml(html = '') {
+  return SOLD_OUT_HTML_RE.test(html);
+}
+
 function parsePpomppuDetail(html) {
+  const ended = detectEndedInHtml(html);
   const candidates = [];
   for (const m of html.matchAll(/target=([A-Za-z0-9+/=_-]{12,})&(?:amp;)?encode=on/gi)) {
     try {
@@ -88,37 +95,41 @@ function parsePpomppuDetail(html) {
   const body = bodyMatch ? bodyMatch[1] : '';
   if (body) candidates.push(...extractUrlsFromText(body));
   const thumb = extractFirstProductImage(body);
-  return { urls: [...new Set(candidates)], thumb };
+  return { urls: [...new Set(candidates)], thumb, ended };
 }
 
 function parseClienDetail(html) {
+  const ended = detectEndedInHtml(html) || /class="[^"]*sold_out[^"]*"/i.test(html);
   const sections = [
     ...(html.match(/<div class="attached_link"[\s\S]*?<\/div>/gi) || []),
     ...(html.match(/<div class="post_article"[\s\S]*?<\/div>\s*<\/div>/gi) || []),
   ];
   const joined = sections.join('\n');
-  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined), ended };
 }
 
 function parseRuliwebDetail(html) {
+  const ended = detectEndedInHtml(html);
   const sections = [
     ...(html.match(/<div class="source_url[^"]*"[\s\S]*?<\/div>/gi) || []),
     ...(html.match(/<div class="view_content[\s\S]*?<\/div>\s*<\/div>/gi) || []),
   ];
   const joined = sections.join('\n');
-  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined), ended };
 }
 
 function parseDealbadaDetail(html) {
+  const ended = detectEndedInHtml(html);
   const sections = [
     ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
     ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
   ];
   const joined = sections.join('\n');
-  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined), ended };
 }
 
 function parseCoolenjoyDetail(html) {
+  const ended = detectEndedInHtml(html);
   const sections = [
     ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
     ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
@@ -126,7 +137,7 @@ function parseCoolenjoyDetail(html) {
   ];
   const joined = sections.join('\n');
   const thumb = extractFirstProductImage(joined) || extractFirstProductImage(html.match(/photo\.coolenjoy\.co\.kr[\s\S]{0,300}/i)?.[0] || '');
-  return { urls: extractUrlsFromText(joined), thumb };
+  return { urls: extractUrlsFromText(joined), thumb, ended };
 }
 
 async function extractDetailForItem(item) {
@@ -158,7 +169,7 @@ async function extractDetailForItem(item) {
     linkInfo = { entryUrl: best, formType: info.type, formLabel: info.label, entryCta: info.cta };
   }
 
-  return { linkInfo, thumb: parsed.thumb || '' };
+  return { linkInfo, thumb: parsed.thumb || '', ended: Boolean(parsed.ended) };
 }
 
 export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
@@ -173,19 +184,25 @@ export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
     .sort((a, b) => (b.isHotTechDeal ? 2 : b.isGifticon ? 1 : 0) - (a.isHotTechDeal ? 2 : a.isGifticon ? 1 : 0))
     .slice(0, maxLookups);
 
-  if (!targets.length) return { checked: 0, found: 0, thumbsFound: 0 };
+  if (!targets.length) return { checked: 0, found: 0, thumbsFound: 0, endedFound: 0 };
 
   let found = 0;
   let thumbsFound = 0;
+  let endedFound = 0;
   const chunkSize = 5;
   for (let i = 0; i < targets.length; i += chunkSize) {
     const batch = targets.slice(i, i + chunkSize);
     await Promise.all(
       batch.map(async (item) => {
         try {
-          const { linkInfo, thumb } = await extractDetailForItem(item);
+          const { linkInfo, thumb, ended } = await extractDetailForItem(item);
           item.entryChecked = true;
           item.thumbChecked = true;
+          if (ended) {
+            item.isEnded = true;
+            item.isExpired = true;
+            endedFound++;
+          }
           if (linkInfo && !item.entryUrl) {
             item.entryUrl = linkInfo.entryUrl;
             item.formType = linkInfo.formType;
@@ -204,5 +221,5 @@ export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
     );
   }
 
-  return { checked: targets.length, found, thumbsFound };
+  return { checked: targets.length, found, thumbsFound, endedFound };
 }

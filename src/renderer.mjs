@@ -155,23 +155,35 @@ export function renderHtml(payload) {
       display: flex;
       align-items: center;
       gap: 9px;
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
 
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b8bff 0%, #1b64da 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(49, 130, 246, 0.28);
+      flex-shrink: 0;
+    }
+
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--blue);
-      box-shadow: 0 0 0 4px var(--blue-soft);
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
       animation: livePulse 2.4s ease-in-out infinite;
     }
 
     @keyframes livePulse {
-      0%, 100% { box-shadow: 0 0 0 3px var(--blue-soft); }
-      50% { box-shadow: 0 0 0 6px var(--blue-soft); }
+      0%, 100% { box-shadow: 0 0 0 2px var(--green-soft); }
+      50% { box-shadow: 0 0 0 5px var(--green-soft); }
     }
 
     .header-actions {
@@ -187,16 +199,19 @@ export function renderHtml(payload) {
       border: none;
       background: transparent;
       color: var(--text-2);
-      font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.14s, transform 0.12s;
+      transition: background 0.14s, color 0.14s, transform 0.12s;
     }
 
-    .circle-btn:hover { background: var(--surface); }
+    .circle-btn svg { width: 20px; height: 20px; display: block; }
+    .circle-btn:hover { background: var(--surface); color: var(--text-1); }
     .circle-btn:active { transform: scale(0.9); }
     .circle-btn.is-on { color: var(--blue); background: var(--blue-soft); }
+    .ico-sun { display: none; }
+    html[data-theme="dark"] .ico-sun { display: block; }
+    html[data-theme="dark"] .ico-moon { display: none; }
 
     /* Expandable Search Bar */
     .search-drawer {
@@ -272,8 +287,13 @@ export function renderHtml(payload) {
       letter-spacing: -0.02em;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: color 0.15s;
     }
+
+    .tab-item svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .tab-item .num {
       font-size: 13px;
@@ -480,12 +500,20 @@ export function renderHtml(payload) {
       height: 44px;
       border-radius: 13px;
       background: var(--bg);
+      color: var(--text-2);
       flex-shrink: 0;
       overflow: hidden;
       display: grid;
       place-items: center;
-      font-size: 20px;
     }
+
+    .trend-thumb svg { width: 20px; height: 20px; display: block; }
+    .trend-thumb.tone-tech { background: var(--blue-soft); color: var(--blue); }
+    .trend-thumb.tone-gift { background: var(--purple-soft); color: var(--purple); }
+    .trend-thumb.tone-free, .trend-thumb.tone-finance { background: var(--green-soft); color: var(--green); }
+    .trend-thumb.tone-quiz { background: var(--amber-soft); color: var(--amber); }
+    .trend-thumb.tone-game { background: var(--chip-bg); color: var(--text-2); }
+    .trend-thumb.tone-food { background: var(--red-soft); color: var(--red); }
 
     .trend-thumb img {
       width: 100%;
@@ -575,12 +603,35 @@ export function renderHtml(payload) {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 13px;
       font-weight: 700;
       color: var(--text-2);
     }
 
+    .progress-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .progress-left svg { width: 15px; height: 15px; color: var(--blue); flex-shrink: 0; }
+    .progress-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .progress-top strong { color: var(--blue); }
+
+    .benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
 
     .progress-track {
       height: 7px;
@@ -702,19 +753,21 @@ export function renderHtml(payload) {
       height: 48px;
       border-radius: 16px;
       background: var(--bg);
+      color: var(--text-2);
       flex-shrink: 0;
       overflow: hidden;
       display: grid;
       place-items: center;
-      font-size: 22px;
       margin-top: 2px;
     }
 
-    .thumb-box.tone-tech { background: var(--blue-soft); }
-    .thumb-box.tone-gift { background: var(--purple-soft); }
-    .thumb-box.tone-free { background: var(--green-soft); }
-    .thumb-box.tone-quiz { background: var(--amber-soft); }
-    .thumb-box.tone-game { background: var(--chip-bg); }
+    .thumb-box svg { width: 22px; height: 22px; display: block; }
+    .thumb-box.tone-tech { background: var(--blue-soft); color: var(--blue); }
+    .thumb-box.tone-gift { background: var(--purple-soft); color: var(--purple); }
+    .thumb-box.tone-free, .thumb-box.tone-finance { background: var(--green-soft); color: var(--green); }
+    .thumb-box.tone-quiz { background: var(--amber-soft); color: var(--amber); }
+    .thumb-box.tone-game { background: var(--chip-bg); color: var(--text-2); }
+    .thumb-box.tone-food { background: var(--red-soft); color: var(--red); }
 
     .thumb-box img {
       width: 100%;
@@ -798,7 +851,126 @@ export function renderHtml(payload) {
 
     .reason-pill.blue { background: var(--blue-soft); color: var(--blue); }
     .reason-pill.green { background: var(--green-soft); color: var(--green); }
+    .reason-pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .reason-pill.target { background: var(--green); color: #ffffff; }
     .reason-pill.neutral { background: var(--chip-bg); color: var(--text-2); }
+
+    /* v4 Utility Bar (New-only / Hide-Done / Hide-News / Quick Sort) */
+    .util-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: -4px 0 12px;
+      padding: 2px 0;
+    }
+    .util-bar::-webkit-scrollbar { display: none; }
+
+    .util-pill {
+      flex: 0 0 auto;
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .util-pill:active { transform: scale(0.95); }
+    .util-pill.on {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .util-pill.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-3);
+      padding: 0 6px;
+    }
+    .util-pill.ghost:hover { color: var(--text-1); }
+    .util-div { width: 1px; height: 14px; background: var(--border); flex-shrink: 0; margin: 0 2px; }
+
+    /* Card v4 Details: D-day, Discount, Effective Price, Total w/ Shipping, Prize Summary, Conditions */
+    .dday-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      letter-spacing: -0.01em;
+    }
+    .dday-pill.urgent { background: var(--red); color: #fff; }
+
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .eff-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .ship-total {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .prize-line {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .prize-line svg { width: 13px; height: 13px; color: var(--purple); flex-shrink: 0; }
+
+    .cond-row {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cond-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--text-3);
+      border: 1px solid var(--border);
+    }
+    .cond-pill.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
 
     .answer-chip {
       margin-top: 8px;
@@ -835,7 +1007,11 @@ export function renderHtml(payload) {
       font-weight: 600;
       cursor: pointer;
       padding: 2px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
+    .text-action svg { width: 13px; height: 13px; flex-shrink: 0; }
     .text-action:hover { color: var(--text-1); }
     .text-action.active { color: var(--blue); }
 
@@ -885,7 +1061,17 @@ export function renderHtml(payload) {
       color: var(--text-3);
     }
 
-    .empty-box .em { font-size: 36px; margin-bottom: 10px; }
+    .empty-box .em {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--bg);
+      color: var(--text-3);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+    .empty-box .em svg { width: 26px; height: 26px; }
     .empty-box .t1 { font-size: 16px; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
     .empty-box .t2 { font-size: 13.5px; }
 
@@ -900,8 +1086,6 @@ export function renderHtml(payload) {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-1);
-      font-size: 18px;
-      font-weight: 800;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
       display: grid;
       place-items: center;
@@ -912,6 +1096,7 @@ export function renderHtml(payload) {
       transition: all 0.2s;
       z-index: 35;
     }
+    .top-fab svg { width: 20px; height: 20px; }
 
     .top-fab.show {
       opacity: 1;
@@ -957,15 +1142,19 @@ export function renderHtml(payload) {
     .mnav-btn.active { color: var(--blue); }
 
     .mnav-ico {
-      font-size: 20px;
-      line-height: 1.1;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
       position: relative;
     }
+
+    .mnav-ico svg { width: 21px; height: 21px; display: block; }
 
     .mnav-badge {
       position: absolute;
       top: -4px;
-      right: -12px;
+      right: -13px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -1222,6 +1411,96 @@ export function renderHtml(payload) {
       word-break: keep-all;
     }
 
+    /* Toss-style Inline SVG Price Trend Card */
+    .chart-card {
+      padding: 13px 14px 10px;
+      border-radius: 16px;
+      background: var(--bg);
+      margin-bottom: 12px;
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chart-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chart-title svg { width: 14px; height: 14px; color: var(--blue); }
+
+    .chart-stats {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+    }
+
+    .chart-stats b { color: var(--text-1); font-weight: 700; }
+
+    .chart-svg {
+      width: 100%;
+      height: 92px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .chart-baseline {
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    /* 1-Tap Market & Review Comparison Bar */
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .compare-btn {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 11px;
+      background: var(--bg);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, transform 0.12s;
+    }
+
+    .compare-btn:hover { background: var(--surface-press); color: var(--text-1); }
+    .compare-btn:active { transform: scale(0.96); }
+    .compare-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .compare-dot.naver { background: #03c75a; }
+    .compare-dot.danawa { background: #3182f6; }
+    .compare-dot.yt { background: #ff0033; }
+
     /* Toss Floating Toast */
     .toast {
       position: fixed;
@@ -1341,14 +1620,26 @@ export function renderHtml(payload) {
     <div class="wrap">
       <div class="header-row">
         <div class="brand">
-          <span class="brand-dot"></span>
-          쌀먹 레이더
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span>쌀먹 레이더</span>
+          <span class="brand-dot" title="실시간 수집 중"></span>
         </div>
         <div class="header-actions">
-          <button class="circle-btn" id="searchToggleBtn" title="검색 (/)" aria-label="검색">🔍</button>
-          <button class="circle-btn" id="notifyToggleBtn" title="새 딜 알림 켜기" aria-label="알림">🔔</button>
-          <button class="circle-btn" id="settingsOpenBtn" title="키워드·자동입력·동기화 설정" aria-label="설정">⚙️</button>
-          <button class="circle-btn" id="themeToggleBtn" title="다크/라이트 전환" aria-label="테마">🌓</button>
+          <button class="circle-btn" id="searchToggleBtn" title="검색 (/)" aria-label="검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+          </button>
+          <button class="circle-btn" id="notifyToggleBtn" title="새 딜 알림 켜기" aria-label="알림">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+          <button class="circle-btn" id="settingsOpenBtn" title="키워드·목표가·자동입력 설정" aria-label="설정">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--bg)"/><circle cx="15" cy="12" r="2" fill="var(--bg)"/><circle cx="10" cy="18" r="2" fill="var(--bg)"/></svg>
+          </button>
+          <button class="circle-btn" id="themeToggleBtn" title="다크/라이트 전환" aria-label="테마">
+            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1364,7 +1655,7 @@ export function renderHtml(payload) {
         <button class="tab-item" data-tab="gifticon">기프티콘<span class="num" id="cntGift">0</span></button>
         <button class="tab-item" data-tab="ssalmeok">쌀먹·혜택<span class="num" id="cntSsal">0</span></button>
         <button class="tab-item" data-tab="all">전체<span class="num" id="cntAll">0</span></button>
-        <button class="tab-item" data-tab="game">🎮 게임<span class="num" id="cntGame">0</span></button>
+        <button class="tab-item" data-tab="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="4"/></svg>게임<span class="num" id="cntGame">0</span></button>
       </nav>
     </div>
   </header>
@@ -1385,7 +1676,7 @@ export function renderHtml(payload) {
 
     <section class="carousel-section" id="trendingCarousel">
       <div class="carousel-head">
-        <span id="carouselTitle">🔥 지금 제일 핫한 딜</span>
+        <span id="carouselTitle">지금 제일 핫한 딜</span>
         <span style="font-size:11.5px;font-weight:600;color:var(--text-3);">옆으로 넘겨보기 ›</span>
       </div>
       <div class="carousel-track" id="carouselTrack"></div>
@@ -1393,8 +1684,14 @@ export function renderHtml(payload) {
 
     <div class="progress-wrap" id="routineProgress">
       <div class="progress-top">
-        <span id="routineLabel">오늘 챙긴 혜택</span>
-        <strong id="routineCount">0 / 0</strong>
+        <span class="progress-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span id="routineLabel">오늘 챙긴 혜택</span>
+        </span>
+        <span class="progress-right">
+          <span class="benefit-pill" id="routineBenefit" style="display:none;">+0원</span>
+          <strong id="routineCount">0 / 0</strong>
+        </span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="routineFill"></div></div>
     </div>
@@ -1402,6 +1699,17 @@ export function renderHtml(payload) {
     <div class="filter-row">
       <div class="chips" id="quickChips"></div>
       <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">최신순</span> ▾</button>
+    </div>
+
+    <div class="util-bar" id="utilBar">
+      <button class="util-pill" id="onlyUnseenBtn">새 항목만 <span id="unseenCnt">0</span></button>
+      <button class="util-pill ghost" id="markSeenBtn" style="display:none;">읽음 처리</button>
+      <button class="util-pill" id="hideDoneBtn">완료 숨김</button>
+      <button class="util-pill" id="hideNewsBtn" style="display:none;">기사 제외</button>
+      <span class="util-div"></span>
+      <button class="util-pill" data-qsort="deadline">마감임박</button>
+      <button class="util-pill" data-qsort="discount">할인율순</button>
+      <button class="util-pill" data-qsort="price">가격순</button>
     </div>
 
     <section class="feed-card" id="feedList"></section>
@@ -1418,28 +1726,30 @@ export function renderHtml(payload) {
     </p>
   </main>
 
-  <button class="top-fab" id="topFab" aria-label="맨 위로">↑</button>
+  <button class="top-fab" id="topFab" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
 
   <!-- Mobile Auto Bottom Tab Bar -->
   <nav class="mobile-nav" id="mobileTabs" aria-label="모바일 하단 메뉴">
     <button class="mnav-btn active" data-tab="tech">
-      <span class="mnav-ico">💻<span class="mnav-badge" id="mCntTech">0</span></span>
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><path d="M2 20h20"/></svg><span class="mnav-badge" id="mCntTech">0</span></span>
       <span class="mnav-label">IT특가</span>
     </button>
     <button class="mnav-btn" data-tab="gifticon">
-      <span class="mnav-ico">☕<span class="mnav-badge" id="mCntGift">0</span></span>
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span class="mnav-badge" id="mCntGift">0</span></span>
       <span class="mnav-label">기프티콘</span>
     </button>
     <button class="mnav-btn" data-tab="ssalmeok">
-      <span class="mnav-ico">🎁<span class="mnav-badge" id="mCntSsal">0</span></span>
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span class="mnav-badge" id="mCntSsal">0</span></span>
       <span class="mnav-label">쌀먹</span>
     </button>
     <button class="mnav-btn" data-tab="all">
-      <span class="mnav-ico">📋</span>
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg></span>
       <span class="mnav-label">전체</span>
     </button>
     <button class="mnav-btn" data-tab="game">
-      <span class="mnav-ico">🎮<span class="mnav-badge" id="mCntGame">0</span></span>
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="4"/></svg><span class="mnav-badge" id="mCntGame">0</span></span>
       <span class="mnav-label">게임</span>
     </button>
   </nav>
@@ -1451,8 +1761,10 @@ export function renderHtml(payload) {
       <div class="sheet-title">정렬 기준</div>
       <div class="sheet-list" id="sortOptions">
         <button class="sheet-item" data-sort="latest"><span>최신순 (방금 뜬 순)</span><span class="check" data-check="latest">✓</span></button>
+        <button class="sheet-item" data-sort="deadline"><span>마감 임박순 (D-day)</span><span class="check" data-check="deadline"></span></button>
+        <button class="sheet-item" data-sort="discount"><span>할인율 높은순</span><span class="check" data-check="discount"></span></button>
+        <button class="sheet-item" data-sort="price"><span>낮은 가격순 (배송비 포함)</span><span class="check" data-check="price"></span></button>
         <button class="sheet-item" data-sort="bargain"><span>초특가·인기순</span><span class="check" data-check="bargain"></span></button>
-        <button class="sheet-item" data-sort="deadline"><span>마감 임박순</span><span class="check" data-check="deadline"></span></button>
         <button class="sheet-item" data-sort="popular"><span>댓글·추천 많은순</span><span class="check" data-check="popular"></span></button>
       </div>
     </div>
@@ -1471,9 +1783,9 @@ export function renderHtml(payload) {
 
       <div class="sheet-pane active" id="paneKeywords">
         <div class="field-group">
-          <label class="field-label" for="watchKwInput">강조할 관심 키워드 (쉼표로 구분)</label>
-          <input class="toss-input" id="watchKwInput" placeholder="예: 에어팟, SSD, 모니터, 스타벅스" />
-          <div class="field-help">매칭된 글은 파란 '내 관심' 배지와 함께 최상단에 노출되고 알림이 우선 발송돼요.</div>
+          <label class="field-label" for="watchKwInput">관심 키워드 · 목표가 지정 (쉼표로 구분)</label>
+          <input class="toss-input" id="watchKwInput" placeholder="예: 에어팟<=150000, SSD<=10만, 모니터, 스타벅스" />
+          <div class="field-help"><b>키워드<=가격</b>으로 적으면 목표가 이하로 떨어졌을 때만 초록 <b>목표가 달성</b> 배지와 최우선 알림이 울려요.</div>
         </div>
         <div class="field-group">
           <label class="field-label" for="muteKwInput">숨길(제외) 키워드 (쉼표로 구분)</label>
@@ -1491,7 +1803,7 @@ export function renderHtml(payload) {
           <input class="toss-input" id="bmEmail" placeholder="이메일 (예: me@gmail.com)" autocomplete="off" />
         </div>
         <div class="bookmarklet-box">
-          <a class="bookmarklet-link" id="bookmarkletLink" href="#" onclick="event.preventDefault();alert('이 버튼을 브라우저 즐겨찾기 바(북마크 바)로 끌어다 놓으세요!');">🌾 응모 채우기</a>
+          <a class="bookmarklet-link" id="bookmarkletLink" href="#" onclick="event.preventDefault();alert('이 버튼을 브라우저 즐겨찾기 바(북마크 바)로 끌어다 놓으세요!');"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></svg>응모 자동 채우기</a>
           <div class="field-help">위 파란 버튼을 <b>브라우저 즐겨찾기 바</b>로 드래그해 두면, 구글폼·네이버폼에서 클릭 한 번으로 자동 입력돼요!</div>
         </div>
         <div class="btn-row">
@@ -1503,7 +1815,7 @@ export function renderHtml(payload) {
       <div class="sheet-pane" id="paneSync">
         <div class="field-help">저장함·완료목록·키워드는 기본적으로 <b>기기마다 따로 저장</b>돼요. PC와 스마트폰을 맞추고 싶을 때 아래 버튼으로 1초 만에 옮길 수 있어요. (개인정보인 연락처·이메일은 동기화 링크에 포함되지 않아 안전해요!)</div>
         <div class="btn-row">
-          <button class="btn-full" id="copySyncUrlBtn">🔗 내 전용 동기화 링크 복사</button>
+          <button class="btn-full" id="copySyncUrlBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>내 전용 동기화 링크 복사</button>
         </div>
         <div class="btn-row">
           <button class="btn-full soft" id="copySyncCodeBtn">동기화 코드 복사</button>
@@ -1536,9 +1848,15 @@ export function renderHtml(payload) {
   <script>
     (function () {
       let DATA = JSON.parse(document.getElementById('radar-data').textContent);
+      let PRICE_DB = {};
+      let activeDetailId = '';
       const DONE_KEY = 'ssalmeok_done_v1';
       const STAR_KEY = 'ssalmeok_star_v1';
+      const HIDDEN_KEY = 'ssalmeok_hidden_v1';
       const RECENT_KEY = 'ssalmeok_recent_v1';
+      const BENEFIT_KEY = 'ssalmeok_benefit_log_v1';
+      const LAST_VISIT_KEY = 'ssalmeok_last_visit_v1';
+      const UI_FLAGS_KEY = 'ssalmeok_ui_flags_v1';
       const THEME_KEY = 'ssalmeok_theme_v2';
       const NOTIFY_KEY = 'ssalmeok_browser_notify_v1';
       const PREF_KEY = 'ssalmeok_prefs_v1';
@@ -1561,6 +1879,10 @@ export function renderHtml(payload) {
 
       const prefs = loadJson(PREF_KEY, { watch: [], mute: [] });
       const bmProfile = loadJson(BM_KEY, { name: '', phone: '', email: '' });
+      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: false });
+      const storedVisit = Number(localStorage.getItem(LAST_VISIT_KEY) || 0);
+      const initialSinceTs = storedVisit > 0 ? storedVisit : (Date.now() - 6 * 3600 * 1000);
+      try { localStorage.setItem(LAST_VISIT_KEY, String(Date.now())); } catch {}
 
       const state = {
         tab: 'tech',
@@ -1569,17 +1891,146 @@ export function renderHtml(payload) {
         search: '',
         sort: 'latest',
         pageSize: 40,
+        onlyUnseen: false,
+        sinceTs: initialSinceTs,
+        hideDone: uiFlags.hideDone !== false,
+        hideNews: Boolean(uiFlags.hideNews),
         done: loadSet(DONE_KEY),
         stars: loadSet(STAR_KEY),
+        hidden: loadSet(HIDDEN_KEY),
         recent: loadJson(RECENT_KEY, []),
+        benefitLog: loadJson(BENEFIT_KEY, {}),
         watch: prefs.watch || [],
         mute: prefs.mute || [],
       };
+
+      function saveUiFlags() {
+        saveJson(UI_FLAGS_KEY, { hideDone: state.hideDone, hideNews: state.hideNews });
+      }
+
+      function isUnseenItem(item) {
+        const ts = new Date(item.firstSeenAt || item.publishedAt || 0).getTime();
+        return !Number.isNaN(ts) && ts > state.sinceTs;
+      }
+
+      function calcDday(deadlineTs) {
+        if (!deadlineTs || deadlineTs <= 0) return null;
+        const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+        const endKst = new Date(deadlineTs + 9 * 3600 * 1000);
+        const todayStart = Date.UTC(nowKst.getUTCFullYear(), nowKst.getUTCMonth(), nowKst.getUTCDate());
+        const endStart = Date.UTC(endKst.getUTCFullYear(), endKst.getUTCMonth(), endKst.getUTCDate());
+        const days = Math.round((endStart - todayStart) / 86400000);
+        if (days < 0) return null;
+        if (days === 0) return { label: 'D-DAY', urgent: true };
+        if (days <= 2) return { label: 'D-' + days, urgent: true };
+        if (days <= 14) return { label: 'D-' + days, urgent: false };
+        return null;
+      }
+
+      function itemEffectiveSortPrice(item) {
+        const base = (item.effectivePriceKrw > 0 && item.effectivePriceKrw < item.priceKrw) ? item.effectivePriceKrw : (item.priceKrw || 0);
+        if (base <= 0) return 0;
+        return base + (item.shippingKrw || 0);
+      }
+
+      // Sleek Lucide/Toss-style SVG Icon Registry (zero raw emojis)
+      const ICON_PATHS = {
+        audio: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+        pc: '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+        peripheral: '<rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',
+        mobile: '<rect width="14" height="20" x="5" y="2" rx="2.5"/><path d="M12 18h.01"/>',
+        appliance: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+        gifticon: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
+        finance: '<path d="M3 22h18M6 18v-7m4 7v-7m4 7v-7m4 7v-7M12 2 2 7h20z"/>',
+        free: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+        quiz: '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+        point: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10m-3-7h4.5a2 2 0 0 1 0 4H9"/>',
+        coupon: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2m0 10v2m0-8v2"/>',
+        game: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="4"/>',
+        food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20m14-7V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+        fashion: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        living: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+        life: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        tech: '<rect width="18" height="12" x="3" y="4" rx="2"/><path d="M2 20h20"/>',
+        bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',
+        ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+        search: '<circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/>',
+      };
+
+      function svgIcon(key, size, fill) {
+        const path = ICON_PATHS[key] || ICON_PATHS.bolt;
+        const sz = size || 20;
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="' + (fill || 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+      }
+
+      function pickIconKey(item) {
+        if (item.isGame) return 'game';
+        if (item.isFinance) return 'finance';
+        if (item.isGifticon) return 'gifticon';
+        if (item.techSub && ICON_PATHS[item.techSub]) return item.techSub;
+        if (item.isTech) return 'tech';
+        if (item.primaryCategory && ICON_PATHS[item.primaryCategory]) return item.primaryCategory;
+        if (item.generalCategory && ICON_PATHS[item.generalCategory]) return item.generalCategory;
+        return 'bolt';
+      }
+
+      // Graceful vector fallback whenever an external product image fails to load
+      document.addEventListener('error', (e) => {
+        const t = e.target;
+        if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fb) {
+          const parent = t.parentElement;
+          if (parent) parent.innerHTML = svgIcon(t.dataset.fb, Number(t.dataset.fbSize || 22));
+        }
+      }, true);
 
       function recordRecent(id) {
         if (!id) return;
         state.recent = [id, ...state.recent.filter((x) => x !== id)].slice(0, 30);
         saveJson(RECENT_KEY, state.recent);
+      }
+
+      function syncBenefitForItem(id, isDone) {
+        if (!id) return;
+        if (isDone) {
+          const item = (DATA.items || []).find((i) => i.id === id);
+          if (item && item.benefitKrw > 0) {
+            state.benefitLog[id] = item.benefitKrw;
+            saveJson(BENEFIT_KEY, state.benefitLog);
+          }
+        } else if (state.benefitLog[id]) {
+          delete state.benefitLog[id];
+          saveJson(BENEFIT_KEY, state.benefitLog);
+        }
+      }
+
+      function getTotalBenefitKrw() {
+        let sum = 0;
+        const counted = new Set();
+        for (const [id, val] of Object.entries(state.benefitLog || {})) {
+          if (Number(val) > 0) {
+            sum += Number(val);
+            counted.add(id);
+          }
+        }
+        for (const it of (DATA.items || [])) {
+          if (state.done.has(it.id) && !counted.has(it.id) && it.benefitKrw > 0) {
+            sum += it.benefitKrw;
+          }
+        }
+        return sum;
+      }
+
+      function formatShortKrw(n) {
+        if (!n || n <= 0) return '';
+        if (n >= 10000) {
+          const m = (n / 10000).toFixed(1).replace(/\\.0$/, '');
+          return m + '만원';
+        }
+        return Number(n).toLocaleString() + '원';
       }
 
       let toastTimer;
@@ -1598,12 +2049,17 @@ export function renderHtml(payload) {
           const parsed = JSON.parse(new TextDecoder().decode(bytes));
           if (Array.isArray(parsed.stars)) parsed.stars.forEach((id) => state.stars.add(id));
           if (Array.isArray(parsed.done)) parsed.done.forEach((id) => state.done.add(id));
+          if (Array.isArray(parsed.hidden)) parsed.hidden.forEach((id) => state.hidden.add(id));
+          if (typeof parsed.hideDone === 'boolean') state.hideDone = parsed.hideDone;
+          if (typeof parsed.hideNews === 'boolean') state.hideNews = parsed.hideNews;
           if (Array.isArray(parsed.watch)) state.watch = [...new Set([...state.watch, ...parsed.watch])];
           if (Array.isArray(parsed.mute)) state.mute = [...new Set([...state.mute, ...parsed.mute])];
           saveSet(STAR_KEY, state.stars);
           saveSet(DONE_KEY, state.done);
+          saveSet(HIDDEN_KEY, state.hidden);
+          saveUiFlags();
           saveJson(PREF_KEY, { watch: state.watch, mute: state.mute });
-          if (!silent) showToast('내 설정(저장함·키워드·완료)을 불러왔어요!');
+          if (!silent) showToast('내 설정(저장함·완료·숨김·키워드)을 불러왔어요!');
           return true;
         } catch {
           if (!silent) showToast('올바르지 않은 동기화 코드예요');
@@ -1615,6 +2071,9 @@ export function renderHtml(payload) {
         const payload = {
           stars: [...state.stars].slice(-120),
           done: [...state.done].slice(-150),
+          hidden: [...state.hidden].slice(-80),
+          hideDone: state.hideDone,
+          hideNews: state.hideNews,
           watch: state.watch.slice(0, 30),
           mute: state.mute.slice(0, 30),
         };
@@ -1632,10 +2091,44 @@ export function renderHtml(payload) {
         }
       }
 
-      function matchesWatch(item) {
-        if (!state.watch.length) return false;
+      function parseWatchRule(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return null;
+        const m = s.match(/^(.+?)\\s*(?:<=|이하\\s*)\\s*([0-9,]+(?:\\.[0-9]+)?)\\s*(만|만원|원)?$/i);
+        if (m) {
+          const kw = m[1].trim().toLowerCase();
+          const num = Number(m[2].replace(/,/g, ''));
+          const unit = (m[3] || '').toLowerCase();
+          const maxPrice = unit.startsWith('만') ? Math.round(num * 10000) : Math.round(num);
+          if (kw && maxPrice > 0) return { kw, maxPrice };
+        }
+        return { kw: s.toLowerCase(), maxPrice: 0 };
+      }
+
+      function evalWatch(item) {
+        if (!state.watch.length) return { matched: false, targetHit: false, targetPrice: 0 };
         const hay = (item.title + ' ' + (item.snippet || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
-        return state.watch.some((kw) => kw && hay.includes(kw.toLowerCase()));
+        let matched = false;
+        let targetHit = false;
+        let targetPrice = 0;
+        for (const raw of state.watch) {
+          const rule = parseWatchRule(raw);
+          if (!rule || !hay.includes(rule.kw)) continue;
+          if (rule.maxPrice > 0) {
+            if (item.priceKrw > 0 && item.priceKrw <= rule.maxPrice) {
+              matched = true;
+              targetHit = true;
+              targetPrice = targetPrice ? Math.min(targetPrice, rule.maxPrice) : rule.maxPrice;
+            }
+          } else {
+            matched = true;
+          }
+        }
+        return { matched, targetHit, targetPrice };
+      }
+
+      function matchesWatch(item) {
+        return evalWatch(item).matched;
       }
 
       function matchesMute(item) {
@@ -1685,11 +2178,11 @@ export function renderHtml(payload) {
 
       const TECH_CHIPS = [
         { key: 'all', label: '전체 IT' },
-        { key: 'ts:audio', label: '🎧 음향·이어폰' },
-        { key: 'ts:pc', label: '🖥️ PC·모니터' },
-        { key: 'ts:peripheral', label: '⌨️ 키보드·마우스' },
-        { key: 'ts:mobile', label: '📱 모바일·충전' },
-        { key: 'ts:appliance', label: '🏠 스마트가전' },
+        { key: 'ts:audio', label: '음향·이어폰' },
+        { key: 'ts:pc', label: 'PC·모니터' },
+        { key: 'ts:peripheral', label: '키보드·마우스' },
+        { key: 'ts:mobile', label: '모바일·충전' },
+        { key: 'ts:appliance', label: '스마트가전' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
         { key: 'shop:아마존', label: '아마존' },
@@ -1701,38 +2194,42 @@ export function renderHtml(payload) {
 
       const ALL_CHIPS = [
         { key: 'all', label: '전체' },
-        { key: 'new', label: '방금 뜬 글' },
+        { key: 'cat:tech', label: 'IT·전자' },
+        { key: 'cat:appliance', label: '생활가전' },
+        { key: 'cat:food', label: '식품·음료' },
+        { key: 'cat:fashion', label: '패션·뷰티' },
+        { key: 'cat:living', label: '생활·주방' },
+        { key: 'finance', label: '금융·코인' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
         { key: 'shop:네이버', label: '네이버' },
-        { key: 'cat:tech', label: '💻 IT·전자' },
-        { key: 'finance', label: '🏦 금융·코인' },
-        { key: 'cat:food', label: '🍔 식품·음료' },
-        { key: 'cat:life', label: '🛍️ 생활·패션' },
         { key: 'recent', label: '최근 본' },
         { key: 'star', label: '저장함' },
       ];
 
       const DEFAULT_CHIPS = [
         { key: 'all', label: '전체' },
-        { key: 'finance', label: '🏦 금융·코인' },
-        { key: 'new', label: '방금 뜬 글' },
+        { key: 'finance', label: '금융·코인' },
+        { key: 'em:form', label: '폼·설문' },
+        { key: 'em:insta', label: '인스타·SNS' },
+        { key: 'nologin', label: '로그인 불필요' },
         { key: 'free', label: '0원·무료' },
         { key: 'quiz', label: '퀴즈·출첵' },
         { key: 'point', label: '포인트' },
         { key: 'star', label: '저장함' },
-        { key: 'undone', label: '안 본 것만' },
       ];
 
       const GIFTICON_CHIPS = [
         { key: 'all', label: '전체 응모' },
-        { key: 'em:form', label: '폼·설문 응모' },
-        { key: 'em:insta', label: '인스타 팔로우·댓글' },
-        { key: 'em:youtube', label: '유튜브 댓글' },
-        { key: 'em:blog', label: '블로그 이웃' },
+        { key: 'em:form', label: '폼·설문' },
+        { key: 'em:insta', label: '인스타·SNS' },
+        { key: 'nologin', label: '로그인 불필요' },
+        { key: 'login', label: '로그인 필요' },
+        { key: 'nopurchase', label: '구매 제외' },
+        { key: 'em:youtube', label: '유튜브' },
+        { key: 'em:blog', label: '블로그' },
         { key: 'em:kakao', label: '카톡·리뷰' },
         { key: 'em:app', label: '퀴즈·가입' },
-        { key: 'undone', label: '안 본 것만' },
       ];
 
       function renderChips() {
@@ -1753,8 +2250,35 @@ export function renderHtml(payload) {
 
       function isLiveItem(item) {
         if (item.isEnded || item.isExpired) return false;
+        if (state.hidden.has(item.id)) return false;
         if (item.deadlineTs && item.deadlineTs > 0 && Date.now() > item.deadlineTs) return false;
         return true;
+      }
+
+      function renderUtilBar() {
+        const tabPool = (DATA.items || []).filter((item) => {
+          if (!isLiveItem(item) || matchesMute(item)) return false;
+          if (state.tab === 'tech') return item.isHotTechDeal && !item.isGame;
+          if (state.tab === 'gifticon') return item.isGifticon;
+          if (state.tab === 'ssalmeok') return item.isSsalmeok && !item.isGame;
+          if (state.tab === 'game') return item.isGame;
+          return true;
+        });
+        const unseenNum = tabPool.filter(isUnseenItem).length;
+        const unseenBtn = document.getElementById('onlyUnseenBtn');
+        const markSeenBtn = document.getElementById('markSeenBtn');
+        const hideDoneBtn = document.getElementById('hideDoneBtn');
+        const hideNewsBtn = document.getElementById('hideNewsBtn');
+        document.getElementById('unseenCnt').textContent = unseenNum;
+        unseenBtn.classList.toggle('on', state.onlyUnseen);
+        markSeenBtn.style.display = unseenNum > 0 ? 'inline-flex' : 'none';
+        hideDoneBtn.classList.toggle('on', state.hideDone);
+        const showNewsToggle = state.tab === 'gifticon' || state.tab === 'ssalmeok' || state.tab === 'all';
+        hideNewsBtn.style.display = showNewsToggle ? 'inline-flex' : 'none';
+        hideNewsBtn.classList.toggle('on', state.hideNews);
+        document.querySelectorAll('[data-qsort]').forEach((b) => {
+          b.classList.toggle('on', b.dataset.qsort === state.sort);
+        });
       }
 
       function renderHero() {
@@ -1816,7 +2340,7 @@ export function renderHtml(payload) {
           };
         } else if (state.tab === 'game') {
           eyebrow.textContent = '에픽 무료배포 · 스팀 · 콘솔';
-          headline.innerHTML = '🎮 게임 무료·할인 <strong>' + totalGame + '건</strong>';
+          headline.innerHTML = '게임 무료·할인 <strong>' + totalGame + '건</strong>';
           cta.textContent = state.chip === 'free' ? '전체 게임' : '무료만 보기';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -1858,20 +2382,22 @@ export function renderHtml(payload) {
         if (topCards.length >= 2) {
           carTitle.textContent =
             state.tab === 'gifticon'
-              ? '☕ 놓치면 아쉬운 기프티콘 TOP'
+              ? '놓치면 아쉬운 기프티콘 TOP'
               : state.tab === 'ssalmeok'
-                ? '🎁 오늘 인기 쌀먹·금융 TOP'
+                ? '오늘 인기 쌀먹·금융 TOP'
                 : state.tab === 'game'
-                  ? '🎮 인기 게임 무료·할인'
-                  : '🔥 지금 제일 핫한 딜 TOP ' + topCards.length;
+                  ? '인기 게임 무료·할인'
+                  : '지금 제일 핫한 딜 TOP ' + topCards.length;
 
           carTrack.innerHTML = topCards.map((it) => {
+            const fbKey = pickIconKey(it);
             const thumb = it.isGame
-              ? '🎮'
+              ? svgIcon('game', 20)
               : it.thumbnail
-                ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.textContent=\\\'' + esc(it.primaryCategoryEmoji || '⚡') + '\\\'" />'
-                : esc(it.primaryCategoryEmoji || '⚡');
-            const badgeText = it.priceBadge || (it.isFinance ? '금융·코인' : it.entryMethodLabel || ((it.bargainReasons || [])[0] ? it.bargainReasons[0].replace(/^[^\\s]+\\s*/, '') : '인기'));
+                ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
+                : svgIcon(fbKey, 20);
+            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
+            const badgeText = rawBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || rawBadge;
             const badgeCls = it.priceBadge ? 'green' : (it.isFinance || it.isGifticon) ? 'blue' : '';
             const shownTitle = it.displayTitle || it.title;
             return (
@@ -1897,21 +2423,37 @@ export function renderHtml(payload) {
           carSec.classList.remove('show');
         }
 
-        // Daily Routine Progress Bar on Gifticon / Ssalmeok tabs
+        // Daily Routine Progress Bar + Cumulative Benefit Calculator
         const progWrap = document.getElementById('routineProgress');
+        const benefitEl = document.getElementById('routineBenefit');
+        const totalSavedKrw = getTotalBenefitKrw();
         if (state.tab === 'gifticon' || state.tab === 'ssalmeok') {
           const pool = items.filter((i) => (state.tab === 'gifticon' ? i.isGifticon : (i.isSsalmeok && !i.isGame)));
           const doneNum = pool.filter((i) => state.done.has(i.id)).length;
           const totalNum = pool.length;
           const pct = totalNum > 0 ? Math.round((doneNum / totalNum) * 100) : 0;
           document.getElementById('routineLabel').textContent =
-            state.tab === 'gifticon' ? '☕ 오늘 기프티콘 도장깨기' : '🎁 오늘 쌀먹·혜택 도장깨기';
+            state.tab === 'gifticon' ? '오늘 기프티콘 도장깨기' : '오늘 쌀먹·혜택 도장깨기';
           document.getElementById('routineCount').textContent = doneNum + ' / ' + totalNum + ' (' + pct + '%)';
           document.getElementById('routineFill').style.width = pct + '%';
+          if (totalSavedKrw > 0) {
+            benefitEl.textContent = '누적 +' + totalSavedKrw.toLocaleString() + '원';
+            benefitEl.style.display = 'inline-flex';
+          } else {
+            benefitEl.style.display = 'none';
+          }
           progWrap.classList.toggle('show', totalNum > 0);
+        } else if (totalSavedKrw > 0) {
+          document.getElementById('routineLabel').textContent = '내 누적 챙긴 혜택';
+          document.getElementById('routineCount').textContent = '완료 ' + state.done.size + '건';
+          document.getElementById('routineFill').style.width = Math.min(100, Math.max(12, Math.round((totalSavedKrw / 50000) * 100))) + '%';
+          benefitEl.textContent = '+' + totalSavedKrw.toLocaleString() + '원';
+          benefitEl.style.display = 'inline-flex';
+          progWrap.classList.add('show');
         } else {
           progWrap.classList.remove('show');
         }
+        renderUtilBar();
       }
 
       function openBatchGifticons(limit) {
@@ -1927,6 +2469,7 @@ export function renderHtml(payload) {
           const w = window.open(it.entryUrl || it.url, '_blank', 'noopener,noreferrer');
           if (w) opened++;
           state.done.add(it.id);
+          syncBenefitForItem(it.id, true);
         }
         saveSet(DONE_KEY, state.done);
         renderHero();
@@ -1945,18 +2488,30 @@ export function renderHtml(payload) {
           if (state.tab === 'game' && !item.isGame) return false;
           if (state.source !== 'all' && item.sourceId !== state.source) return false;
 
+          if (state.onlyUnseen && !isUnseenItem(item)) return false;
+          if (state.hideDone && state.done.has(item.id) && state.chip !== 'star' && state.chip !== 'recent') return false;
+          if (state.hideNews && item.isNewsArticle) return false;
+
           if (state.chip === 'new' && !isNewItem(item)) return false;
           if (state.chip === 'star' && !state.stars.has(item.id)) return false;
           if (state.chip === 'recent' && !state.recent.includes(item.id)) return false;
           if (state.chip === 'undone' && state.done.has(item.id)) return false;
+          if (state.chip === 'nologin' && item.requiresLogin) return false;
+          if (state.chip === 'login' && !item.requiresLogin) return false;
+          if (state.chip === 'nopurchase' && item.requiresPurchase) return false;
           if (state.chip.startsWith('ts:') && item.techSub !== state.chip.slice(3)) return false;
           if (state.chip.startsWith('shop:') && item.shopName !== state.chip.slice(5)) return false;
-          if (state.chip === 'under50k' && !(item.priceKrw > 0 && item.priceKrw <= 50000)) return false;
-          if (state.chip === 'cat:tech' && !item.isTech) return false;
+          if (state.chip === 'under50k') {
+            const tot = itemEffectiveSortPrice(item);
+            if (!(tot > 0 && tot <= 50000)) return false;
+          }
+          if (state.chip === 'cat:tech' && item.generalCategory !== 'tech') return false;
+          if (state.chip === 'cat:appliance' && item.generalCategory !== 'appliance') return false;
           if (state.chip === 'cat:food' && item.generalCategory !== 'food') return false;
-          if (state.chip === 'cat:life' && item.generalCategory !== 'life') return false;
+          if (state.chip === 'cat:fashion' && item.generalCategory !== 'fashion') return false;
+          if (state.chip === 'cat:living' && item.generalCategory !== 'living') return false;
           if (state.chip === 'em:form' && item.entryMethodGroup !== 'form') return false;
-          if (state.chip === 'em:insta' && item.entryMethod !== 'insta') return false;
+          if (state.chip === 'em:insta' && item.entryMethodGroup !== 'sns' && item.entryMethod !== 'insta') return false;
           if (state.chip === 'em:youtube' && item.entryMethod !== 'youtube') return false;
           if (state.chip === 'em:blog' && item.entryMethod !== 'blog') return false;
           if (state.chip === 'em:kakao' && !['kakao', 'review'].includes(item.entryMethod)) return false;
@@ -1970,7 +2525,7 @@ export function renderHtml(payload) {
           }
 
           if (q) {
-            const hay = (item.title + ' ' + (item.snippet || '') + ' ' + item.sourceName + ' ' + (item.quickAnswer || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
+            const hay = (item.title + ' ' + (item.snippet || '') + ' ' + (item.prizeSummary || '') + ' ' + item.sourceName + ' ' + (item.quickAnswer || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1982,13 +2537,24 @@ export function renderHtml(payload) {
             return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
           }
 
-          const watchDiff = (matchesWatch(b) ? 1 : 0) - (matchesWatch(a) ? 1 : 0);
-          if (watchDiff !== 0) return watchDiff;
+          const wa = evalWatch(a);
+          const wb = evalWatch(b);
+          const wRankA = wa.targetHit ? 2 : wa.matched ? 1 : 0;
+          const wRankB = wb.targetHit ? 2 : wb.matched ? 1 : 0;
+          if (wRankB !== wRankA) return wRankB - wRankA;
 
           if (state.sort === 'deadline') {
             const da = a.deadlineTs || 9e15;
             const db = b.deadlineTs || 9e15;
             if (da !== db) return da - db;
+          } else if (state.sort === 'discount') {
+            const dc = (b.discountPct || 0) - (a.discountPct || 0);
+            if (dc !== 0) return dc;
+            return (b.bargainScore || 0) - (a.bargainScore || 0);
+          } else if (state.sort === 'price') {
+            const pa = itemEffectiveSortPrice(a) || 9e12;
+            const pb = itemEffectiveSortPrice(b) || 9e12;
+            if (pa !== pb) return pa - pb;
           } else if (state.sort === 'bargain') {
             const sb = (b.bargainScore || 0) + (b.isSsalmeok ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
             const sa = (a.bargainScore || 0) + (a.isSsalmeok ? Math.round((a.ssalmeokScore || 0) * 0.4) : 0);
@@ -1997,6 +2563,11 @@ export function renderHtml(payload) {
             const pb = (b.likes || 0) * 3 + (b.comments || 0);
             const pa = (a.likes || 0) * 3 + (a.comments || 0);
             if (pb !== pa) return pb - pa;
+          } else if (state.tab === 'gifticon' || state.tab === 'ssalmeok') {
+            // 기프티콘·쌀먹 기본 최신순에서는 뉴스 보도자료보다 실제 응모 링크를 살짝 우선
+            const na = a.isNewsArticle ? 1 : 0;
+            const nb = b.isNewsArticle ? 1 : 0;
+            if (na !== nb) return na - nb;
           }
           return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
         });
@@ -2005,9 +2576,10 @@ export function renderHtml(payload) {
       }
 
       function pickPrimaryReason(item) {
-        if (item.entryMethodLabel && (item.isGifticon || state.tab === 'gifticon' || ['naver-form', 'google-form', 'survey-form', 'insta', 'youtube', 'blog', 'kakao', 'review', 'signup'].includes(item.entryMethod))) {
+        if (item.entryMethodLabel && (item.isGifticon || state.tab === 'gifticon' || ['naver-form', 'google-form', 'survey-form', 'insta', 'youtube', 'blog', 'kakao', 'review', 'signup', 'purchase', 'news'].includes(item.entryMethod))) {
           const isForm = ['naver-form', 'google-form', 'survey-form'].includes(item.entryMethod);
-          return { text: item.entryMethodLabel, cls: isForm ? 'green' : 'blue' };
+          const isWarn = item.entryMethod === 'purchase' || item.entryMethod === 'news';
+          return { text: item.entryMethodLabel, cls: isForm ? 'green' : isWarn ? 'amber' : 'blue' };
         }
         if ((item.bargainReasons || []).length) {
           const r = item.bargainReasons[0].replace(/^[^\\s]+\\s*/, '');
@@ -2020,10 +2592,12 @@ export function renderHtml(payload) {
 
       function pickToneClass(item) {
         if (item.isGame) return 'tone-game';
+        if (item.isFinance) return 'tone-finance';
         if (item.isGifticon) return 'tone-gift';
         if (item.isHotTechDeal || item.isTech) return 'tone-tech';
         if (item.primaryCategory === 'free') return 'tone-free';
         if (item.primaryCategory === 'quiz') return 'tone-quiz';
+        if (item.generalCategory === 'food') return 'tone-food';
         return '';
       }
 
@@ -2034,7 +2608,7 @@ export function renderHtml(payload) {
         if (!list.length) {
           container.innerHTML =
             '<div class="empty-box">' +
-              '<div class="em">🔍</div>' +
+              '<div class="em">' + svgIcon('search', 26) + '</div>' +
               '<div class="t1">조건에 맞는 혜택이 없어요</div>' +
               '<div class="t2">다른 탭을 눌러보거나 필터를 해제해 보세요.</div>' +
             '</div>';
@@ -2046,12 +2620,18 @@ export function renderHtml(payload) {
           const done = state.done.has(item.id);
           const star = state.stars.has(item.id);
           const isNew = isNewItem(item);
+          const dday = calcDday(item.deadlineTs);
+          const watchInfo = evalWatch(item);
           const reason = pickPrimaryReason(item);
           const directHref = item.entryUrl || item.url;
-          const ctaLabel = item.entryUrl
-            ? (item.formType === 'shop' ? '사러가기' : '응모하기')
-            : (item.isGifticon ? '보러가기' : '보기');
-          const ctaIsPrimary = Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48;
+          const ctaLabel = item.isNewsArticle
+            ? '기사 보기'
+            : item.requiresPurchase && !item.isHotTechDeal
+              ? '상품 보기'
+              : item.entryUrl
+                ? (item.formType === 'shop' ? '사러가기' : '응모하기')
+                : (item.isGifticon ? '보러가기' : '보기');
+          const ctaIsPrimary = !item.isNewsArticle && (Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
 
           const sourcesText = (item.alsoOn || []).length
             ? item.sourceShort + ' 외 ' + item.alsoOn.length + '곳'
@@ -2064,28 +2644,65 @@ export function renderHtml(payload) {
           if (item.comments > 0) metaParts.push('댓글 ' + item.comments);
           if (item.likes > 0) metaParts.push('추천 ' + item.likes);
 
+          const fbKey = pickIconKey(item);
           const thumbInner = item.isGame
-            ? '🎮'
+            ? svgIcon('game', 22)
             : item.thumbnail
-              ? '<img src="' + esc(item.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.textContent=\\\'' + esc(item.primaryCategoryEmoji || '⚡') + '\\\'" />'
-              : esc(item.primaryCategoryEmoji || '⚡');
+              ? '<img src="' + esc(item.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="22" />'
+              : svgIcon(fbKey, 22);
 
           const highlightParts = [];
-          if (matchesWatch(item)) highlightParts.push('<span class="reason-pill blue">★ 내 관심</span>');
-          if (item.priceBadge) highlightParts.push('<span class="reason-pill green">' + esc(item.priceBadge) + '</span>');
+          if (dday) {
+            highlightParts.push('<span class="dday-pill ' + (dday.urgent ? 'urgent' : '') + '">' + esc(dday.label) + '</span>');
+          }
+          if (watchInfo.targetHit) {
+            highlightParts.push('<span class="reason-pill target">목표가 달성 (' + esc(formatShortKrw(watchInfo.targetPrice)) + '↓)</span>');
+          } else if (watchInfo.matched) {
+            highlightParts.push('<span class="reason-pill blue">내 관심</span>');
+          }
+          if (item.discountPct >= 10) {
+            highlightParts.push('<span class="discount-pill">' + item.discountPct + '%↓</span>');
+          }
+          if (item.priceBadge) {
+            const cleanPB = item.priceBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || item.priceBadge;
+            highlightParts.push('<span class="reason-pill green">' + esc(cleanPB) + '</span>');
+          }
           if (item.priceText) {
             highlightParts.push('<span class="price-strong">' + esc(item.priceText) + '</span>');
             if (item.approxKrw) highlightParts.push('<span class="price-approx">(' + esc(item.approxKrw) + ')</span>');
           }
-          if (item.isFreeShipping) highlightParts.push('<span class="free-ship-tag">무료배송</span>');
+          if (item.effectivePriceText) {
+            highlightParts.push('<span class="eff-price">' + esc(item.effectivePriceText) + '</span>');
+          }
+          if (item.shippingKrw > 0 && item.totalPriceKrw > 0) {
+            highlightParts.push('<span class="ship-total">배송비 +' + item.shippingKrw.toLocaleString() + '원 · 총 ' + item.totalPriceKrw.toLocaleString() + '원</span>');
+          } else if (item.isFreeShipping) {
+            highlightParts.push('<span class="free-ship-tag">무료배송</span>');
+          } else if (item.shippingText) {
+            highlightParts.push('<span class="free-ship-tag">' + esc(item.shippingText) + '</span>');
+          }
           if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
           if (item.techSubLabel && state.tab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
+          } else if (item.generalCategoryLabel && state.tab === 'all') {
+            highlightParts.push('<span class="reason-pill neutral">' + esc(item.generalCategoryLabel) + '</span>');
           }
           if (reason) highlightParts.push('<span class="reason-pill ' + reason.cls + '">' + esc(reason.text) + '</span>');
-          if (item.deadline && (!reason || reason.text !== item.deadline)) {
+          if (item.deadline && !dday && (!reason || reason.text !== item.deadline)) {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.deadline) + '</span>');
           }
+
+          const condList = (item.conditions || []).filter((c) => !reason || c !== reason.text);
+          const condHtml = (item.isGifticon || item.isSsalmeok || item.isFinance) && condList.length
+            ? '<div class="cond-row">' + condList.slice(0, 3).map((c) => {
+                const isWarn = c === '구매 필요' || c === '기사 요약' || c === '본인인증·직접참여';
+                return '<span class="cond-pill ' + (isWarn ? 'warn' : '') + '">' + esc(c) + '</span>';
+              }).join('') + '</div>'
+            : '';
+
+          const prizeHtml = item.prizeSummary
+            ? '<div class="prize-line">' + svgIcon('free', 13) + '<span>' + esc(item.prizeSummary) + '</span></div>'
+            : '';
 
           return (
             '<article class="feed-row ' + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '">' +
@@ -2096,15 +2713,17 @@ export function renderHtml(payload) {
                   metaParts.join('<span>·</span>') +
                 '</div>' +
                 '<a class="row-title" href="' + esc(item.url) + '" data-action="peek" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>' +
+                prizeHtml +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
+                condHtml +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
                   : '') +
                 '<div class="row-sub-actions">' +
-                  '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + (done ? '✓ 완료함' : '완료 표시') + '</button>' +
-                  '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + (star ? '★ 저장됨' : '☆ 저장') + '</button>' +
-                  '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">공유</button>' +
-                  (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">원문 글</a>' : '') +
+                  '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
+                  '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
+                  '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
+                  (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
               '<div class="row-right">' +
@@ -2200,6 +2819,102 @@ export function renderHtml(payload) {
       }, { passive: true });
       topFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+      // Toss-style Inline SVG Price Trend Graph
+      function renderPriceChartHtml(item) {
+        if (!item.priceKrw || item.priceKrw < 3000) return '';
+        const rec = item.productKey ? PRICE_DB[item.productKey] : null;
+        let samples = (rec && Array.isArray(rec.samples) ? rec.samples.slice() : []);
+        if (!samples.length) {
+          samples = [{ p: item.priceKrw, t: (item.publishedAt || '').slice(0, 10) || '오늘' }];
+        } else if (samples[samples.length - 1].p !== item.priceKrw) {
+          samples.push({ p: item.priceKrw, t: '현재' });
+        }
+
+        if (samples.length < 2) {
+          return (
+            '<div class="chart-card">' +
+              '<div class="chart-head">' +
+                '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 기록</span>' +
+                '<span class="chart-stats">기준가 <b>' + item.priceKrw.toLocaleString() + '원</b></span>' +
+              '</div>' +
+              '<svg class="chart-svg" style="height:36px;" viewBox="0 0 320 36">' +
+                '<line x1="12" y1="18" x2="308" y2="18" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>' +
+                '<circle cx="160" cy="18" r="5" fill="var(--blue)"/>' +
+                '<circle cx="160" cy="18" r="9" fill="var(--blue)" opacity="0.16"/>' +
+              '</svg>' +
+              '<div class="chart-baseline">첫 관측 가격을 저장했어요. 같은 제품이 다시 포착되면 자동으로 가격 추이 그래프가 그려져요.</div>' +
+            '</div>'
+          );
+        }
+
+        const prices = samples.map((s) => Number(s.p) || 0).filter((v) => v > 0);
+        const minP = Math.min(...prices);
+        const maxP = Math.max(...prices);
+        const span = Math.max(1, maxP - minP);
+        const W = 320, H = 88, padL = 12, padR = 12, padT = 14, padB = 14;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+
+        const pts = samples.map((s, idx) => {
+          const x = padL + (samples.length === 1 ? innerW / 2 : (idx / (samples.length - 1)) * innerW);
+          const y = maxP === minP ? (padT + innerH / 2) : (padT + ((maxP - s.p) / span) * innerH);
+          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), p: s.p, t: s.t };
+        });
+
+        const linePoints = pts.map((pt) => pt.x + ',' + pt.y).join(' ');
+        const areaPath = 'M ' + pts[0].x + ',' + (H - padB) + ' L ' + pts.map((pt) => pt.x + ',' + pt.y).join(' L ') + ' L ' + pts[pts.length - 1].x + ',' + (H - padB) + ' Z';
+        const minY = Number((maxP === minP ? padT + innerH / 2 : padT + innerH).toFixed(1));
+        const lastPt = pts[pts.length - 1];
+        const firstDate = (samples[0].t || '').slice(5) || '시작';
+        const lastDate = (samples[samples.length - 1].t || '').slice(5) || '현재';
+
+        const dotsHtml = pts.map((pt, i) => {
+          const isLast = i === pts.length - 1;
+          return isLast
+            ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="8" fill="var(--blue)" opacity="0.18"/><circle cx="' + pt.x + '" cy="' + pt.y + '" r="4" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>'
+            : '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.8" fill="var(--blue)" opacity="0.7"/>';
+        }).join('');
+
+        return (
+          '<div class="chart-card">' +
+            '<div class="chart-head">' +
+              '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 (' + samples.length + '회 관측)</span>' +
+              '<span class="chart-stats">최저 <b>' + minP.toLocaleString() + '원</b> · 최고 ' + maxP.toLocaleString() + '원</span>' +
+            '</div>' +
+            '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">' +
+              '<defs><linearGradient id="ptGrad" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="var(--blue)" stop-opacity="0.22"/>' +
+                '<stop offset="100%" stop-color="var(--blue)" stop-opacity="0.01"/>' +
+              '</linearGradient></defs>' +
+              '<line x1="' + padL + '" y1="' + minY + '" x2="' + (W - padR) + '" y2="' + minY + '" stroke="var(--green)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>' +
+              '<path d="' + areaPath + '" fill="url(#ptGrad)"/>' +
+              '<polyline fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="' + linePoints + '"/>' +
+              dotsHtml +
+            '</svg>' +
+            '<div class="chart-foot">' +
+              '<span>' + esc(firstDate) + '</span>' +
+              '<span style="color:var(--blue);font-weight:700;">현재 ' + lastPt.p.toLocaleString() + '원</span>' +
+              '<span>' + esc(lastDate) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      // 1-Tap Market & Review Comparison Bar
+      function renderCompareBarHtml(item) {
+        const q = (item.searchQuery || '').trim();
+        if (!q || (!item.isTech && !item.priceKrw)) return '';
+        const encQ = encodeURIComponent(q);
+        const ytQ = encodeURIComponent(q + ' 리뷰');
+        return (
+          '<div class="compare-row">' +
+            '<a class="compare-btn" href="https://search.shopping.naver.com/search/all?query=' + encQ + '" target="_blank" rel="noopener noreferrer"><span class="compare-dot naver"></span>네이버 최저가</a>' +
+            '<a class="compare-btn" href="https://search.danawa.com/dsearch.php?query=' + encQ + '" target="_blank" rel="noopener noreferrer"><span class="compare-dot danawa"></span>다나와 시세</a>' +
+            '<a class="compare-btn" href="https://www.youtube.com/results?search_query=' + ytQ + '" target="_blank" rel="noopener noreferrer"><span class="compare-dot yt"></span>유튜브 리뷰</a>' +
+          '</div>'
+        );
+      }
+
       // Detail Quick-Peek Bottom Sheet
       const detailSheet = document.getElementById('detailSheet');
       const detailBody = document.getElementById('detailBody');
@@ -2207,54 +2922,78 @@ export function renderHtml(payload) {
       function openDetailSheet(id) {
         const item = (DATA.items || []).find((i) => i.id === id);
         if (!item) return;
+        activeDetailId = id;
         recordRecent(id);
         const directHref = item.entryUrl || item.url;
-        const primaryLabel = item.entryUrl
-          ? (item.entryCta || (item.formType === 'shop' ? '🛒 상품 바로가기' : '🚀 바로 응모하기'))
-          : '원문 페이지 열기';
+        const primaryLabel = item.isNewsArticle
+          ? '기사 원문 보기'
+          : item.entryUrl
+            ? (item.entryCta ? item.entryCta.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') : (item.formType === 'shop' ? '상품 바로가기' : '바로 응모하기'))
+            : '원문 페이지 열기';
         const done = state.done.has(item.id);
         const star = state.stars.has(item.id);
+        const dday = calcDday(item.deadlineTs);
+        const watchInfo = evalWatch(item);
 
         const meta = [item.shopName, item.sourceName, relTime(item.publishedAt), item.comments ? '댓글 ' + item.comments : '', item.likes ? '추천 ' + item.likes : '']
           .filter(Boolean)
           .join(' · ');
 
         const badges = [];
-        if (item.techSubLabel) badges.push('<span class="reason-pill neutral">' + esc(item.techSubEmoji + ' ' + item.techSubLabel) + '</span>');
-        if (item.entryMethodLabel) badges.push('<span class="reason-pill green">' + esc(item.entryMethodLabel) + '</span>');
-        if (item.priceBadge) badges.push('<span class="reason-pill green">' + esc(item.priceBadge) + '</span>');
+        if (dday) badges.push('<span class="dday-pill ' + (dday.urgent ? 'urgent' : '') + '">' + esc(dday.label) + '</span>');
+        if (watchInfo.targetHit) badges.push('<span class="reason-pill target">목표가 달성 (' + esc(formatShortKrw(watchInfo.targetPrice)) + '↓)</span>');
+        if (item.discountPct >= 10) badges.push('<span class="discount-pill">' + item.discountPct + '%↓</span>');
+        if (item.techSubLabel) badges.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
+        if (item.entryMethodLabel) badges.push('<span class="reason-pill ' + (item.isNewsArticle || item.requiresPurchase ? 'amber' : 'green') + '">' + esc(item.entryMethodLabel) + '</span>');
+        if (item.priceBadge) badges.push('<span class="reason-pill green">' + esc(item.priceBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || item.priceBadge) + '</span>');
         if (item.deadline) badges.push('<span class="reason-pill blue">마감 ' + esc(item.deadline) + '</span>');
-        (item.bargainReasons || []).forEach((r) => badges.push('<span class="reason-pill">' + esc(r) + '</span>'));
+        (item.conditions || []).forEach((c) => badges.push('<span class="cond-pill ' + (c === '구매 필요' || c === '기사 요약' || c === '본인인증·직접참여' ? 'warn' : '') + '">' + esc(c) + '</span>'));
+        (item.bargainReasons || []).forEach((r) => badges.push('<span class="reason-pill">' + esc(r.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || r) + '</span>'));
+
+        const officialSearchBtn = item.isNewsArticle && item.searchQuery
+          ? '<a class="btn-full soft" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(item.searchQuery + ' 이벤트') + '" target="_blank" rel="noopener noreferrer">공식 이벤트 페이지 검색</a>'
+          : '';
 
         detailBody.innerHTML =
           '<div class="detail-meta">' + esc(meta) + '</div>' +
           '<div class="detail-title">' + esc(item.title) + '</div>' +
+          (item.prizeSummary ? '<div class="prize-line" style="margin:0 0 10px;">' + svgIcon('free', 14) + '<span>' + esc(item.prizeSummary) + '</span></div>' : '') +
           (badges.length ? '<div class="row-highlight" style="margin-bottom:12px;">' + badges.join('') + '</div>' : '') +
           (item.priceText
             ? '<div class="detail-price-box">' +
                 '<div><span class="price-strong" style="font-size:18px;">' + esc(item.priceText) + '</span>' +
-                (item.approxKrw ? ' <span class="price-approx">(' + esc(item.approxKrw) + ')</span>' : '') + '</div>' +
+                (item.approxKrw ? ' <span class="price-approx">(' + esc(item.approxKrw) + ')</span>' : '') +
+                (item.effectivePriceText ? ' <span class="eff-price">' + esc(item.effectivePriceText) + '</span>' : '') +
+                (item.shippingKrw > 0 && item.totalPriceKrw > 0
+                  ? ' <span class="ship-total">배송비 +' + item.shippingKrw.toLocaleString() + '원 · 총 ' + item.totalPriceKrw.toLocaleString() + '원</span>'
+                  : item.isFreeShipping
+                    ? ' <span class="free-ship-tag">무료배송</span>'
+                    : item.shippingText ? ' <span class="free-ship-tag">' + esc(item.shippingText) + '</span>' : '') + '</div>' +
                 (item.priceNote ? '<span class="price-approx">' + esc(item.priceNote) + '</span>' : '') +
               '</div>'
             : '') +
+          renderPriceChartHtml(item) +
+          renderCompareBarHtml(item) +
           (item.quickAnswer
-            ? '<button class="answer-chip" style="margin:0 0 12px;" data-dact="copy-ans" data-ans="' + esc(item.quickAnswer) + '">💡 정답: ' + esc(item.quickAnswer) + ' · 탭해서 복사</button>'
+            ? '<button class="answer-chip" style="margin:0 0 12px;" data-dact="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 탭해서 복사</button>'
             : '') +
           (item.snippet ? '<div class="detail-snippet">' + esc(item.snippet) + '</div>' : '') +
           '<div class="btn-row" style="margin-bottom:8px;">' +
             '<a class="btn-full" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-dact="mark-open" data-id="' + esc(item.id) + '">' + esc(primaryLabel) + '</a>' +
+            officialSearchBtn +
           '</div>' +
           '<div class="btn-row">' +
-            (item.entryUrl ? '<a class="btn-full gray" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">커뮤니티 원문</a>' : '') +
-            '<button class="btn-full soft" data-dact="share" data-id="' + esc(item.id) + '">공유</button>' +
-            '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + (star ? '★ 저장됨' : '☆ 저장') + '</button>' +
-            '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + (done ? '✓ 완료됨' : '완료') + '</button>' +
+            (item.entryUrl ? '<a class="btn-full gray" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">원문</a>' : '') +
+            '<button class="btn-full soft" data-dact="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 14) + '공유</button>' +
+            '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 14, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
+            '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 14) + (done ? '완료됨' : '완료') + '</button>' +
+            '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">품절·숨김</button>' +
           '</div>';
         detailSheet.classList.add('open');
       }
 
       detailSheet.addEventListener('click', (e) => {
-        if (e.target === detailSheet) { detailSheet.classList.remove('open'); return; }
+        if (e.target === detailSheet) { detailSheet.classList.remove('open'); activeDetailId = ''; return; }
         const btn = e.target.closest('[data-dact]');
         if (!btn) return;
         const act = btn.dataset.dact;
@@ -2270,15 +3009,33 @@ export function renderHtml(payload) {
           renderFeed();
           openDetailSheet(id);
         } else if (act === 'done') {
-          if (state.done.has(id)) state.done.delete(id); else state.done.add(id);
+          const nextDone = !state.done.has(id);
+          if (nextDone) state.done.add(id); else state.done.delete(id);
+          syncBenefitForItem(id, nextDone);
           saveSet(DONE_KEY, state.done);
           renderHero();
           renderFeed();
-          openDetailSheet(id);
+          if (nextDone && state.hideDone) {
+            detailSheet.classList.remove('open');
+            activeDetailId = '';
+            showToast('완료 처리되어 목록에서 숨겼어요');
+          } else {
+            openDetailSheet(id);
+          }
+        } else if (act === 'hide') {
+          state.hidden.add(id);
+          saveSet(HIDDEN_KEY, state.hidden);
+          detailSheet.classList.remove('open');
+          activeDetailId = '';
+          renderHero();
+          renderFeed();
+          showToast('품절·종료 항목으로 숨겼어요');
         } else if (act === 'mark-open') {
           state.done.add(id);
+          syncBenefitForItem(id, true);
           saveSet(DONE_KEY, state.done);
           detailSheet.classList.remove('open');
+          activeDetailId = '';
           setTimeout(() => { renderHero(); renderFeed(); }, 250);
         }
       });
@@ -2330,8 +3087,11 @@ export function renderHtml(payload) {
           return;
         }
         if (action === 'done') {
-          if (state.done.has(id)) state.done.delete(id); else state.done.add(id);
+          const nextDone = !state.done.has(id);
+          if (nextDone) state.done.add(id); else state.done.delete(id);
+          syncBenefitForItem(id, nextDone);
           saveSet(DONE_KEY, state.done);
+          if (nextDone && state.hideDone) showToast('완료 처리되어 목록에서 숨겼어요');
           renderHero();
           renderFeed();
         } else if (action === 'star') {
@@ -2342,26 +3102,71 @@ export function renderHtml(payload) {
         } else if (action === 'mark-open') {
           recordRecent(id);
           state.done.add(id);
+          syncBenefitForItem(id, true);
           saveSet(DONE_KEY, state.done);
           setTimeout(() => { renderHero(); renderFeed(); }, 250);
         }
       });
 
-      // Sort Bottom Sheet
+      // Sort Bottom Sheet & Quick Utility Toolbar
       const sortSheet = document.getElementById('sortSheet');
-      const SORT_LABELS = { bargain: '추천순', deadline: '마감임박', latest: '최신순', popular: '인기순' };
+      const SORT_LABELS = { latest: '최신순', deadline: '마감임박', discount: '할인율순', price: '낮은가격', bargain: '추천순', popular: '인기순' };
+
+      function applySort(nextSort) {
+        state.sort = nextSort;
+        document.getElementById('sortLabel').textContent = SORT_LABELS[state.sort] || '최신순';
+        document.querySelectorAll('[data-check]').forEach((c) => {
+          c.textContent = c.dataset.check === state.sort ? '✓' : '';
+        });
+        renderUtilBar();
+        renderFeed();
+      }
+
       document.getElementById('sortOpenBtn').addEventListener('click', () => sortSheet.classList.add('open'));
       sortSheet.addEventListener('click', (e) => {
         if (e.target === sortSheet) { sortSheet.classList.remove('open'); return; }
         const item = e.target.closest('[data-sort]');
         if (!item) return;
-        state.sort = item.dataset.sort;
-        document.getElementById('sortLabel').textContent = SORT_LABELS[state.sort];
-        document.querySelectorAll('[data-check]').forEach((c) => {
-          c.textContent = c.dataset.check === state.sort ? '✓' : '';
-        });
         sortSheet.classList.remove('open');
+        applySort(item.dataset.sort);
+      });
+
+      document.getElementById('onlyUnseenBtn').addEventListener('click', () => {
+        state.onlyUnseen = !state.onlyUnseen;
+        renderUtilBar();
         renderFeed();
+      });
+
+      document.getElementById('markSeenBtn').addEventListener('click', () => {
+        state.sinceTs = Date.now();
+        state.onlyUnseen = false;
+        try { localStorage.setItem(LAST_VISIT_KEY, String(state.sinceTs)); } catch {}
+        renderUtilBar();
+        renderFeed();
+        showToast('현재까지 올라온 항목을 모두 읽음 처리했어요');
+      });
+
+      document.getElementById('hideDoneBtn').addEventListener('click', () => {
+        state.hideDone = !state.hideDone;
+        saveUiFlags();
+        renderUtilBar();
+        renderFeed();
+        showToast(state.hideDone ? '완료한 항목을 목록에서 숨겨요' : '완료한 항목도 함께 표시해요');
+      });
+
+      document.getElementById('hideNewsBtn').addEventListener('click', () => {
+        state.hideNews = !state.hideNews;
+        saveUiFlags();
+        renderUtilBar();
+        renderFeed();
+        showToast(state.hideNews ? '보도자료·기사 링크를 제외했어요' : '보도자료·기사도 함께 표시해요');
+      });
+
+      document.getElementById('utilBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qsort]');
+        if (!btn) return;
+        const target = btn.dataset.qsort;
+        applySort(state.sort === target ? 'latest' : target);
       });
 
       // Settings Bottom Sheet (Keywords / Bookmarklet / Sync)
@@ -2528,9 +3333,12 @@ export function renderHtml(payload) {
                 const fresh = (latest.items || []).filter(
                   (it) => !seenIds.has(it.id) && !it.isEnded && !matchesMute(it) && (matchesWatch(it) || it.isHotTechDeal || it.isGifticon)
                 );
+                fresh.sort((a, b) => (evalWatch(b).targetHit ? 1 : 0) - (evalWatch(a).targetHit ? 1 : 0));
                 for (const it of fresh.slice(0, 3)) {
                   seenIds.add(it.id);
-                  const n = new Notification((it.isHotTechDeal ? 'IT 초특가 · ' : '기프티콘 · ') + it.title, {
+                  const w = evalWatch(it);
+                  const prefix = w.targetHit ? '목표가 달성 · ' : it.isHotTechDeal ? 'IT 초특가 · ' : '기프티콘 · ';
+                  const n = new Notification(prefix + it.title, {
                     body: [it.priceText, ...(it.bargainReasons || [])].filter(Boolean).join(' · ') || it.sourceName,
                   });
                   n.onclick = () => window.open(it.entryUrl || it.url, '_blank', 'noopener,noreferrer');
@@ -2545,11 +3353,21 @@ export function renderHtml(payload) {
       renderHero();
       renderFeed();
 
-      // Hybrid v3 loader: HTML ships fast (~100KB), full data.json hydrates silently in background
+      // Hybrid v3.5 loader: HTML ships fast, full data.json & price_history.json hydrate silently
       if (location.protocol.startsWith('http')) {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
+        fetch('./price_history.json?t=' + Date.now(), { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((hist) => {
+            if (!hist || typeof hist.products !== 'object') return;
+            PRICE_DB = hist.products;
+            if (activeDetailId && detailSheet.classList.contains('open')) {
+              openDetailSheet(activeDetailId);
+            }
+          })
+          .catch(() => {});
         if (DATA.isPartial) {
           fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))

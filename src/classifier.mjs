@@ -117,9 +117,17 @@ const TECH_SUBCATEGORIES = [
 const NON_TECH_EXCLUDE_RE =
   /(?:아이허브|iherb|크레아틴|유산균|비타민|오메가|프로틴|단백질|콜라겐|영양제|멜라토닌|루테인|마그네슘|뉴트리션|건강기능|돼지갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피\s*원두|캡슐커피|샴푸|세제|물티슈|화장지|기저귀|리필봉투|러닝화|운동화|패딩|자켓|벤치파카|후드|청바지|매트리스|프라이팬|후라이팬|궁중팬|냄비|밀폐용기|글라스락|백팩|가방|사료|고양이|강아지|펫\s|도서|책\s*세트|파친코|wearos|워치페이스|watchface)/i;
 
-// 일반 생활 카테고리 (전체 탭 가독성용)
-const FOOD_RE = /(?:식품|음식|먹거리|갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피|음료|우유|요거트|잡곡|쌀|과일|사과|귤|배달|도미노|맥도날드|버거킹|요기요|비타민|유산균|영양제|크레아틴|아이허브)/i;
-const LIFE_FASHION_RE = /(?:의류|잡화|패션|러닝화|운동화|패딩|자켓|파카|백팩|가방|시계|샴푸|세제|물티슈|화장지|기저귀|매트리스|후라이팬|무쇠팬|리필|침구|의자|도서|책)/i;
+// 일반 생활 카테고리 (전체 탭 정밀 분리: IT·전자 / 생활가전 / 식품·음료 / 패션·뷰티 / 생활·주방)
+const FOOD_RE = /(?:식품|음식|먹거리|갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피|원두|캡슐|음료|우유|요거트|잡곡|쌀|과일|사과|귤|배달|도미노|맥도날드|버거킹|요기요|비타민|유산균|영양제|크레아틴|단백질|프로틴|오메가|아이허브|빵|케이크|아이스크림|도시락|밀키트|닭가슴살)/i;
+const FASHION_RE = /(?:의류|패션|뷰티|화장품|선크림|스킨|로션|샴푸|향수|러닝화|운동화|스니커즈|신발|패딩|자켓|재킷|코트|파카|후드|맨투맨|티셔츠|니트|청바지|바지|팬츠|양말|속옷|백팩|가방|지갑|모자|선글라스|나이키|아디다스|뉴발란스|노스페이스|파타고니아|유니클로|무신사|올리브영|크록스)/i;
+const LIVING_RE = /(?:생활|주방|욕실|세제|섬유유연제|물티슈|화장지|휴지|키친타월|기저귀|치약|칫솔|매트리스|침구|이불|베개|후라이팬|프라이팬|궁중팬|무쇠팬|냄비|밀폐용기|글라스락|텀블러|보온병|리필|의자|책상|수납|정리함|도서|책\s|사료|고양이|강아지|배변패드|모래)/i;
+
+const ENDED_RE = /\[(?:종료|품절|마감|완판|삭제)\]|\((?:이벤트\s*)?(?:종료|품절|마감|완판)\)|품절됨?|종료됨|마감됨|솔드아웃|sold\s*out|완판|재고\s*없음|가격\s*(?:오름|복구|인상)|딜\s*종료|행사\s*종료|판매\s*중지|종료\s*안내|마감\s*안내/i;
+const NEWS_HOST_RE = /(?:news\.google\.com|yna\.co\.kr|mk\.co\.kr|hankyung\.com|zdnet\.co\.kr|etnews\.com|chosun\.com|donga\.com|joongang\.co\.kr|sedaily\.com|mt\.co\.kr|fnnews\.com|asiae\.co\.kr|heraldcorp\.com|newsis\.com|news1\.kr|edaily\.co\.kr|biz\.chosun\.com|wowtv\.co\.kr|dt\.co\.kr)/i;
+const COMMERCE_HOST_RE = /(?:coupang\.com|smartstore\.naver\.com|brand\.naver\.com|shopping\.naver\.com|gmarket\.co\.kr|11st\.co\.kr|auction\.co\.kr|lotteon\.com|ssg\.com|musinsa\.com|oliveyoung\.co\.kr|kurly\.com|ohou\.se|29cm\.co\.kr|talkstore\.kakao\.com|aliexpress\.com|amazon\.)/i;
+const PURCHASE_COND_RE = /(?:구매\s*(?:시|고객|인증|후|자|이벤트|혜택|전원|추첨)|주문\s*(?:시|고객|인증)|결제\s*(?:시|고객|금액|이상)|사은품|만원\s*이상\s*(?:구매|결제)|상품\s*구매)/i;
+const LOGIN_COND_RE = /(?:로그인|회원\s*가입|회원\s*전용|신규\s*가입|출석\s*체크|출첵|마이페이지|멤버십|앱\s*(?:설치|로그인|전용)|계좌\s*개설|이웃\s*추가|팔로우|구독)/i;
+const NO_PROXY_RE = /(?:본인\s*인증|PASS\s*인증|실명\s*인증|휴대폰\s*인증|신분증|계좌\s*개설|대리\s*(?:응모|참여)\s*불가|매크로\s*금지|자동화\s*금지|AI\s*(?:대행|참여|응모)\s*금지|부정\s*(?:응모|참여))/i;
 
 const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁금합니다|질문|문의\s*해|추천\s*부탁|고민|어디가\s*좋을까요)/i;
 const BAD_NEWS_RE = /(?:해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진|영업\s*종료|폐점|임대차|계약\s*만료)/i;
@@ -164,28 +172,230 @@ export function cleanDisplayTitle(title = '', shopName = '') {
   return out.trim() || title;
 }
 
-function detectFreeShipping(title = '') {
-  return /\/\s*(?:무료|무배|직배무료|한국\s*무료배송|미국내\s*(?:무료|free))|무료배송|무배(?![가-힣])|\(\s*무료\s*\)/i.test(title);
+function extractShippingInfo(title = '', snippet = '', priceKrw = 0) {
+  const combined = `${title} ${snippet}`;
+  const isFree = /\/\s*(?:무료|무배|직배무료|한국\s*무료배송|미국내\s*(?:무료|free))|무료배송|무배(?![가-힣])|\(\s*무료\s*\)/i.test(title);
+  const condFreeMatch = title.match(/\/\s*((?:멤버십|유클|와우|로켓|스마일클럽)\s*무료|\d+(?:,\d{3})*\s*(?:만|원)\s*이상\s*(?:구매\s*시\s*)?무료)/i);
+  let shippingKrw = 0;
+
+  if (!isFree && !condFreeMatch) {
+    // 1) 한국 핫딜 표준 "(가격/배송비)" 형식 예: (12,900원/3,000원), (9,900/2,500)
+    const slashMatch = title.match(/\(\s*[\d,.\$만천원달러불]+\s*\/\s*(\d{1,2}(?:,\d{3})|\d{4,5})\s*원?\s*\)/);
+    if (slashMatch) {
+      shippingKrw = Number(slashMatch[1].replace(/,/g, '')) || 0;
+    }
+    // 2) "배송비 3,000원", "유배 3000", "택배비 2,500원"
+    if (!shippingKrw) {
+      const explicitMatch = combined.match(/(?:배송비?|유배|택배비|직배비?)\s*[:+]?\s*(\d{1,2}(?:,\d{3})|\d{4,5})\s*원?/i);
+      if (explicitMatch) shippingKrw = Number(explicitMatch[1].replace(/,/g, '')) || 0;
+    }
+    // 3) "/3천원", "/2.5천원"
+    if (!shippingKrw) {
+      const cheonMatch = title.match(/\/\s*(\d(?:\.\d)?)\s*천\s*원?/);
+      if (cheonMatch) shippingKrw = Math.round(Number(cheonMatch[1]) * 1000);
+    }
+    if (shippingKrw < 500 || shippingKrw > 50000) shippingKrw = 0;
+  }
+
+  const isPaidUnknown = !isFree && !condFreeMatch && !shippingKrw && /(?:배대지|배송비?\s*별도|직배\s*별도|유료\s*배송|유배)/i.test(title);
+  const shippingText = isFree
+    ? '무료배송'
+    : condFreeMatch
+      ? condFreeMatch[1].replace(/\s+/g, ' ').trim()
+      : shippingKrw > 0
+        ? `배송비 +${shippingKrw.toLocaleString()}원`
+        : isPaidUnknown
+          ? '배송비 별도'
+          : '';
+
+  const totalPriceKrw = priceKrw > 0 ? priceKrw + shippingKrw : 0;
+  return { isFreeShipping: isFree, shippingKrw, shippingText, totalPriceKrw };
 }
 
-export function detectEntryMethod({ title = '', snippet = '', entryUrl = '', isGifticon = false, isSsalmeok = false }) {
-  const text = `${title} ${snippet}`;
-  const url = entryUrl || '';
+function parseKrwToken(raw = '') {
+  const s = String(raw || '').trim();
+  const man = s.match(/^(\d+(?:\.\d+)?)\s*만/);
+  if (man) return Math.round(Number(man[1]) * 10000);
+  const num = Number(s.replace(/[^\d]/g, '')) || 0;
+  return num;
+}
 
-  if (/form\.naver\.com|office\.naver\.com|naver\.me/i.test(url) || /네이버\s*폼/i.test(text)) {
+function extractDiscountAndEffective(title = '', snippet = '', priceKrw = 0) {
+  const combined = `${title} ${snippet}`;
+  let discountPct = 0;
+
+  const pctMatch =
+    combined.match(/(\d{1,2})\s*%\s*(?:할인|off|세일|↓|인하|특가|쿠폰|적립|할인가)/i) ||
+    combined.match(/최대\s*(\d{1,2})\s*%/i);
+  if (pctMatch) {
+    const v = Number(pctMatch[1]);
+    if (v >= 5 && v <= 95) discountPct = v;
+  } else if (/반값/i.test(combined)) {
+    discountPct = 50;
+  }
+
+  // 정가 대비 할인율 자동 역산 (예: 정가 100,000원 / 100,000원 -> 65,000원)
+  if (!discountPct && priceKrw > 0) {
+    const origMatch =
+      combined.match(/정가\s*[:약]?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*만)\s*원?/i) ||
+      title.match(/(\d{1,3}(?:,\d{3})+)\s*원?\s*(?:→|->|~>|에서)\s*(\d{1,3}(?:,\d{3})+)/);
+    if (origMatch) {
+      const orig = parseKrwToken(origMatch[1]);
+      const cur = origMatch[2] ? parseKrwToken(origMatch[2]) : priceKrw;
+      if (orig > cur && cur > 0) {
+        const calc = Math.round(((orig - cur) / orig) * 100);
+        if (calc >= 5 && calc <= 95) discountPct = calc;
+      }
+    }
+  }
+
+  // 실제 체감가 / 쿠폰·카드할인 적용가 / 적립 차감 체감가 자동 계산
+  let effectivePriceKrw = 0;
+  let effectivePriceText = '';
+  const effMatch = combined.match(
+    /(?:체감가?|최종가?|최대\s*혜택가?|혜택가?|카드\s*(?:할인)?가?|쿠폰\s*(?:적용)?가?|할인가|적립\s*후)\s*[:약~]?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*만)\s*원?/i
+  );
+  if (effMatch) {
+    const val = parseKrwToken(effMatch[1]);
+    if (val >= 100 && (priceKrw === 0 || (val < priceKrw && val >= priceKrw * 0.25))) {
+      effectivePriceKrw = val;
+      effectivePriceText = `체감 ${val.toLocaleString()}원`;
+    }
+  }
+  // 예: "(408,000원~/무료, SSG머니 68,000원 적립)" -> 체감 340,000원 자동 계산!
+  if (!effectivePriceKrw && priceKrw > 0) {
+    const rewardMatch = combined.match(/(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*만)\s*(?:원|P|포인트)\s*(?:적립|페이백|캐시백|환급)/i);
+    if (rewardMatch) {
+      const reward = parseKrwToken(rewardMatch[1]);
+      if (reward >= 1000 && reward < priceKrw * 0.7) {
+        effectivePriceKrw = priceKrw - reward;
+        effectivePriceText = `체감 ${effectivePriceKrw.toLocaleString()}원`;
+      }
+    }
+  }
+
+  return { discountPct, effectivePriceKrw, effectivePriceText };
+}
+
+function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok, isFinance }) {
+  if (!isGifticon && !isSsalmeok && !isFinance) return '';
+  const combined = `${title} ${snippet}`;
+
+  let winnerText = '';
+  const firstCome = combined.match(/선착순\s*(\d{1,3}(?:,\d{3})*|\d+)\s*(명|분|장|개)/);
+  if (firstCome) {
+    winnerText = `선착순 ${firstCome[1]}${firstCome[2]}`;
+  } else if (/전원\s*(?:증정|지급|제공|당첨)|100%\s*(?:지급|증정|당첨)/.test(combined)) {
+    winnerText = '전원 지급';
+  } else {
+    const cnt = combined.match(/(?:총\s*)?(\d{1,3}(?:,\d{3})*|\d+)\s*(?:명|분)(?:께|에게)?(?:\s*(?:추첨|선정|증정|지급))?/);
+    if (cnt) winnerText = `${cnt[1]}명 추첨`;
+  }
+
+  let prizeText = '';
+  const prizePatterns = [
+    /(스타벅스\s*(?:아메리카노|커피|기프티콘|e카드|상품권|\d+(?:,\d{3})*원|\d+만원)?)/i,
+    /((?:메가커피|컴포즈|이디야|투썸)\s*(?:아메리카노|커피|쿠폰|기프티콘)?)/i,
+    /((?:네이버페이|네페|N페이|토스\s*포인트|카카오페이)\s*(?:포인트\s*)?(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?만|\d+천)\s*(?:원|P|포인트)?)/i,
+    /((?:신세계|문화|배민|배달의민족|CU|GS25|올리브영|편의점)\s*(?:모바일\s*)?(?:상품권|기프티콘|쿠폰)(?:\s*(?:\d{1,3}(?:,\d{3})+원|\d+만원|\d+천원))?)/i,
+    /((?:치킨|피자|버거|배스킨라빈스|베스킨|도넛)\s*(?:기프티콘|쿠폰|세트)?)/i,
+    /((?:아메리카노|커피)\s*(?:기프티콘|쿠폰|교환권))/i,
+    /((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?만)\s*(?:원|P|포인트)\s*(?:지급|적립|캐시백|페이백|증정))/i,
+  ];
+  for (const re of prizePatterns) {
+    const m = combined.match(re);
+    if (m) {
+      prizeText = m[1].replace(/\s+/g, ' ').trim();
+      break;
+    }
+  }
+
+  if (!prizeText && !winnerText) return '';
+  return [prizeText, winnerText].filter(Boolean).join(' · ');
+}
+
+export function extractEventConditions({ title = '', snippet = '', url = '', entryUrl = '', sourceType = '', priceKrw = 0, entryMethod = '' }) {
+  const combined = `${title} ${snippet}`;
+  const targetUrl = entryUrl || url || '';
+  const isNewsArticle =
+    (sourceType === 'google-news-rss' && (!entryUrl || NEWS_HOST_RE.test(entryUrl))) ||
+    (!entryUrl && NEWS_HOST_RE.test(url));
+  const isRewardAmountTitle = /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
+  const requiresPurchase =
+    PURCHASE_COND_RE.test(combined) ||
+    (entryUrl && COMMERCE_HOST_RE.test(entryUrl) && !/form\.|survey|event/i.test(entryUrl)) ||
+    (priceKrw >= 5000 && !isRewardAmountTitle);
+  const requiresLogin =
+    LOGIN_COND_RE.test(combined) ||
+    ['naver-form', 'insta', 'youtube', 'blog', 'kakao', 'quiz', 'signup'].includes(entryMethod) ||
+    /(?:danawa\.com|upbit\.com|bithumb\.com|form\.naver\.com|instagram\.com|youtube\.com)/i.test(targetUrl);
+  const noProxy = NO_PROXY_RE.test(combined);
+  const isFirstCome = /선착순|소진\s*시|조기\s*종료/.test(combined);
+
+  const conditions = [];
+  if (isNewsArticle) conditions.push('기사 요약');
+  if (requiresPurchase) conditions.push('구매 필요');
+  if (requiresLogin) conditions.push('로그인 필요');
+  if (noProxy) conditions.push('본인인증·직접참여');
+  if (isFirstCome) conditions.push('선착순');
+
+  return { isNewsArticle, requiresPurchase, requiresLogin, noProxy, isFirstCome, conditions };
+}
+
+// 시세·리뷰 1탭 비교용 핵심 상품명 추출
+export function buildSearchKeyword(displayTitle = '') {
+  return displayTitle
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/(?:역대가|역대급|초특가|특가|최저가|할인|무료배송|무료|무배|코인딜|단독|직배|정품|무지박스|연말|감사제|세일|프로모션|최대\s*\d+%|오늘\s*\d+시까지|\d{1,3}(?:,\d{3})+\s*원|\$\s*[\d.]+)/gi, ' ')
+    .replace(/[^\p{L}\p{N}\s.-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .slice(0, 4)
+    .join(' ');
+}
+
+// 쌀먹·기프티콘·무료 혜택 예상 가치 추정 (원 단위, 도장깨기 누적 혜택 계산기용)
+function estimateBenefitKrw(title = '', { isGifticon, isSsalmeok, isGame, primaryCategory }) {
+  if (!isSsalmeok && !isGifticon && !(isGame && /무료/.test(title))) return 0;
+  // 명시된 포인트/지급 금액 (예: 10,000P, 1만원권, 5000원 지급)
+  const pMatch = title.match(/(\d{1,3}(?:,\d{3})+|\d{2,5})\s*(?:P|포인트|원권|원\s*(?:지급|적립|증정|쿠폰|할인|받기))/i);
+  if (pMatch) {
+    const v = Number(pMatch[1].replace(/,/g, '')) || 0;
+    if (v >= 10 && v <= 200000) return v;
+  }
+  const manMatch = title.match(/(\d+(?:\.\d+)?)\s*만\s*원\s*(?:권|지급|증정|상품권|할인|쿠폰)?/);
+  if (manMatch && /지급|증정|권|상품권|쿠폰|캐시백|네이버페이/.test(title)) {
+    const v = Math.round(Number(manMatch[1]) * 10000);
+    if (v >= 1000 && v <= 200000) return v;
+  }
+  if (/스타벅스|스벅|아메리카노|커피\s*쿠폰|커피\s*증정/i.test(title)) return 4500;
+  if (/치킨/i.test(title) && isGifticon) return 20000;
+  if (isGame && /무료/.test(title)) return 15000;
+  if (primaryCategory === 'quiz') return 50;
+  if (isGifticon) return 3000;
+  return 0;
+}
+
+export function detectEntryMethod({ title = '', snippet = '', url = '', entryUrl = '', sourceType = '', priceKrw = 0, isGifticon = false, isSsalmeok = false }) {
+  const text = `${title} ${snippet}`;
+  const outUrl = entryUrl || '';
+
+  if (/form\.naver\.com|office\.naver\.com|naver\.me/i.test(outUrl) || /네이버\s*폼/i.test(text)) {
     return { key: 'naver-form', group: 'form', label: '네이버폼 응모' };
   }
-  if (/docs\.google\.com\/forms|forms\.gle/i.test(url) || /구글\s*폼/i.test(text)) {
+  if (/docs\.google\.com\/forms|forms\.gle/i.test(outUrl) || /구글\s*폼/i.test(text)) {
     return { key: 'google-form', group: 'form', label: '구글폼 응모' };
   }
   if (
-    /moaform\.com|walla\.my|smore\.im|typeform\.com|surveymonkey|tally\.so|survey|poll/i.test(url) ||
+    /moaform\.com|walla\.my|smore\.im|typeform\.com|surveymonkey|tally\.so|survey|poll/i.test(outUrl) ||
     /설문\s*조사|만족도\s*조사|이용자\s*조사|수요\s*조사|인식\s*조사|설문\s*참여|설문\s*응모/i.test(text)
   ) {
     return { key: 'survey-form', group: 'form', label: '설문폼 응모' };
   }
 
-  if (/instagram\.com/i.test(url) || /인스타|인스타그램|팔로우|리그램|스토리\s*공유|친구\s*태그/i.test(text)) {
+  if (/instagram\.com/i.test(outUrl) || /인스타|인스타그램|팔로우|리그램|스토리\s*공유|친구\s*태그/i.test(text)) {
     const hasComment = /댓글|태그|공유/i.test(text);
     const hasFollow = /팔로우/i.test(text);
     const label =
@@ -198,15 +408,33 @@ export function detectEntryMethod({ title = '', snippet = '', entryUrl = '', isG
             : '인스타 응모';
     return { key: 'insta', group: 'sns', label };
   }
-  if (/youtu\.be|youtube\.com/i.test(url) || /유튜브|youtube/i.test(text)) {
+  if (/youtu\.be|youtube\.com/i.test(outUrl) || /유튜브|youtube/i.test(text)) {
     const label = /댓글/i.test(text) ? '유튜브 댓글·구독' : '유튜브 구독·응모';
     return { key: 'youtube', group: 'sns', label };
   }
-  if (/blog\.naver\.com/i.test(url) || /이웃\s*추가|서로\s*이웃|블로그\s*(?:이웃|댓글|이벤트)/i.test(text)) {
+  if (/blog\.naver\.com/i.test(outUrl) || /이웃\s*추가|서로\s*이웃|블로그\s*(?:이웃|댓글|이벤트)/i.test(text)) {
     return { key: 'blog', group: 'sns', label: '블로그 이웃·댓글' };
   }
-  if (/pf\.kakao\.com/i.test(url) || /카톡\s*채널|카카오톡\s*채널|플친|카카오\s*채널/i.test(text)) {
+  if (/pf\.kakao\.com/i.test(outUrl) || /카톡\s*채널|카카오톡\s*채널|플친|카카오\s*채널/i.test(text)) {
     return { key: 'kakao', group: 'sns', label: '카톡 채널 응모' };
+  }
+
+  // 뉴스 보도자료는 절대 '웹페이지 응모'로 오표기하지 않음
+  const isNews =
+    (sourceType === 'google-news-rss' && (!outUrl || NEWS_HOST_RE.test(outUrl))) ||
+    (!outUrl && NEWS_HOST_RE.test(url || ''));
+  if (isNews) {
+    return { key: 'news', group: 'news', label: '보도자료·기사' };
+  }
+
+  // 구매형 상품 페이지·구매 조건 이벤트는 '구매 후 응모'로 명확히 구분
+  const isRewardAmountTitle = /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
+  const isPurchase =
+    PURCHASE_COND_RE.test(text) ||
+    (outUrl && COMMERCE_HOST_RE.test(outUrl) && !/form\.|survey|event/i.test(outUrl)) ||
+    (priceKrw >= 5000 && !isRewardAmountTitle);
+  if (isPurchase && (isGifticon || isSsalmeok)) {
+    return { key: 'purchase', group: 'purchase', label: '구매 후 응모' };
   }
 
   if (/퀴즈|정답|출석|출첵|룰렛|미션|챌린지/i.test(text)) {
@@ -496,7 +724,7 @@ export function classifyItem(item, source) {
     }
   }
 
-  const isEnded = Boolean(item.isEnded) || /\[(?:종료|품절|마감)\]|\(이벤트\s*종료\)|품절|종료됨|마감됨/i.test(title);
+  const isEnded = Boolean(item.isEnded) || ENDED_RE.test(title) || ENDED_RE.test(snippet.slice(0, 120));
   if (isEnded) score = Math.max(0, score - 45);
 
   const isQuestionNoise = QUESTION_NOISE_RE.test(title.trim());
@@ -528,12 +756,18 @@ export function classifyItem(item, source) {
     matchedTags.push({ key: 'game', label: '게임', emoji: '🎮' });
   }
 
-  // 일반 생활 카테고리 보강 (전체 탭 분류용)
+  // 정밀 카테고리 분류 (IT·전자 / 생활가전 / 식품·음료 / 패션·뷰티 / 생활·주방 혼재 차단)
   let generalCategory = { key: 'hotdeal', label: '핫딜', emoji: '🔥' };
-  if (FOOD_RE.test(title) || /음식|식품|먹거리/i.test(item.boardCategory || '')) {
+  if (tech.isTech) {
+    generalCategory = tech.techSub === 'appliance'
+      ? { key: 'appliance', label: '생활가전', emoji: '🏠' }
+      : { key: 'tech', label: 'IT·전자', emoji: '💻' };
+  } else if (FOOD_RE.test(title) || /음식|식품|먹거리/i.test(item.boardCategory || '')) {
     generalCategory = { key: 'food', label: '식품·음료', emoji: '🍔' };
-  } else if (LIFE_FASHION_RE.test(title) || /의류|잡화|패션|생활/i.test(item.boardCategory || '')) {
-    generalCategory = { key: 'life', label: '생활·패션', emoji: '🛍️' };
+  } else if (FASHION_RE.test(title) || /의류|잡화|패션|화장품|뷰티/i.test(item.boardCategory || '')) {
+    generalCategory = { key: 'fashion', label: '패션·뷰티', emoji: '🛍️' };
+  } else if (LIVING_RE.test(title) || /생활|주방|가정|도서|육아/i.test(item.boardCategory || '')) {
+    generalCategory = { key: 'living', label: '생활·주방', emoji: '🏠' };
   }
 
   const primaryCategory = isGame
@@ -548,21 +782,53 @@ export function classifyItem(item, source) {
   const deadlineTs = parseDeadlineTs(deadline, item.publishedAt);
   const quickAnswer = extractQuickAnswer(title, snippet);
   const { priceText, approxKrw, priceKrw } = extractPriceInfo(title);
+  const { isFreeShipping, shippingKrw, shippingText, totalPriceKrw } = extractShippingInfo(title, snippet, priceKrw);
+  const { discountPct, effectivePriceKrw, effectivePriceText } = extractDiscountAndEffective(title, snippet, priceKrw);
   const shopName = detectShopName(title, item.entryUrl || '');
   const displayTitle = cleanDisplayTitle(title, shopName);
-  const isFreeShipping = detectFreeShipping(title);
+  const searchQuery = buildSearchKeyword(displayTitle);
+  const benefitKrw = estimateBenefitKrw(title, { isGifticon, isSsalmeok, isGame, primaryCategory: primaryCategory.key });
+  const prizeSummary = extractPrizeSummary(title, snippet, { isGifticon, isSsalmeok, isFinance });
   const entryMethod = detectEntryMethod({
     title,
     snippet,
+    url: item.url || '',
     entryUrl: item.entryUrl || '',
+    sourceType: source?.type || item.sourceType || '',
+    priceKrw,
     isGifticon,
     isSsalmeok,
+  });
+  const conds = extractEventConditions({
+    title,
+    snippet,
+    url: item.url || '',
+    entryUrl: item.entryUrl || '',
+    sourceType: source?.type || item.sourceType || '',
+    priceKrw,
+    entryMethod: entryMethod.key,
   });
 
   const classified = {
     ...item,
+    sourceType: source?.type || item.sourceType || '',
     displayTitle,
     isFreeShipping,
+    shippingKrw,
+    shippingText,
+    totalPriceKrw,
+    discountPct,
+    effectivePriceKrw,
+    effectivePriceText,
+    prizeSummary,
+    isNewsArticle: conds.isNewsArticle,
+    requiresPurchase: conds.requiresPurchase,
+    requiresLogin: conds.requiresLogin,
+    noProxy: conds.noProxy,
+    isFirstCome: conds.isFirstCome,
+    conditions: conds.conditions,
+    searchQuery,
+    benefitKrw,
     isEnded,
     isGame,
     isFinance,
@@ -574,6 +840,7 @@ export function classifyItem(item, source) {
     techSubLabel: tech.techSubLabel,
     techSubEmoji: tech.techSubEmoji,
     generalCategory: generalCategory.key,
+    generalCategoryLabel: generalCategory.label,
     bargainScore: tech.bargainScore,
     bargainReasons: tech.bargainReasons,
     priceText,

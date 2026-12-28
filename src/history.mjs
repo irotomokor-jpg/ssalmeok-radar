@@ -52,6 +52,7 @@ export function applyPriceHistory(items, history, nowIso = new Date().toISOStrin
     if (!key) continue;
 
     trackedCount++;
+    item.productKey = key;
     const price = item.priceKrw;
     const prev = products[key];
 
@@ -90,8 +91,9 @@ export function applyPriceHistory(items, history, nowIso = new Date().toISOStrin
     const seenSet = new Set(existing.seenIds || []);
     if (!seenSet.has(item.id)) {
       seenSet.add(item.id);
-      existing.samples = [...(existing.samples || []), { p: price, t: nowIso.slice(0, 10) }].slice(-10);
+      existing.samples = [...(existing.samples || []), { p: price, t: nowIso.slice(0, 10) }].slice(-14);
       existing.minPrice = Math.min(existing.minPrice, price);
+      existing.maxPrice = Math.max(existing.maxPrice || price, price);
       existing.lastPrice = price;
     }
     existing.seenIds = [...seenSet].slice(-20);
