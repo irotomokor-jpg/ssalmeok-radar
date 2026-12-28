@@ -62,7 +62,7 @@ async function syncOnce() {
       return;
     }
 
-    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/manifest.json', 'docs/price_history.json']);
+    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/manifest.json', 'docs/price_history.json', 'docs/sw.js', 'docs/icon.svg']);
     await runGit(['commit', '-m', `chore: local auto-sync (${nowKstLabel()} KST)`]);
 
     // 푸시 직전 원격에 새 커밋이 생겼더라도 충돌 없이 자동 병합 후 푸시

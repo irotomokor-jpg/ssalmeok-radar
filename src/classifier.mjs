@@ -153,6 +153,21 @@ export function detectShopName(title = '', entryUrl = '') {
   return '';
 }
 
+// 제목 앞 중복 [쇼핑몰] 말머리 정리 (메타에 이미 판매처가 표시되므로 카드 가독성 2배 향상)
+export function cleanDisplayTitle(title = '', shopName = '') {
+  let out = title.trim();
+  if (shopName) {
+    const escShop = shopName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(new RegExp(`^\\[\\s*(?:${escShop}|G마켓|지마켓|알리익스프레스|알리단독|알리특가|미아마존|일마존|amazon(?:\\.jp)?|네이버쇼핑|네이버스토어|카카오톡딜|신세계쇼핑)\\s*\\]\\s*`, 'i'), '');
+  }
+  out = out.replace(/^(?:\[\s*기타\s*\]|\[\s*특가\s*\]|\[\s*끌올\s*\])\s*/i, '');
+  return out.trim() || title;
+}
+
+function detectFreeShipping(title = '') {
+  return /\/\s*(?:무료|무배|직배무료|한국\s*무료배송|미국내\s*(?:무료|free))|무료배송|무배(?![가-힣])|\(\s*무료\s*\)/i.test(title);
+}
+
 export function detectEntryMethod({ title = '', snippet = '', entryUrl = '', isGifticon = false, isSsalmeok = false }) {
   const text = `${title} ${snippet}`;
   const url = entryUrl || '';
@@ -534,6 +549,8 @@ export function classifyItem(item, source) {
   const quickAnswer = extractQuickAnswer(title, snippet);
   const { priceText, approxKrw, priceKrw } = extractPriceInfo(title);
   const shopName = detectShopName(title, item.entryUrl || '');
+  const displayTitle = cleanDisplayTitle(title, shopName);
+  const isFreeShipping = detectFreeShipping(title);
   const entryMethod = detectEntryMethod({
     title,
     snippet,
@@ -544,6 +561,8 @@ export function classifyItem(item, source) {
 
   const classified = {
     ...item,
+    displayTitle,
+    isFreeShipping,
     isEnded,
     isGame,
     isFinance,

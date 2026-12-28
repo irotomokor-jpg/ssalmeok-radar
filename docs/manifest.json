@@ -1,1 +1,1 @@
-{"name":"쌀먹 레이더 — IT 초특가·기프티콘 대시보드","short_name":"쌀먹레이더","start_url":"./index.html","display":"standalone","background_color":"#0b1120","theme_color":"#0f172a","description":"IT·전자기기 초특가와 기프티콘·무료 이벤트를 자동 감지하는 실시간 대시보드"}
+{"name":"쌀먹 레이더 — IT 초특가·기프티콘","short_name":"쌀먹레이더","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f2f4f6","theme_color":"#f2f4f6","description":"IT·전자기기 초특가와 기프티콘·무료 혜택을 자동 감지하는 실시간 앱","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

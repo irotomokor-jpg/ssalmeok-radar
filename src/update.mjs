@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
-import { classifyItem, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
+import { classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { sendNotifications } from './notify.mjs';
@@ -19,13 +19,17 @@ const MANIFEST_PATH = path.join(DOCS_DIR, 'manifest.json');
 const HISTORY_PATH = path.join(DOCS_DIR, 'price_history.json');
 
 const PWA_MANIFEST = {
-  name: '쌀먹 레이더 — IT 초특가·기프티콘 대시보드',
+  name: '쌀먹 레이더 — IT 초특가·기프티콘',
   short_name: '쌀먹레이더',
   start_url: './index.html',
+  scope: './',
   display: 'standalone',
-  background_color: '#0b1120',
-  theme_color: '#0f172a',
-  description: 'IT·전자기기 초특가와 기프티콘·무료 이벤트를 자동 감지하는 실시간 대시보드',
+  background_color: '#f2f4f6',
+  theme_color: '#f2f4f6',
+  description: 'IT·전자기기 초특가와 기프티콘·무료 혜택을 자동 감지하는 실시간 앱',
+  icons: [
+    { src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+  ],
 };
 
 async function readExistingData() {
@@ -242,6 +246,8 @@ export async function runUpdate() {
         formLabel: prev?.formLabel || '',
         entryCta: prev?.entryCta || '',
         entryChecked: Boolean(prev?.entryChecked),
+        thumbChecked: Boolean(prev?.thumbChecked),
+        thumbnail: fresh.thumbnail || prev?.thumbnail || '',
         affiliateConverted: Boolean(prev?.affiliateConverted),
         isAffiliate: Boolean(prev?.isAffiliate),
         naverChecked: Boolean(prev?.naverChecked),
@@ -262,7 +268,7 @@ export async function runUpdate() {
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
 
-  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 30 });
+  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 35 });
   // 외부 응모 링크가 새로 추출된 항목은 응모 방식 태그 및 판매처(쿠팡/알리/아마존 등) 재정교화
   for (const item of allItems) {
     const em = detectEntryMethod(item);
@@ -270,6 +276,7 @@ export async function runUpdate() {
     item.entryMethodGroup = em.group;
     item.entryMethodLabel = em.label;
     item.shopName = detectShopName(item.title, item.entryUrl || '');
+    item.displayTitle = cleanDisplayTitle(item.title, item.shopName);
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(allItems, prevHistory, nowIso);
@@ -279,7 +286,7 @@ export async function runUpdate() {
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
-    `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
+    `  🔗 직행/사진 추출: ${enrichStats.checked}건 확인 → 링크 ${enrichStats.found}건 · 사진 ${enrichStats.thumbsFound}건 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
   );
 
   const ssalmeokCount = allItems.filter((i) => i.isSsalmeok && !i.isGame).length;

@@ -51,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain docs/)" ]; then
-            git add docs/data.json docs/index.html docs/manifest.json docs/price_history.json
+            git add docs/data.json docs/index.html docs/manifest.json docs/price_history.json docs/sw.js docs/icon.svg
             git commit -m "chore: update ssalmeok radar ($(TZ='Asia/Seoul' date +'%Y-%m-%d %H:%M KST'))"
             git fetch origin main || true
             git merge -X ours --no-edit origin/main || true

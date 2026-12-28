@@ -4,6 +4,7 @@ const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
 
 const ASSET_EXT_RE = /\.(?:jpg|jpeg|png|gif|webp|svg|ico|css|js|woff2?|ttf|mp4|webm)(?:\?|$)/i;
+const BAD_THUMB_RE = /(?:noimage|icon|logo|btn_|button|badge|banner|ad_|emoji|emoticon|blank|transparent|spacer|1x1|end_icon|pop_icon|favicon|avatar|profile|level)/i;
 
 function classifyOutboundUrl(url) {
   if (/docs\.google\.com\/forms|forms\.gle/i.test(url)) return { type: 'google-form', label: '구글폼 자동입력', cta: '🚀 바로 응모' };
@@ -17,7 +18,7 @@ function classifyOutboundUrl(url) {
   if (/smartstore\.naver\.com|brand\.naver\.com|shopping\.naver\.com/i.test(url)) {
     return { type: 'shop', label: '네이버 직행', cta: '🛒 네이버 바로가기' };
   }
-  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com/i.test(url)) {
+  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com|talkstore\.kakao\.com/i.test(url)) {
     return { type: 'shop', label: '쇼핑몰 직행', cta: '🛒 상품 바로가기' };
   }
   return { type: 'event-page', label: '외부 바로가기', cta: '🚀 바로 가기' };
@@ -60,114 +61,141 @@ function extractUrlsFromText(chunk) {
   return [...new Set(out)];
 }
 
-function extractUrlsFromPpomppuHtml(html) {
-  const candidates = [];
+function extractFirstProductImage(chunk) {
+  if (!chunk) return '';
+  for (const m of chunk.matchAll(/<img[^>]+(?:data-src|data-original|src)=["']([^"']+)["']/gi)) {
+    const raw = normalizeUrl(m[1]);
+    if (!/^https?:\/\//i.test(raw)) continue;
+    if (BAD_THUMB_RE.test(raw)) continue;
+    if (/\.(?:gif|svg)(?:\?|$)/i.test(raw)) continue;
+    return raw;
+  }
+  return '';
+}
 
+function parsePpomppuDetail(html) {
+  const candidates = [];
   for (const m of html.matchAll(/target=([A-Za-z0-9+/=_-]{12,})&(?:amp;)?encode=on/gi)) {
     try {
       const decoded = Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf-8').trim();
       const url = normalizeUrl(decoded);
       if (isUsableEntryUrl(url)) candidates.push(url);
     } catch {
-      // ignore invalid base64
+      // ignore
     }
   }
-
   const bodyMatch = html.match(/<!--DCM_BODY-->([\s\S]*?)<!--\/DCM_BODY-->/i);
-  if (bodyMatch) {
-    candidates.push(...extractUrlsFromText(bodyMatch[1]));
-  }
-
-  return [...new Set(candidates)];
+  const body = bodyMatch ? bodyMatch[1] : '';
+  if (body) candidates.push(...extractUrlsFromText(body));
+  const thumb = extractFirstProductImage(body);
+  return { urls: [...new Set(candidates)], thumb };
 }
 
-function extractUrlsFromClienHtml(html) {
+function parseClienDetail(html) {
   const sections = [
     ...(html.match(/<div class="attached_link"[\s\S]*?<\/div>/gi) || []),
     ...(html.match(/<div class="post_article"[\s\S]*?<\/div>\s*<\/div>/gi) || []),
   ];
-  return extractUrlsFromText(sections.join('\n'));
+  const joined = sections.join('\n');
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
 }
 
-function extractUrlsFromRuliwebHtml(html) {
+function parseRuliwebDetail(html) {
   const sections = [
     ...(html.match(/<div class="source_url[^"]*"[\s\S]*?<\/div>/gi) || []),
     ...(html.match(/<div class="view_content[\s\S]*?<\/div>\s*<\/div>/gi) || []),
   ];
-  return extractUrlsFromText(sections.join('\n'));
+  const joined = sections.join('\n');
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
 }
 
-function extractUrlsFromDealbadaHtml(html) {
+function parseDealbadaDetail(html) {
   const sections = [
     ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
     ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
   ];
-  return extractUrlsFromText(sections.join('\n'));
+  const joined = sections.join('\n');
+  return { urls: extractUrlsFromText(joined), thumb: extractFirstProductImage(joined) };
 }
 
-function extractUrlsFromCoolenjoyHtml(html) {
+function parseCoolenjoyDetail(html) {
   const sections = [
     ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
     ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
+    ...(html.match(/<div class="view-content[\s\S]*?<\/div>/gi) || []),
   ];
-  return extractUrlsFromText(sections.join('\n'));
+  const joined = sections.join('\n');
+  const thumb = extractFirstProductImage(joined) || extractFirstProductImage(html.match(/photo\.coolenjoy\.co\.kr[\s\S]{0,300}/i)?.[0] || '');
+  return { urls: extractUrlsFromText(joined), thumb };
 }
 
-async function extractEntryLinkForItem(item) {
+async function extractDetailForItem(item) {
   const preferShop = Boolean(item.isHotTechDeal && !item.isGifticon);
-  let urls = [];
+  let parsed = { urls: [], thumb: '' };
 
   if (item.sourceId.startsWith('ppomppu-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'euc-kr', timeoutMs: 8000, retries: 1 });
-    urls = extractUrlsFromPpomppuHtml(html);
+    parsed = parsePpomppuDetail(html);
   } else if (item.sourceId === 'clien-jirum') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
-    urls = extractUrlsFromClienHtml(html);
+    parsed = parseClienDetail(html);
   } else if (item.sourceId === 'ruliweb-hotdeal') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
-    urls = extractUrlsFromRuliwebHtml(html);
+    parsed = parseRuliwebDetail(html);
   } else if (item.sourceId.startsWith('dealbada-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
-    urls = extractUrlsFromDealbadaHtml(html);
+    parsed = parseDealbadaDetail(html);
   } else if (item.sourceId === 'coolenjoy-jirum') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
-    urls = extractUrlsFromCoolenjoyHtml(html);
+    parsed = parseCoolenjoyDetail(html);
   }
 
-  if (!urls.length) return null;
-  urls.sort((a, b) => scoreCandidateUrl(b, preferShop) - scoreCandidateUrl(a, preferShop));
-  const best = urls[0];
-  const info = classifyOutboundUrl(best);
-  return { entryUrl: best, formType: info.type, formLabel: info.label, entryCta: info.cta };
+  let linkInfo = null;
+  if (parsed.urls.length) {
+    parsed.urls.sort((a, b) => scoreCandidateUrl(b, preferShop) - scoreCandidateUrl(a, preferShop));
+    const best = parsed.urls[0];
+    const info = classifyOutboundUrl(best);
+    linkInfo = { entryUrl: best, formType: info.type, formLabel: info.label, entryCta: info.cta };
+  }
+
+  return { linkInfo, thumb: parsed.thumb || '' };
 }
 
-export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
+export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
+  // IT 초특가와 기프티콘 중 아직 링크/썸네일 보강을 안 한 항목 최우선
   const targets = items
     .filter(
       (it) =>
-        !it.entryChecked &&
         !it.isEnded &&
-        (it.isGifticon || it.sourceId === 'ppomppu-event' || it.isHotTechDeal)
+        (!it.entryChecked || (!it.thumbnail && (it.isHotTechDeal || it.isGifticon) && !it.thumbChecked)) &&
+        (it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event')
     )
+    .sort((a, b) => (b.isHotTechDeal ? 2 : b.isGifticon ? 1 : 0) - (a.isHotTechDeal ? 2 : a.isGifticon ? 1 : 0))
     .slice(0, maxLookups);
 
-  if (!targets.length) return { checked: 0, found: 0 };
+  if (!targets.length) return { checked: 0, found: 0, thumbsFound: 0 };
 
   let found = 0;
+  let thumbsFound = 0;
   const chunkSize = 5;
   for (let i = 0; i < targets.length; i += chunkSize) {
     const batch = targets.slice(i, i + chunkSize);
     await Promise.all(
       batch.map(async (item) => {
         try {
-          const info = await extractEntryLinkForItem(item);
+          const { linkInfo, thumb } = await extractDetailForItem(item);
           item.entryChecked = true;
-          if (info) {
-            item.entryUrl = info.entryUrl;
-            item.formType = info.formType;
-            item.formLabel = info.formLabel;
-            item.entryCta = info.entryCta;
+          item.thumbChecked = true;
+          if (linkInfo && !item.entryUrl) {
+            item.entryUrl = linkInfo.entryUrl;
+            item.formType = linkInfo.formType;
+            item.formLabel = linkInfo.formLabel;
+            item.entryCta = linkInfo.entryCta;
             found++;
+          }
+          if (thumb && !item.thumbnail) {
+            item.thumbnail = thumb;
+            thumbsFound++;
           }
         } catch {
           // Retry next run
@@ -176,5 +204,5 @@ export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
     );
   }
 
-  return { checked: targets.length, found };
+  return { checked: targets.length, found, thumbsFound };
 }
