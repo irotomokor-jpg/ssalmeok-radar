@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 28 Dec 2026 20:56:01 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 20:57:23 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[핫딜] [에픽게임즈] Alien: Isolation (무료 배포)</title>
@@ -15,6 +15,14 @@
       <pubDate>Wed, 08 Dec 2060 16:00:00 GMT</pubDate>
       <category>게임</category>
       <description>출처: 에픽게임즈 공식 무료</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <link>https://event.danawa.com/dpg1_261223</link>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Mon, 28 Dec 2026 20:57:24 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
     <item>
       <title>[기프티콘] 도서문화상품권 5만원권 (46,250원/무료배송) · 46,250원</title>
@@ -53,7 +61,7 @@
       <link>https://meeco.kr/Price/42646211</link>
       <guid isPermaLink="false">meeco-price:42646211</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 9,000원 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -77,7 +85,7 @@
       <link>https://meeco.kr/Price/42645171</link>
       <guid isPermaLink="false">meeco-price:42645171</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 8,560원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -85,7 +93,7 @@
       <link>https://meeco.kr/Price/42647434</link>
       <guid isPermaLink="false">meeco-price:42647434</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 7,010원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -133,7 +141,7 @@
       <link>https://meeco.kr/Price/42649364</link>
       <guid isPermaLink="false">meeco-price:42649364</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 29,230원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -149,7 +157,7 @@
       <link>https://meeco.kr/Price/42651088</link>
       <guid isPermaLink="false">meeco-price:42651088</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 16,980원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -189,7 +197,7 @@
       <link>https://meeco.kr/Price/42652591</link>
       <guid isPermaLink="false">meeco-price:42652591</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 19,670원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -205,7 +213,7 @@
       <link>https://meeco.kr/Price/42654132</link>
       <guid isPermaLink="false">meeco-price:42654132</guid>
       <pubDate>Mon, 28 Dec 2026 20:56:02 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 16,900원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -225,19 +233,11 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
     </item>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
-      <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Mon, 28 Dec 2026 20:56:01 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
-    </item>
-    <item>
-      <title>[핫딜] [농심몰] 신라면 120g 40개 1박스(24,315원/무료) · 24,315원</title>
+      <title>[핫딜] [농심몰]신라면 120g 40개 1박스(24,315원/무료) · 24,315원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759421</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759421</guid>
       <pubDate>Mon, 28 Dec 2026 20:49:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>앱테크·퀴즈</category>
       <description>가격: 24,315원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -269,7 +269,7 @@
       <link>https://bbs.ruliweb.com/market/board/1020/read/110248</link>
       <guid isPermaLink="false">ruliweb-hotdeal:110248</guid>
       <pubDate>Mon, 28 Dec 2026 17:44:00 GMT</pubDate>
-      <category>게임</category>
+      <category>핫딜</category>
       <description>출처: 루리웹 핫딜</description>
     </item>
     <item>
@@ -325,7 +325,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759420</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759420</guid>
       <pubDate>Mon, 28 Dec 2026 16:14:36 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 15,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -357,7 +357,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759418</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759418</guid>
       <pubDate>Mon, 28 Dec 2026 15:43:23 GMT</pubDate>
-      <category>패션·뷰티</category>
+      <category>핫딜</category>
       <description>가격: 89,290원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -389,7 +389,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759416</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759416</guid>
       <pubDate>Mon, 28 Dec 2026 15:33:38 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>포인트·지급</category>
       <description>가격: 23,400원 | 멤버십무료 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -405,7 +405,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759415</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759415</guid>
       <pubDate>Mon, 28 Dec 2026 15:28:19 GMT</pubDate>
-      <category>패션·뷰티</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 28,330원 | 4만이상무료 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -421,7 +421,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759413</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759413</guid>
       <pubDate>Mon, 28 Dec 2026 15:24:15 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 31,820원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -485,7 +485,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759410</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759410</guid>
       <pubDate>Mon, 28 Dec 2026 15:13:42 GMT</pubDate>
-      <category>패션·뷰티</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 94,320원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
