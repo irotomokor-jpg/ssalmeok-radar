@@ -704,8 +704,10 @@
 
     .feed-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-start;
-      gap: 14px;
+      column-gap: 14px;
+      row-gap: 0;
       padding: 18px 20px;
       position: relative;
       content-visibility: auto;
@@ -739,6 +741,22 @@
       display: grid;
       place-items: center;
       margin-top: 2px;
+      position: relative;
+    }
+
+    .thumb-count {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(25, 31, 40, 0.78);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      backdrop-filter: blur(4px);
     }
 
     .thumb-box svg { width: 22px; height: 22px; display: block; }
@@ -1048,60 +1066,69 @@
       color: #fff;
     }
 
-    /* Multi-Link Expandable Tray (v5.4) */
-    .sublink-toggle {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 28px;
+    .toss-cta.multi-cta {
+      gap: 4px;
       padding: 0 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s;
     }
-    .sublink-toggle:hover { border-color: var(--blue); background: var(--blue-soft); }
-    .sublink-toggle:active { transform: scale(0.96); }
-    .sublink-toggle .chev { display: inline-block; transition: transform 0.16s; font-size: 11px; }
-    .sublink-toggle.open .chev { transform: rotate(180deg); }
+    .toss-cta.multi-cta svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      flex-shrink: 0;
+    }
+    .toss-cta.multi-cta.open {
+      background: var(--chip-bg);
+      color: var(--text-1);
+    }
+    .toss-cta.multi-cta.open svg { transform: rotate(180deg); }
 
+    /* Full-Width Toss Accordion Drawer for Multi-Product / Multi-Step Posts (v5.5) */
     .sublink-drawer {
       display: none;
-      margin-top: 8px;
-      padding: 6px;
-      border-radius: 12px;
+      flex: 0 0 100%;
+      width: 100%;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 16px;
       background: var(--bg);
-      border: 1px solid var(--border);
       flex-direction: column;
-      gap: 2px;
     }
     .sublink-drawer.open { display: flex; }
 
     .sublink-item {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 9px;
-      border-radius: 9px;
+      gap: 10px;
+      padding: 10px 4px;
       color: var(--text-1);
       text-decoration: none;
-      transition: background 0.12s;
+      transition: opacity 0.12s;
       min-width: 0;
     }
-    .sublink-item:hover { background: var(--surface); }
-    .sublink-item:active { background: var(--surface-press); }
+    .sublink-item + .sublink-item { border-top: 1px solid var(--divider); }
+    .sublink-item:hover { opacity: 0.72; }
+    .sublink-item:active { opacity: 0.5; }
+
+    .sl-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
 
     .sl-role {
       flex-shrink: 0;
       font-size: 10.5px;
       font-weight: 800;
       padding: 2px 6px;
-      border-radius: 5px;
+      border-radius: 6px;
       background: var(--blue-soft);
       color: var(--blue);
     }
@@ -1114,39 +1141,46 @@
     .sl-title {
       flex: 1;
       min-width: 0;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
+      line-height: 1.38;
       color: var(--text-1);
-      white-space: nowrap;
+      letter-spacing: -0.015em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: keep-all;
     }
     .sl-price {
       flex-shrink: 0;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
     .sl-arr {
       flex-shrink: 0;
-      font-size: 14px;
       color: var(--text-3);
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
     }
+    .sl-arr svg { width: 14px; height: 14px; }
 
     .sublink-foot {
-      margin-top: 2px;
-      padding: 7px 9px 5px;
+      padding: 9px 4px 7px;
       border-top: 1px solid var(--divider);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-3);
       text-decoration: none;
     }
     .sublink-foot:hover { color: var(--blue); }
+    .sublink-foot svg { width: 13px; height: 13px; }
 
     .empty-box {
       padding: 64px 20px;
@@ -1884,7 +1918,8 @@
 
       .feed-row {
         padding: 15px 14px;
-        gap: 11px;
+        column-gap: 11px;
+        row-gap: 0;
       }
 
       .feed-row + .feed-row::before { left: 14px; right: 14px; }
@@ -3066,6 +3101,9 @@
         return { text: '상품', cls: 'shop' };
       }
 
+      const CHEV_DOWN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+      const CHEV_RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
       function renderSubLinksHtml(item, opts) {
         const subs = item.subLinks || [];
         const inDetail = Boolean(opts && opts.inDetail);
@@ -3074,44 +3112,43 @@
         const isOpen = inDetail || expandedSubLinks.has(item.id);
         const shopCount = subs.filter((s) => s.r === 'shop').length;
         const isSteps = !shopCount && subs.some((s) => s.r === 'form');
-        const toggleLabel = shopCount >= 2
-          ? '포함된 상품 ' + shopCount + '개' + (subs.some((s) => s.r === 'coupon') ? ' + 쿠폰' : '')
+        const heading = shopCount >= 2
+          ? '포함된 상품 ' + shopCount + '종' + (subs.some((s) => s.r === 'coupon') ? ' · 쿠폰' : '')
           : isSteps
             ? '참여 단계 ' + subs.length + '개'
-            : '포함된 링크 ' + subs.length + '개';
+            : '관련 링크 ' + subs.length + '개';
 
+        let shopIdx = 0;
         const rows = subs.map((sl) => {
           const rm = roleMeta(sl.r);
           const actAttr = inDetail ? 'data-dact="mark-open"' : 'data-action="mark-open"';
+          const leadHtml = sl.r === 'shop' && shopCount >= 2
+            ? '<span class="sl-num">' + (++shopIdx) + '</span>'
+            : '<span class="sl-role ' + rm.cls + '">' + rm.text + '</span>';
           return (
             '<a class="sublink-item" href="' + esc(sl.u) + '" target="_blank" rel="noopener noreferrer" ' + actAttr + ' data-id="' + esc(item.id) + '">' +
-              '<span class="sl-role ' + rm.cls + '">' + rm.text + '</span>' +
+              leadHtml +
               '<span class="sl-title">' + esc(sl.t || '바로가기') + '</span>' +
               (sl.p ? '<span class="sl-price">' + esc(sl.p) + '</span>' : '') +
-              '<span class="sl-arr">›</span>' +
+              '<span class="sl-arr">' + CHEV_RIGHT_SVG + '</span>' +
             '</a>'
           );
         }).join('');
 
         const foot = !inDetail
-          ? '<a class="sublink-foot" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span>할인코드·원문 게시글 전체 보기</span><span>›</span></a>'
+          ? '<a class="sublink-foot" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span>할인코드·상세 조건 원문에서 보기</span>' + svgIcon('ext', 13) + '</a>'
           : '';
 
         if (inDetail) {
           return (
             '<div style="margin-bottom:12px;">' +
-              '<div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px;">' + esc(toggleLabel) + '</div>' +
+              '<div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px;">' + esc(heading) + '</div>' +
               '<div class="sublink-drawer open" style="margin-top:0;">' + rows + '</div>' +
             '</div>'
           );
         }
 
-        return (
-          '<button class="sublink-toggle ' + (isOpen ? 'open' : '') + '" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' +
-            '<span>' + esc(toggleLabel) + '</span><span class="chev">▾</span>' +
-          '</button>' +
-          '<div class="sublink-drawer ' + (isOpen ? 'open' : '') + '">' + rows + foot + '</div>'
-        );
+        return '<div class="sublink-drawer ' + (isOpen ? 'open' : '') + '">' + rows + foot + '</div>';
       }
 
       function renderFeed() {
@@ -3138,12 +3175,14 @@
           const reason = pickPrimaryReason(item);
           const subs = item.subLinks || [];
           const isMultiRoundup = !item.entryUrl && subs.length >= 2;
+          const hasExtraSteps = Boolean(item.entryUrl) && subs.length >= 2;
+          const isSubOpen = expandedSubLinks.has(item.id);
           const shopSubCount = subs.filter((s) => s.r === 'shop').length;
           const directHref = item.entryUrl || item.url;
           const ctaLabel = item.isNewsArticle
             ? '기사 보기'
             : isMultiRoundup
-              ? (shopSubCount >= 2 ? '상품 ' + shopSubCount + '개' : '링크 ' + subs.length + '개')
+              ? (shopSubCount >= 2 ? shopSubCount + '종' : subs.length + '개')
               : item.requiresPurchase && !item.isHotTechDeal
                 ? '상품 보기'
                 : item.entryUrl
@@ -3222,12 +3261,16 @@
             ? '<div class="prize-line">' + svgIcon('free', 13) + '<span>' + esc(item.prizeSummary) + '</span></div>'
             : '';
 
+          const thumbCountHtml = isMultiRoundup
+            ? '<span class="thumb-count">' + (shopSubCount >= 2 ? shopSubCount + '종' : '+' + subs.length) + '</span>'
+            : '';
+
           const thumbLinkAttrs = isMultiRoundup
-            ? 'href="' + esc(item.url) + '" data-action="peek" data-id="' + esc(item.id) + '"'
+            ? 'href="' + esc(item.url) + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '"'
             : 'href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '"';
 
           const rightCtaHtml = isMultiRoundup
-            ? '<button class="toss-cta primary" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' + esc(ctaLabel) + '</button>'
+            ? '<button class="toss-cta primary multi-cta ' + (isSubOpen ? 'open' : '') + '" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '"><span>' + esc(ctaLabel) + '</span>' + CHEV_DOWN_SVG + '</button>'
             : '<a class="toss-cta ' + (ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
               (item.entryUrl && item.couponUrl
                 ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
@@ -3235,7 +3278,7 @@
 
           return (
             '<article class="feed-row ' + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '">' +
-              '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + '</a>' +
+              '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
                   (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
@@ -3245,7 +3288,6 @@
                 prizeHtml +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
                 condHtml +
-                renderSubLinksHtml(item) +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
                   : '') +
@@ -3253,10 +3295,12 @@
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
+                  (hasExtraSteps ? '<button class="text-action ' + (isSubOpen ? 'active' : '') + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">단계 ' + subs.length + '</button>' : '') +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
               '<div class="row-right">' + rightCtaHtml + '</div>' +
+              renderSubLinksHtml(item) +
             '</article>'
           );
         }).join('');
@@ -3654,15 +3698,18 @@
           e.preventDefault();
           const row = btn.closest('.feed-row');
           const drawer = row && row.querySelector('.sublink-drawer');
-          const toggle = row && row.querySelector('.sublink-toggle');
+          const multiCta = row && row.querySelector('.multi-cta');
+          const stepBtn = row && row.querySelector('.text-action[data-action="toggle-sublinks"]');
           if (expandedSubLinks.has(id)) {
             expandedSubLinks.delete(id);
             if (drawer) drawer.classList.remove('open');
-            if (toggle) toggle.classList.remove('open');
+            if (multiCta) multiCta.classList.remove('open');
+            if (stepBtn) stepBtn.classList.remove('active');
           } else {
             expandedSubLinks.add(id);
             if (drawer) drawer.classList.add('open');
-            if (toggle) toggle.classList.add('open');
+            if (multiCta) multiCta.classList.add('open');
+            if (stepBtn) stepBtn.classList.add('active');
           }
           return;
         }
