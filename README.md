@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **32개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 28. 19:06` · 수집 소스 `25/32` 정상 · 라이브 `471건` (IT 초특가 `25` · 기프티콘 `29` · 금융·코인 `8`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 28. 20:00` · 수집 소스 `26/32` 정상 · 라이브 `489건` (IT 초특가 `29` · 기프티콘 `30` · 금융·코인 `8`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
 
