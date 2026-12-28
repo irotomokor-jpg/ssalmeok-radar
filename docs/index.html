@@ -1067,21 +1067,26 @@
       color: #fff;
     }
 
-    .toss-cta.multi-cta {
-      gap: 4px;
-      padding: 0 11px;
+    /* Minimal Toss Accordion Chevron (No side button — whole item row toggles) */
+    .acc-chev {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--text-3);
+      margin-top: 6px;
+      transition: color 0.16s, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .toss-cta.multi-cta svg {
-      width: 13px;
-      height: 13px;
-      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
-      flex-shrink: 0;
+    .acc-chev svg {
+      width: 18px;
+      height: 18px;
+      display: block;
     }
-    .toss-cta.multi-cta.open {
-      background: var(--chip-bg);
-      color: var(--text-1);
+    .feed-row.is-multi:hover .acc-chev { color: var(--text-1); }
+    .feed-row.is-multi.is-open .acc-chev {
+      color: var(--blue);
+      transform: rotate(180deg);
     }
-    .toss-cta.multi-cta.open svg { transform: rotate(180deg); }
 
     /* Full-Width Toss Accordion Drawer for Multi-Product / Multi-Step Posts (v5.5) */
     .sublink-drawer {
@@ -3288,7 +3293,7 @@
             : 'href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '"';
 
           const rightCtaHtml = isMultiRoundup
-            ? '<button class="toss-cta primary multi-cta ' + (isSubOpen ? 'open' : '') + '" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '"><span>' + esc(ctaLabel) + '</span>' + CHEV_DOWN_SVG + '</button>'
+            ? '<span class="acc-chev" aria-hidden="true">' + CHEV_DOWN_SVG + '</span>'
             : '<a class="toss-cta ' + (ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
               (item.entryUrl && item.couponUrl
                 ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
@@ -3297,7 +3302,7 @@
           const titleAction = isMultiRoundup ? 'toggle-sublinks' : 'peek';
 
           return (
-            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '">' +
+            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '">' +
               '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
@@ -3706,17 +3711,16 @@
       function toggleRowAccordion(row, id) {
         if (!row || !id) return;
         const drawer = row.querySelector('.sublink-drawer');
-        const multiCta = row.querySelector('.multi-cta');
         const stepBtn = row.querySelector('.text-action[data-action="toggle-sublinks"]');
         if (expandedSubLinks.has(id)) {
           expandedSubLinks.delete(id);
+          row.classList.remove('is-open');
           if (drawer) drawer.classList.remove('open');
-          if (multiCta) multiCta.classList.remove('open');
           if (stepBtn) stepBtn.classList.remove('active');
         } else {
           expandedSubLinks.add(id);
+          row.classList.add('is-open');
           if (drawer) drawer.classList.add('open');
-          if (multiCta) multiCta.classList.add('open');
           if (stepBtn) stepBtn.classList.add('active');
         }
       }
