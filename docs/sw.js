@@ -2,7 +2,7 @@
 // - HTML 껍데기: Stale-While-Revalidate (0.05초 즉각 실행)
 // - data.json: Network-First (항상 최신 딜 우선, 오프라인 시 캐시 폴백)
 
-const CACHE_NAME = 'ssalmeok-radar-v4';
+const CACHE_NAME = 'ssalmeok-radar-v5';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
