@@ -19,6 +19,7 @@
 | [최저 높이 48cm부터! 좌식,소파 앞 활용 제닉스 듀얼핏 모션데스크 특가 134,00… (1](https://coolenjoy.net/bbs/jirum/3609953) | 134,000원 | 네이버 |
 | [[ 카멜마운트 ] 겨울 가전 특별전! 모니터암·TV스탠드 최대 78% 할인 (~1/3) (53](https://bit.ly/3W8euEd) | 53,100원 · 78%↓ | 네이버 |
 | [Apple 애플워치 SE3 5만원 할인 / 12 시리즈 7만9천원 할인](https://shop.coupang.com/apple/517875) | 5만원 | 쿠팡 |
+| [벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($15) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110146) | $9 · 무료배송 | 알리뽐뿌 |
 | [Edifier MR4 스튜디오 모니터 2.0 스피커 (블랙, 화이트) (64,833원)](https://coolenjoy.net/bbs/jirum/3609549) | 64,833원 | 알리 |
 
 ### 추천 기프티콘 · 경품 TOP 5
