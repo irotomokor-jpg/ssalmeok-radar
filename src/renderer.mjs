@@ -2066,7 +2066,7 @@ export function renderHtml(payload) {
       </div>
 
       <div class="sheet-pane" id="paneBookmarklet">
-        <div class="field-help">확장프로그램 설치 없이 <b>모든 PC 브라우저(크롬·엣지·웨일·사파리)</b>에서 동작해요. 입력 정보는 내 기기에만 저장돼요.</div>
+        <div class="field-help">확장프로그램 설치 없이 <b>맥북(사파리·크롬·아크)과 윈도우 모든 브라우저</b>에서 100% 동작해요. 입력 정보는 내 기기에만 저장돼요.</div>
         <div class="field-group">
           <input class="toss-input" id="bmName" placeholder="이름 (예: 홍길동)" autocomplete="off" />
           <input class="toss-input" id="bmPhone" placeholder="휴대폰 번호 (예: 010-1234-5678)" autocomplete="off" />
@@ -3604,7 +3604,7 @@ export function renderHtml(payload) {
 
       function buildBookmarkletHref(p) {
         const cfg = JSON.stringify({ n: p.name || '', p: p.phone || '', e: p.email || '' });
-        const fn = "(function(c){var s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set,f=0,d=(c.p||'').replace(/\\\\D/g,'');document.querySelectorAll('input,textarea').forEach(function(el){if(el.disabled||el.readOnly||['hidden','submit','button','checkbox','radio','password','file'].indexOf((el.type||'text').toLowerCase())>-1)return;var box=el.closest('[role=listitem],.question_box,.form-group,tr,li'),ctx=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),box?box.textContent.slice(0,100):''].join(' '),v='';if(el.type==='email'||/이메일|e-?mail/i.test(ctx))v=c.e;else if(el.type==='tel'||/휴대폰|핸드폰|전화|연락처|phone|mobile/i.test(ctx))v=/없이|숫자만/i.test(ctx)?d:c.p;else if(/성함|성명|이름|응모자|수령인|\\\\bname\\\\b/i.test(ctx)&&!/회사|소속|닉네임/i.test(ctx))v=c.n;if(v){s.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.style.boxShadow='0 0 0 2px #3182f6';f++;}});alert(f>0?'🌾 '+f+'개 항목 입력 완료! 개인정보 동의와 제출 버튼을 확인 후 클릭하세요.':'입력할 수 있는 이름/연락처/이메일 칸을 찾지 못했어요.');})(" + cfg + ");";
+        const fn = "(function(c){var f=0,d=(c.p||'').replace(/\\\\D/g,'');document.querySelectorAll('input,textarea').forEach(function(el){if(el.disabled||el.readOnly||['hidden','submit','button','checkbox','radio','password','file'].indexOf((el.type||'text').toLowerCase())>-1)return;var box=el.closest('[role=listitem],.question_box,.form-group,tr,li'),ctx=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),box?box.textContent.slice(0,100):''].join(' '),v='';if(el.type==='email'||/이메일|e-?mail/i.test(ctx))v=c.e;else if(el.type==='tel'||/휴대폰|핸드폰|전화|연락처|phone|mobile/i.test(ctx))v=/없이|숫자만/i.test(ctx)?d:c.p;else if(/성함|성명|이름|응모자|수령인|\\\\bname\\\\b/i.test(ctx)&&!/회사|소속|닉네임/i.test(ctx))v=c.n;if(v){var proto=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,s=Object.getOwnPropertyDescriptor(proto,'value').set;s.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.style.boxShadow='0 0 0 2px #3182f6';f++;}});alert(f>0?'🌾 '+f+'개 항목 입력 완료! 개인정보 동의와 제출 버튼을 확인 후 클릭하세요.':'입력할 수 있는 이름/연락처/이메일 칸을 찾지 못했어요.');})(" + cfg + ");";
         return 'javascript:' + encodeURIComponent(fn);
       }
 

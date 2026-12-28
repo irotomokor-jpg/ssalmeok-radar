@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
-import { enrichEntryLinks } from './enricher.mjs';
+import { enrichEntryLinks, recheckHotDealsLiveness } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -253,6 +253,7 @@ export async function runUpdate() {
         entryCta: oldItem.entryCta || '',
         entryChecked: Boolean(oldItem.entryChecked),
         thumbChecked: Boolean(oldItem.thumbChecked),
+        lastLivenessAt: Number(oldItem.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(oldItem.thumbnail || ''),
         alsoOn: [],
       });
@@ -276,6 +277,7 @@ export async function runUpdate() {
         entryCta: prev?.entryCta || '',
         entryChecked: Boolean(prev?.entryChecked),
         thumbChecked: Boolean(prev?.thumbChecked),
+        lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
         affiliateConverted: Boolean(prev?.affiliateConverted),
         isAffiliate: Boolean(prev?.isAffiliate),
@@ -298,7 +300,8 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 35 });
-  // 본문 확인 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
+  const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
+  // 본문 확인 + 실시간 품절 재검증 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
   let soldOutRemoved = 0;
   const liveItems = allItems.filter((it) => {
     if (it.isEnded || it.isExpired) return false;
@@ -330,7 +333,9 @@ export async function runUpdate() {
   const affStats = await applyAffiliateLinks(liveItems);
 
   const extraLogs = [];
-  if (enrichStats.endedFound) extraLogs.push(`품절 자동제거 ${enrichStats.endedFound}건`);
+  const totalEndedFound = (enrichStats.endedFound || 0) + (liveCheckStats.soldOutFound || 0);
+  if (liveCheckStats.rechecked) extraLogs.push(`생존 재검증 ${liveCheckStats.rechecked}건(품절 ${liveCheckStats.soldOutFound}건)`);
+  if (totalEndedFound && !liveCheckStats.rechecked) extraLogs.push(`품절 자동제거 ${totalEndedFound}건`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(

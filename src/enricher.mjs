@@ -73,9 +73,19 @@ function extractFirstProductImage(chunk) {
 }
 
 const SOLD_OUT_HTML_RE = /(?:end_icon\.(?:png|gif|svg)|판매\s*종료|종료된\s*(?:게시물|글|이벤트|딜)|마감된\s*(?:이벤트|글|딜)|품절\s*되었습니다|삭제된\s*(?:게시물|글)|블라인드\s*처리)/i;
+const COMMENT_SOLDOUT_RE = /(?:품절(?:이네요|됐|됨|입니다|났)|솔드아웃|sold\s*out|끝났(?:네요|습니다|군요)|마감(?:됐|됨|이네요)|종료(?:됐|됨|이네요)|가격\s*(?:올랐|오름|복구|바뀜|인상)|막혔(?:네요|습니다)|다\s*팔렸)/gi;
 
 function detectEndedInHtml(html = '') {
-  return SOLD_OUT_HTML_RE.test(html);
+  if (SOLD_OUT_HTML_RE.test(html)) return true;
+  // 댓글 영역에 '품절/끝났네요/가격 올랐' 신호가 2회 이상 독립적으로 감지되면 종료로 판별
+  const commentChunk =
+    (html.match(/(?:id="(?:bo_vc|comment_list|quote)"|class="[^"]*(?:comment_view|comment_wrapper|comment_area)[^"]*")[\s\S]{0,18000}/i) || [''])[0];
+  if (commentChunk) {
+    const plain = commentChunk.replace(/<[^>]+>/g, ' ');
+    const hits = plain.match(COMMENT_SOLDOUT_RE) || [];
+    if (hits.length >= 2) return true;
+  }
+  return false;
 }
 
 function parsePpomppuDetail(html) {
@@ -232,4 +242,50 @@ export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
   }
 
   return { checked: targets.length, found, thumbsFound, endedFound };
+}
+
+const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'coolenjoy-', 'dealbada-', 'ruliweb-hotdeal'];
+
+// 이미 등록된 인기 IT 초특가 중 30분 이상 재확인 안 된 상위 딜의 원문·댓글을 주기적으로 재검사해 품절 즉시 제거
+export async function recheckHotDealsLiveness(items, { maxRechecks = 12, intervalMs = 30 * 60 * 1000 } = {}) {
+  const now = Date.now();
+  const candidates = items
+    .filter((it) => {
+      if (it.isEnded || it.isExpired || !it.isHotTechDeal || !it.entryChecked) return false;
+      if (!LIVENESS_SOURCES.some((p) => it.sourceId === p || it.sourceId.startsWith(p))) return false;
+      const last = Number(it.lastLivenessAt || 0);
+      return !last || now - last >= intervalMs;
+    })
+    .sort((a, b) => (Number(a.lastLivenessAt || 0) - Number(b.lastLivenessAt || 0)) || ((b.bargainScore || 0) - (a.bargainScore || 0)))
+    .slice(0, maxRechecks);
+
+  if (!candidates.length) return { rechecked: 0, soldOutFound: 0 };
+
+  let soldOutFound = 0;
+  const chunkSize = 4;
+  for (let i = 0; i < candidates.length; i += chunkSize) {
+    const batch = candidates.slice(i, i + chunkSize);
+    await Promise.all(
+      batch.map(async (item) => {
+        try {
+          const { ended } = await extractDetailForItem(item);
+          item.lastLivenessAt = now;
+          if (ended) {
+            item.isEnded = true;
+            item.isExpired = true;
+            soldOutFound++;
+          }
+        } catch (err) {
+          // 404/410 삭제된 원문도 즉시 종료 처리
+          if (/HTTP (?:404|410)/.test(err?.message || '')) {
+            item.isEnded = true;
+            item.isExpired = true;
+            soldOutFound++;
+          }
+        }
+      })
+    );
+  }
+
+  return { rechecked: candidates.length, soldOutFound };
 }

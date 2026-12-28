@@ -1,0 +1,61 @@
+name: Triage & Auto-Publish Community Issues
+
+on:
+  issues:
+    types: [opened, edited]
+  schedule:
+    # 매일 새벽 03:00 KST (18:00 UTC) 만료된 품절/제보 이슈 자동 정리
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ssalmeok-radar-update
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Triage newly opened/edited issue
+        id: triage
+        if: github.event_name == 'issues'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node src/triage_issue.mjs triage
+
+      - name: Auto-cleanup expired issues
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node src/triage_issue.mjs cleanup
+
+      - name: Immediately rebuild & publish dashboard on approved deal or sold-out report
+        if: steps.triage.outputs.should_rebuild == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node src/update.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain docs/ README.md)" ]; then
+            git add docs/data.json docs/index.html docs/feed.xml docs/manifest.json docs/price_history.json docs/sw.js docs/icon.svg README.md
+            git commit -m "chore: instant publish from GitHub issue #${{ github.event.issue.number }}"
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || true
+            git push origin main
+          fi
