@@ -2,16 +2,19 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { runUpdate } from './update.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const INTERVAL_MIN = Math.max(3, Number(process.env.INTERVAL_MIN || 10));
 
-async function runGit(args) {
-  const { stdout, stderr } = await execFileAsync('git', args, { cwd: ROOT_DIR, windowsHide: true });
+async function runCmd(bin, args) {
+  const { stdout, stderr } = await execFileAsync(bin, args, { cwd: ROOT_DIR, windowsHide: true });
   return (stdout || stderr || '').trim();
+}
+
+async function runGit(args) {
+  return runCmd('git', args);
 }
 
 function nowKstLabel() {
@@ -48,8 +51,9 @@ async function syncOnce() {
     await runGit(['fetch', 'origin', 'main']).catch(() => {});
     await runGit(['merge', '-X', 'ours', '--no-edit', 'origin/main']).catch(() => {});
 
-    // 2) 25개 소스 수집 + 유효기간 지난 글 자동 삭제 + 가격 DB 갱신 + HTML 생성
-    await runUpdate();
+    // 2) 매 주기마다 새 Node 프로세스로 실행해 코드 수정 시 재시작 없이도 항상 최신 로직 반영
+    const out = await runCmd(process.execPath, [path.join(ROOT_DIR, 'src', 'update.mjs')]);
+    if (out) console.log(out);
 
     // 3) docs/ 변경사항이 있으면 커밋 & 푸시
     const status = await runGit(['status', '--porcelain', 'docs/']);
