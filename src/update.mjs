@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
+import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
+import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
@@ -15,6 +17,8 @@ const CONFIG_PATH = path.join(ROOT_DIR, 'config', 'sources.json');
 const DOCS_DIR = path.join(ROOT_DIR, 'docs');
 const DATA_PATH = path.join(DOCS_DIR, 'data.json');
 const HTML_PATH = path.join(DOCS_DIR, 'index.html');
+const FEED_PATH = path.join(DOCS_DIR, 'feed.xml');
+const README_PATH = path.join(ROOT_DIR, 'README.md');
 const MANIFEST_PATH = path.join(DOCS_DIR, 'manifest.json');
 const HISTORY_PATH = path.join(DOCS_DIR, 'price_history.json');
 
@@ -175,50 +179,53 @@ export async function runUpdate() {
 
   console.log(`🌾 쌀먹 레이더 수집 시작 (${config.sources.length}개 소스)...`);
 
-  const results = await Promise.all(
-    config.sources.map(async (source) => {
-      const t0 = Date.now();
-      try {
-        const rawItems = await fetchSourceItems(source);
-        const classified = rawItems.map((it) => classifyItem(it, source));
-        const kept = source.onlySsalmeok ? classified.filter((it) => it.isSsalmeok) : classified;
-        const durationMs = Date.now() - t0;
-        console.log(`  ✅ ${source.name}: ${rawItems.length}건 수집 → ${kept.length}건 반영 (${durationMs}ms)`);
-        return {
-          status: {
-            id: source.id,
-            name: source.name,
-            shortName: source.shortName,
-            siteUrl: source.siteUrl,
-            color: source.color,
-            ok: true,
-            fetched: rawItems.length,
-            kept: kept.length,
-            durationMs,
-          },
-          items: kept,
-        };
-      } catch (err) {
-        const durationMs = Date.now() - t0;
-        console.warn(`  ⚠️ ${source.name} 수집 실패: ${err.message} (${durationMs}ms)`);
-        return {
-          status: {
-            id: source.id,
-            name: source.name,
-            shortName: source.shortName,
-            siteUrl: source.siteUrl,
-            color: source.color,
-            ok: false,
-            fetched: 0,
-            kept: 0,
-            durationMs,
-            error: err.message,
-          },
-          items: [],
-        };
-      }
-    })
-  );
+  const [results, soldOutReports] = await Promise.all([
+    Promise.all(
+      config.sources.map(async (source) => {
+        const t0 = Date.now();
+        try {
+          const rawItems = await fetchSourceItems(source);
+          const classified = rawItems.map((it) => classifyItem(it, source));
+          const kept = source.onlySsalmeok ? classified.filter((it) => it.isSsalmeok) : classified;
+          const durationMs = Date.now() - t0;
+          console.log(`  ✅ ${source.name}: ${rawItems.length}건 수집 → ${kept.length}건 반영 (${durationMs}ms)`);
+          return {
+            status: {
+              id: source.id,
+              name: source.name,
+              shortName: source.shortName,
+              siteUrl: source.siteUrl,
+              color: source.color,
+              ok: true,
+              fetched: rawItems.length,
+              kept: kept.length,
+              durationMs,
+            },
+            items: kept,
+          };
+        } catch (err) {
+          const durationMs = Date.now() - t0;
+          console.warn(`  ⚠️ ${source.name} 수집 실패: ${err.message} (${durationMs}ms)`);
+          return {
+            status: {
+              id: source.id,
+              name: source.name,
+              shortName: source.shortName,
+              siteUrl: source.siteUrl,
+              color: source.color,
+              ok: false,
+              fetched: 0,
+              kept: 0,
+              durationMs,
+              error: err.message,
+            },
+            items: [],
+          };
+        }
+      })
+    ),
+    fetchSoldOutReports(),
+  ]);
 
   const mergedMap = new Map();
   const newlyDiscovered = [];
@@ -269,8 +276,16 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 35 });
-  // 본문 확인 결과 품절/종료로 밝혀진 항목 즉시 제거 + 외부 링크 기준 응모 방식·조건 재정교화
-  const liveItems = allItems.filter((it) => !it.isEnded && !it.isExpired);
+  // 본문 확인 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
+  let soldOutRemoved = 0;
+  const liveItems = allItems.filter((it) => {
+    if (it.isEnded || it.isExpired) return false;
+    if (soldOutReports.ids.has(it.id) || soldOutReports.urls.has(it.url) || (it.entryUrl && soldOutReports.urls.has(it.entryUrl))) {
+      soldOutRemoved++;
+      return false;
+    }
+    return true;
+  });
   for (const item of liveItems) {
     const em = detectEntryMethod(item);
     item.entryMethod = em.key;
@@ -325,6 +340,10 @@ export async function runUpdate() {
   // Compact JSON to cut repo size & mobile fetch size by ~45%
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
+  await fs.writeFile(FEED_PATH, buildRssFeed(payload), 'utf-8');
+  await updateReadmeLiveBoard(README_PATH, payload);
+  await writeGithubStepSummary(payload, { soldOutRemoved });
+  await syncSourceHealthIssue(payload);
 
   if (hadPrevious && newlyDiscovered.length > 0) {
     const notifyRes = await sendNotifications(newlyDiscovered);

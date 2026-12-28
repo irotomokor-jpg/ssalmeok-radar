@@ -1,0 +1,45 @@
+name: 특가·기프티콘 제보하기
+description: 놓치기 아까운 IT 초특가나 무료 기프티콘·설문 이벤트를 제보해 주세요. 승인(community-deal 라벨) 시 사이트에 자동 반영됩니다.
+title: "[제보] "
+labels: ["deal-submission"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 분류
+      options:
+        - IT 초특가
+        - 기프티콘·경품
+        - 금융·코인·포인트
+        - 무료·쿠폰
+        - 게임
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 이벤트 / 상품 바로가기 링크 (URL)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: price_or_prize
+    attributes:
+      label: 가격(배송비 포함) 또는 경품·인원
+      placeholder: "예: 129,000원 무료배송 / 스타벅스 아메리카노 100명 추첨"
+    validations:
+      required: false
+  - type: input
+    id: deadline
+    attributes:
+      label: 마감일 (선택)
+      placeholder: "예: ~12/31 또는 선착순 마감"
+    validations:
+      required: false
+  - type: textarea
+    id: note
+    attributes:
+      label: 참여 조건 / 체감가 팁 (선택)
+      placeholder: "예: 구글폼 응모, 로그인 불필요 / 카드할인 시 체감 119,000원"
+    validations:
+      required: false

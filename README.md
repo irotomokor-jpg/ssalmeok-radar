@@ -1,57 +1,60 @@
-# 🌾 쌀먹 레이더 (Ssalmeok Radar)
+# 쌀먹 레이더 (Ssalmeok Radar)
 
-한국 주요 커뮤니티의 **기프티콘·설문 응모·무료·0원·포인트·앱테크 퀴즈·쿠폰·핫딜** 게시글을 30분마다 자동 수집하고, 모바일에서도 보기 편한 정적 HTML 대시보드(`docs/index.html`) + **로컬 Chrome 원클릭 자동입력 도우미(`extension/`)**를 함께 제공하는 프로젝트입니다.
+[![Update Ssalmeok Radar](https://github.com/irotomokor-jpg/ssalmeok-radar/actions/workflows/update-radar.yml/badge.svg)](https://github.com/irotomokor-jpg/ssalmeok-radar/actions/workflows/update-radar.yml)
+[![Live Dashboard](https://img.shields.io/badge/Live-GitHub%20Pages-3182F6?logo=github)](https://irotomokor-jpg.github.io/ssalmeok-radar/)
+[![RSS Feed](https://img.shields.io/badge/RSS-feed.xml-F26522?logo=rss)](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)
 
-## 주요 기능
+한국 주요 커뮤니티와 공식 API **32개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
-- **외부 패키지 0개 (Zero-Dependency Node.js 20+)**: `npm install` 없이 GitHub Actions에서 수 초 만에 수집·빌드 완료
-- **7개 커뮤니티 게시판 동시 감시**:
-  - 뽐뿌 이벤트게시판 (`event2` RSS) / 쿠폰·퀴즈 (`coupon` RSS) / 뽐뿌 게시판 (`ppomppu` RSS) / 재테크 선별 (`money` RSS)
-  - 클리앙 알뜰구매 (`jirum`) / 루리웹 핫딜 (`1020` RSS) / 딜바다 국내핫딜 (`deal_domestic`)
-- **☕ 기프티콘·설문 특화 감지 & 외부 응모폼 링크 자동 추출**:
-  - 스타벅스·커피쿠폰·기프티콘·상품권·만족도 조사·추첨 이벤트를 `☕ 기프티콘·응모` 탭으로 자동 분류
-  - 원문에서 **구글폼·네이버폼·설문 페이지 URL**을 자동 추출해 `🚀 바로 응모` 버튼으로 연결
-  - **`🚀 미참여 5개 연속 열기`** 버튼으로 안 한 기프티콘 이벤트를 한 번에 새 탭으로 오픈
-- **⚡ 로컬 Chrome 원클릭 자동입력 확장프로그램 (`extension/`)**:
-  - 이름·휴대폰번호(하이픈 자동 맞춤 + 3칸 분할 입력칸 지원)·이메일·성별·연령대·SNS ID를 **내 브라우저 로컬에만 저장** (외부 전송 없음)
-  - 구글폼·네이버폼·모아폼 등을 열면 자동 기입 + 일반 이벤트 페이지에서도 확장 아이콘 클릭 → `⚡ 지금 페이지 채우기` 지원
-  - **안전장치**: 개인정보 동의 체크박스 및 최종 제출 버튼은 절대 자동 클릭하지 않고 강조 표시만 해, 1초 확인 후 직접 제출하도록 설계
-- **🔔 신규 기프티콘·고득점 쌀먹 푸시 알림 (선택)**:
-  - GitHub Secrets에 `DISCORD_WEBHOOK_URL` 또는 `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`를 등록하면 새 이벤트 감지 시 자동 발송
+<!-- LIVE_BOARD_START -->
+> **실시간 현황** · 마지막 갱신: `2026. 12. 28. 19:05` · 수집 소스 `32/32` 정상 · 라이브 `476건` (IT 초특가 `24` · 기프티콘 `34` · 금융·코인 `8`)
+>
+> 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
+
+### 지금 뜨는 IT 초특가 TOP 5
+
+| 상품명 | 가격 · 할인 | 출처 |
+|---|---|---|
+| [[ 카멜마운트 ] 겨울 가전 특별전! 모니터암·TV스탠드 최대 78% 할인 (~1/3) (53](https://bit.ly/3W8euEd) | 53,100원 · 78%↓ | 네이버 |
+| [Apple 애플워치 SE3 5만원 할인 / 12 시리즈 7만9천원 할인](https://shop.coupang.com/apple/517875) | 5만원 | 쿠팡 |
+| [최저 높이 48cm부터! 좌식,소파 앞 활용 제닉스 듀얼핏 모션데스크 특가 134,00… (1](https://coolenjoy.net/bbs/jirum/3609953) | 134,000원 | 네이버 |
+| [Edifier MR4 스튜디오 모니터 2.0 스피커 (블랙, 화이트) (64,833원)](https://www.aliexpress.com/) | 64,833원 | 알리 |
+| [[일마존] Windows 11 Home (120,916원)](https://coolenjoy.net/bbs/jirum/3609546) | 120,916원 | 쿨엔조이 |
+
+### 추천 기프티콘 · 경품 TOP 5
+
+| 이벤트명 | 경품 · 방식 | 마감 |
+|---|---|---|
+| [카카오페이 굿딜 아메리카노 100원 쿠폰 선착순](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551035) | 웹페이지 응모 | 진행중 |
+| [[권리지켜] 전자문서 발송하면 스타벅스 상품권 (선착순 300장)](https://www.allrights.kr/encore-event/) | 스타벅스 5천원 상품권, 발송 1건당 1장 / ... · 선착순 300장 | 12.24 ~ 1.31 |
+| [[주영통신(주)] COLORFUL BATTLE-AX B850M-PLUS S WIFI7 V14](https://event.danawa.com/colorfula_261222) | 키오시아 micro SD Exceria G3(128GB) | ~1/7 |
+| [[환경재단] [환경재단] 함께 쓰는 기후 웹소설 이벤트- 소개팅 상대가 멸종위기종인데요, 애프](https://earth-event-2026-mbv4.vercel.app/) | [리워드] 총 20만 원 상당 문화상품권, 각 부문 1명 - 대상 10만 원: 쿨 · 1명 추첨 | ~12/31 |
+| [카카오페이 굿딜 메가커피·컴포즈커피·빽다방 커피 100원 쿠폰 (타겟)](https://momstouch.co.kr/promotion/relay_store.html) | 메가커피 | 진행중 |
+<!-- LIVE_BOARD_END -->
 
 ---
 
-## 1. 로컬 실행 방법
+## 주요 기능 (v4.2)
+
+- **32개 실시간 소스 통합 수집**: 뽐뿌(국내/해외/알리/이벤트/쿠폰/재테크), 쿨엔조이(지름·특가존), 클리앙, 루리웹, 딜바다(국내/해외/무료응모/쿠폰), 이벤트코리아(`events.kr`), 다나와 공식 이벤트 & DPG, 업비트·코인원 공식 이벤트 API, 에픽·스팀 공식 API, GitHub 커뮤니티 제보 등
+- **가격 분석 & 사기·낚시 방지**: 정가 대비 할인율(`%↓`), 적립·쿠폰 차감 체감가, **배송비 포함 총액**, 인라인 SVG **가격 추이 그래프**, 네이버 최저가·다나와 시세·유튜브 리뷰 원탭 비교
+- **기프티콘·이벤트 정밀 필터**: 마감 **D-day 배지**, **경품·인원 한 줄 요약**, 참여 조건(`로그인 필요`, `구매 필요`, `본인인증·직접참여`, `보도자료·기사`), 폼·인스타·로그인별 필터, **완료 시 자동 숨김**, **새 항목만 보기** 토글
+- **GitHub 네이티브 무료 백엔드 (서버비 0원)**:
+  - [특가·기프티콘 제보 양식](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml) (`community-deal` 라벨 승인 시 사이트 자동 반영)
+  - [품절·종료 신고 양식](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=report-soldout.yml) (`sold-out` 라벨 시 전원 화면에서 자동 제거)
+  - GitHub Actions 30분 자동 실행 + `$GITHUB_STEP_SUMMARY` 헬스 리포트 + 소스 장애 시 `source-alert` 이슈 자동 알림·복구 자동 종료
+- **무설치 자동입력 & 기기 동기화**: 브라우저 북마클릿 자동입력 + Chrome 확장(`extension/`) + PC↔폰 `#sync=` 원클릭 동기화 + `에어팟<=150000` 목표가 지정 알림
+
+---
+
+## 로컬 실행 & 상시 자동 동기화
 
 ```bash
+# 1회 수집 및 docs/index.html + docs/feed.xml + README.md 갱신
 node src/update.mjs
+
+# Windows 10분마다 자동 수집 & GitHub 푸시 (충돌 방지)
+auto_sync_github.bat
 ```
 
-실행 후 `docs/index.html` 파일을 브라우저로 열면 바로 확인할 수 있습니다.
-
-## 2. Chrome 원클릭 자동입력 확장프로그램 설치 (1분)
-
-1. Chrome 주소창에 `chrome://extensions` 입력 후 이동
-2. 우측 상단 **개발자 모드** 켜기
-3. 좌측 상단 **압축해제된 확장 프로그램을 로드합니다** 클릭 → 이 프로젝트 안의 `extension` 폴더 선택
-4. 브라우저 우측 상단 퍼즐 아이콘에서 **쌀먹 응모 도우미**를 클릭해 내 응모 프로필을 입력하고 **💾 저장** 클릭
-
-이제 대시보드에서 **☕ 기프티콘·응모 → 🚀 미참여 5개 연속 열기**를 누르면 각 응모 폼에 내 정보가 자동으로 채워지고, 동의/제출만 눈으로 확인하고 클릭하면 끝납니다!
-
-## 3. GitHub Pages 무료 배포 & 30분 자동 업데이트
-
-1. GitHub에서 새 저장소(Public 권장)를 만들고 푸시합니다:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "feat: ssalmeok radar with gifticon autofill helper"
-   git remote add origin https://github.com/<본인아이디>/<저장소이름>.git
-   git push -u origin main
-   ```
-2. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `/docs`로 선택 후 **Save**
-3. (선택) **Settings → Secrets and variables → Actions**에서 아래 시크릿을 추가하면 신규 기프티콘 알림도 받을 수 있습니다:
-   - `DISCORD_WEBHOOK_URL`: 디스코드 채널 웹훅 URL
-   - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID`: 텔레그램 봇 토큰 & 채팅 ID
-   - `RADAR_PAGES_URL`: 배포된 내 GitHub Pages 주소
-
-> 참고: 아카라이브·알구몬·퀘이사존 등 Cloudflare 보안 확인(Challenge)이 걸린 사이트는 안정성과 정책 준수를 위해 기본 수집 대상에서 제외되어 있습니다.
+> 참고: Cloudflare 봇 인증(Challenge)이 걸린 사이트는 안정성과 정책 준수를 위해 수집 대상에서 제외합니다.

@@ -55,14 +55,14 @@ async function syncOnce() {
     const out = await runCmd(process.execPath, [path.join(ROOT_DIR, 'src', 'update.mjs')]);
     if (out) console.log(out);
 
-    // 3) docs/ 변경사항이 있으면 커밋 & 푸시
-    const status = await runGit(['status', '--porcelain', 'docs/']);
+    // 3) docs/ 또는 README.md 변경사항이 있으면 커밋 & 푸시
+    const status = await runGit(['status', '--porcelain', 'docs/', 'README.md']);
     if (!status) {
       console.log(`[${nowKstLabel()}] ℹ️ 변경된 항목이 없어 푸시를 건너뜁니다.`);
       return;
     }
 
-    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/manifest.json', 'docs/price_history.json', 'docs/sw.js', 'docs/icon.svg']);
+    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/feed.xml', 'docs/manifest.json', 'docs/price_history.json', 'docs/sw.js', 'docs/icon.svg', 'README.md']);
     await runGit(['commit', '-m', `chore: local auto-sync (${nowKstLabel()} KST)`]);
 
     // 푸시 직전 원격에 새 커밋이 생겼더라도 충돌 없이 자동 병합 후 푸시

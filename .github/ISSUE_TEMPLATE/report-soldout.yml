@@ -1,0 +1,30 @@
+name: 품절·종료 제보하기
+description: 이미 품절되었거나 종료된 딜·이벤트를 신고해 주세요. (sold-out 라벨 적용 시 모든 사용자 화면에서 자동 제거됩니다)
+title: "[품절] "
+labels: ["sold-out"]
+body:
+  - type: input
+    id: item_id
+    attributes:
+      label: 항목 ID (자동 입력됨)
+      placeholder: "예: ppomppu-hotdeal:12345"
+    validations:
+      required: true
+  - type: input
+    id: item_url
+    attributes:
+      label: 항목 링크
+      placeholder: https://...
+    validations:
+      required: false
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 사유
+      options:
+        - 품절 / 재고 없음
+        - 가격 인상 / 할인 종료
+        - 이벤트 조기 마감
+        - 링크 오류 / 삭제된 글
+    validations:
+      required: true

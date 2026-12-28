@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 쌀먹 레이더 실시간 대시보드 열기
+    url: https://irotomokor-jpg.github.io/ssalmeok-radar/
+    about: IT 초특가·기프티콘·금융 이벤트를 실시간으로 확인하세요.
+  - name: RSS 피드 구독하기 (feed.xml)
+    url: https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml
+    about: 디스코드·슬랙·RSS 리더에서 새 특가와 기프티콘을 받아보세요.

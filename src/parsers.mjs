@@ -1,3 +1,4 @@
+import { parseGithubIssuesJson } from './github_sync.mjs';
 import { decodeEntities, fetchWithRetry, makeStableId, normalizeUrl, parseDateSafe, stripHtml } from './utils.mjs';
 
 function extractTag(block, tag) {
@@ -825,6 +826,8 @@ function parseByType(text, source) {
       return parseCoinoneNoticeJson(text, source);
     case 'steam-specials-json':
       return parseSteamSpecialsJson(text, source);
+    case 'github-issues-json':
+      return parseGithubIssuesJson(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
     case 'google-news-rss':

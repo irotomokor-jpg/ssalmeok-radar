@@ -46,6 +46,7 @@ export function renderHtml(payload) {
   <meta name="description" content="IT·전자 초특가와 기프티콘·무료 혜택을 한눈에 모아보는 실시간 피드" />
   <meta name="theme-color" content="#f2f4f6" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="alternate" type="application/rss+xml" title="쌀먹 레이더 RSS" href="./feed.xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -1720,6 +1721,10 @@ export function renderHtml(payload) {
       <button id="sourceSheetBtn">수집 상태</button>
       <span>·</span>
       <button id="sourceFilterBtn">사이트 선택</button>
+      <span>·</span>
+      <a href="https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;text-decoration:underline;">특가·이벤트 제보</a>
+      <span>·</span>
+      <a href="./feed.xml" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);font-weight:600;text-decoration:underline;">RSS</a>
     </footer>
     <p class="disclosure">
       본 페이지는 공개 커뮤니티의 가격·이벤트 정보를 요약 안내하며, 일부 상품 링크에는 제휴 마케팅(쿠팡 파트너스·알리·아마존 어소시에이트 등) 링크가 포함되어 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
@@ -2953,6 +2958,11 @@ export function renderHtml(payload) {
         const officialSearchBtn = item.isNewsArticle && item.searchQuery
           ? '<a class="btn-full soft" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(item.searchQuery + ' 이벤트') + '" target="_blank" rel="noopener noreferrer">공식 이벤트 페이지 검색</a>'
           : '';
+        const soldOutIssueUrl =
+          'https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=report-soldout.yml' +
+          '&title=' + encodeURIComponent('[품절] ' + (item.displayTitle || item.title).slice(0, 60)) +
+          '&item_id=' + encodeURIComponent(item.id) +
+          '&item_url=' + encodeURIComponent(item.entryUrl || item.url);
 
         detailBody.innerHTML =
           '<div class="detail-meta">' + esc(meta) + '</div>' +
@@ -2987,7 +2997,10 @@ export function renderHtml(payload) {
             '<button class="btn-full soft" data-dact="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 14) + '공유</button>' +
             '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 14, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
             '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 14) + (done ? '완료됨' : '완료') + '</button>' +
-            '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">품절·숨김</button>' +
+            '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">내 목록 숨김</button>' +
+          '</div>' +
+          '<div style="text-align:center;margin-top:10px;">' +
+            '<a href="' + esc(soldOutIssueUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--text-3);text-decoration:underline;">이 항목이 품절·종료됐나요? GitHub 전체 품절 제보 ›</a>' +
           '</div>';
         detailSheet.classList.add('open');
       }
