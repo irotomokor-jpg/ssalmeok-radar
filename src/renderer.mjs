@@ -2183,6 +2183,7 @@ export function renderHtml(payload) {
 
       const TECH_CHIPS = [
         { key: 'all', label: '전체 IT' },
+        { key: 'lowest', label: '역대 최저가' },
         { key: 'ts:audio', label: '음향·이어폰' },
         { key: 'ts:pc', label: 'PC·모니터' },
         { key: 'ts:peripheral', label: '키보드·마우스' },
@@ -2506,6 +2507,7 @@ export function renderHtml(payload) {
           if (state.chip === 'nopurchase' && item.requiresPurchase) return false;
           if (state.chip.startsWith('ts:') && item.techSub !== state.chip.slice(3)) return false;
           if (state.chip.startsWith('shop:') && item.shopName !== state.chip.slice(5)) return false;
+          if (state.chip === 'lowest' && !item.priceBadge) return false;
           if (state.chip === 'under50k') {
             const tot = itemEffectiveSortPrice(item);
             if (!(tot > 0 && tot <= 50000)) return false;
@@ -2880,11 +2882,14 @@ export function renderHtml(payload) {
             : '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.8" fill="var(--blue)" opacity="0.7"/>';
         }).join('');
 
+        const avgP = rec && rec.avgPrice ? rec.avgPrice : Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
+        const vsAvgPct = avgP > 0 && lastPt.p < avgP ? Math.round(((avgP - lastPt.p) / avgP) * 100) : 0;
+
         return (
           '<div class="chart-card">' +
             '<div class="chart-head">' +
               '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 (' + samples.length + '회 관측)</span>' +
-              '<span class="chart-stats">최저 <b>' + minP.toLocaleString() + '원</b> · 최고 ' + maxP.toLocaleString() + '원</span>' +
+              '<span class="chart-stats">최저 <b>' + minP.toLocaleString() + '원</b> · 평균 ' + avgP.toLocaleString() + '원</span>' +
             '</div>' +
             '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">' +
               '<defs><linearGradient id="ptGrad" x1="0" y1="0" x2="0" y2="1">' +
@@ -2898,7 +2903,7 @@ export function renderHtml(payload) {
             '</svg>' +
             '<div class="chart-foot">' +
               '<span>' + esc(firstDate) + '</span>' +
-              '<span style="color:var(--blue);font-weight:700;">현재 ' + lastPt.p.toLocaleString() + '원</span>' +
+              '<span style="color:var(--blue);font-weight:700;">현재 ' + lastPt.p.toLocaleString() + '원' + (vsAvgPct >= 5 ? ' (평균 대비 -' + vsAvgPct + '%)' : '') + '</span>' +
               '<span>' + esc(lastDate) + '</span>' +
             '</div>' +
           '</div>'

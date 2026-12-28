@@ -4,8 +4,9 @@
 import fs from 'node:fs/promises';
 import { titleTokens } from './update.mjs';
 
-const MAX_PRODUCTS = 500;
-const RETENTION_DAYS = 60;
+const MAX_PRODUCTS = 2000;
+const RETENTION_DAYS = 180;
+const MAX_SAMPLES = 24;
 
 // 가격 히스토리 매칭용 상품 지문 생성 (브랜드/모델명 중심, 프로모션/쇼핑몰 잡음 제거)
 const NOISE_TOKENS = new Set([
@@ -89,15 +90,22 @@ export function applyPriceHistory(items, history, nowIso = new Date().toISOStrin
     };
 
     const seenSet = new Set(existing.seenIds || []);
+    const itemDate = (item.publishedAt || nowIso).slice(0, 10);
     if (!seenSet.has(item.id)) {
       seenSet.add(item.id);
-      existing.samples = [...(existing.samples || []), { p: price, t: nowIso.slice(0, 10) }].slice(-14);
-      existing.minPrice = Math.min(existing.minPrice, price);
-      existing.maxPrice = Math.max(existing.maxPrice || price, price);
-      existing.lastPrice = price;
+      const nextSamples = [...(existing.samples || []), { p: price, t: itemDate }]
+        .sort((a, b) => String(a.t || '').localeCompare(String(b.t || '')))
+        .slice(-MAX_SAMPLES);
+      existing.samples = nextSamples;
+      const allPrices = nextSamples.map((s) => Number(s.p) || 0).filter((v) => v > 0);
+      existing.minPrice = Math.min(existing.minPrice || price, ...allPrices);
+      existing.maxPrice = Math.max(existing.maxPrice || price, ...allPrices);
+      existing.avgPrice = allPrices.length ? Math.round(allPrices.reduce((a, b) => a + b, 0) / allPrices.length) : price;
+      existing.lastPrice = nextSamples[nextSamples.length - 1]?.p || price;
     }
-    existing.seenIds = [...seenSet].slice(-20);
-    existing.lastSeenAt = nowIso;
+    existing.seenIds = [...seenSet].slice(-40);
+    const seenIso = item.publishedAt || nowIso;
+    if (!existing.lastSeenAt || seenIso > existing.lastSeenAt) existing.lastSeenAt = seenIso;
     products[key] = existing;
   }
 

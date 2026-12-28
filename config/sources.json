@@ -163,8 +163,12 @@
       "id": "ruliweb-hotdeal",
       "name": "루리웹 핫딜",
       "shortName": "루리웹",
-      "type": "ruliweb-rss",
-      "url": "https://bbs.ruliweb.com/market/board/1020/rss",
+      "type": "ruliweb-html",
+      "fallbackRssUrl": "https://bbs.ruliweb.com/market/board/1020/rss",
+      "urls": [
+        "https://bbs.ruliweb.com/market/board/1020?page=1",
+        "https://bbs.ruliweb.com/market/board/1020?page=2"
+      ],
       "siteUrl": "https://bbs.ruliweb.com/market/board/1020",
       "color": "#6366f1",
       "defaultSsalmeok": false,
@@ -334,12 +338,15 @@
       "name": "이벤트코리아 경품·기프티콘",
       "shortName": "이벤트코리아",
       "type": "eventskr-html",
-      "url": "https://www.events.kr/",
+      "urls": [
+        "https://www.events.kr/",
+        "https://www.events.kr/?page=2"
+      ],
       "siteUrl": "https://www.events.kr/",
       "color": "#7c3aed",
       "defaultSsalmeok": true,
       "onlySsalmeok": false,
-      "limit": 30
+      "limit": 35
     },
     {
       "id": "danawa-official",
@@ -404,6 +411,73 @@
       "defaultSsalmeok": false,
       "onlySsalmeok": false,
       "limit": 12
+    },
+    {
+      "id": "meeco-price",
+      "name": "미코(미니기기) 특가",
+      "shortName": "미코 특가",
+      "type": "meeco-html",
+      "urls": [
+        "https://meeco.kr/Price",
+        "https://meeco.kr/Price?page=2"
+      ],
+      "siteUrl": "https://meeco.kr/Price",
+      "color": "#0ea5e9",
+      "defaultBoardCategory": "IT",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": false,
+      "limit": 25
+    },
+    {
+      "id": "dealbada-siren",
+      "name": "딜바다 사이렌 긴급특가",
+      "shortName": "딜바다 사이렌",
+      "type": "dealbada-html",
+      "url": "https://www.dealbada.com/bbs/board.php?bo_table=info_siren",
+      "siteUrl": "https://www.dealbada.com/bbs/board.php?bo_table=info_siren",
+      "color": "#e11d48",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": false,
+      "limit": 20
+    },
+    {
+      "id": "dealbada-minor",
+      "name": "딜바다 이건어때 핫딜",
+      "shortName": "딜바다 이건어때",
+      "type": "dealbada-html",
+      "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic_minor",
+      "siteUrl": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic_minor",
+      "color": "#f43f5e",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": false,
+      "limit": 20
+    },
+    {
+      "id": "gopax-event",
+      "name": "고팍스 공식 이벤트",
+      "shortName": "고팍스",
+      "type": "gopax-notice-json",
+      "url": "https://api.gopax.co.kr/notices",
+      "siteUrl": "https://www.gopax.co.kr/notice",
+      "color": "#1e40af",
+      "defaultFinance": true,
+      "defaultSsalmeok": true,
+      "retentionHours": 336,
+      "onlySsalmeok": false,
+      "limit": 15
+    },
+    {
+      "id": "steam-free-official",
+      "name": "스팀 기간한정 100% 무료",
+      "shortName": "스팀 무료",
+      "type": "steam-free-json",
+      "url": "https://store.steampowered.com/search/results/?maxprice=free&specials=1&cc=kr&l=korean&json=1",
+      "siteUrl": "https://store.steampowered.com/search/?maxprice=free&specials=1",
+      "color": "#0f172a",
+      "defaultBoardCategory": "게임",
+      "defaultSsalmeok": true,
+      "onlySsalmeok": false,
+      "limit": 10
     },
     {
       "id": "github-community-deals",

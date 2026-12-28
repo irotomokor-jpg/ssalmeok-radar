@@ -746,7 +746,7 @@ export function classifyItem(item, source) {
     !isGame &&
     !isBadNews &&
     !isQuestionNoise &&
-    (matchedTags.some((t) => t.key === 'finance') || source?.id === 'upbit-event' || source?.id === 'coinone-event');
+    (matchedTags.some((t) => t.key === 'finance') || source?.id === 'upbit-event' || source?.id === 'coinone-event' || source?.id === 'gopax-event');
   const isSsalmeok = !isEnded && !isBadNews && (matchedTags.length > 0 || Boolean(source?.defaultSsalmeok) || isFinance) && score >= 26;
   const isGifticon =
     !isEnded &&

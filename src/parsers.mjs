@@ -307,7 +307,7 @@ function parseCoolenjoyHtml(html, source) {
     if (items.length >= (source.limit || 30)) break;
     if (/bg-light|공지/.test(row.slice(0, 260))) continue;
 
-    const aMatch = row.match(/<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/(?:jirum|29)\/\d+)"[^>]*class="na-subject"[^>]*>([\s\S]*?)<\/a>/i);
+    const aMatch = row.match(/<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/(?:jirum|29|daybook)\/\d+)"[^>]*class="na-subject"[^>]*>([\s\S]*?)<\/a>/i);
     if (!aMatch) continue;
 
     const url = aMatch[1];
@@ -808,6 +808,185 @@ function parseSteamSpecialsJson(rawJson, source) {
   return items;
 }
 
+function parseMeecoHtml(html, source) {
+  const items = [];
+  const listSection = html.split(/<ul class="list-doc/i)[1] || html;
+  const rows = listSection.split(/<li(?:\s+[^>]*)?>/i).slice(1);
+  const seen = new Set();
+
+  for (const row of rows) {
+    if (items.length >= (source.limit || 25)) break;
+    const aMatch = row.match(/<a\s+href="(\/Price\/(\d+))"[^>]*class="title"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!aMatch) continue;
+    const docId = aMatch[2];
+    if (seen.has(docId)) continue;
+    seen.add(docId);
+
+    const url = `https://meeco.kr/Price/${docId}`;
+    const title = stripHtml(aMatch[3]);
+    if (!title) continue;
+
+    const catMatch = row.match(/class="ldd-ctg[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
+    const boardCategory = catMatch ? stripHtml(catMatch[1]) : 'IT';
+    const cmtMatch = row.match(/class="[^"]*cmt[^"]*"[^>]*>\s*\[?(\d+)\]?/i);
+    const comments = cmtMatch ? Number(cmtMatch[1]) || 0 : 0;
+    const likeMatch = row.match(/class="[^"]*vote[^"]*"[^>]*>\s*(\d+)/i);
+    const likes = likeMatch ? Number(likeMatch[1]) || 0 : 0;
+    const dateMatch = row.match(/(\d{2}\.\d{2}\.\d{2}|\d{4}\.\d{2}\.\d{2}|\d{2}:\d{2})/);
+    const publishedAt = parseDateSafe(dateMatch ? dateMatch[1] : '');
+    const isEnded = /line-through|종료|품절|마감/i.test(row.slice(0, 600));
+
+    items.push({
+      id: makeStableId(source.id, url),
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      snippet: '',
+      author: '',
+      thumbnail: '',
+      boardCategory,
+      publishedAt,
+      comments,
+      likes,
+      views: 0,
+      isEnded,
+    });
+  }
+  return items;
+}
+
+function parseRuliwebHtml(html, source) {
+  const items = [];
+  const rows = html.split(/<tr[^>]*class="[^"]*table_body\s+blocktarget[^"]*"[^>]*>/i).slice(1);
+  const seen = new Set();
+
+  for (const row of rows) {
+    if (items.length >= (source.limit || 30)) break;
+    const tr = row.split(/<\/tr>/i)[0] || '';
+    if (/notice|best_tr/i.test(tr.slice(0, 120))) continue;
+
+    const linkMatch = tr.match(/<a[^>]+class="subject_link[^"]*"[^>]+href="(https:\/\/bbs\.ruliweb\.com\/market\/board\/1020\/read\/(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!linkMatch) continue;
+    const postId = linkMatch[2];
+    if (seen.has(postId)) continue;
+    seen.add(postId);
+
+    const url = `https://bbs.ruliweb.com/market/board/1020/read/${postId}`;
+    const rawInner = linkMatch[3];
+    const cmtMatch = rawInner.match(/<span class="num_reply"[^>]*>\s*\((\d+)\)\s*<\/span>/i);
+    const comments = cmtMatch ? Number(cmtMatch[1]) || 0 : 0;
+    const title = stripHtml(rawInner.replace(/<span class="num_reply"[\s\S]*?<\/span>/gi, ''));
+    if (!title) continue;
+
+    const catMatch = tr.match(/<td class="divsn[^"]*"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/i);
+    const boardCategory = catMatch ? stripHtml(catMatch[1]) : '';
+    const recMatch = tr.match(/<td class="recomd[^"]*"[^>]*>\s*(\d+)/i);
+    const likes = recMatch ? Number(recMatch[1]) || 0 : 0;
+    const timeMatch = tr.match(/<td class="time[^"]*"[^>]*>([\s\S]*?)<\/td>/i);
+    const publishedAt = parseDateSafe(timeMatch ? stripHtml(timeMatch[1]) : '');
+    const isEnded = /line-through|종료|품절|마감/i.test(tr.slice(0, 900));
+
+    items.push({
+      id: makeStableId(source.id, url),
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      snippet: '',
+      author: '',
+      thumbnail: '',
+      boardCategory,
+      publishedAt,
+      comments,
+      likes,
+      views: 0,
+      isEnded,
+    });
+  }
+  return items;
+}
+
+function parseGopaxNoticeJson(rawJson, source) {
+  const items = [];
+  const rows = JSON.parse(rawJson);
+  if (!Array.isArray(rows)) return items;
+
+  for (const r of rows) {
+    if (items.length >= (source.limit || 15)) break;
+    const title = (r.title || '').trim();
+    if (!title || !r.id) continue;
+    if (!/이벤트|에어드랍|리워드|지급|증정|캐시백|미션|퀴즈|혜택|수수료\s*무료|거래왕/i.test(title)) continue;
+    if (/종료|결과\s*안내|당첨자|지급\s*완료/i.test(title)) continue;
+
+    const url = `https://www.gopax.co.kr/notice/${r.id}`;
+    items.push({
+      id: `gopax:${r.id}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      entryUrl: url,
+      entryCta: '고팍스 바로가기',
+      formType: 'event-page',
+      entryChecked: true,
+      snippet: '고팍스 공식 이벤트 공지',
+      author: '고팍스',
+      thumbnail: '',
+      boardCategory: '금융·코인',
+      publishedAt: parseDateSafe(r.createdAt),
+      comments: 0,
+      likes: 4,
+      views: 0,
+      isEnded: false,
+    });
+  }
+  return items;
+}
+
+function parseSteamFreeJson(rawJson, source) {
+  const items = [];
+  const data = JSON.parse(rawJson);
+  const rows = data?.items || [];
+
+  for (const el of rows.slice(0, source.limit || 10)) {
+    const name = (el.name || '').trim();
+    if (!name) continue;
+    const appMatch = (el.logo || '').match(/\/apps\/(\d+)\//);
+    const appId = appMatch ? appMatch[1] : '';
+    const url = appId ? `https://store.steampowered.com/app/${appId}/` : 'https://store.steampowered.com/search/?maxprice=free&specials=1';
+    items.push({
+      id: `steam-free:${appId || name.slice(0, 24)}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title: `[스팀] ${name} (무료 배포)`,
+      url,
+      entryUrl: url,
+      entryCta: '스팀 무료받기',
+      formType: 'shop',
+      entryChecked: true,
+      snippet: '스팀 기간한정 100% 무료 배포',
+      author: 'Steam',
+      thumbnail: el.logo || '',
+      boardCategory: '게임',
+      publishedAt: new Date().toISOString(),
+      comments: 0,
+      likes: 5,
+      views: 0,
+      isEnded: false,
+    });
+  }
+  return items;
+}
+
 function parseByType(text, source) {
   switch (source.type) {
     case 'ppomppu-rss':
@@ -824,12 +1003,20 @@ function parseByType(text, source) {
       return parseUpbitEventJson(text, source);
     case 'coinone-notice-json':
       return parseCoinoneNoticeJson(text, source);
+    case 'gopax-notice-json':
+      return parseGopaxNoticeJson(text, source);
     case 'steam-specials-json':
       return parseSteamSpecialsJson(text, source);
+    case 'steam-free-json':
+      return parseSteamFreeJson(text, source);
     case 'github-issues-json':
       return parseGithubIssuesJson(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
+    case 'ruliweb-html':
+      return parseRuliwebHtml(text, source);
+    case 'meeco-html':
+      return parseMeecoHtml(text, source);
     case 'google-news-rss':
       return parseGoogleNewsRss(text, source);
     case 'epic-free-json':
@@ -865,10 +1052,10 @@ export async function fetchSourceItems(source) {
     }
     return all;
   } catch (err) {
-    // 해외 IP(GitHub Actions)에서 뽐뿌 HTML이 403 차단될 때 공식 RSS로 자동 폴백
+    // 해외 IP(GitHub Actions)에서 HTML이 차단될 때 공식 RSS로 자동 폴백
     if (source.fallbackRssUrl) {
       const rssText = await fetchWithRetry(source.fallbackRssUrl, { encoding: 'utf-8', timeoutMs: 11000, retries: 1 });
-      return parsePpomppuRss(rssText, source);
+      return source.type === 'ruliweb-html' ? parseRuliwebRss(rssText, source) : parsePpomppuRss(rssText, source);
     }
     throw err;
   }
