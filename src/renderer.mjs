@@ -1841,7 +1841,7 @@ export function renderHtml(payload) {
       });
 
       document.getElementById('copySyncUrlBtn').addEventListener('click', () => {
-        const base = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomo.github.io/ssalmeok-radar/';
+        const base = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomokor-jpg.github.io/ssalmeok-radar/';
         const url = base + '#sync=' + exportSyncCode();
         navigator.clipboard?.writeText(url).then(() => showToast('전용 동기화 링크를 복사했어요! 폰에서 열어보세요'));
       });
