@@ -6,14 +6,10 @@
 
 ---
 
-## 1. 네이버 쇼핑 시세 비교 API (무료 · 2분 즉시 발급 ⭐)
-IT 초특가 상품의 네이버 실시간 최저가를 조회해 **`🔥 시세대비 -28%`** 배지를 자동으로 붙여줍니다.
-
-1. https://developers.naver.com 로그인 → **Application → 애플리케이션 등록**
-2. 사용 API: **검색** 체크 / 환경: **WEB** (`https://irotomokor-jpg.github.io/ssalmeok-radar/`)
-3. 발급된 값을 GitHub Secrets에 등록:
-   - `NAVER_CLIENT_ID`
-   - `NAVER_CLIENT_SECRET`
+## 1. 가격 시세 비교 (별도 API 불필요 · 이미 자동 작동 중 ⭐)
+> 참고: 네이버 개발자센터의 쇼핑 검색 API는 **2026년 7월 31일부로 신규 발급이 종료**되었습니다. (네이버 클라우드 플랫폼 가입 불필요)
+> 대신 쌀먹 레이더는 **`docs/price_history.json` 자체 가격 히스토리 DB**를 무료로 자동 누적하여, 같은 IT 상품이 다시 떴을 때 **`📉 역대 최저가` / `지난 최저 N원`**을 자동으로 판별합니다.
+> *(기존에 발급받아 보유 중인 네이버 검색 API 키가 있는 경우에만 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`을 등록하면 추가로 시세 비교가 활성화됩니다.)*
 
 ---
 
