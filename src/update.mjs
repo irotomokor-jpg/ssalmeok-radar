@@ -149,13 +149,15 @@ export function deduplicateAndBoost(items) {
           ...(primary.bargainReasons || []).filter((r) => !r.includes('동시포착')),
         ].slice(0, 3);
       }
-      // 더 좋은 정보(직행 링크, 썸네일, 정답, 높은 반응)를 병합
+      // 더 좋은 정보(직행 링크, 멀티링크, 쿠폰, 썸네일, 정답, 높은 반응)를 병합
       if (!primary.entryUrl && item.entryUrl) {
         primary.entryUrl = item.entryUrl;
         primary.formType = item.formType;
         primary.formLabel = item.formLabel;
         primary.entryCta = item.entryCta;
       }
+      if (!primary.couponUrl && item.couponUrl) primary.couponUrl = item.couponUrl;
+      if (!(primary.subLinks || []).length && (item.subLinks || []).length) primary.subLinks = item.subLinks;
       if (!primary.thumbnail && item.thumbnail) primary.thumbnail = item.thumbnail;
       if (!primary.quickAnswer && item.quickAnswer) primary.quickAnswer = item.quickAnswer;
       primary.likes = Math.max(primary.likes || 0, item.likes || 0);
@@ -245,6 +247,10 @@ export async function runUpdate() {
       const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
       if (isItemExpired(reclass, { retentionHours })) continue;
       const keepEntry = oldItem.entryUrl && (oldItem.entryUrl === oldItem.url || isValidEntryUrlForItem(reclass, oldItem.entryUrl));
+      const cleanSubLinks = Array.isArray(oldItem.subLinks)
+        ? oldItem.subLinks.filter((sl) => sl && sl.u && isValidEntryUrlForItem(reclass, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+        : [];
+      const cleanCoupon = oldItem.couponUrl && isValidEntryUrlForItem(reclass, oldItem.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? oldItem.couponUrl : '';
       mergedMap.set(oldItem.id, {
         ...hydrated,
         ...reclass,
@@ -252,7 +258,10 @@ export async function runUpdate() {
         entryUrl: keepEntry ? oldItem.entryUrl : '',
         formType: keepEntry ? (oldItem.formType || '') : '',
         entryCta: keepEntry ? (oldItem.entryCta || '') : '',
-        entryChecked: keepEntry ? Boolean(oldItem.entryChecked) : false,
+        couponUrl: cleanCoupon,
+        subLinks: cleanSubLinks,
+        linkVer: Number(oldItem.linkVer || 0),
+        entryChecked: keepEntry || cleanSubLinks.length >= 2 ? Boolean(oldItem.entryChecked) : false,
         thumbChecked: Boolean(oldItem.thumbChecked),
         lastLivenessAt: Number(oldItem.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(oldItem.thumbnail || ''),
@@ -272,6 +281,10 @@ export async function runUpdate() {
       // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
       const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
       const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
+      const cleanPrevSubs = Array.isArray(prev?.subLinks)
+        ? prev.subLinks.filter((sl) => sl && sl.u && isValidEntryUrlForItem(fresh, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+        : [];
+      const cleanPrevCoupon = prev?.couponUrl && isValidEntryUrlForItem(fresh, prev.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? prev.couponUrl : '';
       const merged = {
         ...fresh,
         publishedAt: stablePublishedAt,
@@ -280,7 +293,10 @@ export async function runUpdate() {
         formType: fresh.formType || (keepPrevEntry ? prev.formType : ''),
         formLabel: fresh.formLabel || (keepPrevEntry ? prev.formLabel : ''),
         entryCta: fresh.entryCta || (keepPrevEntry ? prev.entryCta : ''),
-        entryChecked: Boolean(fresh.entryChecked) || (keepPrevEntry ? Boolean(prev?.entryChecked) : false),
+        couponUrl: fresh.couponUrl || cleanPrevCoupon,
+        subLinks: (fresh.subLinks || []).length ? fresh.subLinks : cleanPrevSubs,
+        linkVer: Number(fresh.linkVer || prev?.linkVer || 0),
+        entryChecked: Boolean(fresh.entryChecked) || ((keepPrevEntry || cleanPrevSubs.length >= 2) ? Boolean(prev?.entryChecked) : false),
         thumbChecked: Boolean(prev?.thumbChecked),
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
@@ -301,7 +317,7 @@ export async function runUpdate() {
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
 
-  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 35 });
+  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 30 });
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
   // 본문 확인 + 실시간 품절 재검증 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
   let soldOutRemoved = 0;
@@ -341,7 +357,7 @@ export async function runUpdate() {
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
-    `  🔗 직행/사진 추출: ${enrichStats.checked}건 확인 → 링크 ${enrichStats.found}건 · 사진 ${enrichStats.thumbsFound}건 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
+    `  🔗 직행/사진 추출: ${enrichStats.checked}건 확인 → 링크 ${enrichStats.found}건 · 멀티링크 ${enrichStats.multiFound || 0}건 · 사진 ${enrichStats.thumbsFound}건 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
   );
 
 // 출력 JSON 크기 대폭 절감용 초경량 직렬화 (프론트엔드에서 sources/카테고리 맵으로 0.2ms 자동 복원)

@@ -1072,6 +1072,119 @@ export function renderHtml(payload) {
       color: #fff;
     }
 
+    .toss-cta.coupon-mini {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .toss-cta.coupon-mini:hover {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    /* Multi-Link Expandable Tray (v5.4) */
+    .sublink-toggle {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sublink-toggle:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .sublink-toggle:active { transform: scale(0.96); }
+    .sublink-toggle .chev { display: inline-block; transition: transform 0.16s; font-size: 11px; }
+    .sublink-toggle.open .chev { transform: rotate(180deg); }
+
+    .sublink-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sublink-drawer.open { display: flex; }
+
+    .sublink-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      color: var(--text-1);
+      text-decoration: none;
+      transition: background 0.12s;
+      min-width: 0;
+    }
+    .sublink-item:hover { background: var(--surface); }
+    .sublink-item:active { background: var(--surface-press); }
+
+    .sl-role {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .sl-role.coupon { background: var(--amber-soft); color: var(--amber); }
+    .sl-role.form { background: var(--green-soft); color: var(--green); }
+    .sl-role.sns { background: rgba(139, 92, 246, 0.12); color: var(--purple); }
+    .sl-role.ref { background: var(--chip-bg); color: var(--text-2); }
+    .sl-role.event { background: var(--blue-soft); color: var(--blue); }
+
+    .sl-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sl-price {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .sl-arr {
+      flex-shrink: 0;
+      font-size: 14px;
+      color: var(--text-3);
+      line-height: 1;
+    }
+
+    .sublink-foot {
+      margin-top: 2px;
+      padding: 7px 9px 5px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      text-decoration: none;
+    }
+    .sublink-foot:hover { color: var(--blue); }
+
     .empty-box {
       padding: 64px 20px;
       text-align: center;
@@ -2979,6 +3092,65 @@ export function renderHtml(payload) {
         return '';
       }
 
+      const expandedSubLinks = new Set();
+
+      function roleMeta(r) {
+        if (r === 'coupon') return { text: '쿠폰', cls: 'coupon' };
+        if (r === 'form') return { text: '응모', cls: 'form' };
+        if (r === 'sns') return { text: 'SNS', cls: 'sns' };
+        if (r === 'ref') return { text: '참고', cls: 'ref' };
+        if (r === 'event') return { text: '안내', cls: 'event' };
+        return { text: '상품', cls: 'shop' };
+      }
+
+      function renderSubLinksHtml(item, opts) {
+        const subs = item.subLinks || [];
+        const inDetail = Boolean(opts && opts.inDetail);
+        if (!inDetail && subs.length < 2) return '';
+        if (inDetail && subs.length < 1) return '';
+        const isOpen = inDetail || expandedSubLinks.has(item.id);
+        const shopCount = subs.filter((s) => s.r === 'shop').length;
+        const isSteps = !shopCount && subs.some((s) => s.r === 'form');
+        const toggleLabel = shopCount >= 2
+          ? '포함된 상품 ' + shopCount + '개' + (subs.some((s) => s.r === 'coupon') ? ' + 쿠폰' : '')
+          : isSteps
+            ? '참여 단계 ' + subs.length + '개'
+            : '포함된 링크 ' + subs.length + '개';
+
+        const rows = subs.map((sl) => {
+          const rm = roleMeta(sl.r);
+          const actAttr = inDetail ? 'data-dact="mark-open"' : 'data-action="mark-open"';
+          return (
+            '<a class="sublink-item" href="' + esc(sl.u) + '" target="_blank" rel="noopener noreferrer" ' + actAttr + ' data-id="' + esc(item.id) + '">' +
+              '<span class="sl-role ' + rm.cls + '">' + rm.text + '</span>' +
+              '<span class="sl-title">' + esc(sl.t || '바로가기') + '</span>' +
+              (sl.p ? '<span class="sl-price">' + esc(sl.p) + '</span>' : '') +
+              '<span class="sl-arr">›</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        const foot = !inDetail
+          ? '<a class="sublink-foot" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span>할인코드·원문 게시글 전체 보기</span><span>›</span></a>'
+          : '';
+
+        if (inDetail) {
+          return (
+            '<div style="margin-bottom:12px;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px;">' + esc(toggleLabel) + '</div>' +
+              '<div class="sublink-drawer open" style="margin-top:0;">' + rows + '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<button class="sublink-toggle ' + (isOpen ? 'open' : '') + '" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' +
+            '<span>' + esc(toggleLabel) + '</span><span class="chev">▾</span>' +
+          '</button>' +
+          '<div class="sublink-drawer ' + (isOpen ? 'open' : '') + '">' + rows + foot + '</div>'
+        );
+      }
+
       function renderFeed() {
         const container = document.getElementById('feedList');
         const list = getFilteredItems();
@@ -3001,15 +3173,20 @@ export function renderHtml(payload) {
           const dday = calcDday(item.deadlineTs);
           const watchInfo = evalWatch(item);
           const reason = pickPrimaryReason(item);
+          const subs = item.subLinks || [];
+          const isMultiRoundup = !item.entryUrl && subs.length >= 2;
+          const shopSubCount = subs.filter((s) => s.r === 'shop').length;
           const directHref = item.entryUrl || item.url;
           const ctaLabel = item.isNewsArticle
             ? '기사 보기'
-            : item.requiresPurchase && !item.isHotTechDeal
-              ? '상품 보기'
-              : item.entryUrl
-                ? (item.formType === 'shop' ? '사러가기' : '응모하기')
-                : (item.isGifticon ? '보러가기' : '보기');
-          const ctaIsPrimary = !item.isNewsArticle && (Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
+            : isMultiRoundup
+              ? (shopSubCount >= 2 ? '상품 ' + shopSubCount + '개' : '링크 ' + subs.length + '개')
+              : item.requiresPurchase && !item.isHotTechDeal
+                ? '상품 보기'
+                : item.entryUrl
+                  ? (item.formType === 'shop' ? '사러가기' : '응모하기')
+                  : (item.isGifticon ? '보러가기' : '보기');
+          const ctaIsPrimary = !item.isNewsArticle && (isMultiRoundup || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
 
           const sourcesText = (item.alsoOn || []).length
             ? item.sourceShort + ' 외 ' + item.alsoOn.length + '곳'
@@ -3082,9 +3259,20 @@ export function renderHtml(payload) {
             ? '<div class="prize-line">' + svgIcon('free', 13) + '<span>' + esc(item.prizeSummary) + '</span></div>'
             : '';
 
+          const thumbLinkAttrs = isMultiRoundup
+            ? 'href="' + esc(item.url) + '" data-action="peek" data-id="' + esc(item.id) + '"'
+            : 'href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '"';
+
+          const rightCtaHtml = isMultiRoundup
+            ? '<button class="toss-cta primary" type="button" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' + esc(ctaLabel) + '</button>'
+            : '<a class="toss-cta ' + (ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
+              (item.entryUrl && item.couponUrl
+                ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
+                : '');
+
           return (
             '<article class="feed-row ' + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '">' +
-              '<a class="thumb-box ' + pickToneClass(item) + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + thumbInner + '</a>' +
+              '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
                   (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
@@ -3094,6 +3282,7 @@ export function renderHtml(payload) {
                 prizeHtml +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
                 condHtml +
+                renderSubLinksHtml(item) +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
                   : '') +
@@ -3104,9 +3293,7 @@ export function renderHtml(payload) {
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
-              '<div class="row-right">' +
-                '<a class="toss-cta ' + (ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
-              '</div>' +
+              '<div class="row-right">' + rightCtaHtml + '</div>' +
             '</article>'
           );
         }).join('');
@@ -3345,7 +3532,7 @@ export function renderHtml(payload) {
           ? '기사 원문 보기'
           : item.entryUrl
             ? (item.entryCta ? item.entryCta.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') : (item.formType === 'shop' ? '상품 바로가기' : '바로 응모하기'))
-            : '원문 페이지 열기';
+            : ((item.subLinks || []).length >= 2 ? '할인코드·원문 게시글 열기' : '원문 페이지 열기');
         const done = state.done.has(item.id);
         const star = state.stars.has(item.id);
         const dday = calcDday(item.deadlineTs);
@@ -3398,9 +3585,13 @@ export function renderHtml(payload) {
           (item.quickAnswer
             ? '<button class="answer-chip" style="margin:0 0 12px;" data-dact="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 탭해서 복사</button>'
             : '') +
+          renderSubLinksHtml(item, { open: true, inDetail: true }) +
           (item.snippet ? '<div class="detail-snippet">' + esc(item.snippet) + '</div>' : '') +
           '<div class="btn-row" style="margin-bottom:8px;">' +
             '<a class="btn-full" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-dact="mark-open" data-id="' + esc(item.id) + '">' + esc(primaryLabel) + '</a>' +
+            (item.couponUrl && item.couponUrl !== directHref
+              ? '<a class="btn-full soft" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
+              : '') +
             officialSearchBtn +
           '</div>' +
           '<div class="btn-row">' +
@@ -3494,6 +3685,22 @@ export function renderHtml(payload) {
         if (action === 'peek') {
           e.preventDefault();
           openDetailSheet(id);
+          return;
+        }
+        if (action === 'toggle-sublinks') {
+          e.preventDefault();
+          const row = btn.closest('.feed-row');
+          const drawer = row && row.querySelector('.sublink-drawer');
+          const toggle = row && row.querySelector('.sublink-toggle');
+          if (expandedSubLinks.has(id)) {
+            expandedSubLinks.delete(id);
+            if (drawer) drawer.classList.remove('open');
+            if (toggle) toggle.classList.remove('open');
+          } else {
+            expandedSubLinks.add(id);
+            if (drawer) drawer.classList.add('open');
+            if (toggle) toggle.classList.add('open');
+          }
           return;
         }
         if (action === 'load-more') {

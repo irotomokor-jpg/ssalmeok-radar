@@ -1,5 +1,7 @@
 import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
+export const LINK_SCHEMA_VERSION = 3;
+
 const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|chatgpt\.com|chat\.openai\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|addtoany\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
 
@@ -29,16 +31,34 @@ function classifyOutboundUrl(url) {
   if (/coupang\.com|link\.coupang\.com/i.test(url)) return { type: 'shop', label: '쿠팡 직행', cta: '쿠팡 바로가기' };
   if (/aliexpress\.com|s\.click\.aliexpress\.com/i.test(url)) return { type: 'shop', label: '알리 직행', cta: '알리 바로가기' };
   if (/amazon\.(?:com|co\.jp)|amzn\.to/i.test(url)) return { type: 'shop', label: '아마존 직행', cta: '아마존 바로가기' };
-  if (/smartstore\.naver\.com|brand\.naver\.com|shopping\.naver\.com|mkt\.shopping\.naver\.com/i.test(url)) {
+  if (/smartstore\.naver\.com|brand\.naver\.com|shopping\.naver\.com|mkt\.shopping\.naver\.com|shoppinglive\.naver\.com/i.test(url)) {
     return { type: 'shop', label: '네이버 직행', cta: '네이버 바로가기' };
   }
-  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com|talkstore\.kakao\.com|gift\.kakao\.com|iherb\.com/i.test(url)) {
+  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com|talkstore\.kakao\.com|gift\.kakao\.com|store\.ohou\.se|ohou\.se|iherb\.com|oliveyoung\.co\.kr|e-himart\.co\.kr/i.test(url)) {
     return { type: 'shop', label: '쇼핑몰 직행', cta: '상품 바로가기' };
   }
   return { type: 'event-page', label: '외부 바로가기', cta: '바로 가기' };
 }
 
-// 제목에 여러 상품·가격이 묶인 모음글(예: 벤션 65W($22) 22.5W($9), 이불($66) 전기요(46,159원))인지 판별
+const DIRECT_PRODUCT_URL_RE = /(?:\/item\/\d+|\/dp\/[A-Z0-9]+|\/gp\/product\/|\/goods\/\d+|\/products\/\d+|goodscode=\d+|itemNo=|\/vp\/products\/|product\/detail|productNo=)/i;
+const COUPON_LABEL_RE = /(?:쿠폰|할인\s*코드|코드\s*다운|알급날\s*코드|프로모션\s*코드|카드\s*할인|혜택\s*받기|쿠폰\s*받기|다운로드|기획전|행사\s*페이지|적립\s*신청)/i;
+const COUPON_URL_RE = /(?:coupon|voucher|promotion|benefit|discount|event_coupon|\/plan\/|\/exhibition\/|\/promotion\/)/i;
+const SNS_HOST_RE = /(?:instagram\.com|pf\.kakao\.com|open\.kakao\.com|blog\.naver\.com|cafe\.naver\.com|x\.com|twitter\.com|threads\.net|facebook\.com)/i;
+const VIDEO_REF_HOST_RE = /(?:youtube\.com|youtu\.be|prod\.danawa\.com|search\.danawa\.com)/i;
+
+// 링크 역할 분류: form(응모폼) / coupon(쿠폰·코드) / shop(상품) / sns(SNS) / ref(리뷰·참고) / event(외부 이벤트)
+export function classifyLinkRole(url, label = '', { isTechDeal = false } = {}) {
+  const { type } = classifyOutboundUrl(url);
+  if (['google-form', 'naver-form', 'survey'].includes(type)) return 'form';
+  if (COUPON_LABEL_RE.test(label) && !DIRECT_PRODUCT_URL_RE.test(url)) return 'coupon';
+  if (COUPON_URL_RE.test(url) && !DIRECT_PRODUCT_URL_RE.test(url)) return 'coupon';
+  if (VIDEO_REF_HOST_RE.test(url)) return isTechDeal ? 'ref' : 'sns';
+  if (SNS_HOST_RE.test(url)) return 'sns';
+  if (type === 'shop') return 'shop';
+  return 'event';
+}
+
+// 제목에 여러 상품·가격이 묶인 모음글인지 판별
 export function isMultiProductTitle(title = '') {
   const usdPrices = title.match(/\$\s*\d+(?:\.\d+)?/g) || [];
   const krwPrices = title.match(/\d{1,3}(?:,\d{3})+\s*원|\d+(?:\.\d+)?\s*만\s*원?/g) || [];
@@ -46,7 +66,7 @@ export function isMultiProductTitle(title = '') {
   if (usdPrices.length >= 1 && krwPrices.length >= 1 && !/약\s*\d/.test(title)) return true;
   if (krwPrices.length >= 2 && !/정가|할인|적립|페이백|캐시백|체감|최대|이상|권/.test(title)) return true;
   if (/^\[\s*[^\]]*\+[^\]]*\]/.test(title)) return true;
-  if (/,\s*[A-Z]{3,}\s+[A-Z0-9]{2,}/i.test(title) && /\(\$/.test(title)) return true; // 예: MIJIA S301($14), MIJIA H501
+  if (/,\s*[A-Z]{3,}\s+[A-Z0-9]{2,}/i.test(title) && /\(\$/.test(title)) return true;
   return false;
 }
 
@@ -72,14 +92,13 @@ const TITLE_SHOP_GUARDS = [
 const SHORT_LINK_HOST_RE = /^https?:\/\/(?:www\.)?(?:bit\.ly|vo\.la|han\.gl|t\.co|linktr\.ee)\//i;
 
 function isUsableEntryUrl(raw) {
-  if (!raw || /[…\u2026]|\.{3}/.test(raw)) return false; // 말줄임표로 잘린 깨진 URL 차단
+  if (!raw || /[…\u2026]|\.{3}/.test(raw)) return false;
   try {
     const u = new URL(raw);
     if (!['http:', 'https:'].includes(u.protocol)) return false;
     if (IGNORED_HOST_RE.test(u.hostname)) return false;
     if (ASSET_EXT_RE.test(u.pathname)) return false;
     if (/\/sharer|\/intent\/tweet|\/share\?/i.test(u.pathname + u.search)) return false;
-    // 쇼핑몰 루트 홈페이지(예: https://www.aliexpress.com/)는 상품 링크가 아니므로 차단
     const isRoot = !u.pathname || u.pathname === '/';
     if (isRoot && !u.search && /(?:aliexpress|coupang|gmarket|auction|11st|amazon|naver|lotteon|ssg|iherb|danawa)/i.test(u.hostname)) {
       return false;
@@ -90,15 +109,16 @@ function isUsableEntryUrl(raw) {
   }
 }
 
-// 추출된(또는 기존 캐시된) entryUrl이 실제 해당 게시글 상품/이벤트와 일치하는지 엄격 검증
-export function isValidEntryUrlForItem(item, rawUrl) {
+// 추출된(또는 기존 캐시된) URL이 게시글과 도메인·광고 충돌이 없는지 검증
+export function isValidEntryUrlForItem(item, rawUrl, { allowMultiProduct = false, role = '' } = {}) {
   if (!rawUrl) return false;
   if (!isUsableEntryUrl(rawUrl)) return false;
   const title = item.title || '';
   const { type } = classifyOutboundUrl(rawUrl);
+  const resolvedRole = role || classifyLinkRole(rawUrl, '', { isTechDeal: Boolean(item.isHotTechDeal || item.isTech) });
 
-  // 여러 상품이 묶인 모음글에 단일 쇼핑몰 링크를 걸면 엉뚱한 상품으로 가므로 차단 (원문 열기 유도)
-  if (type === 'shop' && isMultiProductTitle(title)) return false;
+  // 단일 entryUrl 검증 시에는 모음글에 단일 쇼핑몰 링크가 걸리지 않도록 차단 (subLinks는 allowMultiProduct=true로 허용)
+  if (!allowMultiProduct && type === 'shop' && isMultiProductTitle(title)) return false;
 
   // 쿠팡 브랜드관 사이드바 광고(예: shop.coupang.com/belkin)가 제목과 무관한 글에 붙는 현상 차단
   const coupangBrand = rawUrl.match(/shop\.coupang\.com\/([a-z0-9_-]+)/i);
@@ -110,10 +130,10 @@ export function isValidEntryUrlForItem(item, rawUrl) {
     if (!knownBrandMap[slug] && !titleLower.includes(slug) && !/쿠팡/.test(title)) return false;
   }
 
-  // 제목에 [지마켓], [일마존], [카카오톡딜], (오늘의집) 등 쇼핑몰이 명시됐는데 엉뚱한 쇼핑몰/외부 브랜드 도메인으로 가는 경우 차단
+  // 제목에 [지마켓], [일마존], [카카오톡딜], (오늘의집) 등 쇼핑몰이 명시됐는데 엉뚱한 쇼핑몰/브랜드 도메인으로 가는 경우 차단
   for (const g of TITLE_SHOP_GUARDS) {
     if (g.titleRe.test(title)) {
-      if (['google-form', 'naver-form', 'survey'].includes(type)) break;
+      if (['form', 'ref'].includes(resolvedRole)) break;
       if (!g.hostRe.test(rawUrl) && !SHORT_LINK_HOST_RE.test(rawUrl)) return false;
     }
   }
@@ -121,40 +141,146 @@ export function isValidEntryUrlForItem(item, rawUrl) {
   return true;
 }
 
-function scoreCandidateUrl(url, preferShop = false) {
-  const { type } = classifyOutboundUrl(url);
-  if (preferShop) {
-    if (type === 'shop') return 100;
-    if (type === 'event-page') return 60;
-    return 40;
-  }
-  if (type === 'google-form') return 100;
-  if (type === 'naver-form') return 95;
-  if (type === 'survey') return 90;
-  if (type === 'shop') return 80;
-  if (/event|promo|apply|entry|quiz|benefit|campaign|gift/i.test(url)) return 75;
-  return 50;
+const GENERIC_ANCHOR_RE = /^(?:바로가기|링크|클릭|여기|이동|구매|구매하기|구매링크|상품링크|보러가기|상세보기|더보기|확인|참여|응모|신청|다운로드|download|link|click|url|here)$/i;
+
+function cleanAnchorLabel(raw = '') {
+  const s = decodeEntities(String(raw || '').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s\-=><▶▷►●•★☆※👉🔗·]+/, '')
+    .replace(/^(?:바로가기|링크|구매\s*링크|상품\s*링크|구매하기|보러가기|클릭)\s*[:>\-·]*\s*/i, '')
+    .replace(/^[\s\-=><▶▷►●•★☆※👉🔗·]+/, '')
+    .trim();
+  if (!s || /^https?:\/\//i.test(s) || /^www\./i.test(s)) return '';
+  if (s.length < 2 || GENERIC_ANCHOR_RE.test(s)) return '';
+  return s.length > 44 ? `${s.slice(0, 43).trim()}…` : s;
 }
 
-// 가시 텍스트(…로 잘림)가 아닌 실제 <a href="..."> 속성에서 우선 추출
-function extractUrlsFromHtml(chunk) {
-  if (!chunk) return [];
-  const out = [];
-  for (const m of chunk.matchAll(/href=["']([^"']+)["']/gi)) {
-    const raw = decodeEntities(m[1]).trim();
-    if (!/^https?:\/\//i.test(raw)) continue;
-    const url = normalizeUrl(raw.replace(/[.,;!?]+$/, ''));
-    if (isUsableEntryUrl(url)) out.push(url);
+function extractPriceHint(text = '') {
+  const s = decodeEntities(String(text || '').replace(/<[^>]+>/g, ' '));
+  const m =
+    s.match(/\$\s*\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?/) ||
+    s.match(/\d{1,3}(?:,\d{3})+\s*원/) ||
+    s.match(/\d+(?:\.\d+)?\s*만\s*원?/);
+  return m ? m[0].replace(/\s+/g, '') : '';
+}
+
+// 상품 링크 아래 최대 8줄(다음 상품 링크 직전까지)을 훑어 '기본가/정가' 대신 실제 '최종가/체감가'를 정확히 추출
+function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) {
+  const direct = extractPriceHint(anchorText) || (/(?:할인|코드|쿠폰|기본가|정가)/.test(lineWithoutAnchors) ? '' : extractPriceHint(lineWithoutAnchors));
+  if (direct) return direct;
+
+  let fallbackPrice = '';
+  let scanned = 0;
+  for (let j = startIdx + 1; j < lines.length && scanned < 9; j++) {
+    const rawLine = lines[j];
+    const plain = decodeEntities(rawLine.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (!plain) continue;
+    // 다음 상품 링크가 나오면 현재 상품 블록 종료 (쿠폰 다운로드 줄은 건너뜀)
+    if (/href=/i.test(rawLine) && !COUPON_LABEL_RE.test(plain)) break;
+    scanned++;
+
+    const p = extractPriceHint(plain);
+    if (!p) continue;
+    if (/(?:최종가|체감가|할인가|결제가|적용가|실구매가|최종|체감)/.test(plain)) return p;
+    if (!fallbackPrice && !/(?:할인|코드|쿠폰|정가|기본가)/.test(plain)) fallbackPrice = p;
   }
-  // <a> 태그 없이 본문에 순수 텍스트로 적힌 URL 보완 (잘림 없는 경우만)
-  if (!out.length) {
-    const stripped = decodeEntities(chunk.replace(/<[^>]+>/g, ' '));
-    for (const m of stripped.matchAll(/https?:\/\/[^\s"'<>()]+/gi)) {
-      const url = normalizeUrl(m[0].replace(/[.,;!?]+$/, ''));
-      if (isUsableEntryUrl(url)) out.push(url);
+  return fallbackPrice;
+}
+
+function decodePpomppuHref(rawHref) {
+  const m = rawHref.match(/target=([A-Za-z0-9+/=_-]{12,})&(?:amp;)?encode=on/i);
+  if (!m) return normalizeUrl(rawHref.replace(/[.,;!?]+$/, ''));
+  try {
+    const decoded = Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf-8').trim();
+    return normalizeUrl(decoded.replace(/[.,;!?]+$/, ''));
+  } catch {
+    return '';
+  }
+}
+
+// HTML에서 각 링크를 실제 <a href> + 주변 줄 문맥(라벨·가격)과 함께 추출
+function extractCandidatesFromHtml(chunk, { fromHeader = false, decodePpomppu = false } = {}) {
+  if (!chunk) return [];
+  const cleaned = chunk
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<(?:br|\/p|\/div|\/li|\/tr|\/h[1-6])[^>]*>/gi, '\n');
+
+  const lines = cleaned.split('\n');
+  const out = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!/href=/i.test(line)) continue;
+
+    // 뽐뿌 자동 생성 상단 프리뷰 박스(scrap_bx_href)는 본문이 아닌 헤더 출처로 태깅
+    const isScrapBox = /class=["'][^"']*scrap_bx_href/i.test(line);
+
+    const anchorRe = /<a\b[^>]*href=["']?([^"'\s>]+)["']?[^>]*>([\s\S]*?)<\/a>/gi;
+    let m;
+    while ((m = anchorRe.exec(line)) !== null) {
+      const rawHref = decodeEntities(m[1]).trim();
+      if (!/^https?:\/\//i.test(rawHref)) continue;
+      const url = decodePpomppu ? decodePpomppuHref(rawHref) : normalizeUrl(rawHref.replace(/[.,;!?]+$/, ''));
+      if (!isUsableEntryUrl(url)) continue;
+
+      const rawAnchorInner = m[2] || '';
+      const anchorText = cleanAnchorLabel(rawAnchorInner);
+
+      // 같은 줄에서 링크 앞/뒤 텍스트 및 바로 위·아래 1~2줄에서 문맥/가격 보완
+      const lineWithoutAnchors = decodeEntities(line.replace(/<a\b[\s\S]*?<\/a>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      const prevLine = i > 0 ? decodeEntities(lines[i - 1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : '';
+      const next1 = i + 1 < lines.length ? decodeEntities(lines[i + 1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : '';
+      const next2 = i + 2 < lines.length ? decodeEntities(lines[i + 2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : '';
+
+      let label = anchorText;
+      if (!label) {
+        const lineCandidate = cleanAnchorLabel(lineWithoutAnchors);
+        if (lineCandidate && !/^(?:스토어\s*할인|코드|할인코드|옵션|배송비)/.test(lineCandidate)) {
+          label = lineCandidate;
+        }
+      }
+      if (!label && prevLine && !/https?:\/\//i.test(prevLine) && !/^(?:스토어\s*할인|코드|할인코드|▼|▲)/.test(prevLine)) {
+        const prevCandidate = cleanAnchorLabel(prevLine);
+        if (prevCandidate && prevCandidate.length <= 44) label = prevCandidate;
+      }
+
+      const contextText = [prevLine, lineWithoutAnchors, anchorText, next1].filter(Boolean).join(' ').slice(0, 220);
+      const isCouponAnchor = COUPON_LABEL_RE.test(anchorText || lineWithoutAnchors);
+      const priceHint = isCouponAnchor ? '' : extractBlockDealPrice(lines, i, anchorText, lineWithoutAnchors);
+
+      out.push({
+        url,
+        label,
+        contextText,
+        priceHint,
+        fromHeader: fromHeader || isScrapBox,
+        hasHumanLabel: Boolean(label),
+        isRawUrlAnchor: /^https?:\/\//i.test(decodeEntities(rawAnchorInner.replace(/<[^>]+>/g, '')).trim()),
+      });
     }
   }
-  return [...new Set(out)];
+
+  // <a> 태그가 아예 없는 본문 텍스트 링크 보완 (말줄임 없는 온전한 URL만)
+  if (!out.length) {
+    const stripped = decodeEntities(cleaned.replace(/<[^>]+>/g, ' '));
+    for (const m of stripped.matchAll(/https?:\/\/[^\s"'<>()]+/gi)) {
+      const url = normalizeUrl(m[0].replace(/[.,;!?]+$/, ''));
+      if (isUsableEntryUrl(url)) {
+        out.push({
+          url,
+          label: '',
+          contextText: stripped.slice(Math.max(0, m.index - 60), m.index + 80),
+          priceHint: '',
+          fromHeader,
+          hasHumanLabel: false,
+          isRawUrlAnchor: true,
+        });
+      }
+    }
+  }
+
+  return out;
 }
 
 function extractFirstProductImage(chunk) {
@@ -168,101 +294,283 @@ function extractFirstProductImage(chunk) {
   return '';
 }
 
-function decodePpomppuTargets(chunk) {
-  const out = [];
-  for (const m of (chunk || '').matchAll(/target=([A-Za-z0-9+/=_-]{12,})&(?:amp;)?encode=on/gi)) {
-    try {
-      const decoded = Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf-8').trim();
-      const url = normalizeUrl(decoded);
-      if (isUsableEntryUrl(url)) out.push(url);
-    } catch {
-      // ignore
-    }
-  }
-  return out;
-}
-
 function parsePpomppuDetail(html) {
   const ended = detectEndedInHtml(html);
-  // 사이드바/상단 광고 배너(shop.coupang.com/belkin 등)를 절대 읽지 않도록 본문 + 원문 공식 링크 영역으로 엄격 제한!
+  // 사이드바/상단 광고 배너(shop.coupang.com/belkin 등)를 절대 읽지 않도록 본문 + 원문 공식 링크 영역으로 엄격 제한
   const headerLinkArea = (html.match(/class="(?:wordfix|topTitle-link)[^"]*"[\s\S]{0,1200}/gi) || []).join('\n');
   const bodyMatch = html.match(/<!--DCM_BODY-->([\s\S]*?)<!--\/DCM_BODY-->/i);
   const body = bodyMatch ? bodyMatch[1] : '';
 
-  const headerUrls = [...decodePpomppuTargets(headerLinkArea), ...extractUrlsFromHtml(headerLinkArea)];
-  const bodyUrls = [...decodePpomppuTargets(body), ...extractUrlsFromHtml(body)];
-  const allUrls = [...new Set([...headerUrls, ...bodyUrls])];
+  const headerCands = extractCandidatesFromHtml(headerLinkArea, { fromHeader: true, decodePpomppu: true });
+  const bodyCands = extractCandidatesFromHtml(body, { fromHeader: false, decodePpomppu: true });
 
-  // 본문에 서로 다른 쇼핑몰 상품 링크가 3개 이상이면 모음글 → 단일 직행 링크 추출 안 함 (원문으로 연결!)
-  const distinctShopUrls = new Set(allUrls.filter((u) => classifyOutboundUrl(u).type === 'shop'));
-  const urls = distinctShopUrls.size >= 3 ? [] : allUrls;
+  // 본문 맨 위에 뽐뿌가 자동 삽입한 헤더 URL 복제본(라벨 없는 날 URL)은 fromHeader로 표시
+  const headerUrlSet = new Set(headerCands.map((c) => c.url));
+  for (const c of bodyCands) {
+    if (headerUrlSet.has(c.url) && c.isRawUrlAnchor && !c.hasHumanLabel) {
+      c.fromHeader = true;
+    }
+  }
 
   const thumb = extractFirstProductImage(body);
-  return { urls, thumb, ended };
+  return { candidates: [...headerCands, ...bodyCands], thumb, ended };
 }
 
 function parseClienDetail(html) {
   const ended = detectEndedInHtml(html) || /class="[^"]*sold_out[^"]*"/i.test(html);
-  const sections = [
-    ...(html.match(/<div class="attached_link"[\s\S]*?<\/div>/gi) || []),
-    ...(html.match(/<div class="post_article"[\s\S]*?<\/div>\s*<\/div>/gi) || []),
+  const headerChunk = (html.match(/<div class="attached_link"[\s\S]*?<\/div>/gi) || []).join('\n');
+  const bodyChunk = (html.match(/<div class="post_article"[\s\S]*?<\/div>\s*<\/div>/gi) || []).join('\n');
+  const candidates = [
+    ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
+    ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  const joined = sections.join('\n');
-  const allUrls = extractUrlsFromHtml(joined);
-  const distinctShopUrls = new Set(allUrls.filter((u) => classifyOutboundUrl(u).type === 'shop'));
-  return { urls: distinctShopUrls.size >= 3 ? [] : allUrls, thumb: extractFirstProductImage(joined), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
 function parseRuliwebDetail(html) {
   const ended = detectEndedInHtml(html);
-  const sections = [
-    ...(html.match(/<div class="source_url[^"]*"[\s\S]*?<\/div>/gi) || []),
-    ...(html.match(/<div class="view_content[\s\S]*?<\/div>\s*<\/div>/gi) || []),
+  const headerChunk = (html.match(/<div class="source_url[^"]*"[\s\S]*?<\/div>/gi) || []).join('\n');
+  const bodyChunk = (html.match(/<div class="view_content[\s\S]*?<\/div>\s*<\/div>/gi) || []).join('\n');
+  const candidates = [
+    ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
+    ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  const joined = sections.join('\n');
-  const allUrls = extractUrlsFromHtml(joined);
-  const distinctShopUrls = new Set(allUrls.filter((u) => classifyOutboundUrl(u).type === 'shop'));
-  return { urls: distinctShopUrls.size >= 3 ? [] : allUrls, thumb: extractFirstProductImage(joined), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
 function parseDealbadaDetail(html) {
   const ended = detectEndedInHtml(html);
-  const sections = [
-    ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
-    ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
+  const headerChunk = (html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []).join('\n');
+  const bodyChunk = (html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []).join('\n');
+  const candidates = [
+    ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
+    ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  const joined = sections.join('\n');
-  const allUrls = extractUrlsFromHtml(joined);
-  const distinctShopUrls = new Set(allUrls.filter((u) => classifyOutboundUrl(u).type === 'shop'));
-  return { urls: distinctShopUrls.size >= 3 ? [] : allUrls, thumb: extractFirstProductImage(joined), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
 function parseCoolenjoyDetail(html) {
   const ended = detectEndedInHtml(html);
-  const sections = [
-    ...(html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []),
+  const headerChunk = (html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []).join('\n');
+  const bodyChunk = [
     ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
     ...(html.match(/<div class="view-content[\s\S]*?<\/div>/gi) || []),
+  ].join('\n');
+  const candidates = [
+    ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
+    ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  const joined = sections.join('\n');
-  const allUrls = extractUrlsFromHtml(joined);
-  const distinctShopUrls = new Set(allUrls.filter((u) => classifyOutboundUrl(u).type === 'shop'));
-  const thumb = extractFirstProductImage(joined);
-  return { urls: distinctShopUrls.size >= 3 ? [] : allUrls, thumb, ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
 function parseEventsKrDetail(html) {
   const ended = detectEndedInHtml(html);
-  // footer(ChatGPT 요약 버튼 등) 이전 본문 영역만 엄격 추출
   const beforeFooter = html.split(/<footer\b/i)[0] || html;
   const mainMatch = beforeFooter.match(/<main[\s\S]*?<\/main>/i) || beforeFooter.match(/<div class="container[\s\S]*$/i);
   const chunk = mainMatch ? mainMatch[0] : beforeFooter;
-  return { urls: extractUrlsFromHtml(chunk), thumb: extractFirstProductImage(chunk), ended };
+  return {
+    candidates: extractCandidatesFromHtml(chunk, { fromHeader: false }),
+    thumb: extractFirstProductImage(chunk),
+    ended,
+  };
+}
+
+function tokenizeKeywords(text = '') {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !/^(?:특가|할인|무료|무배|배송|이벤트|응모|증정|쿠폰|최저가|코인딜|알리|네이버|쿠팡|지마켓|옥션|오늘의집|카카오톡딜)$/.test(w));
+}
+
+function contextOverlapScore(titleTokens, cand) {
+  if (!titleTokens.length) return 0;
+  const hay = `${cand.label || ''} ${cand.contextText || ''}`.toLowerCase();
+  if (!hay.trim()) return 0;
+  let hits = 0;
+  for (const tk of titleTokens) {
+    if (hay.includes(tk)) hits++;
+  }
+  return Math.min(36, hits * 12);
+}
+
+function scoreCandidate(cand, titleTokens, preferShop) {
+  let score = 0;
+  const role = cand.role;
+  if (preferShop) {
+    if (role === 'shop') score += 100;
+    else if (role === 'event') score += 60;
+    else if (role === 'coupon') score += 45;
+    else if (role === 'form') score += 40;
+    else score += 20;
+  } else {
+    if (role === 'form') score += 105;
+    else if (role === 'event') score += 85;
+    else if (role === 'sns') score += 75;
+    else if (role === 'shop') score += 65;
+    else if (role === 'coupon') score += 55;
+    else score += 25;
+  }
+  if (cand.inBoth) score += 20;
+  if (!cand.fromHeader) score += 8;
+  if (cand.hasHumanLabel) score += 10;
+  score += contextOverlapScore(titleTokens, cand);
+  return score;
+}
+
+function defaultLabelForRole(role, url) {
+  if (role === 'form') return /forms\.gle|docs\.google/i.test(url) ? '구글폼 응모하기' : /naver/i.test(url) ? '네이버폼 응모하기' : '응모 폼 열기';
+  if (role === 'coupon') return '쿠폰·할인코드 받기';
+  if (role === 'sns') {
+    if (/instagram/i.test(url)) return '인스타그램 이벤트';
+    if (/youtu/i.test(url)) return '유튜브 이벤트';
+    if (/kakao/i.test(url)) return '카카오 채널';
+    return 'SNS 안내 페이지';
+  }
+  if (role === 'ref') return /youtu/i.test(url) ? '유튜브 리뷰 보기' : /danawa/i.test(url) ? '다나와 스펙·가격' : '참고 링크';
+  if (role === 'event') return '공식 이벤트 페이지';
+  return '상품 바로가기';
+}
+
+// 4가지 패턴(모음글 / 단일상품+쿠폰 / 다단계 이벤트 / 단일링크) 통합 판정
+export function resolveOutboundLinks(item, rawCandidates = []) {
+  const isTechDeal = Boolean(item.isHotTechDeal || item.isTech);
+  const preferShop = Boolean(item.isHotTechDeal && !item.isGifticon);
+  const titleTokens = tokenizeKeywords(item.title || '');
+
+  // 1) URL 단위 중복 병합 (가장 풍부한 라벨·가격·body 출처 보존)
+  const byUrl = new Map();
+  for (const raw of rawCandidates) {
+    if (!raw?.url) continue;
+    const role = classifyLinkRole(raw.url, raw.label || raw.contextText || '', { isTechDeal });
+    if (!isValidEntryUrlForItem(item, raw.url, { allowMultiProduct: true, role })) continue;
+
+    const prev = byUrl.get(raw.url);
+    if (!prev) {
+      byUrl.set(raw.url, {
+        ...raw,
+        role,
+        seenHeader: Boolean(raw.fromHeader),
+        seenBody: !raw.fromHeader,
+      });
+    } else {
+      prev.seenHeader = prev.seenHeader || Boolean(raw.fromHeader);
+      prev.seenBody = prev.seenBody || !raw.fromHeader;
+      prev.fromHeader = prev.seenHeader && !prev.seenBody;
+      prev.inBoth = prev.seenHeader && prev.seenBody;
+      if ((raw.label || '').length > (prev.label || '').length) {
+        prev.label = raw.label;
+        prev.hasHumanLabel = true;
+      }
+      if (!prev.priceHint && raw.priceHint) prev.priceHint = raw.priceHint;
+      if ((raw.contextText || '').length > (prev.contextText || '').length) prev.contextText = raw.contextText;
+      // 쿠폰 라벨이 보강되면 역할 갱신
+      prev.role = classifyLinkRole(prev.url, prev.label || prev.contextText || '', { isTechDeal });
+    }
+  }
+
+  let list = [...byUrl.values()].map((c) => ({
+    ...c,
+    inBoth: Boolean(c.seenHeader && c.seenBody),
+  }));
+
+  if (!list.length) return { linkInfo: null, couponUrl: '', subLinks: [] };
+
+  // 2) 헤더 링크 오염 차단: 본문에 서로 다른 상품 링크가 2개 이상인데 헤더에만 떠 있는 다른 상품 링크는 폐기 (보조배터리→헤드셋 원천 방지)
+  const bodyShopLinks = list.filter((c) => c.role === 'shop' && c.seenBody);
+  if (bodyShopLinks.length >= 2) {
+    list = list.filter((c) => !(c.role === 'shop' && !c.seenBody));
+  }
+
+  const shopLinks = list.filter((c) => c.role === 'shop');
+  const couponLinks = list.filter((c) => c.role === 'coupon');
+  const formLinks = list.filter((c) => c.role === 'form');
+  const snsLinks = list.filter((c) => c.role === 'sns');
+  const eventLinks = list.filter((c) => c.role === 'event');
+  const refLinks = list.filter((c) => c.role === 'ref');
+
+  const firstCoupon = couponLinks[0]?.url || '';
+
+  // 패턴 ①: 다중 상품 모음글 (서로 다른 상품 2개 이상 OR 모음글 제목)
+  const isRoundup = shopLinks.length >= 2 || (isMultiProductTitle(item.title || '') && shopLinks.length + eventLinks.length >= 2);
+  if (isRoundup) {
+    // 라벨이 명확히 추출된 상품/쿠폰 링크만 선별해 카드 내 멀티링크 목록(subLinks) 제공 (라벨 없으면 안전하게 원문 폴백)
+    const labeledShops = shopLinks.filter((c) => c.hasHumanLabel);
+    const subLinks = [];
+
+    for (const c of labeledShops.slice(0, 5)) {
+      const entry = { t: c.label, u: c.url, r: 'shop' };
+      if (c.priceHint) entry.p = c.priceHint;
+      subLinks.push(entry);
+    }
+    if (couponLinks.length) {
+      subLinks.push({
+        t: couponLinks[0].label || defaultLabelForRole('coupon', couponLinks[0].url),
+        u: couponLinks[0].url,
+        r: 'coupon',
+      });
+    }
+
+    // 최소 2개 이상 라벨된 링크가 있을 때만 멀티링크 UI 노출 (아니면 원문 연결 유지)
+    return {
+      linkInfo: null,
+      couponUrl: firstCoupon,
+      subLinks: subLinks.length >= 2 ? subLinks : [],
+    };
+  }
+
+  // 패턴 ②: 다단계 이벤트 (응모폼 + SNS/공식안내 페이지 동시 존재)
+  if (!preferShop && formLinks.length >= 1 && snsLinks.length + eventLinks.length >= 1) {
+    formLinks.sort((a, b) => scoreCandidate(b, titleTokens, false) - scoreCandidate(a, titleTokens, false));
+    const mainForm = formLinks[0];
+    const info = classifyOutboundUrl(mainForm.url);
+    const stepLinks = [];
+    const guide = eventLinks[0] || snsLinks[0];
+    if (guide) {
+      stepLinks.push({ t: guide.label || defaultLabelForRole(guide.role, guide.url), u: guide.url, r: guide.role });
+    }
+    stepLinks.push({ t: mainForm.label || defaultLabelForRole('form', mainForm.url), u: mainForm.url, r: 'form' });
+
+    return {
+      linkInfo: { entryUrl: mainForm.url, formType: info.type, formLabel: info.label, entryCta: info.cta },
+      couponUrl: firstCoupon,
+      subLinks: stepLinks,
+    };
+  }
+
+  // 패턴 ③ & ④: 단일 상품(+ 쿠폰/리뷰 보조링크) 또는 단일 이벤트 링크
+  const primaryPool = list.filter((c) => c.role !== 'ref' && c.role !== 'coupon');
+  const candidatesForPrimary = primaryPool.length ? primaryPool : list;
+  candidatesForPrimary.sort((a, b) => scoreCandidate(b, titleTokens, preferShop) - scoreCandidate(a, titleTokens, preferShop));
+  const best = candidatesForPrimary[0];
+
+  let linkInfo = null;
+  if (best && isValidEntryUrlForItem(item, best.url, { allowMultiProduct: false, role: best.role })) {
+    const info = classifyOutboundUrl(best.url);
+    linkInfo = { entryUrl: best.url, formType: info.type, formLabel: info.label, entryCta: info.cta };
+  }
+
+  // 단일 상품에 쿠폰/리뷰 참고 링크가 함께 있으면 subLinks에도 정리 (상세 시트에서 바로 확인 가능)
+  const extraSubs = [];
+  if (linkInfo) {
+    if (couponLinks.length && couponLinks[0].url !== linkInfo.entryUrl) {
+      extraSubs.push({ t: couponLinks[0].label || defaultLabelForRole('coupon', couponLinks[0].url), u: couponLinks[0].url, r: 'coupon' });
+    }
+    if (refLinks.length && refLinks[0].url !== linkInfo.entryUrl) {
+      extraSubs.push({ t: refLinks[0].label || defaultLabelForRole('ref', refLinks[0].url), u: refLinks[0].url, r: 'ref' });
+    }
+  }
+
+  return {
+    linkInfo,
+    couponUrl: linkInfo && firstCoupon !== linkInfo.entryUrl ? firstCoupon : '',
+    subLinks: extraSubs,
+  };
 }
 
 async function extractDetailForItem(item) {
-  const preferShop = Boolean(item.isHotTechDeal && !item.isGifticon);
-  let parsed = { urls: [], thumb: '', ended: false };
+  let parsed = { candidates: [], thumb: '', ended: false };
 
   if (item.sourceId.startsWith('ppomppu-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'euc-kr', timeoutMs: 8000, retries: 1 });
@@ -284,54 +592,67 @@ async function extractDetailForItem(item) {
     parsed = parseEventsKrDetail(html);
   }
 
-  const validUrls = (parsed.urls || []).filter((u) => isValidEntryUrlForItem(item, u));
-  let linkInfo = null;
-  if (validUrls.length) {
-    validUrls.sort((a, b) => scoreCandidateUrl(b, preferShop) - scoreCandidateUrl(a, preferShop));
-    const best = validUrls[0];
-    const info = classifyOutboundUrl(best);
-    linkInfo = { entryUrl: best, formType: info.type, formLabel: info.label, entryCta: info.cta };
-  }
-
-  return { linkInfo, thumb: parsed.thumb || '', ended: Boolean(parsed.ended) };
+  const { linkInfo, couponUrl, subLinks } = resolveOutboundLinks(item, parsed.candidates || []);
+  return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended) };
 }
 
-export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
+export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
   const targets = items
     .filter(
       (it) =>
         !it.isEnded &&
-        (!it.entryChecked || (!it.thumbnail && (it.isHotTechDeal || it.isGifticon) && !it.thumbChecked)) &&
-        (it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event')
+        (!it.entryChecked || Number(it.linkVer || 0) < LINK_SCHEMA_VERSION || (!it.thumbnail && (it.isHotTechDeal || it.isGifticon) && !it.thumbChecked)) &&
+        (it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || ''))
     )
-    .sort((a, b) => (b.isHotTechDeal ? 2 : b.isGifticon ? 1 : 0) - (a.isHotTechDeal ? 2 : a.isGifticon ? 1 : 0))
+    .sort((a, b) => {
+      const pa = (isMultiProductTitle(a.title || '') ? 4 : 0) + (a.isHotTechDeal ? 2 : a.isGifticon ? 1 : 0);
+      const pb = (isMultiProductTitle(b.title || '') ? 4 : 0) + (b.isHotTechDeal ? 2 : b.isGifticon ? 1 : 0);
+      return pb - pa;
+    })
     .slice(0, maxLookups);
 
-  if (!targets.length) return { checked: 0, found: 0, thumbsFound: 0, endedFound: 0 };
+  if (!targets.length) return { checked: 0, found: 0, multiFound: 0, thumbsFound: 0, endedFound: 0 };
 
   let found = 0;
+  let multiFound = 0;
   let thumbsFound = 0;
   let endedFound = 0;
-  const chunkSize = 5;
+  const chunkSize = 3;
   for (let i = 0; i < targets.length; i += chunkSize) {
+    if (i > 0) await new Promise((r) => setTimeout(r, 250));
     const batch = targets.slice(i, i + chunkSize);
     await Promise.all(
       batch.map(async (item) => {
         try {
-          const { linkInfo, thumb, ended } = await extractDetailForItem(item);
+          const { linkInfo, couponUrl, subLinks, thumb, ended } = await extractDetailForItem(item);
           item.entryChecked = true;
           item.thumbChecked = true;
+          item.linkVer = LINK_SCHEMA_VERSION;
           if (ended) {
             item.isEnded = true;
             item.isExpired = true;
             endedFound++;
           }
-          if (linkInfo && !item.entryUrl) {
+          if (linkInfo) {
+            if (!item.entryUrl || item.entryUrl !== linkInfo.entryUrl) found++;
             item.entryUrl = linkInfo.entryUrl;
             item.formType = linkInfo.formType;
             item.formLabel = linkInfo.formLabel;
             item.entryCta = linkInfo.entryCta;
-            found++;
+          } else if (subLinks.length >= 2) {
+            // 모음글로 확정되면 단일 직행 링크 비우고 멀티링크로 전환
+            item.entryUrl = '';
+            item.formType = '';
+            item.formLabel = '';
+            item.entryCta = '';
+          }
+          if (couponUrl) item.couponUrl = couponUrl;
+          else delete item.couponUrl;
+          if (subLinks.length) {
+            item.subLinks = subLinks;
+            if (subLinks.length >= 2) multiFound++;
+          } else {
+            delete item.subLinks;
           }
           if (thumb && !item.thumbnail) {
             item.thumbnail = thumb;
@@ -344,7 +665,7 @@ export async function enrichEntryLinks(items, { maxLookups = 35 } = {}) {
     );
   }
 
-  return { checked: targets.length, found, thumbsFound, endedFound };
+  return { checked: targets.length, found, multiFound, thumbsFound, endedFound };
 }
 
 const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'coolenjoy-', 'dealbada-', 'ruliweb-hotdeal'];
