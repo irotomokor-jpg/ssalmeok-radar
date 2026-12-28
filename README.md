@@ -18,8 +18,8 @@
 | [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [최저 높이 48cm부터! 좌식,소파 앞 활용 제닉스 듀얼핏 모션데스크 특가 134,00… (1](https://coolenjoy.net/bbs/jirum/3609953) | 134,000원 | 네이버 |
 | [[ 카멜마운트 ] 겨울 가전 특별전! 모니터암·TV스탠드 최대 78% 할인 (~1/3) (53](https://bit.ly/3W8euEd) | 53,100원 · 78%↓ | 네이버 |
+| [16인치 FHD 모니터($49.52/무료) 아무두 15.6 ($37.88/무료) 미지아 S50](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110124) | $49.52 · 무료배송 | 알리뽐뿌 |
 | [Apple 애플워치 SE3 5만원 할인 / 12 시리즈 7만9천원 할인](https://shop.coupang.com/apple/517875) | 5만원 | 쿠팡 |
-| [Edifier MR4 스튜디오 모니터 2.0 스피커 (블랙, 화이트) (64,833원)](https://www.aliexpress.com/) | 64,833원 | 알리 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
