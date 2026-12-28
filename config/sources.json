@@ -37,6 +37,7 @@
       "shortName": "알리뽐뿌",
       "type": "ppomppu-html",
       "encoding": "euc-kr",
+      "fallbackRssUrl": "https://www.ppomppu.co.kr/rss.php?id=ppomppu8",
       "urls": [
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu8&page=1",
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu8&page=2"
@@ -53,6 +54,7 @@
       "shortName": "해외뽐뿌",
       "type": "ppomppu-html",
       "encoding": "euc-kr",
+      "fallbackRssUrl": "https://www.ppomppu.co.kr/rss.php?id=ppomppu4",
       "urls": [
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu4&page=1",
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu4&page=2"
@@ -69,6 +71,7 @@
       "shortName": "뽐뿌",
       "type": "ppomppu-html",
       "encoding": "euc-kr",
+      "fallbackRssUrl": "https://www.ppomppu.co.kr/rss.php?id=ppomppu",
       "urls": [
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=1",
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=2"

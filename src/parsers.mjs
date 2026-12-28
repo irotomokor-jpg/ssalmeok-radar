@@ -605,15 +605,24 @@ export async function fetchSourceItems(source) {
   const all = [];
   const seen = new Set();
 
-  for (const url of urls) {
-    const text = await fetchWithRetry(url, { encoding: source.encoding || 'utf-8', timeoutMs: 11000, retries: 1 });
-    const parsed = parseByType(text, source);
-    for (const item of parsed) {
-      if (!seen.has(item.id)) {
-        seen.add(item.id);
-        all.push(item);
+  try {
+    for (const url of urls) {
+      const text = await fetchWithRetry(url, { encoding: source.encoding || 'utf-8', timeoutMs: 11000, retries: 1 });
+      const parsed = parseByType(text, source);
+      for (const item of parsed) {
+        if (!seen.has(item.id)) {
+          seen.add(item.id);
+          all.push(item);
+        }
       }
     }
+    return all;
+  } catch (err) {
+    // 해외 IP(GitHub Actions)에서 뽐뿌 HTML이 403 차단될 때 공식 RSS로 자동 폴백
+    if (source.fallbackRssUrl) {
+      const rssText = await fetchWithRetry(source.fallbackRssUrl, { encoding: 'utf-8', timeoutMs: 11000, retries: 1 });
+      return parsePpomppuRss(rssText, source);
+    }
+    throw err;
   }
-  return all;
 }
