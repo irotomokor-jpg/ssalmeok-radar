@@ -1,7 +1,7 @@
 import { decodeEntities, fetchWithRetry, normalizeUrl } from './utils.mjs';
 
 const IGNORED_HOST_RE =
-  /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
+  /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
 
 const ASSET_EXT_RE = /\.(?:jpg|jpeg|png|gif|webp|svg|ico|css|js|woff2?|ttf|mp4|webm)(?:\?|$)/i;
 const BAD_THUMB_RE = /(?:noimage|icon|logo|btn_|button|badge|banner|ad_|emoji|emoticon|blank|transparent|spacer|1x1|end_icon|pop_icon|favicon|avatar|profile|level)/i;
@@ -140,6 +140,13 @@ function parseCoolenjoyDetail(html) {
   return { urls: extractUrlsFromText(joined), thumb, ended };
 }
 
+function parseEventsKrDetail(html) {
+  const ended = detectEndedInHtml(html);
+  const bodyMatch = html.match(/<main[\s\S]*?<\/main>/i) || html.match(/<div class="container[\s\S]*?<\/footer>/i);
+  const chunk = bodyMatch ? bodyMatch[0] : html;
+  return { urls: extractUrlsFromText(chunk), thumb: extractFirstProductImage(chunk), ended };
+}
+
 async function extractDetailForItem(item) {
   const preferShop = Boolean(item.isHotTechDeal && !item.isGifticon);
   let parsed = { urls: [], thumb: '' };
@@ -156,9 +163,12 @@ async function extractDetailForItem(item) {
   } else if (item.sourceId.startsWith('dealbada-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseDealbadaDetail(html);
-  } else if (item.sourceId === 'coolenjoy-jirum') {
+  } else if (item.sourceId.startsWith('coolenjoy-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseCoolenjoyDetail(html);
+  } else if (item.sourceId === 'eventskr-main') {
+    const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
+    parsed = parseEventsKrDetail(html);
   }
 
   let linkInfo = null;

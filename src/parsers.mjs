@@ -306,7 +306,7 @@ function parseCoolenjoyHtml(html, source) {
     if (items.length >= (source.limit || 30)) break;
     if (/bg-light|공지/.test(row.slice(0, 260))) continue;
 
-    const aMatch = row.match(/<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/jirum\/\d+)"[^>]*class="na-subject"[^>]*>([\s\S]*?)<\/a>/i);
+    const aMatch = row.match(/<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/(?:jirum|29)\/\d+)"[^>]*class="na-subject"[^>]*>([\s\S]*?)<\/a>/i);
     if (!aMatch) continue;
 
     const url = aMatch[1];
@@ -349,6 +349,40 @@ function parseCoolenjoyHtml(html, source) {
       views: 0,
       isEnded,
     });
+  }
+
+  if (items.length === 0) {
+    // 쿨엔조이 특가존(bbs/29) 갤러리 카드 레이아웃 지원
+    const seen = new Set();
+    const cardRe = /<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/29\/(\d+))"[^>]*>\s*<img[^>]+src="([^"]+)"[^>]+alt="([^"]+)"/gi;
+    for (const m of html.matchAll(cardRe)) {
+      if (items.length >= (source.limit || 20)) break;
+      const [, url, id, thumb, rawTitle] = m;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const title = stripHtml(rawTitle);
+      if (!title || title.length < 4) continue;
+      const near = html.slice(m.index, Math.min(html.length, m.index + 900));
+      const isEnded = /종료|마감|완료/i.test(near.slice(0, 650));
+      items.push({
+        id: makeStableId(source.id, url),
+        sourceId: source.id,
+        sourceName: source.name,
+        sourceShort: source.shortName,
+        sourceColor: source.color,
+        title,
+        url,
+        snippet: '쿨엔조이 공식 특가존',
+        author: '',
+        thumbnail: normalizeUrl(thumb),
+        boardCategory: 'PC/IT',
+        publishedAt: new Date().toISOString(),
+        comments: 0,
+        likes: 3,
+        views: 0,
+        isEnded,
+      });
+    }
   }
 
   return items;
@@ -572,6 +606,207 @@ function parseUpbitEventJson(rawJson, source) {
   return items;
 }
 
+function parseEventsKrHtml(html, source) {
+  const items = [];
+  const rows = html.split(/<tr[^>]*class="[^"]*-row[^"]*"[^>]*>/i).slice(1);
+  const seen = new Set();
+
+  for (const row of rows) {
+    if (items.length >= (source.limit || 30)) break;
+    const tr = row.split(/<\/tr>/i)[0] || '';
+    const linkMatch = tr.match(/href=["'](event\.php\?id=(\d+))["']/i);
+    if (!linkMatch) continue;
+    const evId = linkMatch[2];
+    if (seen.has(evId)) continue;
+    seen.add(evId);
+
+    const url = `https://www.events.kr/event.php?id=${evId}`;
+    const catMatch = tr.match(/class="category-badge"[^>]*>([\s\S]*?)<\/span>/i);
+    const cat = catMatch ? stripHtml(catMatch[1]) : '';
+    const hostMatch = tr.match(/class="[^"]*event-host[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
+    const host = hostMatch ? stripHtml(hostMatch[1]) : '';
+    const titleMatch = tr.match(/class="event-title-text"[^>]*>([\s\S]*?)<\/strong>/i);
+    const rawTitle = titleMatch ? stripHtml(titleMatch[1]) : '';
+    if (!rawTitle) continue;
+
+    const prizeMatch = tr.match(/class="prize-tooltip"[^>]*>([\s\S]*?)<\/span>/i);
+    const prize = prizeMatch ? stripHtml(prizeMatch[1]) : '';
+    const dateMatch = tr.match(/(\d{4}[./-]\d{2}[./-]\d{2})|(\d{1,2}[./]\d{1,2}\s*~\s*\d{1,2}[./]\d{1,2})|(\d{1,2}[./]\d{1,2}\s*마감)/);
+    const ddayMatch = tr.match(/D-(\d+|DAY)/i);
+    let deadlineNote = '';
+    if (dateMatch) {
+      const m = dateMatch[0];
+      const ymd = m.match(/^(\d{4})[./-](\d{2})[./-](\d{2})$/);
+      deadlineNote = ymd ? `~${Number(ymd[2])}/${Number(ymd[3])}` : m;
+    } else if (ddayMatch) {
+      const d = ddayMatch[1].toUpperCase() === 'DAY' ? 0 : Number(ddayMatch[1]);
+      const target = new Date(Date.now() + (d * 86400000) + 9 * 3600000);
+      deadlineNote = `~${target.getUTCMonth() + 1}/${target.getUTCDate()}`;
+    }
+
+    const fullTitle = `${host ? `${host} ` : ''}${rawTitle}${deadlineNote ? ` (${deadlineNote})` : ''}`;
+    const snippetParts = [];
+    if (prize) snippetParts.push(`경품: ${prize}`);
+    if (cat) snippetParts.push(`방식: ${cat}`);
+
+    items.push({
+      id: `eventskr:${evId}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title: fullTitle,
+      url,
+      snippet: snippetParts.join(' · '),
+      author: host.replace(/^\[|\]$/g, ''),
+      thumbnail: '',
+      boardCategory: cat || '경품이벤트',
+      publishedAt: new Date().toISOString(),
+      comments: 0,
+      likes: 2,
+      views: 0,
+      isEnded: /마감됨|종료됨/i.test(tr),
+    });
+  }
+  return items;
+}
+
+function parseDanawaOfficialHtml(html, source) {
+  const items = [];
+  const unescaped = html.replace(/\\"/g, '"');
+  const seen = new Set();
+  const re = /"eventSeq":(\d+),"eventId":"([^"]+)","title":"([^"]+)"[\s\S]{0,600}?"sponsorName":"([^"]*)"[\s\S]{0,200}?"prizeName":"([^"]*)"[\s\S]{0,200}?"typeBadge":"([^"]*)"[\s\S]{0,120}?"stateBadge":"([^"]*)"[\s\S]{0,120}?"dDay":"([^"]*)"[\s\S]{0,260}?"thumbnail":"([^"]*)"/g;
+
+  for (const m of unescaped.matchAll(re)) {
+    if (items.length >= (source.limit || 20)) break;
+    const [, seq, eventId, rawTitle, sponsor, prize, typeBadge, stateBadge, dDay, thumb] = m;
+    if (seen.has(seq) || stateBadge !== 'open') continue;
+    seen.add(seq);
+
+    const url = `https://event.danawa.com/${eventId}`;
+    let deadlineNote = '';
+    const dMatch = dDay.match(/D-(\d+|DAY)/i);
+    if (dMatch) {
+      const days = dMatch[1].toUpperCase() === 'DAY' ? 0 : Number(dMatch[1]);
+      const dt = new Date(Date.now() + days * 86400000 + 9 * 3600000);
+      deadlineNote = `~${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`;
+    }
+
+    const title = `${sponsor ? `[${sponsor}] ` : ''}${decodeEntities(rawTitle)}${deadlineNote ? ` (${deadlineNote})` : ''}`;
+    const snippet = [prize ? `경품: ${decodeEntities(prize)}` : '', typeBadge === 'exp' ? '체험단' : '다나와 공식 이벤트']
+      .filter(Boolean)
+      .join(' · ');
+
+    items.push({
+      id: `danawa-official:${seq}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      entryUrl: url,
+      entryCta: '다나와 공식 응모',
+      formType: 'event-page',
+      entryChecked: true,
+      snippet,
+      author: sponsor || '다나와',
+      thumbnail: thumb || '',
+      boardCategory: typeBadge === 'exp' ? '체험단' : '공식이벤트',
+      publishedAt: new Date().toISOString(),
+      comments: 0,
+      likes: 3,
+      views: 0,
+      isEnded: false,
+    });
+  }
+  return items;
+}
+
+function parseCoinoneNoticeJson(rawJson, source) {
+  const items = [];
+  const parsed = JSON.parse(rawJson);
+  const rows = parsed?.result || [];
+
+  for (const r of rows) {
+    if (items.length >= (source.limit || 15)) break;
+    const title = (r.title || '').trim();
+    if (!title || !r.id) continue;
+    if (!/이벤트|에어드랍|페스타|리워드|지급|증정|캐시백|미션|퀴즈|혜택|수수료\s*무료/i.test(title)) continue;
+    if (/종료|결과\s*안내|당첨자|지급\s*완료/i.test(title)) continue;
+
+    const url = r.get_absolute_url
+      ? `https://coinone.co.kr${r.get_absolute_url}`
+      : `https://coinone.co.kr/talk/notice/detail/${r.id}`;
+
+    items.push({
+      id: `coinone:${r.id}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      entryUrl: url,
+      entryCta: '코인원 바로가기',
+      formType: 'event-page',
+      entryChecked: true,
+      snippet: '코인원 공식 이벤트 공지',
+      author: '코인원',
+      thumbnail: '',
+      boardCategory: '금융·코인',
+      publishedAt: parseDateSafe(r.created_at),
+      comments: 0,
+      likes: 5,
+      views: 0,
+      isEnded: false,
+    });
+  }
+  return items;
+}
+
+function parseSteamSpecialsJson(rawJson, source) {
+  const items = [];
+  const data = JSON.parse(rawJson);
+  const specials = data?.specials?.items || [];
+
+  for (const el of specials) {
+    if (items.length >= (source.limit || 12)) break;
+    const pct = Number(el.discount_percent || 0);
+    if (pct < 40 || !el.id || !el.name) continue;
+    const finalKrw = Math.round((Number(el.final_price || 0)) / 100);
+    const origKrw = Math.round((Number(el.original_price || 0)) / 100);
+    const url = `https://store.steampowered.com/app/${el.id}/`;
+    const priceLabel = finalKrw === 0 ? '무료' : `${finalKrw.toLocaleString()}원`;
+    const title = `[스팀] ${el.name} (${priceLabel}, ${pct}% 할인)`;
+    const snippet = origKrw > finalKrw ? `정가 ${origKrw.toLocaleString()}원 → ${priceLabel}` : '스팀 공식 특가';
+
+    items.push({
+      id: `steam:${el.id}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      entryUrl: url,
+      entryCta: '스팀 바로가기',
+      formType: 'shop',
+      entryChecked: true,
+      snippet,
+      author: 'Steam',
+      thumbnail: el.large_capsule_image || el.header_image || '',
+      boardCategory: '게임',
+      publishedAt: new Date().toISOString(),
+      comments: 0,
+      likes: 4,
+      views: 0,
+      isEnded: false,
+    });
+  }
+  return items;
+}
+
 function parseByType(text, source) {
   switch (source.type) {
     case 'ppomppu-rss':
@@ -580,8 +815,16 @@ function parseByType(text, source) {
       return parsePpomppuHtml(text, source);
     case 'danawa-html':
       return parseDanawaHtml(text, source);
+    case 'danawa-official-html':
+      return parseDanawaOfficialHtml(text, source);
+    case 'eventskr-html':
+      return parseEventsKrHtml(text, source);
     case 'upbit-event-json':
       return parseUpbitEventJson(text, source);
+    case 'coinone-notice-json':
+      return parseCoinoneNoticeJson(text, source);
+    case 'steam-specials-json':
+      return parseSteamSpecialsJson(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
     case 'google-news-rss':

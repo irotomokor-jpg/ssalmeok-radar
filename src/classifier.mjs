@@ -293,6 +293,10 @@ function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok,
   }
 
   let prizeText = '';
+  const explicitPrize = snippet.match(/경품\s*:\s*([^·|\n]{2,45})/);
+  if (explicitPrize) {
+    prizeText = explicitPrize[1].trim();
+  }
   const prizePatterns = [
     /(스타벅스\s*(?:아메리카노|커피|기프티콘|e카드|상품권|\d+(?:,\d{3})*원|\d+만원)?)/i,
     /((?:메가커피|컴포즈|이디야|투썸)\s*(?:아메리카노|커피|쿠폰|기프티콘)?)/i,
@@ -302,11 +306,13 @@ function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok,
     /((?:아메리카노|커피)\s*(?:기프티콘|쿠폰|교환권))/i,
     /((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?만)\s*(?:원|P|포인트)\s*(?:지급|적립|캐시백|페이백|증정))/i,
   ];
-  for (const re of prizePatterns) {
-    const m = combined.match(re);
-    if (m) {
-      prizeText = m[1].replace(/\s+/g, ' ').trim();
-      break;
+  if (!prizeText) {
+    for (const re of prizePatterns) {
+      const m = combined.match(re);
+      if (m) {
+        prizeText = m[1].replace(/\s+/g, ' ').trim();
+        break;
+      }
     }
   }
 
@@ -740,12 +746,15 @@ export function classifyItem(item, source) {
     !isGame &&
     !isBadNews &&
     !isQuestionNoise &&
-    (matchedTags.some((t) => t.key === 'finance') || source?.id === 'upbit-event');
+    (matchedTags.some((t) => t.key === 'finance') || source?.id === 'upbit-event' || source?.id === 'coinone-event');
   const isSsalmeok = !isEnded && !isBadNews && (matchedTags.length > 0 || Boolean(source?.defaultSsalmeok) || isFinance) && score >= 26;
   const isGifticon =
     !isEnded &&
     !isGame &&
     (matchedTags.some((t) => t.key === 'gifticon') ||
+      source?.id === 'eventskr-main' ||
+      source?.id === 'danawa-official' ||
+      source?.id === 'dealbada-event-free' ||
       (source?.id === 'ppomppu-event' && !/할인|세일|특가/i.test(title)));
 
   const tech = evaluateTechBargain(item, source, title, snippet, isEnded, isGame);
