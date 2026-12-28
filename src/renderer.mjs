@@ -203,8 +203,22 @@ export function renderHtml(payload) {
       display: grid;
       place-items: center;
       cursor: pointer;
+      position: relative;
       transition: background 0.14s, color 0.14s, transform 0.12s;
     }
+
+    .alert-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 2px var(--bg);
+      display: none;
+    }
+    .alert-dot.show { display: block; }
 
     .circle-btn svg { width: 20px; height: 20px; display: block; }
     .circle-btn:hover { background: var(--surface); color: var(--text-1); }
@@ -731,6 +745,8 @@ export function renderHtml(payload) {
       gap: 14px;
       padding: 18px 20px;
       position: relative;
+      content-visibility: auto;
+      contain-intrinsic-size: 0 112px;
       transition: background 0.14s, transform 0.12s;
     }
 
@@ -1502,6 +1518,228 @@ export function renderHtml(payload) {
     .compare-dot.danawa { background: #3182f6; }
     .compare-dot.yt { background: #ff0033; }
 
+    /* Interactive SVG Chart Hit Target & Tooltip Readout */
+    .pt-hit { cursor: pointer; }
+    .chart-tip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Feature 1: Daily Attendance Routine Board (KST Midnight Reset) */
+    .daily-card {
+      display: none;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+    }
+    .daily-card.show { display: block; }
+
+    .daily-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .daily-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .daily-title svg { width: 15px; height: 15px; color: var(--blue); }
+    .daily-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .daily-toggle {
+      border: none;
+      background: var(--chip-bg);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .daily-body { margin-top: 10px; }
+    .daily-body.collapsed { display: none; }
+
+    .daily-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .daily-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-1);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .daily-chip:hover { border-color: var(--blue); }
+    .daily-chip.checked {
+      background: var(--green-soft);
+      border-color: transparent;
+      color: var(--green);
+      text-decoration: line-through;
+    }
+    .daily-chip .dx {
+      font-size: 11px;
+      opacity: 0.55;
+      margin-left: 2px;
+      padding: 0 2px;
+    }
+    .daily-chip .dx:hover { opacity: 1; color: var(--red); }
+
+    .daily-add-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    .daily-add-row input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-1);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .daily-add-row button {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Feature 2: Gifticon Wallet Sheet */
+    .wallet-form {
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .wallet-form .full { grid-column: 1 / -1; }
+    .wallet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .wallet-item {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wallet-item.used { opacity: 0.45; }
+    .wallet-info { min-width: 0; }
+    .wallet-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wallet-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .wallet-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .mini-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.ok { background: var(--green-soft); color: var(--green); }
+    .mini-btn.del { color: var(--red); }
+
+    /* Feature 3: 180-Day Price DB Inline Banner & Lookup Sheet */
+    .pricedb-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+    }
+    .pricedb-banner.show { display: block; }
+    .pricedb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 8px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-1);
+      text-align: left;
+      cursor: pointer;
+    }
+    .pricedb-row:hover { background: var(--bg); }
+    .pricedb-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pricedb-meta { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+    .pricedb-price {
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
     /* Toss Floating Toast */
     .toast {
       position: fixed;
@@ -1631,6 +1869,10 @@ export function renderHtml(payload) {
           <button class="circle-btn" id="searchToggleBtn" title="검색 (/)" aria-label="검색">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
           </button>
+          <button class="circle-btn" id="walletOpenBtn" title="내 기프티콘 지갑 (유효기간 D-day)" aria-label="기프티콘 지갑">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span class="alert-dot" id="walletDot"></span>
+          </button>
           <button class="circle-btn" id="notifyToggleBtn" title="새 딜 알림 켜기" aria-label="알림">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           </button>
@@ -1697,6 +1939,27 @@ export function renderHtml(payload) {
       <div class="progress-track"><div class="progress-fill" id="routineFill"></div></div>
     </div>
 
+    <section class="daily-card" id="dailyRoutineCard">
+      <div class="daily-head">
+        <span class="daily-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+          매일 출석체크 루틴
+        </span>
+        <span class="daily-meta">
+          <span id="dailyCount">0 / 0</span>
+          <button class="daily-toggle" id="dailyToggleBtn">접기</button>
+        </span>
+      </div>
+      <div class="daily-body" id="dailyBody">
+        <div class="daily-grid" id="dailyGrid"></div>
+        <div class="daily-add-row">
+          <input id="dailyAddName" placeholder="사이트명 (예: 토스 만보기)" />
+          <input id="dailyAddUrl" placeholder="링크 (선택, https://...)" />
+          <button id="dailyAddBtn">+ 추가</button>
+        </div>
+      </div>
+    </section>
+
     <div class="filter-row">
       <div class="chips" id="quickChips"></div>
       <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">최신순</span> ▾</button>
@@ -1707,12 +1970,14 @@ export function renderHtml(payload) {
       <button class="util-pill ghost" id="markSeenBtn" style="display:none;">읽음 처리</button>
       <button class="util-pill" id="hideDoneBtn">완료 숨김</button>
       <button class="util-pill" id="hideNewsBtn" style="display:none;">기사 제외</button>
+      <button class="util-pill" id="priceDbOpenBtn" style="display:none;">180일 시세 DB</button>
       <span class="util-div"></span>
       <button class="util-pill" data-qsort="deadline">마감임박</button>
       <button class="util-pill" data-qsort="discount">할인율순</button>
       <button class="util-pill" data-qsort="price">가격순</button>
     </div>
 
+    <section class="pricedb-banner" id="priceDbBanner"></section>
     <section class="feed-card" id="feedList"></section>
 
     <footer class="foot">
@@ -1847,6 +2112,33 @@ export function renderHtml(payload) {
     </div>
   </div>
 
+  <!-- Gifticon Wallet Bottom Sheet (Feature 2) -->
+  <div class="sheet-backdrop" id="walletSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">내 기프티콘 지갑</div>
+      <div class="field-help" style="margin:-8px 0 12px;">만료 7일 이내 기프티콘은 상단 지갑 아이콘에 빨간 점으로 알려드려요. (내 기기 로컬 저장)</div>
+      <div class="wallet-form">
+        <input class="toss-input" id="walletName" placeholder="예: 스타벅스 아메리카노 T" />
+        <input class="toss-input" id="walletExpiry" type="date" aria-label="유효기간" />
+        <input class="toss-input full" id="walletMemo" placeholder="메모 / 사용처 (선택, 예: 카톡 선물함)" />
+      </div>
+      <button class="btn-full" id="walletAddBtn">기프티콘 추가하기</button>
+      <div class="wallet-list" id="walletList"></div>
+    </div>
+  </div>
+
+  <!-- 180-Day Price History DB Search Bottom Sheet (Feature 3) -->
+  <div class="sheet-backdrop" id="priceDbSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">180일 IT 가격 시세 DB</div>
+      <input class="toss-input" id="priceDbInput" type="search" placeholder="상품명 검색 (예: 에어팟, 9070XT, SSD, 앤커, 모니터)" style="margin-bottom:10px;" />
+      <div id="priceDbDetail"></div>
+      <div class="sheet-list" id="priceDbList" style="max-height:46vh;"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script id="radar-data" type="application/json">${embeddedData}</script>
@@ -1862,10 +2154,27 @@ export function renderHtml(payload) {
       const BENEFIT_KEY = 'ssalmeok_benefit_log_v1';
       const LAST_VISIT_KEY = 'ssalmeok_last_visit_v1';
       const UI_FLAGS_KEY = 'ssalmeok_ui_flags_v1';
+      const ROUTINES_KEY = 'ssalmeok_routines_v1';
+      const ROUTINE_DAY_KEY = 'ssalmeok_routine_day_v1';
+      const WALLET_KEY = 'ssalmeok_wallet_v1';
       const THEME_KEY = 'ssalmeok_theme_v2';
       const NOTIFY_KEY = 'ssalmeok_browser_notify_v1';
       const PREF_KEY = 'ssalmeok_prefs_v1';
       const BM_KEY = 'ssalmeok_bm_profile_v1';
+
+      const DEFAULT_ROUTINES = [
+        { id: 'r_danawa', name: '다나와 출석체크', url: 'https://event.danawa.com/' },
+        { id: 'r_npay', name: '네이버페이 혜택', url: 'https://new-m.pay.naver.com/pcpay/eventbenefit' },
+        { id: 'r_kpay', name: '카카오페이 혜택', url: 'https://pay.kakao.com/' },
+        { id: 'r_okcb', name: 'OK캐쉬백 오퀴즈', url: 'https://www.okcashbag.com/' },
+        { id: 'r_oy', name: '올리브영 출석', url: 'https://www.oliveyoung.co.kr/' },
+        { id: 'r_ppom', name: '뽐뿌 쿠폰·출첵', url: 'https://www.ppomppu.co.kr/zboard/zboard.php?id=coupon' },
+      ];
+
+      function getKstDateStr() {
+        const d = new Date(Date.now() + 9 * 3600 * 1000);
+        return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+      }
 
       const loadSet = (k) => {
         try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); }
@@ -1884,10 +2193,14 @@ export function renderHtml(payload) {
 
       const prefs = loadJson(PREF_KEY, { watch: [], mute: [] });
       const bmProfile = loadJson(BM_KEY, { name: '', phone: '', email: '' });
-      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: false });
+      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: false, dailyCollapsed: false });
       const storedVisit = Number(localStorage.getItem(LAST_VISIT_KEY) || 0);
       const initialSinceTs = storedVisit > 0 ? storedVisit : (Date.now() - 6 * 3600 * 1000);
       try { localStorage.setItem(LAST_VISIT_KEY, String(Date.now())); } catch {}
+
+      const todayKst = getKstDateStr();
+      const savedDayState = loadJson(ROUTINE_DAY_KEY, { date: todayKst, checked: [] });
+      const initialRoutineChecked = savedDayState.date === todayKst ? new Set(savedDayState.checked || []) : new Set();
 
       const state = {
         tab: 'tech',
@@ -1900,6 +2213,10 @@ export function renderHtml(payload) {
         sinceTs: initialSinceTs,
         hideDone: uiFlags.hideDone !== false,
         hideNews: Boolean(uiFlags.hideNews),
+        dailyCollapsed: Boolean(uiFlags.dailyCollapsed),
+        routines: loadJson(ROUTINES_KEY, DEFAULT_ROUTINES),
+        routineChecked: initialRoutineChecked,
+        wallet: loadJson(WALLET_KEY, []),
         done: loadSet(DONE_KEY),
         stars: loadSet(STAR_KEY),
         hidden: loadSet(HIDDEN_KEY),
@@ -1910,11 +2227,42 @@ export function renderHtml(payload) {
       };
 
       function saveUiFlags() {
-        saveJson(UI_FLAGS_KEY, { hideDone: state.hideDone, hideNews: state.hideNews });
+        saveJson(UI_FLAGS_KEY, { hideDone: state.hideDone, hideNews: state.hideNews, dailyCollapsed: state.dailyCollapsed });
       }
 
+      function saveRoutineDay() {
+        saveJson(ROUTINE_DAY_KEY, { date: getKstDateStr(), checked: [...state.routineChecked] });
+      }
+
+      const CAT_LABELS = { tech: 'IT·전자', appliance: '생활가전', food: '식품·음료', fashion: '패션·뷰티', living: '생활·주방', hotdeal: '핫딜' };
+      const FORM_METHODS = new Set(['naver-form', 'google-form', 'survey-form']);
+      const SNS_METHODS = new Set(['insta', 'youtube', 'blog', 'kakao', 'comment']);
+
+      // Perf optimization: hydrate compact fields & pre-index timestamps/search strings once per dataset load
+      function indexItems(items, sources) {
+        const srcMap = new Map((sources || DATA.sources || []).map((s) => [s.id, s]));
+        for (const it of (items || [])) {
+          const src = srcMap.get(it.sourceId);
+          if (src) {
+            if (!it.sourceName) it.sourceName = src.name;
+            if (!it.sourceShort) it.sourceShort = src.shortName;
+          }
+          if (!it.generalCategoryLabel && it.generalCategory) it.generalCategoryLabel = CAT_LABELS[it.generalCategory] || '';
+          if (!it.entryMethodGroup && it.entryMethod) {
+            it.entryMethodGroup = FORM_METHODS.has(it.entryMethod) ? 'form' : SNS_METHODS.has(it.entryMethod) ? 'sns' : it.entryMethod;
+          }
+          it._ts = new Date(it.publishedAt || 0).getTime() || 0;
+          it._seenTs = new Date(it.firstSeenAt || it.publishedAt || 0).getTime() || 0;
+          it._hay = (it.title + ' ' + (it.snippet || '') + ' ' + (it.prizeSummary || '') + ' ' + (it.sourceName || '') + ' ' + (it.quickAnswer || '') + ' ' + (it.entryMethodLabel || '')).toLowerCase();
+          it._watchHay = (it.title + ' ' + (it.snippet || '') + ' ' + (it.entryMethodLabel || '')).toLowerCase();
+          const base = (it.effectivePriceKrw > 0 && it.effectivePriceKrw < it.priceKrw) ? it.effectivePriceKrw : (it.priceKrw || 0);
+          it._sortPrice = base > 0 ? base + (it.shippingKrw || 0) : 0;
+        }
+      }
+      indexItems(DATA.items, DATA.sources);
+
       function isUnseenItem(item) {
-        const ts = new Date(item.firstSeenAt || item.publishedAt || 0).getTime();
+        const ts = item._seenTs || new Date(item.firstSeenAt || item.publishedAt || 0).getTime();
         return !Number.isNaN(ts) && ts > state.sinceTs;
       }
 
@@ -2059,12 +2407,22 @@ export function renderHtml(payload) {
           if (typeof parsed.hideNews === 'boolean') state.hideNews = parsed.hideNews;
           if (Array.isArray(parsed.watch)) state.watch = [...new Set([...state.watch, ...parsed.watch])];
           if (Array.isArray(parsed.mute)) state.mute = [...new Set([...state.mute, ...parsed.mute])];
+          if (Array.isArray(parsed.routines) && parsed.routines.length) {
+            state.routines = parsed.routines;
+            saveJson(ROUTINES_KEY, state.routines);
+          }
+          if (Array.isArray(parsed.wallet) && parsed.wallet.length) {
+            const existIds = new Set(state.wallet.map((w) => w.id));
+            parsed.wallet.forEach((w) => { if (w && w.id && !existIds.has(w.id)) state.wallet.push(w); });
+            saveJson(WALLET_KEY, state.wallet);
+          }
+          rebuildWatchCache();
           saveSet(STAR_KEY, state.stars);
           saveSet(DONE_KEY, state.done);
           saveSet(HIDDEN_KEY, state.hidden);
           saveUiFlags();
           saveJson(PREF_KEY, { watch: state.watch, mute: state.mute });
-          if (!silent) showToast('내 설정(저장함·완료·숨김·키워드)을 불러왔어요!');
+          if (!silent) showToast('내 설정(저장함·완료·지갑·루틴·키워드)을 불러왔어요!');
           return true;
         } catch {
           if (!silent) showToast('올바르지 않은 동기화 코드예요');
@@ -2079,6 +2437,8 @@ export function renderHtml(payload) {
           hidden: [...state.hidden].slice(-80),
           hideDone: state.hideDone,
           hideNews: state.hideNews,
+          routines: state.routines.slice(0, 20),
+          wallet: state.wallet.slice(0, 40).map((w) => ({ id: w.id, name: w.name, expiry: w.expiry, used: Boolean(w.used) })),
           watch: state.watch.slice(0, 30),
           mute: state.mute.slice(0, 30),
         };
@@ -2096,6 +2456,9 @@ export function renderHtml(payload) {
         }
       }
 
+      let parsedWatchRules = [];
+      let muteLowerList = [];
+
       function parseWatchRule(raw) {
         const s = String(raw || '').trim();
         if (!s) return null;
@@ -2110,15 +2473,20 @@ export function renderHtml(payload) {
         return { kw: s.toLowerCase(), maxPrice: 0 };
       }
 
+      function rebuildWatchCache() {
+        parsedWatchRules = (state.watch || []).map(parseWatchRule).filter(Boolean);
+        muteLowerList = (state.mute || []).map((k) => String(k || '').trim().toLowerCase()).filter(Boolean);
+      }
+      rebuildWatchCache();
+
       function evalWatch(item) {
-        if (!state.watch.length) return { matched: false, targetHit: false, targetPrice: 0 };
-        const hay = (item.title + ' ' + (item.snippet || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
+        if (!parsedWatchRules.length) return { matched: false, targetHit: false, targetPrice: 0 };
+        const hay = item._watchHay || (item.title + ' ' + (item.snippet || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
         let matched = false;
         let targetHit = false;
         let targetPrice = 0;
-        for (const raw of state.watch) {
-          const rule = parseWatchRule(raw);
-          if (!rule || !hay.includes(rule.kw)) continue;
+        for (const rule of parsedWatchRules) {
+          if (!hay.includes(rule.kw)) continue;
           if (rule.maxPrice > 0) {
             if (item.priceKrw > 0 && item.priceKrw <= rule.maxPrice) {
               matched = true;
@@ -2137,9 +2505,9 @@ export function renderHtml(payload) {
       }
 
       function matchesMute(item) {
-        if (!state.mute.length) return false;
-        const hay = (item.title + ' ' + (item.snippet || '')).toLowerCase();
-        return state.mute.some((kw) => kw && hay.includes(kw.toLowerCase()));
+        if (!muteLowerList.length) return false;
+        const hay = item._watchHay || (item.title + ' ' + (item.snippet || '')).toLowerCase();
+        return muteLowerList.some((kw) => hay.includes(kw));
       }
 
       // Theme init (Toss clean light default)
@@ -2282,6 +2650,8 @@ export function renderHtml(payload) {
         const showNewsToggle = state.tab === 'gifticon' || state.tab === 'ssalmeok' || state.tab === 'all';
         hideNewsBtn.style.display = showNewsToggle ? 'inline-flex' : 'none';
         hideNewsBtn.classList.toggle('on', state.hideNews);
+        const priceDbBtn = document.getElementById('priceDbOpenBtn');
+        if (priceDbBtn) priceDbBtn.style.display = (state.tab === 'tech' || state.tab === 'all') ? 'inline-flex' : 'none';
         document.querySelectorAll('[data-qsort]').forEach((b) => {
           b.classList.toggle('on', b.dataset.qsort === state.sort);
         });
@@ -2400,7 +2770,7 @@ export function renderHtml(payload) {
             const thumb = it.isGame
               ? svgIcon('game', 20)
               : it.thumbnail
-                ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
+                ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
                 : svgIcon(fbKey, 20);
             const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
             const badgeText = rawBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || rawBadge;
@@ -2460,6 +2830,7 @@ export function renderHtml(payload) {
           progWrap.classList.remove('show');
         }
         renderUtilBar();
+        renderDailyRoutines();
       }
 
       function openBatchGifticons(limit) {
@@ -2532,7 +2903,7 @@ export function renderHtml(payload) {
           }
 
           if (q) {
-            const hay = (item.title + ' ' + (item.snippet || '') + ' ' + (item.prizeSummary || '') + ' ' + item.sourceName + ' ' + (item.quickAnswer || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
+            const hay = item._hay || (item.title + ' ' + (item.snippet || '') + ' ' + (item.prizeSummary || '') + ' ' + item.sourceName + ' ' + (item.quickAnswer || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2541,7 +2912,7 @@ export function renderHtml(payload) {
         list.sort((a, b) => {
           // '방금 뜬 글' 필터일 때는 무조건 최신 게시순으로 칼정렬
           if (state.chip === 'new') {
-            return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+            return (b._ts || 0) - (a._ts || 0);
           }
 
           const wa = evalWatch(a);
@@ -2559,8 +2930,8 @@ export function renderHtml(payload) {
             if (dc !== 0) return dc;
             return (b.bargainScore || 0) - (a.bargainScore || 0);
           } else if (state.sort === 'price') {
-            const pa = itemEffectiveSortPrice(a) || 9e12;
-            const pb = itemEffectiveSortPrice(b) || 9e12;
+            const pa = a._sortPrice || itemEffectiveSortPrice(a) || 9e12;
+            const pb = b._sortPrice || itemEffectiveSortPrice(b) || 9e12;
             if (pa !== pb) return pa - pb;
           } else if (state.sort === 'bargain') {
             const sb = (b.bargainScore || 0) + (b.isSsalmeok ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
@@ -2576,7 +2947,7 @@ export function renderHtml(payload) {
             const nb = b.isNewsArticle ? 1 : 0;
             if (na !== nb) return na - nb;
           }
-          return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+          return (b._ts || 0) - (a._ts || 0);
         });
 
         return list;
@@ -2655,7 +3026,7 @@ export function renderHtml(payload) {
           const thumbInner = item.isGame
             ? svgIcon('game', 22)
             : item.thumbnail
-              ? '<img src="' + esc(item.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="22" />'
+              ? '<img src="' + esc(item.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="22" />'
               : svgIcon(fbKey, 22);
 
           const highlightParts = [];
@@ -2794,17 +3165,25 @@ export function renderHtml(payload) {
         }
       });
 
+      let searchTimer;
       searchInput.addEventListener('input', (e) => {
-        state.search = e.target.value;
-        searchClear.classList.toggle('show', state.search.length > 0);
-        renderFeed();
+        const val = e.target.value;
+        searchClear.classList.toggle('show', val.length > 0);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.search = val;
+          renderPriceDbBanner();
+          renderFeed();
+        }, 120);
       });
 
       searchClear.addEventListener('click', () => {
+        clearTimeout(searchTimer);
         searchInput.value = '';
         state.search = '';
         searchClear.classList.remove('show');
         searchInput.focus();
+        renderPriceDbBanner();
         renderFeed();
       });
 
@@ -2826,69 +3205,69 @@ export function renderHtml(payload) {
       }, { passive: true });
       topFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      // Toss-style Inline SVG Price Trend Graph
-      function renderPriceChartHtml(item) {
-        if (!item.priceKrw || item.priceKrw < 3000) return '';
-        const rec = item.productKey ? PRICE_DB[item.productKey] : null;
-        let samples = (rec && Array.isArray(rec.samples) ? rec.samples.slice() : []);
-        if (!samples.length) {
-          samples = [{ p: item.priceKrw, t: (item.publishedAt || '').slice(0, 10) || '오늘' }];
-        } else if (samples[samples.length - 1].p !== item.priceKrw) {
-          samples.push({ p: item.priceKrw, t: '현재' });
+      // Toss-style Interactive Inline SVG Price Trend Graph (touch/hover point tooltips)
+      function renderPriceChartFromSamples(samples, rec, fallbackPrice) {
+        const clean = (samples || []).filter((s) => Number(s.p) > 0);
+        if (!clean.length && fallbackPrice >= 3000) {
+          clean.push({ p: fallbackPrice, t: '오늘' });
         }
+        if (!clean.length) return '';
 
-        if (samples.length < 2) {
+        if (clean.length < 2) {
           return (
             '<div class="chart-card">' +
               '<div class="chart-head">' +
                 '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 기록</span>' +
-                '<span class="chart-stats">기준가 <b>' + item.priceKrw.toLocaleString() + '원</b></span>' +
+                '<span class="chart-stats">기준가 <b>' + clean[0].p.toLocaleString() + '원</b></span>' +
               '</div>' +
               '<svg class="chart-svg" style="height:36px;" viewBox="0 0 320 36">' +
                 '<line x1="12" y1="18" x2="308" y2="18" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>' +
                 '<circle cx="160" cy="18" r="5" fill="var(--blue)"/>' +
                 '<circle cx="160" cy="18" r="9" fill="var(--blue)" opacity="0.16"/>' +
               '</svg>' +
-              '<div class="chart-baseline">첫 관측 가격을 저장했어요. 같은 제품이 다시 포착되면 자동으로 가격 추이 그래프가 그려져요.</div>' +
+              '<div class="chart-baseline">첫 관측 가격(' + esc((clean[0].t || '').slice(5) || '오늘') + ')을 저장했어요. 같은 제품이 다시 포착되면 자동으로 그래프가 그려져요.</div>' +
             '</div>'
           );
         }
 
-        const prices = samples.map((s) => Number(s.p) || 0).filter((v) => v > 0);
+        const prices = clean.map((s) => Number(s.p));
         const minP = Math.min(...prices);
         const maxP = Math.max(...prices);
         const span = Math.max(1, maxP - minP);
-        const W = 320, H = 88, padL = 12, padR = 12, padT = 14, padB = 14;
+        const W = 320, H = 90, padL = 12, padR = 12, padT = 14, padB = 14;
         const innerW = W - padL - padR;
         const innerH = H - padT - padB;
 
-        const pts = samples.map((s, idx) => {
-          const x = padL + (samples.length === 1 ? innerW / 2 : (idx / (samples.length - 1)) * innerW);
+        const pts = clean.map((s, idx) => {
+          const x = padL + (idx / (clean.length - 1)) * innerW;
           const y = maxP === minP ? (padT + innerH / 2) : (padT + ((maxP - s.p) / span) * innerH);
-          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), p: s.p, t: s.t };
+          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), p: s.p, t: s.t || '' };
         });
 
         const linePoints = pts.map((pt) => pt.x + ',' + pt.y).join(' ');
         const areaPath = 'M ' + pts[0].x + ',' + (H - padB) + ' L ' + pts.map((pt) => pt.x + ',' + pt.y).join(' L ') + ' L ' + pts[pts.length - 1].x + ',' + (H - padB) + ' Z';
         const minY = Number((maxP === minP ? padT + innerH / 2 : padT + innerH).toFixed(1));
         const lastPt = pts[pts.length - 1];
-        const firstDate = (samples[0].t || '').slice(5) || '시작';
-        const lastDate = (samples[samples.length - 1].t || '').slice(5) || '현재';
+        const firstDate = (clean[0].t || '').slice(5) || '시작';
+        const lastDate = (clean[clean.length - 1].t || '').slice(5) || '현재';
+        const avgP = rec && rec.avgPrice ? rec.avgPrice : Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
+        const vsAvgPct = avgP > 0 && lastPt.p < avgP ? Math.round(((avgP - lastPt.p) / avgP) * 100) : 0;
 
         const dotsHtml = pts.map((pt, i) => {
           const isLast = i === pts.length - 1;
-          return isLast
-            ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="8" fill="var(--blue)" opacity="0.18"/><circle cx="' + pt.x + '" cy="' + pt.y + '" r="4" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>'
-            : '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.8" fill="var(--blue)" opacity="0.7"/>';
+          const dateLabel = (pt.t || '').slice(5) || '관측';
+          return (
+            (isLast
+              ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="8" fill="var(--blue)" opacity="0.18"/><circle cx="' + pt.x + '" cy="' + pt.y + '" r="4" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>'
+              : '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="3.2" fill="var(--blue)" opacity="0.78"/>') +
+            '<circle class="pt-hit" cx="' + pt.x + '" cy="' + pt.y + '" r="12" fill="transparent" data-pt-date="' + esc(dateLabel) + '" data-pt-price="' + pt.p + '"/>'
+          );
         }).join('');
-
-        const avgP = rec && rec.avgPrice ? rec.avgPrice : Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
-        const vsAvgPct = avgP > 0 && lastPt.p < avgP ? Math.round(((avgP - lastPt.p) / avgP) * 100) : 0;
 
         return (
           '<div class="chart-card">' +
             '<div class="chart-head">' +
-              '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 (' + samples.length + '회 관측)</span>' +
+              '<span class="chart-title">' + svgIcon('chart', 14) + '가격 추이 (' + clean.length + '회 관측)</span>' +
               '<span class="chart-stats">최저 <b>' + minP.toLocaleString() + '원</b> · 평균 ' + avgP.toLocaleString() + '원</span>' +
             '</div>' +
             '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">' +
@@ -2903,12 +3282,39 @@ export function renderHtml(payload) {
             '</svg>' +
             '<div class="chart-foot">' +
               '<span>' + esc(firstDate) + '</span>' +
-              '<span style="color:var(--blue);font-weight:700;">현재 ' + lastPt.p.toLocaleString() + '원' + (vsAvgPct >= 5 ? ' (평균 대비 -' + vsAvgPct + '%)' : '') + '</span>' +
+              '<span class="chart-tip" data-chart-tip>' + esc(lastDate) + ' · ' + lastPt.p.toLocaleString() + '원' + (vsAvgPct >= 5 ? ' (-' + vsAvgPct + '%)' : '') + '</span>' +
               '<span>' + esc(lastDate) + '</span>' +
             '</div>' +
           '</div>'
         );
       }
+
+      function renderPriceChartHtml(item) {
+        if (!item.priceKrw || item.priceKrw < 3000) return '';
+        const rec = item.productKey ? PRICE_DB[item.productKey] : null;
+        let samples = (rec && Array.isArray(rec.samples) ? rec.samples.slice() : []);
+        if (!samples.length) {
+          samples = [{ p: item.priceKrw, t: (item.publishedAt || '').slice(0, 10) || '오늘' }];
+        } else if (samples[samples.length - 1].p !== item.priceKrw) {
+          samples.push({ p: item.priceKrw, t: '현재' });
+        }
+        return renderPriceChartFromSamples(samples, rec, item.priceKrw);
+      }
+
+      // Interactive point tap/hover handler for any SVG price chart
+      function handleChartPointInteract(e) {
+        const pt = e.target.closest && e.target.closest('.pt-hit');
+        if (!pt) return;
+        const card = pt.closest('.chart-card');
+        const tip = card && card.querySelector('[data-chart-tip]');
+        if (tip) {
+          const dt = pt.getAttribute('data-pt-date') || '';
+          const pr = Number(pt.getAttribute('data-pt-price') || 0);
+          tip.textContent = dt + ' · ' + pr.toLocaleString() + '원';
+        }
+      }
+      document.addEventListener('mouseover', handleChartPointInteract);
+      document.addEventListener('click', handleChartPointInteract);
 
       // 1-Tap Market & Review Comparison Bar
       function renderCompareBarHtml(item) {
@@ -3232,11 +3638,287 @@ export function renderHtml(payload) {
       document.getElementById('saveKeywordsBtn').addEventListener('click', () => {
         state.watch = watchInput.value.split(',').map((s) => s.trim()).filter(Boolean);
         state.mute = muteInput.value.split(',').map((s) => s.trim()).filter(Boolean);
+        rebuildWatchCache();
         saveJson(PREF_KEY, { watch: state.watch, mute: state.mute });
         settingsSheet.classList.remove('open');
         renderHero();
         renderFeed();
         showToast('관심·제외 키워드를 저장했어요');
+      });
+
+      // ============================================================
+      // Feature 1: Daily Attendance Routine Board (KST Midnight Reset)
+      // ============================================================
+      function renderDailyRoutines() {
+        const card = document.getElementById('dailyRoutineCard');
+        const show = state.tab === 'ssalmeok' || state.tab === 'gifticon';
+        card.classList.toggle('show', show);
+        if (!show) return;
+
+        // KST 자정 넘어가면 자동 초기화
+        const nowDay = getKstDateStr();
+        const stored = loadJson(ROUTINE_DAY_KEY, { date: nowDay, checked: [] });
+        if (stored.date && stored.date !== nowDay) {
+          state.routineChecked = new Set();
+          saveRoutineDay();
+        }
+
+        const total = state.routines.length;
+        const done = state.routines.filter((r) => state.routineChecked.has(r.id)).length;
+        document.getElementById('dailyCount').textContent = done + ' / ' + total;
+        document.getElementById('dailyBody').classList.toggle('collapsed', state.dailyCollapsed);
+        document.getElementById('dailyToggleBtn').textContent = state.dailyCollapsed ? '펼치기' : '접기';
+
+        document.getElementById('dailyGrid').innerHTML = state.routines.map((r) => {
+          const isChecked = state.routineChecked.has(r.id);
+          return (
+            '<button class="daily-chip ' + (isChecked ? 'checked' : '') + '" data-rid="' + esc(r.id) + '">' +
+              '<span>' + (isChecked ? '✓ ' : '') + esc(r.name) + '</span>' +
+              '<span class="dx" data-rdel="' + esc(r.id) + '" title="삭제">✕</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('dailyToggleBtn').addEventListener('click', () => {
+        state.dailyCollapsed = !state.dailyCollapsed;
+        saveUiFlags();
+        renderDailyRoutines();
+      });
+
+      document.getElementById('dailyGrid').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-rdel]');
+        if (del) {
+          e.stopPropagation();
+          const rid = del.dataset.rdel;
+          state.routines = state.routines.filter((r) => r.id !== rid);
+          state.routineChecked.delete(rid);
+          saveJson(ROUTINES_KEY, state.routines);
+          saveRoutineDay();
+          renderDailyRoutines();
+          return;
+        }
+        const chip = e.target.closest('[data-rid]');
+        if (!chip) return;
+        const rid = chip.dataset.rid;
+        const item = state.routines.find((r) => r.id === rid);
+        if (!item) return;
+        const willCheck = !state.routineChecked.has(rid);
+        if (willCheck) {
+          state.routineChecked.add(rid);
+          if (item.url && /^https?:\\/\\//i.test(item.url)) {
+            window.open(item.url, '_blank', 'noopener,noreferrer');
+          }
+        } else {
+          state.routineChecked.delete(rid);
+        }
+        saveRoutineDay();
+        renderDailyRoutines();
+      });
+
+      document.getElementById('dailyAddBtn').addEventListener('click', () => {
+        const nameEl = document.getElementById('dailyAddName');
+        const urlEl = document.getElementById('dailyAddUrl');
+        const name = nameEl.value.trim();
+        const url = urlEl.value.trim();
+        if (!name) { showToast('출석체크 사이트명을 입력해 주세요'); return; }
+        state.routines.push({ id: 'r_' + Date.now(), name, url: /^https?:\\/\\//i.test(url) ? url : '' });
+        saveJson(ROUTINES_KEY, state.routines);
+        nameEl.value = '';
+        urlEl.value = '';
+        renderDailyRoutines();
+        showToast('매일 루틴에 추가했어요');
+      });
+
+      // ============================================================
+      // Feature 2: Gifticon Wallet (Expiry D-day Alerts)
+      // ============================================================
+      const walletSheet = document.getElementById('walletSheet');
+      const walletDot = document.getElementById('walletDot');
+
+      function calcWalletDays(expiryStr) {
+        if (!expiryStr) return 9999;
+        const endTs = new Date(expiryStr + 'T23:59:59+09:00').getTime();
+        if (Number.isNaN(endTs)) return 9999;
+        const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+        const endKst = new Date(endTs + 9 * 3600 * 1000);
+        const todayStart = Date.UTC(nowKst.getUTCFullYear(), nowKst.getUTCMonth(), nowKst.getUTCDate());
+        const endStart = Date.UTC(endKst.getUTCFullYear(), endKst.getUTCMonth(), endKst.getUTCDate());
+        return Math.round((endStart - todayStart) / 86400000);
+      }
+
+      function updateWalletDot() {
+        const hasSoon = (state.wallet || []).some((w) => !w.used && calcWalletDays(w.expiry) <= 7);
+        walletDot.classList.toggle('show', hasSoon);
+      }
+      updateWalletDot();
+
+      function renderWallet() {
+        const listEl = document.getElementById('walletList');
+        const items = (state.wallet || []).slice().sort((a, b) => {
+          if (Boolean(a.used) !== Boolean(b.used)) return a.used ? 1 : -1;
+          return calcWalletDays(a.expiry) - calcWalletDays(b.expiry);
+        });
+        if (!items.length) {
+          listEl.innerHTML = '<div class="field-help" style="text-align:center;padding:18px 0;">보관 중인 기프티콘이 없어요. 당첨되거나 사둔 쿠폰을 등록해 두면 만료 전에 알려드려요!</div>';
+          return;
+        }
+        listEl.innerHTML = items.map((w) => {
+          const days = calcWalletDays(w.expiry);
+          let badge = '';
+          if (w.used) badge = '<span class="reason-pill neutral">사용완료</span>';
+          else if (days < 0) badge = '<span class="reason-pill neutral">만료됨</span>';
+          else if (days === 0) badge = '<span class="dday-pill urgent">오늘 만료</span>';
+          else if (days <= 3) badge = '<span class="dday-pill urgent">D-' + days + '</span>';
+          else if (days <= 7) badge = '<span class="dday-pill">D-' + days + '</span>';
+          else if (days < 9999) badge = '<span class="reason-pill blue">D-' + days + '</span>';
+          return (
+            '<div class="wallet-item ' + (w.used ? 'used' : '') + '">' +
+              '<div class="wallet-info">' +
+                '<div class="wallet-name">' + badge + '<span>' + esc(w.name) + '</span></div>' +
+                '<div class="wallet-sub">' + esc([w.expiry ? '만료 ' + w.expiry : '', w.memo].filter(Boolean).join(' · ') || '유효기간 미지정') + '</div>' +
+              '</div>' +
+              '<div class="wallet-btns">' +
+                '<button class="mini-btn ok" data-wuse="' + esc(w.id) + '">' + (w.used ? '복구' : '사용함') + '</button>' +
+                '<button class="mini-btn del" data-wdel="' + esc(w.id) + '">삭제</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateWalletDot();
+      }
+
+      document.getElementById('walletOpenBtn').addEventListener('click', () => {
+        renderWallet();
+        walletSheet.classList.add('open');
+      });
+      walletSheet.addEventListener('click', (e) => {
+        if (e.target === walletSheet) { walletSheet.classList.remove('open'); return; }
+        const useBtn = e.target.closest('[data-wuse]');
+        if (useBtn) {
+          const w = state.wallet.find((x) => x.id === useBtn.dataset.wuse);
+          if (w) { w.used = !w.used; saveJson(WALLET_KEY, state.wallet); renderWallet(); }
+          return;
+        }
+        const delBtn = e.target.closest('[data-wdel]');
+        if (delBtn) {
+          state.wallet = state.wallet.filter((x) => x.id !== delBtn.dataset.wdel);
+          saveJson(WALLET_KEY, state.wallet);
+          renderWallet();
+        }
+      });
+
+      document.getElementById('walletAddBtn').addEventListener('click', () => {
+        const nameEl = document.getElementById('walletName');
+        const expEl = document.getElementById('walletExpiry');
+        const memoEl = document.getElementById('walletMemo');
+        const name = nameEl.value.trim();
+        if (!name) { showToast('기프티콘 상품명을 입력해 주세요'); return; }
+        state.wallet.push({ id: 'w_' + Date.now(), name, expiry: expEl.value || '', memo: memoEl.value.trim(), used: false });
+        saveJson(WALLET_KEY, state.wallet);
+        nameEl.value = '';
+        expEl.value = '';
+        memoEl.value = '';
+        renderWallet();
+        showToast('기프티콘을 지갑에 담았어요');
+      });
+
+      // ============================================================
+      // Feature 3: 180-Day Price DB Search Banner & Lookup Sheet
+      // ============================================================
+      const priceDbSheet = document.getElementById('priceDbSheet');
+      const priceDbInput = document.getElementById('priceDbInput');
+      const priceDbList = document.getElementById('priceDbList');
+      const priceDbDetail = document.getElementById('priceDbDetail');
+
+      function searchPriceDb(query) {
+        const q = (query || '').trim().toLowerCase();
+        const entries = Object.entries(PRICE_DB || {}).map(([key, rec]) => ({ key, ...rec }));
+        const matched = q
+          ? entries.filter((e) => (e.label + ' ' + e.key).toLowerCase().includes(q))
+          : entries;
+        matched.sort((a, b) => ((b.samples || []).length - (a.samples || []).length) || String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
+        return matched;
+      }
+
+      function renderPriceDbBanner() {
+        const banner = document.getElementById('priceDbBanner');
+        const q = state.search.trim();
+        if (!q || q.length < 2) {
+          banner.classList.remove('show');
+          return;
+        }
+        const hits = searchPriceDb(q).slice(0, 4);
+        if (!hits.length) {
+          banner.classList.remove('show');
+          return;
+        }
+        banner.innerHTML =
+          '<div class="carousel-head" style="padding:0 4px 6px;">' +
+            '<span>과거 180일 가격 시세 DB (' + hits.length + '건)</span>' +
+            '<button class="daily-toggle" data-pdb-all="' + esc(q) + '">전체 보기</button>' +
+          '</div>' +
+          hits.map((h) =>
+            '<button class="pricedb-row" data-pdb-key="' + esc(h.key) + '">' +
+              '<div style="min-width:0;">' +
+                '<div class="pricedb-name">' + esc(h.label) + '</div>' +
+                '<div class="pricedb-meta">관측 ' + (h.samples || []).length + '회 · 최근 ' + esc((h.lastSeenAt || '').slice(0, 10)) + '</div>' +
+              '</div>' +
+              '<div class="pricedb-price">최저 ' + Number(h.minPrice || 0).toLocaleString() + '원</div>' +
+            '</button>'
+          ).join('');
+        banner.classList.add('show');
+      }
+
+      function renderPriceDbSheetList(q, selectedKey) {
+        const hits = searchPriceDb(q).slice(0, 40);
+        if (selectedKey && PRICE_DB[selectedKey]) {
+          const rec = PRICE_DB[selectedKey];
+          const cleanQ = (rec.label || selectedKey).replace(/\\[[^\\]]*\\]/g, '').trim().split(/\\s+/).slice(0, 4).join(' ');
+          priceDbDetail.innerHTML =
+            '<div style="font-size:14.5px;font-weight:800;margin-bottom:8px;color:var(--text-1);">' + esc(rec.label) + '</div>' +
+            renderPriceChartFromSamples(rec.samples || [], rec, rec.lastPrice) +
+            renderCompareBarHtml({ searchQuery: cleanQ, isTech: true, priceKrw: rec.lastPrice });
+        } else {
+          priceDbDetail.innerHTML = '';
+        }
+        if (!hits.length) {
+          priceDbList.innerHTML = '<div class="field-help" style="text-align:center;padding:18px 0;">일치하는 과거 가격 기록이 없어요.</div>';
+          return;
+        }
+        priceDbList.innerHTML = hits.map((h) =>
+          '<button class="pricedb-row" data-pdb-pick="' + esc(h.key) + '">' +
+            '<div style="min-width:0;">' +
+              '<div class="pricedb-name">' + esc(h.label) + '</div>' +
+              '<div class="pricedb-meta">관측 ' + (h.samples || []).length + '회 · 평균 ' + Number(h.avgPrice || h.minPrice || 0).toLocaleString() + '원</div>' +
+            '</div>' +
+            '<div class="pricedb-price">최저 ' + Number(h.minPrice || 0).toLocaleString() + '원</div>' +
+          '</button>'
+        ).join('');
+      }
+
+      function openPriceDbSheet(q, selectedKey) {
+        priceDbInput.value = q || '';
+        renderPriceDbSheetList(q || '', selectedKey || '');
+        priceDbSheet.classList.add('open');
+      }
+
+      document.getElementById('priceDbOpenBtn').addEventListener('click', () => openPriceDbSheet('', ''));
+      document.getElementById('priceDbBanner').addEventListener('click', (e) => {
+        const allBtn = e.target.closest('[data-pdb-all]');
+        if (allBtn) { openPriceDbSheet(allBtn.dataset.pdbAll, ''); return; }
+        const row = e.target.closest('[data-pdb-key]');
+        if (row) openPriceDbSheet(state.search, row.dataset.pdbKey);
+      });
+      let pdbTimer;
+      priceDbInput.addEventListener('input', (e) => {
+        clearTimeout(pdbTimer);
+        pdbTimer = setTimeout(() => renderPriceDbSheetList(e.target.value, ''), 100);
+      });
+      priceDbSheet.addEventListener('click', (e) => {
+        if (e.target === priceDbSheet) { priceDbSheet.classList.remove('open'); return; }
+        const row = e.target.closest('[data-pdb-pick]');
+        if (row) renderPriceDbSheetList(priceDbInput.value, row.dataset.pdbPick);
       });
 
       [bmName, bmPhone, bmEmail].forEach((inp) => inp.addEventListener('input', refreshBookmarklet));
@@ -3381,6 +4063,7 @@ export function renderHtml(payload) {
           .then((hist) => {
             if (!hist || typeof hist.products !== 'object') return;
             PRICE_DB = hist.products;
+            renderPriceDbBanner();
             if (activeDetailId && detailSheet.classList.contains('open')) {
               openDetailSheet(activeDetailId);
             }
@@ -3391,6 +4074,7 @@ export function renderHtml(payload) {
             .then((r) => (r.ok ? r.json() : null))
             .then((full) => {
               if (!full || !Array.isArray(full.items)) return;
+              indexItems(full.items, full.sources);
               DATA = full;
               full.items.forEach((i) => seenIds.add(i.id));
               renderHero();

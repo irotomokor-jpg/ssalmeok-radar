@@ -231,9 +231,17 @@ export async function runUpdate() {
   const newlyDiscovered = [];
   const retentionHours = config.retentionHours || 72;
 
+  const sourceLookup = new Map(config.sources.map((s) => [s.id, s]));
   for (const oldItem of previous.items || []) {
     if (!isItemExpired(oldItem, { retentionHours })) {
-      mergedMap.set(oldItem.id, { ...oldItem, alsoOn: [] });
+      const src = sourceLookup.get(oldItem.sourceId);
+      mergedMap.set(oldItem.id, {
+        ...oldItem,
+        sourceName: oldItem.sourceName || src?.name || '',
+        sourceShort: oldItem.sourceShort || src?.shortName || '',
+        sourceType: oldItem.sourceType || src?.type || '',
+        alsoOn: [],
+      });
     }
   }
 
@@ -314,13 +322,39 @@ export async function runUpdate() {
     `  🔗 직행/사진 추출: ${enrichStats.checked}건 확인 → 링크 ${enrichStats.found}건 · 사진 ${enrichStats.thumbsFound}건 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
   );
 
+// 출력 JSON 크기 대폭 절감용 초경량 직렬화 (프론트엔드에서 sources/카테고리 맵으로 0.2ms 자동 복원)
+const DROP_KEYS = new Set([
+  'naverChecked', 'marketPriceKrw', 'marketDiscountPct', 'views', 'sourceColor',
+  'author', 'primaryCategoryEmoji', 'techSubEmoji', 'formLabel', 'boardCategory',
+  'sourceName', 'sourceShort', 'sourceType', 'generalCategoryLabel', 'primaryCategoryLabel',
+  'entryMethodGroup',
+]);
+
+function compactItem(item) {
+  const out = {};
+  for (const [k, v] of Object.entries(item)) {
+    if (DROP_KEYS.has(k)) continue;
+    if (v === '' || v === false || v === 0 || v === null || v === undefined) continue;
+    if (Array.isArray(v) && v.length === 0) continue;
+    if (k === 'searchQuery' && !item.isTech && !item.priceKrw && !item.isNewsArticle) continue;
+    if (k === 'tags' && Array.isArray(v)) {
+      const extra = v.map((t) => t.key).filter((tk) => tk && tk !== item.primaryCategory);
+      if (extra.length) out.tags = extra.map((key) => ({ key }));
+      continue;
+    }
+    if (k === 'displayTitle' && v === item.title) continue;
+    out[k] = v;
+  }
+  return out;
+}
+
   const ssalmeokCount = liveItems.filter((i) => i.isSsalmeok && !i.isGame).length;
   const gifticonCount = liveItems.filter((i) => i.isGifticon).length;
   const techHotCount = liveItems.filter((i) => i.isHotTechDeal && !i.isGame).length;
   const financeCount = liveItems.filter((i) => i.isFinance).length;
   const gameCount = liveItems.filter((i) => i.isGame).length;
 
-  const payload = {
+  const fullPayload = {
     updatedAt: nowIso,
     newBadgeMinutes: config.newBadgeMinutes || 120,
     totalCount: liveItems.length,
@@ -334,16 +368,20 @@ export async function runUpdate() {
     items: liveItems,
   };
 
+  const payload = {
+    ...fullPayload,
+    items: liveItems.map(compactItem),
+  };
+
   await fs.mkdir(DOCS_DIR, { recursive: true });
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
   await fs.writeFile(HISTORY_PATH, JSON.stringify(nextHistory), 'utf-8');
-  // Compact JSON to cut repo size & mobile fetch size by ~45%
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
-  await fs.writeFile(FEED_PATH, buildRssFeed(payload), 'utf-8');
-  await updateReadmeLiveBoard(README_PATH, payload);
-  await writeGithubStepSummary(payload, { soldOutRemoved });
-  await syncSourceHealthIssue(payload);
+  await fs.writeFile(FEED_PATH, buildRssFeed(fullPayload), 'utf-8');
+  await updateReadmeLiveBoard(README_PATH, fullPayload);
+  await writeGithubStepSummary(fullPayload, { soldOutRemoved });
+  await syncSourceHealthIssue(fullPayload);
 
   if (hadPrevious && newlyDiscovered.length > 0) {
     const notifyRes = await sendNotifications(newlyDiscovered);
