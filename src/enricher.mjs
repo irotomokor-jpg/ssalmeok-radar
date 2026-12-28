@@ -1,6 +1,6 @@
 import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
-export const LINK_SCHEMA_VERSION = 4;
+export const LINK_SCHEMA_VERSION = 5;
 
 const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|chatgpt\.com|chat\.openai\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|addtoany\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
@@ -58,15 +58,16 @@ export function classifyLinkRole(url, label = '', { isTechDeal = false } = {}) {
   return 'event';
 }
 
-// 제목에 여러 상품·가격이 묶인 모음글인지 판별
+// 제목에 여러 상품·가격이 묶인 모음글인지 판별 (500만개, 2만mAh 등 수량/용량 오탐 차단)
 export function isMultiProductTitle(title = '') {
   const usdPrices = title.match(/\$\s*\d+(?:\.\d+)?/g) || [];
-  const krwPrices = title.match(/\d{1,3}(?:,\d{3})+\s*원|\d+(?:\.\d+)?\s*만\s*원?/g) || [];
+  const krwPrices = title.match(/\d{1,3}(?:,\d{3})+\s*원|\d{1,3}(?:\.\d+)?\s*만\s*원?(?!\s*(?:개|명|건|회|팩|매|입|원대|이상|mAh|mah|보배|\(\s*\$))/gi) || [];
   if (usdPrices.length >= 2) return true;
   if (usdPrices.length >= 1 && krwPrices.length >= 1 && !/약\s*\d/.test(title)) return true;
   if (krwPrices.length >= 2 && !/정가|할인|적립|페이백|캐시백|체감|최대|이상|권/.test(title)) return true;
   if (/^\[\s*[^\]]*\+[^\]]*\]/.test(title)) return true;
   if (/,\s*[A-Z]{3,}\s+[A-Z0-9]{2,}/i.test(title) && /\(\$/.test(title)) return true;
+  if (/(?:\d+\s*종|모음전?)\b/.test(title) && (usdPrices.length >= 1 || krwPrices.length >= 1)) return true;
   return false;
 }
 
@@ -141,7 +142,7 @@ export function isValidEntryUrlForItem(item, rawUrl, { allowMultiProduct = false
   return true;
 }
 
-const GENERIC_ANCHOR_RE = /^(?:바로가기|상품\s*바로가기|구매\s*바로가기|링크|클릭|여기|이동|구매|구매하기|구매링크|상품링크|보러가기|상세보기|더보기|확인|참여|응모|신청|다운로드|다운받기|download|link|click|url|here)$/i;
+const GENERIC_ANCHOR_RE = /^(?:바로가기|상품\s*바로가기|구매\s*바로가기|링크|클릭|여기|이동|구매|구매하기|구매링크|상품링크|보러가기|상세보기|더보기|확인|참여|응모|신청|다운로드|다운받기|알뜰마트|천원마트|코인딜|기획전|할인전|스토어|브랜드관|쿠폰함|홈|메인|download|link|click|url|here)$/i;
 const DECOR_EDGE_RE = /^[\s\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+|[\s\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+$/g;
 
 export function cleanAnchorLabel(raw = '') {
@@ -150,7 +151,7 @@ export function cleanAnchorLabel(raw = '') {
   let s = decodeEntities(rawStr.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .replace(DECOR_EDGE_RE, '')
-    .replace(/^(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|구매\s*링크|상품\s*링크|링크|구매하기|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*\s*/i, '')
+    .replace(/^(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|가기|구매\s*링크|상품\s*링크|링크|구매하기|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*\s*/i, '')
     .replace(/\s*[:>\-»›➢➤➔→★☆·]*\s*(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|구매\s*링크|상품\s*링크|링크|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*$/gi, '')
     .replace(/\s*[★☆➢➤➔→]{1,}\s*(?:바로가기|알급날|링크|클릭)?\s*[★☆➢➤➔→]*$/g, '')
     .replace(DECOR_EDGE_RE, '')
@@ -178,12 +179,30 @@ function extractPriceHint(text = '') {
   return '';
 }
 
-// 상품 링크 아래 최대 8줄(다음 상품 링크 직전까지)을 훑어 '기본가/정가' 대신 실제 '최종가/체감가'를 정확히 추출
+// 가격 밀림(+1 오매칭) 원천 차단:
+// 1) 링크 텍스트/같은 줄에 명시된 가격
+// 2) 링크 바로 윗줄에 같은 상품명 키워드와 함께 적힌 가격
+// 3) 링크 아래쪽에서 '최종가/체감가/할인가/결제가'로 명시된 가격만 추출 (다음 상품의 무라벨 가격은 절대 가져오지 않음)
 function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) {
-  const direct = extractPriceHint(anchorText) || (/(?:할인|코드|쿠폰|기본가|정가)/.test(lineWithoutAnchors) ? '' : extractPriceHint(lineWithoutAnchors));
+  const direct =
+    extractPriceHint(anchorText) ||
+    (/(?:할인|코드|쿠폰|기본가|정가)/.test(lineWithoutAnchors) ? '' : extractPriceHint(lineWithoutAnchors));
   if (direct) return direct;
 
-  let fallbackPrice = '';
+  // 바로 윗줄(이전 링크 없을 때)에 상품명 키워드가 겹치면서 가격이 적힌 경우 (예: "오발 대왕발16번지 10개 (10,360원)" 다음 줄에 링크)
+  if (startIdx > 0) {
+    const prevRaw = lines[startIdx - 1];
+    if (!/href=/i.test(prevRaw)) {
+      const prevPlain = decodeEntities(prevRaw.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      const prevPrice = extractPriceHint(prevPlain);
+      if (prevPrice && !/(?:할인|코드|쿠폰|기본가|정가)/.test(prevPlain)) {
+        const aToks = tokenizeKeywords(anchorText);
+        const prevLow = prevPlain.toLowerCase();
+        if (aToks.some((t) => prevLow.includes(t))) return prevPrice;
+      }
+    }
+  }
+
   let scanned = 0;
   for (let j = startIdx + 1; j < lines.length && scanned < 9; j++) {
     const rawLine = lines[j];
@@ -195,10 +214,9 @@ function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) 
 
     const p = extractPriceHint(plain);
     if (!p) continue;
-    if (/(?:최종가|체감가|할인가|결제가|적용가|실구매가|최종|체감)/.test(plain)) return p;
-    if (!fallbackPrice && !/(?:할인|코드|쿠폰|정가|기본가)/.test(plain)) fallbackPrice = p;
+    if (/(?:최종가|체감가|할인가|결제가|적용가|실구매가|최종\s*[:=]|체감\s*[:=])/.test(plain)) return p;
   }
-  return fallbackPrice;
+  return '';
 }
 
 function decodePpomppuHref(rawHref) {
@@ -506,10 +524,11 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
 
   const firstCoupon = couponLinks[0]?.url || '';
 
-  // 패턴 ①: 다중 상품 모음글 (서로 다른 상품 2개 이상 OR 모음글 제목)
-  const isRoundup = shopLinks.length >= 2 || (isMultiProductTitle(item.title || '') && shopLinks.length + eventLinks.length >= 2);
+  // 패턴 ①: 진짜 다중 상품 모음글 — 제목 자체가 여러 상품/가격을 묶어 소개하는 경우에만 아코디언 생성!
+  // 단일 상품 제목(예: "원스탑 4000W 멀티탭(2.2만)")은 본문에 옵션/관련상품 링크가 있어도 아코디언으로 바꾸지 않고 제목과 가장 일치하는 1개 상품으로 직행!
+  const titleIsMulti = isMultiProductTitle(item.title || '');
+  const isRoundup = titleIsMulti && shopLinks.length + eventLinks.length >= 2;
   if (isRoundup) {
-    // 라벨이 명확히 추출된 상품/쿠폰 링크만 선별해 카드 내 멀티링크 목록(subLinks) 제공 (라벨 없으면 안전하게 원문 폴백)
     const labeledShops = shopLinks.filter((c) => c.hasHumanLabel);
     const subLinks = [];
 
@@ -526,7 +545,6 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
       });
     }
 
-    // 최소 2개 이상 라벨된 링크가 있을 때만 멀티링크 UI 노출 (아니면 원문 연결 유지)
     return {
       linkInfo: null,
       couponUrl: firstCoupon,
@@ -554,13 +572,16 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
   }
 
   // 패턴 ③ & ④: 단일 상품(+ 쿠폰/리뷰 보조링크) 또는 단일 이벤트 링크
+  // 단일 상품 제목에 옵션/관련 링크가 여러 개 붙은 경우, 제목 키워드와 가장 일치하는 상품 링크가 확실할 때만 직행 (불확실하면 원문 유지)
   const primaryPool = list.filter((c) => c.role !== 'ref' && c.role !== 'coupon');
   const candidatesForPrimary = primaryPool.length ? primaryPool : list;
   candidatesForPrimary.sort((a, b) => scoreCandidate(b, titleTokens, preferShop) - scoreCandidate(a, titleTokens, preferShop));
   const best = candidatesForPrimary[0];
+  const bestOverlap = best ? contextOverlapScore(titleTokens, best) : 0;
+  const ambiguousSingle = shopLinks.length >= 2 && bestOverlap === 0 && !best?.inBoth;
 
   let linkInfo = null;
-  if (best && isValidEntryUrlForItem(item, best.url, { allowMultiProduct: false, role: best.role })) {
+  if (best && !ambiguousSingle && isValidEntryUrlForItem(item, best.url, { allowMultiProduct: false, role: best.role })) {
     const info = classifyOutboundUrl(best.url);
     linkInfo = { entryUrl: best.url, formType: info.type, formLabel: info.label, entryCta: info.cta };
   }

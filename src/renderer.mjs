@@ -747,6 +747,7 @@ export function renderHtml(payload) {
       row-gap: 0;
       padding: 18px 20px;
       position: relative;
+      cursor: pointer;
       content-visibility: auto;
       contain-intrinsic-size: 0 112px;
       transition: background 0.14s, transform 0.12s;
@@ -3153,11 +3154,12 @@ export function renderHtml(payload) {
         const edge = /^[\\s\\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+|[\\s\\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+$/g;
         s = s
           .replace(edge, '')
-          .replace(/^(?:상품\\s*바로가기|구매\\s*바로가기|바로가기\\s*링크|바로가기|구매\\s*링크|상품\\s*링크|링크|구매하기|보러가기|클릭)\\s*[:>\\-»›➢➤➔→★☆·]*\\s*/i, '')
+          .replace(/^(?:상품\\s*바로가기|구매\\s*바로가기|바로가기\\s*링크|바로가기|가기|구매\\s*링크|상품\\s*링크|링크|구매하기|보러가기|클릭)\\s*[:>\\-»›➢➤➔→★☆·]*\\s*/i, '')
           .replace(/\\s*[:>\\-»›➢➤➔→★☆·]*\\s*(?:상품\\s*바로가기|구매\\s*바로가기|바로가기\\s*링크|바로가기|구매\\s*링크|상품\\s*링크|링크|보러가기|클릭)\\s*[:>\\-»›➢➤➔→★☆·]*$/gi, '')
           .replace(/\\s*[★☆➢➤➔→]{1,}\\s*(?:바로가기|알급날|링크|클릭)?\\s*[★☆➢➤➔→]*$/g, '')
           .replace(edge, '')
           .trim();
+        if (/^(?:알뜰마트|천원마트|코인딜|기획전|할인전|스토어|브랜드관|쿠폰함|홈|메인|바로가기|링크)$/.test(s)) return '';
         return s;
       }
 
@@ -3166,7 +3168,8 @@ export function renderHtml(payload) {
           .map((sl) => ({ ...sl, t: cleanSubLabel(sl.t) }))
           .filter((sl) => sl.u && sl.t);
         const inDetail = Boolean(opts && opts.inDetail);
-        if (!inDetail && subs.length < 2) return '';
+        // 피드 목록에서는 오직 진짜 다중 상품 모음글(!entryUrl && subs>=2)만 아코디언 표시
+        if (!inDetail && (item.entryUrl || subs.length < 2)) return '';
         if (inDetail && subs.length < 1) return '';
         const isOpen = inDetail || expandedSubLinks.has(item.id);
         const shopCount = subs.filter((s) => s.r === 'shop').length;
@@ -3235,7 +3238,6 @@ export function renderHtml(payload) {
           const reason = pickPrimaryReason(item);
           const subs = (item.subLinks || []).filter((sl) => sl && sl.u && cleanSubLabel(sl.t));
           const isMultiRoundup = !item.entryUrl && subs.length >= 2;
-          const hasExtraSteps = Boolean(item.entryUrl) && subs.length >= 2;
           const isSubOpen = expandedSubLinks.has(item.id);
           const shopSubCount = subs.filter((s) => s.r === 'shop').length;
           const directHref = item.entryUrl || item.url;
@@ -3336,17 +3338,19 @@ export function renderHtml(payload) {
                 ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
                 : '');
 
-          const titleAction = isMultiRoundup ? 'toggle-sublinks' : 'peek';
+          const titleHtml = isMultiRoundup
+            ? '<a class="row-title" href="' + esc(item.url) + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>'
+            : '<a class="row-title" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>';
 
           return (
-            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '">' +
+            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '"' + (isMultiRoundup ? '' : ' data-href="' + esc(directHref) + '"') + '>' +
               '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
                   (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
                   metaParts.join('<span>·</span>') +
                 '</div>' +
-                '<a class="row-title" href="' + esc(item.url) + '" data-action="' + titleAction + '" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>' +
+                titleHtml +
                 prizeHtml +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
                 condHtml +
@@ -3357,8 +3361,7 @@ export function renderHtml(payload) {
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
-                  (isMultiRoundup ? '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">상세</button>' : '') +
-                  (hasExtraSteps ? '<button class="text-action ' + (isSubOpen ? 'active' : '') + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">단계 ' + subs.length + '</button>' : '') +
+                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 ? '시세·상세' : '상세') + '</button>' +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
@@ -3766,10 +3769,25 @@ export function renderHtml(payload) {
       document.getElementById('feedList').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn) {
-          // 모음글 카드는 썸네일·제목·빈 여백 어디를 눌러도 아코디언 전체 펼침/접힘
           if (e.target.closest('a, button, .sublink-drawer')) return;
           const multiRow = e.target.closest('.feed-row.is-multi');
-          if (multiRow) toggleRowAccordion(multiRow, multiRow.dataset.rowId);
+          if (multiRow) {
+            toggleRowAccordion(multiRow, multiRow.dataset.rowId);
+            return;
+          }
+          const directRow = e.target.closest('.feed-row[data-href]');
+          if (directRow) {
+            const rowId = directRow.dataset.rowId;
+            const href = directRow.dataset.href;
+            if (href) {
+              window.open(href, '_blank', 'noopener,noreferrer');
+              recordRecent(rowId);
+              state.done.add(rowId);
+              syncBenefitForItem(rowId, true);
+              saveSet(DONE_KEY, state.done);
+              setTimeout(() => { renderHero(); renderFeed(); }, 250);
+            }
+          }
           return;
         }
         const action = btn.dataset.action;

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
-import { cleanAnchorLabel, enrichEntryLinks, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
+import { cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -247,7 +247,8 @@ export async function runUpdate() {
       const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
       if (isItemExpired(reclass, { retentionHours })) continue;
       const keepEntry = oldItem.entryUrl && (oldItem.entryUrl === oldItem.url || isValidEntryUrlForItem(reclass, oldItem.entryUrl));
-      const cleanSubLinks = Array.isArray(oldItem.subLinks)
+      const allowSubs = isMultiProductTitle(reclass.title || '') || Boolean(keepEntry);
+      const cleanSubLinks = allowSubs && Array.isArray(oldItem.subLinks)
         ? oldItem.subLinks
             .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
             .filter((sl) => sl && sl.t && isValidEntryUrlForItem(reclass, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
@@ -263,7 +264,7 @@ export async function runUpdate() {
         entryCta: keepEntry ? (oldItem.entryCta || '') : '',
         couponUrl: cleanCoupon,
         subLinks: cleanSubLinks,
-        linkVer: Number(oldItem.linkVer || 0),
+        linkVer: allowSubs || keepEntry ? Number(oldItem.linkVer || 0) : 0,
         entryChecked: keepEntry || cleanSubLinks.length >= 2 ? Boolean(oldItem.entryChecked) : false,
         thumbChecked: Boolean(oldItem.thumbChecked),
         lastLivenessAt: Number(oldItem.lastLivenessAt || 0),
@@ -284,7 +285,8 @@ export async function runUpdate() {
       // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
       const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
       const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
-      const cleanPrevSubs = Array.isArray(prev?.subLinks)
+      const allowPrevSubs = isMultiProductTitle(fresh.title || '') || Boolean(keepPrevEntry);
+      const cleanPrevSubs = allowPrevSubs && Array.isArray(prev?.subLinks)
         ? prev.subLinks
             .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
             .filter((sl) => sl && sl.t && isValidEntryUrlForItem(fresh, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
@@ -301,7 +303,7 @@ export async function runUpdate() {
         entryCta: fresh.entryCta || (keepPrevEntry ? prev.entryCta : ''),
         couponUrl: fresh.couponUrl || cleanPrevCoupon,
         subLinks: (fresh.subLinks || []).length ? fresh.subLinks : cleanPrevSubs,
-        linkVer: Number(fresh.linkVer || prev?.linkVer || 0),
+        linkVer: allowPrevSubs || keepPrevEntry ? Number(fresh.linkVer || prev?.linkVer || 0) : 0,
         entryChecked: Boolean(fresh.entryChecked) || ((keepPrevEntry || cleanPrevSubs.length >= 2) ? Boolean(prev?.entryChecked) : false),
         thumbChecked: Boolean(prev?.thumbChecked),
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
