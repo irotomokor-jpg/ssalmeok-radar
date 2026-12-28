@@ -38,6 +38,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RADAR_PAGES_URL: ${{ secrets.RADAR_PAGES_URL }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          AMAZON_US_TAG: ${{ secrets.AMAZON_US_TAG }}
+          AMAZON_JP_TAG: ${{ secrets.AMAZON_JP_TAG }}
         run: node src/update.mjs
 
       - name: Commit and push updated dashboard

@@ -383,6 +383,55 @@
       color: var(--blue);
     }
 
+    /* Daily Progress Bar (Toss Stamp/Benefit Routine Style) */
+    .progress-wrap {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-wrap.show { display: flex; }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .progress-top strong { color: var(--blue); }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), #20c997);
+      width: 0%;
+      transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .disclosure {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-3);
+      line-height: 1.5;
+      padding: 0 12px;
+    }
+
     /* Filter Chips (Single clean row) */
     .filter-row {
       display: flex;
@@ -1130,6 +1179,14 @@
       <span class="pick-arrow">보기 ›</span>
     </a>
 
+    <div class="progress-wrap" id="routineProgress">
+      <div class="progress-top">
+        <span id="routineLabel">오늘 챙긴 혜택</span>
+        <strong id="routineCount">0 / 0</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="routineFill"></div></div>
+    </div>
+
     <div class="filter-row">
       <div class="chips" id="quickChips"></div>
       <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">최신순</span> ▾</button>
@@ -1144,6 +1201,9 @@
       <span>·</span>
       <button id="sourceFilterBtn">사이트 선택</button>
     </footer>
+    <p class="disclosure">
+      본 페이지는 공개 커뮤니티의 가격·이벤트 정보를 요약 안내하며, 일부 상품 링크에는 제휴 마케팅(쿠팡 파트너스·알리·아마존 어소시에이트 등) 링크가 포함되어 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
+    </p>
   </main>
 
   <button class="top-fab" id="topFab" aria-label="맨 위로">↑</button>
@@ -1565,6 +1625,22 @@
         } else {
           pickBar.classList.remove('show');
         }
+
+        // Daily Routine Progress Bar on Gifticon / Ssalmeok tabs
+        const progWrap = document.getElementById('routineProgress');
+        if (state.tab === 'gifticon' || state.tab === 'ssalmeok') {
+          const pool = items.filter((i) => (state.tab === 'gifticon' ? i.isGifticon : (i.isSsalmeok && !i.isGame)));
+          const doneNum = pool.filter((i) => state.done.has(i.id)).length;
+          const totalNum = pool.length;
+          const pct = totalNum > 0 ? Math.round((doneNum / totalNum) * 100) : 0;
+          document.getElementById('routineLabel').textContent =
+            state.tab === 'gifticon' ? '☕ 오늘 기프티콘 도장깨기' : '🎁 오늘 쌀먹·혜택 도장깨기';
+          document.getElementById('routineCount').textContent = doneNum + ' / ' + totalNum + ' (' + pct + '%)';
+          document.getElementById('routineFill').style.width = pct + '%';
+          progWrap.classList.toggle('show', totalNum > 0);
+        } else {
+          progWrap.classList.remove('show');
+        }
       }
 
       function openBatchGifticons(limit) {
@@ -1752,6 +1828,7 @@
                 '<div class="row-sub-actions">' +
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + (done ? '✓ 완료함' : '완료 표시') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + (star ? '★ 저장됨' : '☆ 저장') + '</button>' +
+                  '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">공유</button>' +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">원문 글</a>' : '') +
                 '</div>' +
               '</div>' +
@@ -1863,6 +1940,21 @@
         if (action === 'copy-ans') {
           const ans = btn.dataset.ans || '';
           navigator.clipboard?.writeText(ans).then(() => showToast('정답 "' + ans + '" 복사했어요')).catch(() => showToast('정답: ' + ans));
+          return;
+        }
+        if (action === 'share') {
+          const item = (DATA.items || []).find((i) => i.id === id);
+          if (!item) return;
+          const tag = item.isHotTechDeal ? '[IT 초특가]' : item.isGifticon ? '[기프티콘]' : item.isFinance ? '[금융·코인]' : '[쌀먹]';
+          const priceBit = item.priceText ? ' (' + item.priceText + (item.approxKrw ? ' / ' + item.approxKrw : '') + ')' : '';
+          const link = item.entryUrl || item.url;
+          const siteUrl = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomokor-jpg.github.io/ssalmeok-radar/';
+          const text = tag + ' ' + item.title + priceBit + '\n바로가기: ' + link + '\n더 많은 특가: ' + siteUrl;
+          if (navigator.share) {
+            navigator.share({ title: item.title, text }).catch(() => {});
+          } else {
+            navigator.clipboard?.writeText(text).then(() => showToast('단톡방 공유용 1줄 복사 완료!')).catch(() => showToast('복사에 실패했어요'));
+          }
           return;
         }
         if (action === 'done') {

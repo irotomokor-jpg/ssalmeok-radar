@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyAffiliateLinks } from './affiliate.mjs';
 import { classifyItem, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
+import { enrichWithNaverMarketPrice } from './naver_price.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
@@ -241,6 +243,11 @@ export async function runUpdate() {
         formLabel: prev?.formLabel || '',
         entryCta: prev?.entryCta || '',
         entryChecked: Boolean(prev?.entryChecked),
+        affiliateConverted: Boolean(prev?.affiliateConverted),
+        isAffiliate: Boolean(prev?.isAffiliate),
+        naverChecked: Boolean(prev?.naverChecked),
+        marketPriceKrw: prev?.marketPriceKrw || 0,
+        marketDiscountPct: prev?.marketDiscountPct || 0,
         alsoOn: [],
       };
       mergedMap.set(fresh.id, merged);
@@ -267,8 +274,15 @@ export async function runUpdate() {
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(allItems, prevHistory, nowIso);
+  const naverStats = await enrichWithNaverMarketPrice(allItems, { maxLookups: 12 });
+  const affStats = await applyAffiliateLinks(allItems);
+
+  const extraLogs = [];
+  if (naverStats.active) extraLogs.push(`네이버 시세 ${naverStats.matched}/${naverStats.checked}건 매칭`);
+  if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
+
   console.log(
-    `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)`
+    `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)${extraLogs.length ? ' | ' + extraLogs.join(' | ') : ''}`
   );
 
   const ssalmeokCount = allItems.filter((i) => i.isSsalmeok && !i.isGame).length;
