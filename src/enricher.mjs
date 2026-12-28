@@ -1,4 +1,4 @@
-import { decodeEntities, fetchWithRetry, normalizeUrl } from './utils.mjs';
+import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
 const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
@@ -64,10 +64,9 @@ function extractUrlsFromText(chunk) {
 function extractFirstProductImage(chunk) {
   if (!chunk) return '';
   for (const m of chunk.matchAll(/<img[^>]+(?:data-src|data-original|src)=["']([^"']+)["']/gi)) {
-    const raw = normalizeUrl(m[1]);
-    if (!/^https?:\/\//i.test(raw)) continue;
+    const raw = sanitizeThumbnailUrl(m[1]);
+    if (!raw) continue;
     if (BAD_THUMB_RE.test(raw)) continue;
-    if (/\.(?:gif|svg)(?:\?|$)/i.test(raw)) continue;
     return raw;
   }
   return '';
@@ -136,7 +135,8 @@ function parseCoolenjoyDetail(html) {
     ...(html.match(/<div class="view-content[\s\S]*?<\/div>/gi) || []),
   ];
   const joined = sections.join('\n');
-  const thumb = extractFirstProductImage(joined) || extractFirstProductImage(html.match(/photo\.coolenjoy\.co\.kr[\s\S]{0,300}/i)?.[0] || '');
+  // 전체 HTML에서 사이드바/배너 이미지를 잘못 긁는 폴백 제거 — 본문 내부 이미지만 추출
+  const thumb = extractFirstProductImage(joined);
   return { urls: extractUrlsFromText(joined), thumb, ended };
 }
 

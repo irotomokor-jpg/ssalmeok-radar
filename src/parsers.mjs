@@ -1,5 +1,5 @@
 import { parseGithubIssuesJson } from './github_sync.mjs';
-import { decodeEntities, fetchWithRetry, makeStableId, normalizeUrl, parseDateSafe, stripHtml } from './utils.mjs';
+import { decodeEntities, fetchWithRetry, makeStableId, normalizeUrl, parseDateSafe, sanitizeThumbnailUrl, stripHtml } from './utils.mjs';
 
 function extractTag(block, tag) {
   const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i');
@@ -538,10 +538,15 @@ function parseDanawaHtml(html, source) {
 
     seen.add(seq);
     const url = `https://dpg.danawa.com${decodeEntities(m[1])}`;
-    const nearby = html.slice(Math.max(0, m.index - 450), Math.min(html.length, m.index + 650));
+    // 이웃 항목 썸네일이 섞이지 않도록 현재 <li> 블록 내부로만 엄격히 제한
+    const liStart = html.lastIndexOf('<li', m.index);
+    const liEnd = html.indexOf('</li>', m.index);
+    const nearby = (liStart > -1 && liEnd > m.index && (liEnd - liStart) < 3500)
+      ? html.slice(liStart, liEnd)
+      : html.slice(Math.max(0, m.index - 220), Math.min(html.length, m.index + 320));
 
-    const imgMatch = nearby.match(/(?:data-src|src)="(https:\/\/img\.danuri\.io\/[^"]+)"/i);
-    const thumbnail = imgMatch ? imgMatch[1] : '';
+    const imgMatch = nearby.match(/(?:data-src|src)="(https?:\/\/img\.danuri\.io\/[^"]+)"/i);
+    const thumbnail = imgMatch ? sanitizeThumbnailUrl(imgMatch[1]) : '';
 
     const dateMatch = nearby.match(/(\d{4}[./-]\d{2}[./-]\d{2})/);
     const publishedAt = parseDateSafe(dateMatch ? dateMatch[1] : '');
@@ -676,27 +681,40 @@ function parseDanawaOfficialHtml(html, source) {
   const items = [];
   const unescaped = html.replace(/\\"/g, '"');
   const seen = new Set();
-  const re = /"eventSeq":(\d+),"eventId":"([^"]+)","title":"([^"]+)"[\s\S]{0,600}?"sponsorName":"([^"]*)"[\s\S]{0,200}?"prizeName":"([^"]*)"[\s\S]{0,200}?"typeBadge":"([^"]*)"[\s\S]{0,120}?"stateBadge":"([^"]*)"[\s\S]{0,120}?"dDay":"([^"]*)"[\s\S]{0,260}?"thumbnail":"([^"]*)"/g;
 
-  for (const m of unescaped.matchAll(re)) {
+  // 각 개별 JSON 객체({...}) 단위로 정확히 파싱해 인접 이벤트 썸네일 오매칭 원천 차단
+  for (const m of unescaped.matchAll(/\{"eventSeq":(\d+),[^{}]+\}/g)) {
     if (items.length >= (source.limit || 20)) break;
-    const [, seq, eventId, rawTitle, sponsor, prize, typeBadge, stateBadge, dDay, thumb] = m;
-    if (seen.has(seq) || stateBadge !== 'open') continue;
+    const seq = m[1];
+    if (seen.has(seq)) continue;
+    let obj;
+    try {
+      obj = JSON.parse(m[0]);
+    } catch {
+      continue;
+    }
+    if (!obj || !obj.eventId || !obj.title) continue;
+    if (obj.stateBadge === 'end' || obj.stateBadge === 'close') continue;
     seen.add(seq);
 
-    const url = `https://event.danawa.com/${eventId}`;
+    const url = `https://event.danawa.com/${obj.eventId}`;
     let deadlineNote = '';
-    const dMatch = dDay.match(/D-(\d+|DAY)/i);
+    const dMatch = String(obj.dDay || '').match(/D-(\d+|DAY)/i);
     if (dMatch) {
       const days = dMatch[1].toUpperCase() === 'DAY' ? 0 : Number(dMatch[1]);
       const dt = new Date(Date.now() + days * 86400000 + 9 * 3600000);
       deadlineNote = `~${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`;
     }
 
-    const title = `${sponsor ? `[${sponsor}] ` : ''}${decodeEntities(rawTitle)}${deadlineNote ? ` (${deadlineNote})` : ''}`;
-    const snippet = [prize ? `경품: ${decodeEntities(prize)}` : '', typeBadge === 'exp' ? '체험단' : '다나와 공식 이벤트']
+    const sponsor = obj.sponsorName ? decodeEntities(obj.sponsorName) : '';
+    const prize = obj.prizeName ? decodeEntities(obj.prizeName) : '';
+    const title = `${sponsor ? `[${sponsor}] ` : ''}${decodeEntities(obj.title)}${deadlineNote ? ` (${deadlineNote})` : ''}`;
+    const snippet = [prize ? `경품: ${prize}` : '', obj.typeBadge === 'exp' ? '체험단' : '다나와 공식 이벤트']
       .filter(Boolean)
       .join(' · ');
+
+    // 정사각형 제품/경품 이미지(giftImage)를 최우선으로, 없으면 이벤트 배너(thumbnail) 사용
+    const thumbnail = sanitizeThumbnailUrl(obj.giftImage || obj.thumbnail || '');
 
     items.push({
       id: `danawa-official:${seq}`,
@@ -712,8 +730,8 @@ function parseDanawaOfficialHtml(html, source) {
       entryChecked: true,
       snippet,
       author: sponsor || '다나와',
-      thumbnail: thumb || '',
-      boardCategory: typeBadge === 'exp' ? '체험단' : '공식이벤트',
+      thumbnail,
+      boardCategory: obj.typeBadge === 'exp' ? '체험단' : '공식이벤트',
       publishedAt: new Date().toISOString(),
       comments: 0,
       likes: 3,

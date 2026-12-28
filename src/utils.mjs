@@ -80,10 +80,23 @@ export function stripHtml(str = '') {
 export function normalizeUrl(url = '') {
   const cleaned = decodeEntities(url).trim();
   if (cleaned.startsWith('//')) return 'https:' + cleaned;
-  if (cleaned.startsWith('http://www.ppomppu.co.kr')) {
+  if (cleaned.startsWith('http://www.ppomppu.co.kr') || cleaned.startsWith('http://cdn.dealbada.com')) {
     return cleaned.replace(/^http:\/\//, 'https://');
   }
   return cleaned;
+}
+
+const BAD_IMG_RE = /(?:noimage|hLD9hzI|end_icon|pop_icon|favicon|avatar|profile|level_|emoticon|emoji|spacer|blank|transparent|1x1|banner_|ad_banner|quasarzone\.com)/i;
+
+export function sanitizeThumbnailUrl(raw = '') {
+  if (!raw) return '';
+  let url = decodeEntities(String(raw)).trim();
+  if (url.startsWith('//')) url = 'https:' + url;
+  if (url.startsWith('http://')) url = url.replace(/^http:\/\//, 'https://');
+  if (!/^https:\/\//i.test(url)) return '';
+  if (BAD_IMG_RE.test(url)) return '';
+  if (/\.(?:gif|svg)(?:\?|$)/i.test(url)) return '';
+  return url;
 }
 
 export function parseDateSafe(raw, fallbackIso = new Date().toISOString()) {

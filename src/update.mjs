@@ -10,6 +10,7 @@ import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
+import { sanitizeThumbnailUrl } from './utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -235,11 +236,24 @@ export async function runUpdate() {
   for (const oldItem of previous.items || []) {
     if (!isItemExpired(oldItem, { retentionHours })) {
       const src = sourceLookup.get(oldItem.sourceId);
-      mergedMap.set(oldItem.id, {
+      const hydrated = {
         ...oldItem,
         sourceName: oldItem.sourceName || src?.name || '',
         sourceShort: oldItem.sourceShort || src?.shortName || '',
         sourceType: oldItem.sourceType || src?.type || '',
+      };
+      const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
+      if (isItemExpired(reclass, { retentionHours })) continue;
+      mergedMap.set(oldItem.id, {
+        ...hydrated,
+        ...reclass,
+        firstSeenAt: oldItem.firstSeenAt || oldItem.publishedAt || nowIso,
+        entryUrl: oldItem.entryUrl || '',
+        formType: oldItem.formType || '',
+        entryCta: oldItem.entryCta || '',
+        entryChecked: Boolean(oldItem.entryChecked),
+        thumbChecked: Boolean(oldItem.thumbChecked),
+        thumbnail: sanitizeThumbnailUrl(oldItem.thumbnail || ''),
         alsoOn: [],
       });
     }
@@ -262,7 +276,7 @@ export async function runUpdate() {
         entryCta: prev?.entryCta || '',
         entryChecked: Boolean(prev?.entryChecked),
         thumbChecked: Boolean(prev?.thumbChecked),
-        thumbnail: fresh.thumbnail || prev?.thumbnail || '',
+        thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
         affiliateConverted: Boolean(prev?.affiliateConverted),
         isAffiliate: Boolean(prev?.isAffiliate),
         naverChecked: Boolean(prev?.naverChecked),
@@ -309,6 +323,7 @@ export async function runUpdate() {
     item.shopName = detectShopName(item.title, item.entryUrl || '');
     item.displayTitle = cleanDisplayTitle(item.title, item.shopName);
     item.searchQuery = buildSearchKeyword(item.displayTitle);
+    item.thumbnail = sanitizeThumbnailUrl(item.thumbnail || '');
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
