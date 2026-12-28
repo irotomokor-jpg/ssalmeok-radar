@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 28 Dec 2026 14:05:24 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:12:19 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[핫딜] [에픽게임즈] Monument Valley 3 (무료 배포)</title>
@@ -15,6 +15,46 @@
       <pubDate>Wed, 08 Dec 2060 16:00:00 GMT</pubDate>
       <category>게임</category>
       <description>출처: 에픽게임즈 공식 무료</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <link>https://event.danawa.com/dpg1_261223</link>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Mon, 28 Dec 2026 14:12:22 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [코인] 충성핫팩 100g 30매(10,680원) 히트포스 160g 50매(18,690원)/무료 · 10,680원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110147</link>
+      <guid isPermaLink="false">ppomppu-ali:110147</guid>
+      <pubDate>Mon, 28 Dec 2026 14:09:16 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 10,680원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[IT 초특가] 벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($15) 3만 ($15) /무료 · $9</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110146</link>
+      <guid isPermaLink="false">ppomppu-ali:110146</guid>
+      <pubDate>Mon, 28 Dec 2026 14:08:04 GMT</pubDate>
+      <category>모바일·충전·네트워크</category>
+      <description>가격: $9 (약 1.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 특가) 모란카노 휴대용 충전식 손난로 6000mAh 1+1(24,331원) 1개 (13,685원) /무료 · 24,331원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110145</link>
+      <guid isPermaLink="false">ppomppu-ali:110145</guid>
+      <pubDate>Mon, 28 Dec 2026 14:07:35 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 24,331원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [원두 11종] 코케허니 G1 1kg (29,381원) 아바야 게이샤 1kg (31,960원) 시다모 G2 500g (13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g (13,112원) 브라질 세하도 500g (12,460원) 과테말라 SHB (14,418원) · 29,381원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110144</link>
+      <guid isPermaLink="false">ppomppu-ali:110144</guid>
+      <pubDate>Mon, 28 Dec 2026 14:06:31 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[기프티콘] 도서문화상품권 5만원권 (46,250원/무료배송) · 46,250원</title>
@@ -37,7 +77,7 @@
       <link>https://meeco.kr/Price/42647434</link>
       <guid isPermaLink="false">meeco-price:42647434</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 7,010원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -77,7 +117,7 @@
       <link>https://meeco.kr/Price/42646211</link>
       <guid isPermaLink="false">meeco-price:42646211</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 9,000원 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -101,7 +141,7 @@
       <link>https://meeco.kr/Price/42645171</link>
       <guid isPermaLink="false">meeco-price:42645171</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 8,560원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -157,7 +197,7 @@
       <link>https://meeco.kr/Price/42649364</link>
       <guid isPermaLink="false">meeco-price:42649364</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 29,230원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -173,7 +213,7 @@
       <link>https://meeco.kr/Price/42651088</link>
       <guid isPermaLink="false">meeco-price:42651088</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 16,980원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -213,7 +253,7 @@
       <link>https://meeco.kr/Price/42652591</link>
       <guid isPermaLink="false">meeco-price:42652591</guid>
       <pubDate>Mon, 28 Dec 2026 14:05:26 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 19,670원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
@@ -225,19 +265,11 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
     </item>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
-      <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Mon, 28 Dec 2026 14:05:25 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
-    </item>
-    <item>
       <title>[핫딜] 4000mAh 비상용 태양광 라디오 $20.68/웨스트 바이킹 무선 방향지시등 $10.42 · $20.68</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110142</link>
       <guid isPermaLink="false">ppomppu-ali:110142</guid>
       <pubDate>Mon, 28 Dec 2026 14:04:47 GMT</pubDate>
-      <category>핫딜</category>
+      <category>쿠폰·혜택</category>
       <description>가격: $20.68 (약 3만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -265,7 +297,7 @@
       <description>경품: 신세계상품권 5만 원권 | 방식: 인스타 응모 | 마감: ~01/10 | 출처: 이벤트코리아 경품·기프티콘</description>
     </item>
     <item>
-      <title>[핫딜] 이어폰 7종) 에디파이어 P230($8.5) QCY 멜로버즈 프로($27) 에디파이어 컴포... · $8.5</title>
+      <title>[핫딜] 이어폰 7종) 에디파이어 P230($8.5) QCY 멜로버즈 프로($27) 에디파이어 컴포베이스 이어버드($27) · $8.5</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110141</link>
       <guid isPermaLink="false">ppomppu-ali:110141</guid>
       <pubDate>Mon, 28 Dec 2026 14:01:22 GMT</pubDate>
@@ -345,7 +377,7 @@
       <description>가격: $13 (약 1.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 프로즌 원팩 곱도리탕 2팩(14,732원), 원팩 마라탕 2팩(14,453원), 치밥 바베큐... · 14,732원</title>
+      <title>[핫딜] 프로즌 원팩 곱도리탕 2팩(14,732원), 원팩 마라탕 2팩(14,453원), 치밥 바베큐양념구이 2팩(15,583원) · 14,732원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110139</link>
       <guid isPermaLink="false">ppomppu-ali:110139</guid>
       <pubDate>Mon, 28 Dec 2026 13:52:04 GMT</pubDate>
@@ -353,20 +385,12 @@
       <description>가격: 14,732원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[IT 초특가] [보조배터리 특가] 벤션 65W 2만 ($22) CCC인증 22.5W 1만 ($9) 45W 2만 (... · $22</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110138</link>
-      <guid isPermaLink="false">ppomppu-ali:110138</guid>
-      <pubDate>Mon, 28 Dec 2026 13:50:17 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
-      <description>가격: $22 (약 3.2만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 커널스 시네마 믹스팝콘 30g 15개입 (11,152원) 카라멜맛 75g x 8개입 (11,534원... · 11,152원</title>
+      <title>[핫딜] 커널스 시네마 믹스팝콘 30g 15개입 (11,152원) 카라멜맛 75g x 8개입 (11,534원) / 무료 · 11,152원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110137</link>
       <guid isPermaLink="false">ppomppu-ali:110137</guid>
       <pubDate>Mon, 28 Dec 2026 13:49:48 GMT</pubDate>
       <category>핫딜</category>
-      <description>가격: 11,152원 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: 11,152원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 초코무초 청키앤츄이 10입 (5,206원) 데니쉬 셀렉션 버터쿠키 454g 2개 (11,392원) · 5,206원</title>
@@ -377,15 +401,15 @@
       <description>가격: 5,206원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나... · 10,763원</title>
+      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110135</link>
       <guid isPermaLink="false">ppomppu-ali:110135</guid>
       <pubDate>Mon, 28 Dec 2026 13:49:20 GMT</pubDate>
       <category>핫딜</category>
-      <description>가격: 10,763원 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 메르헨트 코코넛오일 딥클렌징 샴푸 1500ml 3개(17,630원), 코코넛 트리트먼트 1... · 17,630원</title>
+      <title>[핫딜] 메르헨트 코코넛오일 딥클렌징 샴푸 1500ml 3개(17,630원), 코코넛 트리트먼트 1500ml 3개(17,630원) · 17,630원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110134</link>
       <guid isPermaLink="false">ppomppu-ali:110134</guid>
       <pubDate>Mon, 28 Dec 2026 13:47:46 GMT</pubDate>
@@ -413,7 +437,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759406</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759406</guid>
       <pubDate>Mon, 28 Dec 2026 13:41:17 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 12,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -463,30 +487,6 @@
       <pubDate>Mon, 28 Dec 2026 13:33:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 5천원권 | 방식: 앱 퀴즈·출첵 | 마감: ~12/30 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [커넥트웨이브] 2026 다나와 커뮤니티 어워드 (~1/10)</title>
-      <link>https://event.danawa.com/dpg1_261221</link>
-      <guid isPermaLink="false">danawa-official:51179</guid>
-      <pubDate>Mon, 28 Dec 2026 13:33:59 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>방식: 웹페이지 응모 | 마감: ~1/10 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [도우정보] COLORFUL BATTLE-AX B850M-PLUS S WIFI7 V14 도우정보 룰렛!</title>
-      <link>https://event.danawa.com/colorfula_261222</link>
-      <guid isPermaLink="false">danawa-official:51162</guid>
-      <pubDate>Mon, 28 Dec 2026 13:33:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 1만원권 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [피씨디렉트] GIGABYTE WRX90 AI TOP 피씨디렉트 상품의견 이벤트! (~12/30)</title>
-      <link>https://event.danawa.com/pcdirecta_261224</link>
-      <guid isPermaLink="false">danawa-official:51186</guid>
-      <pubDate>Mon, 28 Dec 2026 13:33:59 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>경품: 네이버페이 포인트 1만원권 | 방식: 웹페이지 응모 | 마감: ~12/30 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
