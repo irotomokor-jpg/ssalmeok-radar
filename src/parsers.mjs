@@ -418,10 +418,130 @@ function parseFmkoreaHtml(html, source) {
   return items;
 }
 
+function parsePpomppuHtml(html, source) {
+  const items = [];
+  const rows = html.match(/<tr[^>]*class="baseList[\s\S]*?<\/tr>/gi) || [];
+
+  for (const row of rows) {
+    if (items.length >= (source.limit || 30)) break;
+    if (/baseList-notice|공지|hotpop_bg_color/i.test(row.slice(0, 140))) continue;
+
+    const aMatch = row.match(/<a\s+class="baseList-title([^"]*)"\s+href="(view\.php\?[^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!aMatch) continue;
+
+    const titleClasses = aMatch[1] || '';
+    const href = decodeEntities(aMatch[2]);
+    const idMatch = href.match(/id=([a-z0-9_]+)/i);
+    const noMatch = href.match(/no=(\d+)/i);
+    const url = idMatch && noMatch
+      ? `https://www.ppomppu.co.kr/zboard/view.php?id=${idMatch[1]}&no=${noMatch[1]}`
+      : `https://www.ppomppu.co.kr/zboard/${href}`;
+
+    const title = stripHtml(aMatch[3]);
+    if (!title) continue;
+
+    const isEnded = /\bend2\b/i.test(titleClasses) || /end_icon\.(?:png|gif)/i.test(row);
+
+    const thumbMatch = row.match(/class="baseList-thumb"[\s\S]*?<img[^>]+src="([^"]+)"/i);
+    let thumbnail = thumbMatch ? normalizeUrl(thumbMatch[1]) : '';
+    if (thumbnail.includes('noimage')) thumbnail = '';
+
+    const catMatch = row.match(/<small class="baseList-small">\[?([^\]]+)\]?<\/small>/i);
+    const boardCategory = catMatch ? stripHtml(catMatch[1]) : source.defaultBoardCategory || '';
+
+    const cmtMatch = row.match(/<span class="baseList-c"[^>]*>(\d+)<\/span>/i);
+    const comments = cmtMatch ? Number(cmtMatch[1]) || 0 : 0;
+
+    const timeTitleMatch = row.match(/title="(\d{2}\.\d{2}\.\d{2}\s+\d{2}:\d{2}:\d{2})"/i);
+    const timeTextMatch = row.match(/<time class="baseList-time">([\s\S]*?)<\/time>/i);
+    const rawTime = timeTitleMatch ? timeTitleMatch[1] : timeTextMatch ? stripHtml(timeTextMatch[1]) : '';
+    const publishedAt = parseDateSafe(rawTime);
+
+    const recMatch = row.match(/class="[^"]*baseList-rec[^"]*"[^>]*>\s*(\d+)/i);
+    const likes = recMatch ? Number(recMatch[1]) || 0 : 0;
+
+    const viewMatch = row.match(/class="[^"]*baseList-views[^"]*"[^>]*>\s*(\d+)/i);
+    const views = viewMatch ? Number(viewMatch[1]) || 0 : 0;
+
+    items.push({
+      id: makeStableId(source.id, url),
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      snippet: '',
+      author: '',
+      thumbnail,
+      boardCategory,
+      publishedAt,
+      comments,
+      likes,
+      views,
+      isEnded,
+    });
+  }
+
+  return items;
+}
+
+function parseDanawaHtml(html, source) {
+  const items = [];
+  // Matches both standard DPG list items & dasale items
+  const linkMatches = [...html.matchAll(/<a[^>]+href="(\/bbs\/(?:dasale\/)?view\?[^"]*listSeq=(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
+  const seen = new Set();
+
+  for (const m of linkMatches) {
+    if (items.length >= (source.limit || 25)) break;
+    const seq = m[2];
+    if (seen.has(seq)) continue;
+
+    const rawText = stripHtml(m[3]);
+    if (!rawText || rawText.length < 6 || /^(?:댓글|이전|다음|\d+)$/.test(rawText)) continue;
+
+    seen.add(seq);
+    const url = `https://dpg.danawa.com${decodeEntities(m[1])}`;
+    const nearby = html.slice(Math.max(0, m.index - 450), Math.min(html.length, m.index + 650));
+
+    const imgMatch = nearby.match(/(?:data-src|src)="(https:\/\/img\.danuri\.io\/[^"]+)"/i);
+    const thumbnail = imgMatch ? imgMatch[1] : '';
+
+    const dateMatch = nearby.match(/(\d{4}[./-]\d{2}[./-]\d{2})/);
+    const publishedAt = parseDateSafe(dateMatch ? dateMatch[1] : '');
+    const isEnded = /종료|마감됨|품절/i.test(rawText);
+
+    items.push({
+      id: `${source.id}:${seq}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title: rawText.slice(0, 110),
+      url,
+      snippet: '',
+      author: '',
+      thumbnail,
+      boardCategory: source.defaultBoardCategory || 'IT',
+      publishedAt,
+      comments: 0,
+      likes: 0,
+      views: 0,
+      isEnded,
+    });
+  }
+
+  return items;
+}
+
 function parseByType(text, source) {
   switch (source.type) {
     case 'ppomppu-rss':
       return parsePpomppuRss(text, source);
+    case 'ppomppu-html':
+      return parsePpomppuHtml(text, source);
+    case 'danawa-html':
+      return parseDanawaHtml(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
     case 'google-news-rss':

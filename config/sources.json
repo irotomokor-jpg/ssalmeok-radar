@@ -1,6 +1,6 @@
 {
   "retentionHours": 72,
-  "maxItems": 600,
+  "maxItems": 800,
   "newBadgeMinutes": 120,
   "sources": [
     {
@@ -10,7 +10,8 @@
       "type": "coolenjoy-html",
       "urls": [
         "https://coolenjoy.net/bbs/jirum",
-        "https://coolenjoy.net/bbs/jirum?page=2"
+        "https://coolenjoy.net/bbs/jirum?page=2",
+        "https://coolenjoy.net/bbs/jirum?page=3"
       ],
       "siteUrl": "https://coolenjoy.net/bbs/jirum",
       "color": "#2563eb",
@@ -34,8 +35,12 @@
       "id": "ppomppu-ali",
       "name": "뽐뿌 알리뽐뿌",
       "shortName": "알리뽐뿌",
-      "type": "ppomppu-rss",
-      "url": "https://www.ppomppu.co.kr/rss.php?id=ppomppu8",
+      "type": "ppomppu-html",
+      "encoding": "euc-kr",
+      "urls": [
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu8&page=1",
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu8&page=2"
+      ],
       "siteUrl": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu8",
       "color": "#ef4444",
       "defaultSsalmeok": false,
@@ -46,8 +51,12 @@
       "id": "ppomppu-overseas",
       "name": "뽐뿌 해외뽐뿌",
       "shortName": "해외뽐뿌",
-      "type": "ppomppu-rss",
-      "url": "https://www.ppomppu.co.kr/rss.php?id=ppomppu4",
+      "type": "ppomppu-html",
+      "encoding": "euc-kr",
+      "urls": [
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu4&page=1",
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu4&page=2"
+      ],
       "siteUrl": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu4",
       "color": "#0ea5e9",
       "defaultSsalmeok": false,
@@ -58,8 +67,12 @@
       "id": "ppomppu-hotdeal",
       "name": "뽐뿌 게시판",
       "shortName": "뽐뿌",
-      "type": "ppomppu-rss",
-      "url": "https://www.ppomppu.co.kr/rss.php?id=ppomppu",
+      "type": "ppomppu-html",
+      "encoding": "euc-kr",
+      "urls": [
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=1",
+        "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=2"
+      ],
       "siteUrl": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
       "color": "#3b82f6",
       "defaultSsalmeok": false,
@@ -89,6 +102,19 @@
       "defaultSsalmeok": true,
       "onlySsalmeok": false,
       "limit": 30
+    },
+    {
+      "id": "ppomppu-event-deep",
+      "name": "뽐뿌 이벤트(2페이지)",
+      "shortName": "뽐뿌 이벤트",
+      "type": "ppomppu-html",
+      "encoding": "euc-kr",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=event2&page=2",
+      "siteUrl": "https://www.ppomppu.co.kr/zboard/zboard.php?id=event2",
+      "color": "#f59e0b",
+      "defaultSsalmeok": true,
+      "onlySsalmeok": false,
+      "limit": 25
     },
     {
       "id": "ppomppu-event-official",
@@ -133,7 +159,8 @@
       "type": "clien-html",
       "urls": [
         "https://www.clien.net/service/board/jirum",
-        "https://www.clien.net/service/board/jirum?&od=T31&category=0&po=1"
+        "https://www.clien.net/service/board/jirum?&od=T31&category=0&po=1",
+        "https://www.clien.net/service/board/jirum?&od=T31&category=0&po=2"
       ],
       "siteUrl": "https://www.clien.net/service/board/jirum",
       "color": "#06b6d4",
@@ -158,7 +185,10 @@
       "name": "딜바다 국내핫딜",
       "shortName": "딜바다 국내",
       "type": "dealbada-html",
-      "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic",
+      "urls": [
+        "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&page=1",
+        "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&page=2"
+      ],
       "siteUrl": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic",
       "color": "#ec4899",
       "defaultSsalmeok": false,
@@ -170,7 +200,10 @@
       "name": "딜바다 해외핫딜",
       "shortName": "딜바다 해외",
       "type": "dealbada-html",
-      "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_oversea",
+      "urls": [
+        "https://www.dealbada.com/bbs/board.php?bo_table=deal_oversea&page=1",
+        "https://www.dealbada.com/bbs/board.php?bo_table=deal_oversea&page=2"
+      ],
       "siteUrl": "https://www.dealbada.com/bbs/board.php?bo_table=deal_oversea",
       "color": "#db2777",
       "defaultSsalmeok": false,
@@ -178,16 +211,53 @@
       "limit": 25
     },
     {
+      "id": "danawa-event",
+      "name": "다나와 DPG 이벤트",
+      "shortName": "다나와 이벤트",
+      "type": "danawa-html",
+      "url": "https://dpg.danawa.com/bbs/list?boardSeq=186",
+      "siteUrl": "https://dpg.danawa.com/bbs/list?boardSeq=186",
+      "color": "#16a34a",
+      "defaultBoardCategory": "IT",
+      "defaultSsalmeok": true,
+      "onlySsalmeok": false,
+      "limit": 20
+    },
+    {
       "id": "gnews-gifticon",
       "name": "전국 기프티콘·설문 뉴스",
-      "shortName": "웹·뉴스 이벤트",
+      "shortName": "기프티콘 뉴스",
       "type": "google-news-rss",
       "url": "https://news.google.com/rss/search?q=(%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98+OR+%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4+OR+%EC%83%81%ED%92%88%EA%B6%8C)+(%EC%9D%B4%EB%B2%A4%ED%8A%B8+OR+%EC%84%A4%EB%AC%B8%EC%A1%B0%EC%82%AC+OR+%EB%A7%8C%EC%A1%B1%EB%8F%84%EC%A1%B0%EC%82%AC)+when:5d&hl=ko&gl=KR&ceid=KR:ko",
       "siteUrl": "https://news.google.com/",
       "color": "#14b8a6",
       "defaultSsalmeok": false,
       "onlySsalmeok": true,
-      "limit": 25
+      "limit": 30
+    },
+    {
+      "id": "gnews-sns-form",
+      "name": "인스타·폼 응모 뉴스",
+      "shortName": "SNS·폼 이벤트",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=(%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8+OR+%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8F%BC+OR+%EA%B5%AC%EA%B8%80%ED%8F%BC)+(%EC%9D%B4%EB%B2%A4%ED%8A%B8+OR+%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98+OR+%EC%BB%A4%ED%94%BC)+when:5d&hl=ko&gl=KR&ceid=KR:ko",
+      "siteUrl": "https://news.google.com/",
+      "color": "#0d9488",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": true,
+      "limit": 30
+    },
+    {
+      "id": "gnews-pay-point",
+      "name": "네페·토스·페이 혜택 뉴스",
+      "shortName": "페이 혜택",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=(%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4+OR+%ED%86%A0%EC%8A%A4+OR+%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%8E%98%EC%9D%B4)+(%ED%8F%AC%EC%9D%B8%ED%8A%B8+OR+%EC%A0%81%EB%A6%BD+OR+%EC%9D%B4%EB%B2%A4%ED%8A%B8+OR+%EC%BF%A0%ED%8F%B0)+when:3d&hl=ko&gl=KR&ceid=KR:ko",
+      "siteUrl": "https://news.google.com/",
+      "color": "#059669",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": true,
+      "limit": 30
     },
     {
       "id": "gnews-it-sale",
@@ -200,7 +270,20 @@
       "defaultBoardCategory": "IT",
       "defaultSsalmeok": false,
       "onlySsalmeok": false,
-      "limit": 20
+      "limit": 25
+    },
+    {
+      "id": "gnews-brand-it",
+      "name": "브랜드 IT 프로모션 뉴스",
+      "shortName": "브랜드 IT",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=(%EC%95%A0%ED%94%8C+OR+%EC%82%BC%EC%84%B1+OR+LG+OR+%EC%86%8C%EB%8B%88+OR+%EB%A1%9C%EC%A7%80%ED%85%8D+OR+%EC%95%A4%EC%BB%A4)+(%ED%8A%B9%EA%B0%80+OR+%ED%95%A0%EC%9D%B8+OR+%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98)+when:3d&hl=ko&gl=KR&ceid=KR:ko",
+      "siteUrl": "https://news.google.com/",
+      "color": "#2563eb",
+      "defaultBoardCategory": "IT",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": false,
+      "limit": 25
     },
     {
       "id": "epic-free-official",

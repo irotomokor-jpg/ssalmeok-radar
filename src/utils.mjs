@@ -90,10 +90,18 @@ export function parseDateSafe(raw, fallbackIso = new Date().toISOString()) {
   if (!raw) return fallbackIso;
   const trimmed = raw.trim();
 
+  // YY.MM.DD HH:mm:ss (Ppomppu HTML title attribute, KST)
+  const kstShort = trimmed.match(/^(\d{2})[./-](\d{2})[./-](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (kstShort) {
+    const [, yy, m, d, hh, mm, ss = '00'] = kstShort;
+    const dt = new Date(`20${yy}-${m}-${d}T${hh}:${mm}:${ss}+09:00`);
+    if (!Number.isNaN(dt.getTime())) return dt.toISOString();
+  }
+
   // YYYY-MM-DD HH:mm:ss (KST assumed for Korean boards without timezone)
-  const kstFull = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  const kstFull = trimmed.match(/^(\d{4})[./-](\d{2})[./-](\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
   if (kstFull) {
-    const [, y, m, d, hh, mm, ss = '00'] = kstFull;
+    const [, y, m, d, hh = '12', mm = '00', ss = '00'] = kstFull;
     const dt = new Date(`${y}-${m}-${d}T${hh}:${mm}:${ss}+09:00`);
     if (!Number.isNaN(dt.getTime())) return dt.toISOString();
   }
