@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
-import { enrichEntryLinks, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
+import { cleanAnchorLabel, enrichEntryLinks, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -248,7 +248,10 @@ export async function runUpdate() {
       if (isItemExpired(reclass, { retentionHours })) continue;
       const keepEntry = oldItem.entryUrl && (oldItem.entryUrl === oldItem.url || isValidEntryUrlForItem(reclass, oldItem.entryUrl));
       const cleanSubLinks = Array.isArray(oldItem.subLinks)
-        ? oldItem.subLinks.filter((sl) => sl && sl.u && isValidEntryUrlForItem(reclass, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+        ? oldItem.subLinks
+            .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
+            .filter((sl) => sl && sl.t && isValidEntryUrlForItem(reclass, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+            .map((sl) => (sl.p ? sl : { t: sl.t, u: sl.u, r: sl.r }))
         : [];
       const cleanCoupon = oldItem.couponUrl && isValidEntryUrlForItem(reclass, oldItem.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? oldItem.couponUrl : '';
       mergedMap.set(oldItem.id, {
@@ -282,7 +285,10 @@ export async function runUpdate() {
       const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
       const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
       const cleanPrevSubs = Array.isArray(prev?.subLinks)
-        ? prev.subLinks.filter((sl) => sl && sl.u && isValidEntryUrlForItem(fresh, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+        ? prev.subLinks
+            .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
+            .filter((sl) => sl && sl.t && isValidEntryUrlForItem(fresh, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
+            .map((sl) => (sl.p ? sl : { t: sl.t, u: sl.u, r: sl.r }))
         : [];
       const cleanPrevCoupon = prev?.couponUrl && isValidEntryUrlForItem(fresh, prev.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? prev.couponUrl : '';
       const merged = {

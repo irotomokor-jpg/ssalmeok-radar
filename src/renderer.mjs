@@ -763,6 +763,7 @@ export function renderHtml(payload) {
     }
 
     .feed-row:hover { background: var(--surface-sub); }
+    .feed-row.is-multi { cursor: pointer; }
     .feed-row.is-done { opacity: 0.42; }
     .feed-row.is-ended { opacity: 0.45; }
 
@@ -3141,8 +3142,24 @@ export function renderHtml(payload) {
       const CHEV_DOWN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
       const CHEV_RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
+      function cleanSubLabel(raw) {
+        let s = String(raw || '').trim();
+        if (!s || /(?:class|href|style)\s*=\s*["']/i.test(s)) return '';
+        const edge = /^[\\s\\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+|[\\s\\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+$/g;
+        s = s
+          .replace(edge, '')
+          .replace(/^(?:상품\\s*바로가기|구매\\s*바로가기|바로가기\\s*링크|바로가기|구매\\s*링크|상품\\s*링크|링크|구매하기|보러가기|클릭)\\s*[:>\\-»›➢➤➔→★☆·]*\\s*/i, '')
+          .replace(/\\s*[:>\\-»›➢➤➔→★☆·]*\\s*(?:상품\\s*바로가기|구매\\s*바로가기|바로가기\\s*링크|바로가기|구매\\s*링크|상품\\s*링크|링크|보러가기|클릭)\\s*[:>\\-»›➢➤➔→★☆·]*$/gi, '')
+          .replace(/\\s*[★☆➢➤➔→]{1,}\\s*(?:바로가기|알급날|링크|클릭)?\\s*[★☆➢➤➔→]*$/g, '')
+          .replace(edge, '')
+          .trim();
+        return s;
+      }
+
       function renderSubLinksHtml(item, opts) {
-        const subs = item.subLinks || [];
+        const subs = (item.subLinks || [])
+          .map((sl) => ({ ...sl, t: cleanSubLabel(sl.t) }))
+          .filter((sl) => sl.u && sl.t);
         const inDetail = Boolean(opts && opts.inDetail);
         if (!inDetail && subs.length < 2) return '';
         if (inDetail && subs.length < 1) return '';
@@ -3162,11 +3179,12 @@ export function renderHtml(payload) {
           const leadHtml = sl.r === 'shop' && shopCount >= 2
             ? '<span class="sl-num">' + (++shopIdx) + '</span>'
             : '<span class="sl-role ' + rm.cls + '">' + rm.text + '</span>';
+          const cleanPrice = sl.p && !/^\\d{3,}만$/.test(sl.p) ? sl.p : '';
           return (
             '<a class="sublink-item" href="' + esc(sl.u) + '" target="_blank" rel="noopener noreferrer" ' + actAttr + ' data-id="' + esc(item.id) + '">' +
               leadHtml +
               '<span class="sl-title">' + esc(sl.t || '바로가기') + '</span>' +
-              (sl.p ? '<span class="sl-price">' + esc(sl.p) + '</span>' : '') +
+              (cleanPrice ? '<span class="sl-price">' + esc(cleanPrice) + '</span>' : '') +
               '<span class="sl-arr">' + CHEV_RIGHT_SVG + '</span>' +
             '</a>'
           );
@@ -3210,7 +3228,7 @@ export function renderHtml(payload) {
           const dday = calcDday(item.deadlineTs);
           const watchInfo = evalWatch(item);
           const reason = pickPrimaryReason(item);
-          const subs = item.subLinks || [];
+          const subs = (item.subLinks || []).filter((sl) => sl && sl.u && cleanSubLabel(sl.t));
           const isMultiRoundup = !item.entryUrl && subs.length >= 2;
           const hasExtraSteps = Boolean(item.entryUrl) && subs.length >= 2;
           const isSubOpen = expandedSubLinks.has(item.id);
@@ -3313,15 +3331,17 @@ export function renderHtml(payload) {
                 ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
                 : '');
 
+          const titleAction = isMultiRoundup ? 'toggle-sublinks' : 'peek';
+
           return (
-            '<article class="feed-row ' + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '">' +
+            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '">' +
               '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
                   (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
                   metaParts.join('<span>·</span>') +
                 '</div>' +
-                '<a class="row-title" href="' + esc(item.url) + '" data-action="peek" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>' +
+                '<a class="row-title" href="' + esc(item.url) + '" data-action="' + titleAction + '" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>' +
                 prizeHtml +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
                 condHtml +
@@ -3332,6 +3352,7 @@ export function renderHtml(payload) {
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
+                  (isMultiRoundup ? '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">상세</button>' : '') +
                   (hasExtraSteps ? '<button class="text-action ' + (isSubOpen ? 'active' : '') + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">단계 ' + subs.length + '</button>' : '') +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
@@ -3719,10 +3740,34 @@ export function renderHtml(payload) {
         if (card) openDetailSheet(card.dataset.peekId);
       });
 
+      function toggleRowAccordion(row, id) {
+        if (!row || !id) return;
+        const drawer = row.querySelector('.sublink-drawer');
+        const multiCta = row.querySelector('.multi-cta');
+        const stepBtn = row.querySelector('.text-action[data-action="toggle-sublinks"]');
+        if (expandedSubLinks.has(id)) {
+          expandedSubLinks.delete(id);
+          if (drawer) drawer.classList.remove('open');
+          if (multiCta) multiCta.classList.remove('open');
+          if (stepBtn) stepBtn.classList.remove('active');
+        } else {
+          expandedSubLinks.add(id);
+          if (drawer) drawer.classList.add('open');
+          if (multiCta) multiCta.classList.add('open');
+          if (stepBtn) stepBtn.classList.add('active');
+        }
+      }
+
       // Feed item actions
       document.getElementById('feedList').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
-        if (!btn) return;
+        if (!btn) {
+          // 모음글 카드는 썸네일·제목·빈 여백 어디를 눌러도 아코디언 전체 펼침/접힘
+          if (e.target.closest('a, button, .sublink-drawer')) return;
+          const multiRow = e.target.closest('.feed-row.is-multi');
+          if (multiRow) toggleRowAccordion(multiRow, multiRow.dataset.rowId);
+          return;
+        }
         const action = btn.dataset.action;
         const id = btn.dataset.id;
 
@@ -3733,21 +3778,7 @@ export function renderHtml(payload) {
         }
         if (action === 'toggle-sublinks') {
           e.preventDefault();
-          const row = btn.closest('.feed-row');
-          const drawer = row && row.querySelector('.sublink-drawer');
-          const multiCta = row && row.querySelector('.multi-cta');
-          const stepBtn = row && row.querySelector('.text-action[data-action="toggle-sublinks"]');
-          if (expandedSubLinks.has(id)) {
-            expandedSubLinks.delete(id);
-            if (drawer) drawer.classList.remove('open');
-            if (multiCta) multiCta.classList.remove('open');
-            if (stepBtn) stepBtn.classList.remove('active');
-          } else {
-            expandedSubLinks.add(id);
-            if (drawer) drawer.classList.add('open');
-            if (multiCta) multiCta.classList.add('open');
-            if (stepBtn) stepBtn.classList.add('active');
-          }
+          toggleRowAccordion(btn.closest('.feed-row'), id);
           return;
         }
         if (action === 'load-more') {

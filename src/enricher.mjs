@@ -1,6 +1,6 @@
 import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
-export const LINK_SCHEMA_VERSION = 3;
+export const LINK_SCHEMA_VERSION = 4;
 
 const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|chatgpt\.com|chat\.openai\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|addtoany\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
@@ -141,27 +141,41 @@ export function isValidEntryUrlForItem(item, rawUrl, { allowMultiProduct = false
   return true;
 }
 
-const GENERIC_ANCHOR_RE = /^(?:바로가기|링크|클릭|여기|이동|구매|구매하기|구매링크|상품링크|보러가기|상세보기|더보기|확인|참여|응모|신청|다운로드|download|link|click|url|here)$/i;
+const GENERIC_ANCHOR_RE = /^(?:바로가기|상품\s*바로가기|구매\s*바로가기|링크|클릭|여기|이동|구매|구매하기|구매링크|상품링크|보러가기|상세보기|더보기|확인|참여|응모|신청|다운로드|다운받기|download|link|click|url|here)$/i;
+const DECOR_EDGE_RE = /^[\s\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+|[\s\-=><»›➢➤➔→←▶▷►●•★☆※👉🔗·:|/]+$/g;
 
-function cleanAnchorLabel(raw = '') {
-  const s = decodeEntities(String(raw || '').replace(/<[^>]+>/g, ' '))
+export function cleanAnchorLabel(raw = '') {
+  const rawStr = String(raw || '');
+  if (/(?:class|href|style|target)\s*=\s*["']/i.test(rawStr)) return '';
+  let s = decodeEntities(rawStr.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
-    .replace(/^[\s\-=><▶▷►●•★☆※👉🔗·]+/, '')
-    .replace(/^(?:바로가기|링크|구매\s*링크|상품\s*링크|구매하기|보러가기|클릭)\s*[:>\-·]*\s*/i, '')
-    .replace(/^[\s\-=><▶▷►●•★☆※👉🔗·]+/, '')
+    .replace(DECOR_EDGE_RE, '')
+    .replace(/^(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|구매\s*링크|상품\s*링크|링크|구매하기|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*\s*/i, '')
+    .replace(/\s*[:>\-»›➢➤➔→★☆·]*\s*(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|구매\s*링크|상품\s*링크|링크|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*$/gi, '')
+    .replace(/\s*[★☆➢➤➔→]{1,}\s*(?:바로가기|알급날|링크|클릭)?\s*[★☆➢➤➔→]*$/g, '')
+    .replace(DECOR_EDGE_RE, '')
+    .trim();
+  // 반복 접두/접미 잔여물 1회 추가 제거 (예: "★★ 바로가기 ➢➢➢")
+  s = s
+    .replace(/\s*(?:바로가기|상품\s*바로가기|링크)\s*$/i, '')
+    .replace(DECOR_EDGE_RE, '')
     .trim();
   if (!s || /^https?:\/\//i.test(s) || /^www\./i.test(s)) return '';
   if (s.length < 2 || GENERIC_ANCHOR_RE.test(s)) return '';
-  return s.length > 44 ? `${s.slice(0, 43).trim()}…` : s;
+  return s.length > 46 ? `${s.slice(0, 45).trim()}…` : s;
 }
 
 function extractPriceHint(text = '') {
   const s = decodeEntities(String(text || '').replace(/<[^>]+>/g, ' '));
-  const m =
-    s.match(/\$\s*\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?/) ||
-    s.match(/\d{1,3}(?:,\d{3})+\s*원/) ||
-    s.match(/\d+(?:\.\d+)?\s*만\s*원?/);
-  return m ? m[0].replace(/\s+/g, '') : '';
+  const usd = s.match(/\$\s*\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?/);
+  if (usd) return usd[0].replace(/\s+/g, '');
+  const krw = s.match(/\d{1,3}(?:,\d{3})+\s*원/);
+  if (krw) return krw[0].replace(/\s+/g, '');
+  const man = s.match(/(\d{1,3}(?:\.\d+)?)\s*만\s*(원?)(?!\s*(?:개|명|건|회|팩|매|입|원대|이상|mAh|mah|g|kg|ml|w))/i);
+  if (man && Number(man[1]) > 0 && Number(man[1]) < 300) {
+    return `${man[1]}만${man[2] || ''}`;
+  }
+  return '';
 }
 
 // 상품 링크 아래 최대 8줄(다음 상품 링크 직전까지)을 훑어 '기본가/정가' 대신 실제 '최종가/체감가'를 정확히 추출
@@ -297,7 +311,7 @@ function extractFirstProductImage(chunk) {
 function parsePpomppuDetail(html) {
   const ended = detectEndedInHtml(html);
   // 사이드바/상단 광고 배너(shop.coupang.com/belkin 등)를 절대 읽지 않도록 본문 + 원문 공식 링크 영역으로 엄격 제한
-  const headerLinkArea = (html.match(/class="(?:wordfix|topTitle-link)[^"]*"[\s\S]{0,1200}/gi) || []).join('\n');
+  const headerLinkArea = (html.match(/<[a-z]+[^>]*class="(?:wordfix|topTitle-link)[^"]*"[\s\S]{0,1200}/gi) || []).join('\n');
   const bodyMatch = html.match(/<!--DCM_BODY-->([\s\S]*?)<!--\/DCM_BODY-->/i);
   const body = bodyMatch ? bodyMatch[1] : '';
 
@@ -499,7 +513,7 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
     const labeledShops = shopLinks.filter((c) => c.hasHumanLabel);
     const subLinks = [];
 
-    for (const c of labeledShops.slice(0, 5)) {
+    for (const c of labeledShops.slice(0, 12)) {
       const entry = { t: c.label, u: c.url, r: 'shop' };
       if (c.priceHint) entry.p = c.priceHint;
       subLinks.push(entry);
