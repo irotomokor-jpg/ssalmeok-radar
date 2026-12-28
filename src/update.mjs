@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyItem, detectEntryMethod, isItemExpired } from './classifier.mjs';
+import { classifyItem, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
@@ -255,12 +255,13 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 30 });
-  // 외부 응모 링크가 새로 추출된 항목은 응모 방식 태그(네이버폼/구글폼/인스타/유튜브 등) 재정교화
+  // 외부 응모 링크가 새로 추출된 항목은 응모 방식 태그 및 판매처(쿠팡/알리/아마존 등) 재정교화
   for (const item of allItems) {
     const em = detectEntryMethod(item);
     item.entryMethod = em.key;
     item.entryMethodGroup = em.group;
     item.entryMethodLabel = em.label;
+    item.shopName = detectShopName(item.title, item.entryUrl || '');
   }
   console.log(
     `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 발견 | 중복 병합 ${mergedCount}건`

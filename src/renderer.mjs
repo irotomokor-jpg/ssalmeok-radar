@@ -515,6 +515,17 @@ export function renderHtml(payload) {
       letter-spacing: -0.02em;
     }
 
+    .price-approx {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+    }
+
+    .shop-dot {
+      color: var(--text-2);
+      font-weight: 700;
+    }
+
     .reason-pill {
       display: inline-flex;
       align-items: center;
@@ -1340,6 +1351,27 @@ export function renderHtml(payload) {
         return age >= -10 * 60 * 1000 && age <= newMs;
       };
 
+      const TECH_CHIPS = [
+        { key: 'all', label: '전체 IT' },
+        { key: 'ts:audio', label: '🎧 음향·이어폰' },
+        { key: 'ts:pc', label: '🖥️ PC·모니터' },
+        { key: 'ts:peripheral', label: '⌨️ 키보드·마우스' },
+        { key: 'ts:mobile', label: '📱 모바일·충전' },
+        { key: 'ts:appliance', label: '🏠 스마트가전' },
+        { key: 'new', label: '방금 뜬 글' },
+        { key: 'star', label: '저장함' },
+      ];
+
+      const ALL_CHIPS = [
+        { key: 'all', label: '전체' },
+        { key: 'new', label: '방금 뜬 글' },
+        { key: 'cat:tech', label: '💻 IT·전자' },
+        { key: 'cat:food', label: '🍔 식품·음료' },
+        { key: 'cat:life', label: '🛍️ 생활·패션' },
+        { key: 'free', label: '🆓 0원·무료' },
+        { key: 'star', label: '저장함' },
+      ];
+
       const DEFAULT_CHIPS = [
         { key: 'all', label: '전체' },
         { key: 'new', label: '방금 뜬 글' },
@@ -1362,7 +1394,14 @@ export function renderHtml(payload) {
       ];
 
       function renderChips() {
-        const chips = state.tab === 'gifticon' ? GIFTICON_CHIPS : DEFAULT_CHIPS;
+        const chips =
+          state.tab === 'tech'
+            ? TECH_CHIPS
+            : state.tab === 'gifticon'
+              ? GIFTICON_CHIPS
+              : state.tab === 'all'
+                ? ALL_CHIPS
+                : DEFAULT_CHIPS;
         if (!chips.some((c) => c.key === state.chip)) state.chip = 'all';
         const el = document.getElementById('quickChips');
         el.innerHTML = chips.map((c) =>
@@ -1495,6 +1534,10 @@ export function renderHtml(payload) {
           if (state.chip === 'new' && !isNewItem(item)) return false;
           if (state.chip === 'star' && !state.stars.has(item.id)) return false;
           if (state.chip === 'undone' && state.done.has(item.id)) return false;
+          if (state.chip.startsWith('ts:') && item.techSub !== state.chip.slice(3)) return false;
+          if (state.chip === 'cat:tech' && !item.isTech) return false;
+          if (state.chip === 'cat:food' && item.generalCategory !== 'food') return false;
+          if (state.chip === 'cat:life' && item.generalCategory !== 'life') return false;
           if (state.chip === 'em:form' && item.entryMethodGroup !== 'form') return false;
           if (state.chip === 'em:insta' && item.entryMethod !== 'insta') return false;
           if (state.chip === 'em:youtube' && item.entryMethod !== 'youtube') return false;
@@ -1594,7 +1637,10 @@ export function renderHtml(payload) {
             ? item.sourceShort + ' 외 ' + item.alsoOn.length + '곳'
             : item.sourceShort;
 
-          const metaParts = [esc(sourcesText), esc(relTime(item.publishedAt))];
+          const metaParts = [];
+          if (item.shopName) metaParts.push('<span class="shop-dot">' + esc(item.shopName) + '</span>');
+          metaParts.push(esc(sourcesText));
+          metaParts.push(esc(relTime(item.publishedAt)));
           if (item.comments > 0) metaParts.push('댓글 ' + item.comments);
           if (item.likes > 0) metaParts.push('추천 ' + item.likes);
 
@@ -1606,7 +1652,13 @@ export function renderHtml(payload) {
 
           const highlightParts = [];
           if (matchesWatch(item)) highlightParts.push('<span class="reason-pill blue">★ 내 관심</span>');
-          if (item.priceText) highlightParts.push('<span class="price-strong">' + esc(item.priceText) + '</span>');
+          if (item.priceText) {
+            highlightParts.push('<span class="price-strong">' + esc(item.priceText) + '</span>');
+            if (item.approxKrw) highlightParts.push('<span class="price-approx">(' + esc(item.approxKrw) + ')</span>');
+          }
+          if (item.techSubLabel && state.tab === 'tech') {
+            highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
+          }
           if (reason) highlightParts.push('<span class="reason-pill ' + reason.cls + '">' + esc(reason.text) + '</span>');
           if (item.deadline && (!reason || reason.text !== item.deadline)) {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.deadline) + '</span>');
