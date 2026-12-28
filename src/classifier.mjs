@@ -4,6 +4,18 @@ const USD_TO_KRW = 1450;
 
 const RULES = [
   {
+    key: 'finance',
+    label: '금융·코인',
+    emoji: '🏦',
+    weight: 42,
+    patterns: [
+      /(?:업비트|빗썸|코인원|코빗|바이낸스|바이비트|okx).*(?:에어드랍|이벤트|경품|거래\s*미션|트레이딩|퀴즈|지급|증정|혜택|쿠폰|리워드|캐시백)/i,
+      /에어드랍|거래\s*미션|트레이딩\s*이벤트|퀴즈·거래\s*미션/i,
+      /(?:증권|은행|카드사?|저축은행|케이뱅크|카카오뱅크|토스뱅크|메리츠|미래에셋|키움|한국투자|삼성증권|신한투자|kb증권|nh투자|모니모).*(?:계좌\s*개설|신규\s*가입|캐시백|즉시\s*지급|현금\s*지급|상품권|포인트|혜택|이벤트|적금\s*특판|연\s*\d+%)/i,
+      /계좌\s*개설\s*(?:이벤트|혜택|시)|신규\s*카드.*(?:캐시백|연회비|포인트|만원)/i,
+    ],
+  },
+  {
     key: 'gifticon',
     label: '기프티콘·응모',
     emoji: '☕',
@@ -108,7 +120,8 @@ const NON_TECH_EXCLUDE_RE =
 const FOOD_RE = /(?:식품|음식|먹거리|갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피|음료|우유|요거트|잡곡|쌀|과일|사과|귤|배달|도미노|맥도날드|버거킹|요기요|비타민|유산균|영양제|크레아틴|아이허브)/i;
 const LIFE_FASHION_RE = /(?:의류|잡화|패션|러닝화|운동화|패딩|자켓|파카|백팩|가방|시계|샴푸|세제|물티슈|화장지|기저귀|매트리스|후라이팬|무쇠팬|리필|침구|의자|도서|책)/i;
 
-const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁금합니다|질문|추천\s*부탁|고민|어디가\s*좋을까요)/i;
+const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁금합니다|질문|문의\s*해|추천\s*부탁|고민|어디가\s*좋을까요)/i;
+const BAD_NEWS_RE = /(?:해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진)/i;
 const COMMERCE_PRICE_RE = /\(\s*\d{1,3}(?:,\d{3})+\s*원\s*\/|\d{1,3},\d{3}원\s*(?:무배|무료)/;
 
 // 판매처(쇼핑몰) 자동 추출
@@ -290,6 +303,7 @@ function isPastDailyEvent(title, primaryCategory, publishedAt) {
 export function isItemExpired(item, { retentionHours = 72 } = {}) {
   if (item.isEnded) return true;
   const now = Date.now();
+  const effectiveRetention = item.retentionHours || retentionHours;
 
   if (item.deadlineTs && item.deadlineTs > 0 && now > item.deadlineTs) return true;
   if (isPastDailyEvent(item.title || '', item.primaryCategory, item.publishedAt)) return true;
@@ -297,7 +311,7 @@ export function isItemExpired(item, { retentionHours = 72 } = {}) {
   const pubTs = new Date(item.publishedAt || now).getTime();
   if (!Number.isNaN(pubTs)) {
     const hasFutureDeadline = item.deadlineTs && item.deadlineTs > now;
-    const maxAgeMs = (hasFutureDeadline ? 14 * 24 : retentionHours) * 3600 * 1000;
+    const maxAgeMs = (hasFutureDeadline ? 14 * 24 : effectiveRetention) * 3600 * 1000;
     if (now - pubTs > maxAgeMs) return true;
   }
 
@@ -313,10 +327,16 @@ function extractQuickAnswer(title, snippet) {
 
 function extractPriceInfo(title) {
   const krwMatch = title.match(/(\d{1,3}(?:,\d{3})+\s*원)/);
-  if (krwMatch) return { priceText: krwMatch[1].replace(/\s+/g, ''), approxKrw: '' };
+  if (krwMatch) {
+    const num = Number(krwMatch[1].replace(/[^\d]/g, '')) || 0;
+    return { priceText: krwMatch[1].replace(/\s+/g, ''), approxKrw: '', priceKrw: num };
+  }
 
-  const manMatch = title.match(/(\d+(?:\.\d+)?\s*만\s*원)/);
-  if (manMatch) return { priceText: manMatch[1].replace(/\s+/g, ''), approxKrw: '' };
+  const manMatch = title.match(/(\d+(?:\.\d+)?)\s*만\s*원/);
+  if (manMatch) {
+    const num = Math.round(Number(manMatch[1]) * 10000);
+    return { priceText: `${manMatch[1]}만원`, approxKrw: '', priceKrw: num };
+  }
 
   const usdMatch = title.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/) || title.match(/(\d+(?:\.\d{1,2})?)\s*(?:달러|불)/);
   if (usdMatch) {
@@ -324,13 +344,13 @@ function extractPriceInfo(title) {
     const krw = Math.round((val * USD_TO_KRW) / 1000) * 1000;
     const approx = krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`;
     const priceText = title.includes('$') ? `$${usdMatch[1]}` : `${usdMatch[1]}달러`;
-    return { priceText, approxKrw: val > 0 ? approx : '' };
+    return { priceText, approxKrw: val > 0 ? approx : '', priceKrw: krw };
   }
 
   const freeMatch = title.match(/(\(\s*(?:0원|무료)\s*(?:\/|\)))/i);
-  if (freeMatch) return { priceText: '무료', approxKrw: '' };
+  if (freeMatch) return { priceText: '무료', approxKrw: '', priceKrw: 0 };
 
-  return { priceText: '', approxKrw: '' };
+  return { priceText: '', approxKrw: '', priceKrw: 0 };
 }
 
 function evaluateGame(item, title) {
@@ -459,17 +479,24 @@ export function classifyItem(item, source) {
     }
   }
 
-  const isEnded = Boolean(item.isEnded) || /\[(?:종료|품절|마감)\]|품절|종료됨/i.test(title);
+  const isEnded = Boolean(item.isEnded) || /\[(?:종료|품절|마감)\]|\(이벤트\s*종료\)|품절|종료됨|마감됨/i.test(title);
   if (isEnded) score = Math.max(0, score - 45);
 
   const isQuestionNoise = QUESTION_NOISE_RE.test(title.trim());
-  if (isQuestionNoise && !source?.defaultSsalmeok) score = Math.max(0, score - 28);
+  const isBadNews = BAD_NEWS_RE.test(title);
+  if ((isQuestionNoise || isBadNews) && !source?.defaultSsalmeok) score = Math.max(0, score - 50);
 
   const engagementBonus = Math.min(18, (item.likes || 0) * 2 + Math.floor((item.comments || 0) / 3));
   score = Math.min(100, score + engagementBonus);
 
   const isGame = evaluateGame(item, title);
-  const isSsalmeok = !isEnded && (matchedTags.length > 0 || Boolean(source?.defaultSsalmeok)) && score >= 26;
+  const isFinance =
+    !isEnded &&
+    !isGame &&
+    !isBadNews &&
+    !isQuestionNoise &&
+    (matchedTags.some((t) => t.key === 'finance') || source?.id === 'upbit-event');
+  const isSsalmeok = !isEnded && !isBadNews && (matchedTags.length > 0 || Boolean(source?.defaultSsalmeok) || isFinance) && score >= 26;
   const isGifticon =
     !isEnded &&
     !isGame &&
@@ -494,14 +521,16 @@ export function classifyItem(item, source) {
 
   const primaryCategory = isGame
     ? { key: 'game', label: '게임', emoji: '🎮' }
-    : tech.isTech && !isGifticon
-      ? { key: 'tech', label: tech.techSubLabel, emoji: tech.techSubEmoji }
-      : matchedTags.find((t) => t.key !== 'tech') || generalCategory;
+    : isFinance
+      ? { key: 'finance', label: '금융·코인', emoji: '🏦' }
+      : tech.isTech && !isGifticon
+        ? { key: 'tech', label: tech.techSubLabel, emoji: tech.techSubEmoji }
+        : matchedTags.find((t) => t.key !== 'tech') || generalCategory;
 
   const deadline = extractDeadline(targetText);
   const deadlineTs = parseDeadlineTs(deadline, item.publishedAt);
   const quickAnswer = extractQuickAnswer(title, snippet);
-  const { priceText, approxKrw } = extractPriceInfo(title);
+  const { priceText, approxKrw, priceKrw } = extractPriceInfo(title);
   const shopName = detectShopName(title, item.entryUrl || '');
   const entryMethod = detectEntryMethod({
     title,
@@ -515,6 +544,7 @@ export function classifyItem(item, source) {
     ...item,
     isEnded,
     isGame,
+    isFinance,
     isSsalmeok,
     isGifticon,
     isTech: tech.isTech,
@@ -527,7 +557,9 @@ export function classifyItem(item, source) {
     bargainReasons: tech.bargainReasons,
     priceText,
     approxKrw,
+    priceKrw,
     shopName,
+    retentionHours: source?.retentionHours || 0,
     entryMethod: entryMethod.key,
     entryMethodGroup: entryMethod.group,
     entryMethodLabel: entryMethod.label,

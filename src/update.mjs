@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classifyItem, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
+import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
@@ -14,6 +15,7 @@ const DOCS_DIR = path.join(ROOT_DIR, 'docs');
 const DATA_PATH = path.join(DOCS_DIR, 'data.json');
 const HTML_PATH = path.join(DOCS_DIR, 'index.html');
 const MANIFEST_PATH = path.join(DOCS_DIR, 'manifest.json');
+const HISTORY_PATH = path.join(DOCS_DIR, 'price_history.json');
 
 const PWA_MANIFEST = {
   name: '쌀먹 레이더 — IT 초특가·기프티콘 대시보드',
@@ -263,13 +265,16 @@ export async function runUpdate() {
     item.entryMethodLabel = em.label;
     item.shopName = detectShopName(item.title, item.entryUrl || '');
   }
+  const prevHistory = await loadPriceHistory(HISTORY_PATH);
+  const { history: nextHistory, stats: histStats } = applyPriceHistory(allItems, prevHistory, nowIso);
   console.log(
-    `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 발견 | 중복 병합 ${mergedCount}건`
+    `  🔗 직행 링크 추출: ${enrichStats.checked}건 확인 → ${enrichStats.found}건 외부 링크 | 중복 병합 ${mergedCount}건 | 가격 DB ${histStats.totalTrackedDb}개 상품(최저가 갱신 ${histStats.newLowCount}건)`
   );
 
-  const ssalmeokCount = allItems.filter((i) => i.isSsalmeok).length;
+  const ssalmeokCount = allItems.filter((i) => i.isSsalmeok && !i.isGame).length;
   const gifticonCount = allItems.filter((i) => i.isGifticon).length;
-  const techHotCount = allItems.filter((i) => i.isHotTechDeal).length;
+  const techHotCount = allItems.filter((i) => i.isHotTechDeal && !i.isGame).length;
+  const financeCount = allItems.filter((i) => i.isFinance).length;
   const gameCount = allItems.filter((i) => i.isGame).length;
 
   const payload = {
@@ -279,13 +284,16 @@ export async function runUpdate() {
     ssalmeokCount,
     gifticonCount,
     techHotCount,
+    financeCount,
     gameCount,
+    trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
     items: allItems,
   };
 
   await fs.mkdir(DOCS_DIR, { recursive: true });
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
+  await fs.writeFile(HISTORY_PATH, JSON.stringify(nextHistory), 'utf-8');
   // Compact JSON to cut repo size & mobile fetch size by ~45%
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
@@ -298,7 +306,7 @@ export async function runUpdate() {
   }
 
   console.log(
-    `✨ 완료! 전체 ${allItems.length}건 (IT 초특가 ${techHotCount}건 / 기프티콘 ${gifticonCount}건 / 쌀먹 추천 ${ssalmeokCount}건) → docs/index.html 생성 (${Date.now() - startedAt}ms)`
+    `✨ 완료! 전체 ${allItems.length}건 (IT 초특가 ${techHotCount}건 / 금융·코인 ${financeCount}건 / 기프티콘 ${gifticonCount}건 / 쌀먹 추천 ${ssalmeokCount}건) → docs/index.html 생성 (${Date.now() - startedAt}ms)`
   );
   return payload;
 }

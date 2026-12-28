@@ -286,6 +286,46 @@
       "limit": 25
     },
     {
+      "id": "upbit-event",
+      "name": "업비트 공식 이벤트",
+      "shortName": "업비트",
+      "type": "upbit-event-json",
+      "url": "https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=15&category=event",
+      "siteUrl": "https://upbit.com/service_center/notice",
+      "color": "#1d4ed8",
+      "defaultFinance": true,
+      "defaultSsalmeok": true,
+      "retentionHours": 336,
+      "onlySsalmeok": false,
+      "limit": 15
+    },
+    {
+      "id": "gnews-finance-event",
+      "name": "증권·은행·카드 캐시백 뉴스",
+      "shortName": "금융 이벤트",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=(%EC%A6%9D%EA%B6%8C+OR+%EC%9D%80%ED%96%89+OR+%EC%B9%B4%EB%93%9C%EC%82%AC)+(%EA%B3%84%EC%A2%8C%EA%B0%9C%EC%84%A4+OR+%EC%8B%A0%EA%B7%9C%EA%B0%80%EC%9E%85+OR+%EC%BA%90%EC%8B%9C%EB%B0%B1+OR+%EC%83%81%ED%92%88%EA%B6%8C)+%EC%9D%B4%EB%B2%A4%ED%8A%B8+when:5d&hl=ko&gl=KR&ceid=KR:ko",
+      "siteUrl": "https://news.google.com/",
+      "color": "#047857",
+      "defaultFinance": true,
+      "defaultSsalmeok": false,
+      "onlySsalmeok": true,
+      "limit": 25
+    },
+    {
+      "id": "gnews-crypto-event",
+      "name": "거래소 에어드랍·코인 이벤트",
+      "shortName": "코인 이벤트",
+      "type": "google-news-rss",
+      "url": "https://news.google.com/rss/search?q=(%EC%97%85%EB%B9%84%ED%8A%B8+OR+%EB%B9%97%EC%8D%B8+OR+%EC%BD%94%EC%9D%B8%EC%9B%90+OR+%EB%B0%94%EC%9D%B4%EB%82%B8%EC%8A%A4)+(%EC%97%90%EC%96%B4%EB%93%9C%EB%9E%8D+OR+%EC%9D%B4%EB%B2%A4%ED%8A%B8+OR+%EC%A7%80%EA%B8%89+OR+%ED%98%9C%ED%83%9D)+when:5d&hl=ko&gl=KR&ceid=KR:ko",
+      "siteUrl": "https://news.google.com/",
+      "color": "#4338ca",
+      "defaultFinance": true,
+      "defaultSsalmeok": false,
+      "onlySsalmeok": true,
+      "limit": 25
+    },
+    {
       "id": "epic-free-official",
       "name": "에픽게임즈 공식 무료",
       "shortName": "에픽 공식",

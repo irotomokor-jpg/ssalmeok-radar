@@ -48,7 +48,7 @@ async function syncOnce() {
       return;
     }
 
-    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/manifest.json']);
+    await runGit(['add', 'docs/data.json', 'docs/index.html', 'docs/manifest.json', 'docs/price_history.json']);
     await runGit(['commit', '-m', `chore: local auto-sync (${nowKstLabel()} KST)`]);
     await runGit(['pull', '--rebase', 'origin', 'main']).catch(() => {});
     await runGit(['push', 'origin', 'main']);

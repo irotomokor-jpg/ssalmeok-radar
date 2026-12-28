@@ -347,6 +347,57 @@ export function renderHtml(payload) {
       color: var(--blue);
     }
 
+    /* Today's Best Pick Mini Banner */
+    .pick-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.12s, background 0.14s;
+    }
+
+    .pick-bar.show { display: flex; }
+    .pick-bar:hover { background: var(--surface-sub); }
+    .pick-bar:active { transform: scale(0.985); }
+
+    .pick-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pick-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .pick-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pick-arrow {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
     /* Filter Chips (Single clean row) */
     .filter-row {
       display: flex;
@@ -1086,6 +1137,14 @@ export function renderHtml(payload) {
       <button class="hero-cta" id="heroCtaBtn">확인하기</button>
     </section>
 
+    <a class="pick-bar" id="bestPickBar" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="pick-left">
+        <span class="pick-tag" id="bestPickTag">오늘의 PICK</span>
+        <span class="pick-text" id="bestPickText"></span>
+      </div>
+      <span class="pick-arrow">보기 ›</span>
+    </a>
+
     <div class="filter-row">
       <div class="chips" id="quickChips"></div>
       <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">최신순</span> ▾</button>
@@ -1366,6 +1425,7 @@ export function renderHtml(payload) {
         { key: 'all', label: '전체' },
         { key: 'new', label: '방금 뜬 글' },
         { key: 'cat:tech', label: '💻 IT·전자' },
+        { key: 'finance', label: '🏦 금융·코인' },
         { key: 'cat:food', label: '🍔 식품·음료' },
         { key: 'cat:life', label: '🛍️ 생활·패션' },
         { key: 'free', label: '🆓 0원·무료' },
@@ -1374,6 +1434,7 @@ export function renderHtml(payload) {
 
       const DEFAULT_CHIPS = [
         { key: 'all', label: '전체' },
+        { key: 'finance', label: '🏦 금융·코인' },
         { key: 'new', label: '방금 뜬 글' },
         { key: 'free', label: '0원·무료' },
         { key: 'quiz', label: '퀴즈·출첵' },
@@ -1462,7 +1523,7 @@ export function renderHtml(payload) {
             renderFeed();
           };
         } else if (state.tab === 'ssalmeok') {
-          eyebrow.textContent = '무료 · 퀴즈 · 포인트';
+          eyebrow.textContent = '금융·코인 · 무료 · 퀴즈 · 포인트';
           headline.innerHTML = '바로 챙길 쌀먹 혜택 <strong>' + ssalCount + '건</strong>';
           cta.textContent = state.chip === 'quiz' ? '전체 혜택' : '퀴즈만 보기';
           cta.className = 'hero-cta soft';
@@ -1497,6 +1558,27 @@ export function renderHtml(payload) {
               openSourceSheet('filter');
             }
           };
+        }
+
+        // Best Pick 1-line bar (top scored item for current tab)
+        const pickBar = document.getElementById('bestPickBar');
+        const pickPool = items.filter((it) => {
+          if (state.done.has(it.id)) return false;
+          if (state.tab === 'tech') return it.isHotTechDeal && !it.isGame;
+          if (state.tab === 'gifticon') return it.isGifticon;
+          if (state.tab === 'ssalmeok') return it.isSsalmeok && !it.isGame;
+          if (state.tab === 'game') return it.isGame;
+          return it.isHotTechDeal || it.isFinance;
+        });
+        pickPool.sort((a, b) => ((b.bargainScore || 0) + (b.ssalmeokScore || 0)) - ((a.bargainScore || 0) + (a.ssalmeokScore || 0)));
+        const topPick = pickPool[0];
+        if (topPick) {
+          pickBar.href = topPick.entryUrl || topPick.url;
+          document.getElementById('bestPickTag').textContent = topPick.priceBadge || (topPick.isFinance ? '🏦 금융·코인 PICK' : '🔥 오늘의 PICK');
+          document.getElementById('bestPickText').textContent = (topPick.priceText ? '[' + topPick.priceText + '] ' : '') + topPick.title;
+          pickBar.classList.add('show');
+        } else {
+          pickBar.classList.remove('show');
         }
       }
 
@@ -1544,8 +1626,11 @@ export function renderHtml(payload) {
           if (state.chip === 'em:blog' && item.entryMethod !== 'blog') return false;
           if (state.chip === 'em:kakao' && !['kakao', 'review'].includes(item.entryMethod)) return false;
           if (state.chip === 'em:app' && !['quiz', 'signup', 'web-event', 'comment'].includes(item.entryMethod)) return false;
-          if (['free', 'quiz', 'point'].includes(state.chip)) {
-            const has = item.primaryCategory === state.chip || (item.tags || []).some((t) => t.key === state.chip);
+          if (['free', 'quiz', 'point', 'finance'].includes(state.chip)) {
+            const has =
+              (state.chip === 'finance' && item.isFinance) ||
+              item.primaryCategory === state.chip ||
+              (item.tags || []).some((t) => t.key === state.chip);
             if (!has) return false;
           }
 
@@ -1652,10 +1737,12 @@ export function renderHtml(payload) {
 
           const highlightParts = [];
           if (matchesWatch(item)) highlightParts.push('<span class="reason-pill blue">★ 내 관심</span>');
+          if (item.priceBadge) highlightParts.push('<span class="reason-pill green">' + esc(item.priceBadge) + '</span>');
           if (item.priceText) {
             highlightParts.push('<span class="price-strong">' + esc(item.priceText) + '</span>');
             if (item.approxKrw) highlightParts.push('<span class="price-approx">(' + esc(item.approxKrw) + ')</span>');
           }
+          if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
           if (item.techSubLabel && state.tab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
           }

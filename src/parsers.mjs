@@ -534,6 +534,43 @@ function parseDanawaHtml(html, source) {
   return items;
 }
 
+function parseUpbitEventJson(rawJson, source) {
+  const items = [];
+  const parsed = JSON.parse(rawJson);
+  const notices = parsed?.data?.notices || [];
+
+  for (const n of notices.slice(0, source.limit || 15)) {
+    const title = (n.title || '').trim();
+    if (!title || !n.id) continue;
+    const isEnded = /이벤트\s*종료|종료됨|마감/i.test(title);
+    const url = `https://upbit.com/service_center/notice?id=${n.id}`;
+
+    items.push({
+      id: `upbit:${n.id}`,
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      entryUrl: url,
+      entryCta: '🏦 업비트 바로가기',
+      formType: 'event-page',
+      entryChecked: true,
+      snippet: '업비트 공식 이벤트 공지',
+      author: '업비트',
+      thumbnail: '',
+      boardCategory: '금융·코인',
+      publishedAt: parseDateSafe(n.listed_at || n.first_listed_at),
+      comments: 0,
+      likes: 6,
+      views: 0,
+      isEnded,
+    });
+  }
+  return items;
+}
+
 function parseByType(text, source) {
   switch (source.type) {
     case 'ppomppu-rss':
@@ -542,6 +579,8 @@ function parseByType(text, source) {
       return parsePpomppuHtml(text, source);
     case 'danawa-html':
       return parseDanawaHtml(text, source);
+    case 'upbit-event-json':
+      return parseUpbitEventJson(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
     case 'google-news-rss':
