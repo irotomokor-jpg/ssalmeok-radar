@@ -1368,8 +1368,14 @@ export function renderHtml(payload) {
         ).join('');
       }
 
+      function isLiveItem(item) {
+        if (item.isEnded || item.isExpired) return false;
+        if (item.deadlineTs && item.deadlineTs > 0 && Date.now() > item.deadlineTs) return false;
+        return true;
+      }
+
       function renderHero() {
-        const items = DATA.items || [];
+        const items = (DATA.items || []).filter(isLiveItem);
         const totalTech = items.filter((i) => i.isHotTechDeal && !i.isGame).length;
         const totalGift = items.filter((i) => i.isGifticon).length;
         const totalSsal = items.filter((i) => i.isSsalmeok && !i.isGame).length;
@@ -1476,6 +1482,7 @@ export function renderHtml(payload) {
       function getFilteredItems() {
         const q = state.search.trim().toLowerCase();
         let list = (DATA.items || []).filter((item) => {
+          if (!isLiveItem(item)) return false;
           if (matchesMute(item)) return false;
           if (state.tab === 'tech' && (!item.isHotTechDeal || item.isGame)) return false;
           if (state.tab === 'gifticon' && !item.isGifticon) return false;

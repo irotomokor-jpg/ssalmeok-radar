@@ -157,22 +157,46 @@ function extractDeadline(text) {
   return '';
 }
 
-// 마감 임박순 정렬용 타임스탬프 추정 (KST 기준)
-function parseDeadlineTs(deadline) {
+// 마감 임박순 정렬 및 만료 자동 판별용 타임스탬프 (KST 기준)
+function parseDeadlineTs(deadline, publishedAt) {
   if (!deadline) return 0;
   const now = Date.now();
-  if (/오늘\s*마감|선착순\s*마감/i.test(deadline)) return now + 6 * 3600 * 1000;
-  if (/소진\s*시/i.test(deadline)) return now + 12 * 3600 * 1000;
+  const pubTs = new Date(publishedAt || now).getTime();
+  const baseTs = Number.isNaN(pubTs) ? now : pubTs;
+  const baseKst = new Date(baseTs + 9 * 3600 * 1000);
+  const baseYear = baseKst.getUTCFullYear();
+  const baseMonth = baseKst.getUTCMonth() + 1;
+  const baseDay = baseKst.getUTCDate();
 
-  const nowKst = new Date(now + 9 * 3600 * 1000);
-  const year = nowKst.getUTCFullYear();
+  if (/오늘\s*마감/i.test(deadline)) {
+    const dt = new Date(`${baseYear}-${String(baseMonth).padStart(2, '0')}-${String(baseDay).padStart(2, '0')}T23:59:59+09:00`);
+    return Number.isNaN(dt.getTime()) ? 0 : dt.getTime();
+  }
+  if (/선착순\s*마감|소진\s*시/i.test(deadline)) {
+    // 선착순은 게시 후 24시간을 기본 유효기간으로 추정
+    return baseTs + 24 * 3600 * 1000;
+  }
 
-  // 범위형(12/28~31 또는 12/28~1/5)은 종료일 추출
-  const rangeSameMonth = deadline.match(/(\d{1,2})[./]\d{1,2}\s*~\s*(\d{1,2})(?!\s*[./])/);
+  // 시간 포함형 (예: 12/28 새벽1시까지, 12/29 새벽 1시까지)
+  const dawnMatch = deadline.match(/(\d{1,2})[./](\d{1,2})\s*새벽\s*(\d{1,2})시/);
+  if (dawnMatch) {
+    const m = Number(dawnMatch[1]);
+    const d = Number(dawnMatch[2]);
+    const hr = Number(dawnMatch[3]);
+    let y = baseYear;
+    if (m === 1 && baseMonth === 12) y = baseYear + 1;
+    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T${String(hr).padStart(2, '0')}:00:00+09:00`);
+    if (!Number.isNaN(dt.getTime())) return dt.getTime();
+  }
+
+  // 같은 달 범위형 (예: 12/28~31, 7.20~7.31) — 12/24~12/28처럼 뒤에 월/일이 오는 경우는 제외
+  const rangeSameMonth = deadline.match(/(\d{1,2})[./]\d{1,2}\s*~\s*(\d{1,2})(?![\d./])/);
   if (rangeSameMonth) {
     const m = Number(rangeSameMonth[1]);
     const d = Number(rangeSameMonth[2]);
-    const dt = new Date(`${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:00+09:00`);
+    let y = baseYear;
+    if (m === 1 && baseMonth === 12) y = baseYear + 1;
+    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:59+09:00`);
     if (!Number.isNaN(dt.getTime())) return dt.getTime();
   }
 
@@ -181,12 +205,59 @@ function parseDeadlineTs(deadline) {
     const last = allMd[allMd.length - 1];
     const m = Number(last[1]);
     const d = Number(last[2]);
-    let y = year;
-    if (m === 1 && nowKst.getUTCMonth() + 1 === 12) y = year + 1;
-    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:00+09:00`);
+    let y = baseYear;
+    if (m === 1 && baseMonth === 12) y = baseYear + 1;
+    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:59+09:00`);
     if (!Number.isNaN(dt.getTime())) return dt.getTime();
   }
   return 0;
+}
+
+// 제목 속 단일 날짜(예: "[무신사] 12/25 무퀴즈 정답", "12/26 출석 퀴즈")가 오늘 이전인지 체크
+function isPastDailyEvent(title, primaryCategory, publishedAt) {
+  if (primaryCategory !== 'quiz' && !/퀴즈|출석|출첵|오늘의/i.test(title)) return false;
+  const now = Date.now();
+  const pubTs = new Date(publishedAt || now).getTime();
+  // 일일 퀴즈/출석은 게시 후 26시간 지나면 자동 만료
+  if (!Number.isNaN(pubTs) && now - pubTs > 26 * 3600 * 1000) return true;
+
+  // 제목에 MM/DD 날짜가 있고 오늘(KST)보다 이전 날짜면 만료
+  const md = title.match(/(?<!\d)(\d{1,2})[./](\d{1,2})(?!\s*[~.\-\d])/);
+  if (md) {
+    const nowKst = new Date(now + 9 * 3600 * 1000);
+    const curM = nowKst.getUTCMonth() + 1;
+    const curD = nowKst.getUTCDate();
+    const m = Number(md[1]);
+    const d = Number(md[2]);
+    if (m === curM && d < curD) return true;
+    if (m < curM && !(curM === 12 && m === 1)) return true;
+  }
+  return false;
+}
+
+export function isItemExpired(item, { retentionHours = 72 } = {}) {
+  if (item.isEnded) return true;
+  const now = Date.now();
+
+  // 1) 명시된 유효기간(마감일)이 이미 지났으면 만료
+  if (item.deadlineTs && item.deadlineTs > 0 && now > item.deadlineTs) {
+    return true;
+  }
+
+  // 2) 일일 퀴즈/출석 이벤트는 당일 지나면 만료
+  if (isPastDailyEvent(item.title || '', item.primaryCategory, item.publishedAt)) {
+    return true;
+  }
+
+  // 3) 미래 마감일이 아직 남아있다면 최대 14일까지 유지, 마감일 없는 일반 글은 retentionHours(72h) 후 만료
+  const pubTs = new Date(item.publishedAt || now).getTime();
+  if (!Number.isNaN(pubTs)) {
+    const hasFutureDeadline = item.deadlineTs && item.deadlineTs > now;
+    const maxAgeMs = (hasFutureDeadline ? 14 * 24 : retentionHours) * 3600 * 1000;
+    if (now - pubTs > maxAgeMs) return true;
+  }
+
+  return false;
 }
 
 function extractQuickAnswer(title, snippet) {
@@ -359,7 +430,7 @@ export function classifyItem(item, source) {
       (tech.isTech ? { key: 'tech', label: 'IT·전자', emoji: '💻' } : { key: 'hotdeal', label: '핫딜', emoji: '🔥' });
 
   const deadline = extractDeadline(targetText);
-  const deadlineTs = parseDeadlineTs(deadline);
+  const deadlineTs = parseDeadlineTs(deadline, item.publishedAt);
   const quickAnswer = extractQuickAnswer(title, snippet);
   const priceText = extractPriceText(title);
   const entryMethod = detectEntryMethod({
@@ -370,7 +441,7 @@ export function classifyItem(item, source) {
     isSsalmeok,
   });
 
-  return {
+  const classified = {
     ...item,
     isEnded,
     isGame,
@@ -393,4 +464,6 @@ export function classifyItem(item, source) {
     deadlineTs,
     quickAnswer,
   };
+  classified.isExpired = isItemExpired(classified);
+  return classified;
 }

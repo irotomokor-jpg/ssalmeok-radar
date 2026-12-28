@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyItem, detectEntryMethod } from './classifier.mjs';
+import { classifyItem, detectEntryMethod, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
@@ -215,18 +215,21 @@ export async function runUpdate() {
 
   const mergedMap = new Map();
   const newlyDiscovered = [];
-  const retentionMs = (config.retentionHours || 72) * 3600 * 1000;
-  const cutoffTs = Date.now() - retentionMs;
+  const retentionHours = config.retentionHours || 72;
 
   for (const oldItem of previous.items || []) {
-    const pubTs = new Date(oldItem.publishedAt).getTime();
-    if (!Number.isNaN(pubTs) && pubTs >= cutoffTs) {
+    if (!isItemExpired(oldItem, { retentionHours })) {
       mergedMap.set(oldItem.id, { ...oldItem, alsoOn: [] });
     }
   }
 
   for (const { items } of results) {
     for (const fresh of items) {
+      if (isItemExpired(fresh, { retentionHours })) {
+        // 기존에 살아있던 딜이 품절/종료/만료로 바뀌었으면 즉시 제거
+        mergedMap.delete(fresh.id);
+        continue;
+      }
       const prev = prevById.get(fresh.id);
       const merged = {
         ...fresh,
@@ -244,8 +247,9 @@ export async function runUpdate() {
   }
 
   const sortedRaw = [...mergedMap.values()]
+    .filter((it) => !isItemExpired(it, { retentionHours }))
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, config.maxItems || 320);
+    .slice(0, config.maxItems || 600);
 
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
