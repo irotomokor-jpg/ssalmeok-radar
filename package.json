@@ -6,6 +6,7 @@
   "scripts": {
     "update": "node src/update.mjs",
     "watch": "node src/watch.mjs",
+    "sync": "node src/auto_sync.mjs",
     "start": "node src/watch.mjs"
   },
   "engines": {
