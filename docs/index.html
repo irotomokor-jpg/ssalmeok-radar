@@ -1062,7 +1062,7 @@
 
     <div class="filter-row">
       <div class="chips" id="quickChips"></div>
-      <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">추천순</span> ▾</button>
+      <button class="sort-btn" id="sortOpenBtn"><span id="sortLabel">최신순</span> ▾</button>
     </div>
 
     <section class="feed-card" id="feedList"></section>
@@ -1108,9 +1108,9 @@
       <div class="sheet-handle"></div>
       <div class="sheet-title">정렬 기준</div>
       <div class="sheet-list" id="sortOptions">
-        <button class="sheet-item" data-sort="bargain"><span>초특가·인기순</span><span class="check" data-check="bargain">✓</span></button>
+        <button class="sheet-item" data-sort="latest"><span>최신순 (방금 뜬 순)</span><span class="check" data-check="latest">✓</span></button>
+        <button class="sheet-item" data-sort="bargain"><span>초특가·인기순</span><span class="check" data-check="bargain"></span></button>
         <button class="sheet-item" data-sort="deadline"><span>마감 임박순</span><span class="check" data-check="deadline"></span></button>
-        <button class="sheet-item" data-sort="latest"><span>최신순</span><span class="check" data-check="latest"></span></button>
         <button class="sheet-item" data-sort="popular"><span>댓글·추천 많은순</span><span class="check" data-check="popular"></span></button>
       </div>
     </div>
@@ -1216,7 +1216,7 @@
         chip: 'all',
         source: 'all',
         search: '',
-        sort: 'bargain',
+        sort: 'latest',
         pageSize: 40,
         done: loadSet(DONE_KEY),
         stars: loadSet(STAR_KEY),
@@ -1316,11 +1316,13 @@
         return Math.floor(hr / 24) + '일 전';
       };
 
+      // 진짜 "방금 뜬 글": 실제 게시 시각이 현재 기준 2시간(120분) 이내인 글만
       const isNewItem = (item) => {
         const newMs = (DATA.newBadgeMinutes || 120) * 60 * 1000;
-        const firstSeen = new Date(item.firstSeenAt || item.publishedAt).getTime();
         const published = new Date(item.publishedAt).getTime();
-        return (Date.now() - firstSeen <= newMs) && (Date.now() - published <= 12 * 3600 * 1000);
+        if (Number.isNaN(published)) return false;
+        const age = Date.now() - published;
+        return age >= -10 * 60 * 1000 && age <= newMs;
       };
 
       const DEFAULT_CHIPS = [
@@ -1369,7 +1371,7 @@
         const techCount = items.filter((i) => i.isHotTechDeal && !i.isGame && !state.done.has(i.id)).length;
         const giftCount = items.filter((i) => i.isGifticon && !state.done.has(i.id)).length;
         const ssalCount = items.filter((i) => i.isSsalmeok && !i.isGame && !state.done.has(i.id)).length;
-        const newCount = items.filter((i) => isNewItem(i) && !i.isGame).length;
+        const techNewCount = items.filter((i) => i.isHotTechDeal && !i.isGame && isNewItem(i)).length;
 
         document.getElementById('cntTech').textContent = totalTech;
         document.getElementById('cntGift').textContent = totalGift;
@@ -1397,7 +1399,7 @@
         } else if (state.tab === 'tech') {
           eyebrow.textContent = '키워드 없이 자동 선별 · ' + (DATA.sources || []).length + '개 소스';
           headline.innerHTML = '지금 싼 IT·전자기기 <strong>' + techCount + '건</strong>';
-          cta.textContent = state.chip === 'new' ? '전체 보기' : '방금 뜬 글 ' + newCount;
+          cta.textContent = state.chip === 'new' ? '전체 보기' : '방금 뜬 글 ' + techNewCount;
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
             state.chip = state.chip === 'new' ? 'all' : 'new';
@@ -1497,6 +1499,11 @@
         });
 
         list.sort((a, b) => {
+          // '방금 뜬 글' 필터일 때는 무조건 최신 게시순으로 칼정렬
+          if (state.chip === 'new') {
+            return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+          }
+
           const watchDiff = (matchesWatch(b) ? 1 : 0) - (matchesWatch(a) ? 1 : 0);
           if (watchDiff !== 0) return watchDiff;
 
