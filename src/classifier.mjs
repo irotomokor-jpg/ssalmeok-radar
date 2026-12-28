@@ -161,15 +161,17 @@ export function detectShopName(title = '', entryUrl = '') {
   return '';
 }
 
-// 제목 앞 중복 [쇼핑몰] 말머리 정리 (메타에 이미 판매처가 표시되므로 카드 가독성 2배 향상)
+// 제목 앞 중복 [쇼핑몰] 말머리 및 과도한 장식 이모지 정리 (카드 가독성 향상)
 export function cleanDisplayTitle(title = '', shopName = '') {
   let out = title.trim();
   if (shopName) {
     const escShop = shopName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     out = out.replace(new RegExp(`^\\[\\s*(?:${escShop}|G마켓|지마켓|알리익스프레스|알리단독|알리특가|미아마존|일마존|amazon(?:\\.jp)?|네이버쇼핑|네이버스토어|카카오톡딜|신세계쇼핑)\\s*\\]\\s*`, 'i'), '');
   }
-  out = out.replace(/^(?:\[\s*기타\s*\]|\[\s*특가\s*\]|\[\s*끌올\s*\])\s*/i, '');
-  return out.trim() || title;
+  out = out.replace(/^(?:\[\s*기타\s*\]|\[\s*특가\s*\]|\[\s*끌올\s*\]|\[\s*EVENT\s*\])\s*/i, '');
+  // 장식용 이모지 과다 노이즈 제거 (✨📢🎉💙🎬🎁⚡ 등)
+  out = out.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return out || title;
 }
 
 function extractShippingInfo(title = '', snippet = '', priceKrw = 0) {
@@ -293,9 +295,12 @@ function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok,
   }
 
   let prizeText = '';
-  const explicitPrize = snippet.match(/경품\s*:\s*([^·|\n]{2,45})/);
+  const explicitPrize = snippet.match(/경품\s*:\s*([^·|\n]{2,55})/);
   if (explicitPrize) {
-    prizeText = explicitPrize[1].trim();
+    prizeText = explicitPrize[1]
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
   const prizePatterns = [
     /(스타벅스\s*(?:아메리카노|커피|기프티콘|e카드|상품권|\d+(?:,\d{3})*원|\d+만원)?)/i,
@@ -317,7 +322,9 @@ function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok,
   }
 
   if (!prizeText && !winnerText) return '';
-  return [prizeText, winnerText].filter(Boolean).join(' · ');
+  // 이미 경품 문구 안에 인원(5명, 선착순 50명 등)이 포함되어 있으면 중복 표시 방지
+  const hasWinnerAlready = prizeText && /(?:\d+\s*(?:명|분|팀|장|개)|전원|선착순)/.test(prizeText);
+  return [prizeText, hasWinnerAlready ? '' : winnerText].filter(Boolean).join(' · ');
 }
 
 export function extractEventConditions({ title = '', snippet = '', url = '', entryUrl = '', sourceType = '', priceKrw = 0, entryMethod = '' }) {
@@ -326,8 +333,10 @@ export function extractEventConditions({ title = '', snippet = '', url = '', ent
   const isNewsArticle =
     (sourceType === 'google-news-rss' && (!entryUrl || NEWS_HOST_RE.test(entryUrl))) ||
     (!entryUrl && NEWS_HOST_RE.test(url));
-  const isRewardAmountTitle = /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
+  const isCommercePrice = COMMERCE_PRICE_RE.test(title);
+  const isRewardAmountTitle = !isCommercePrice && /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
   const requiresPurchase =
+    isCommercePrice ||
     PURCHASE_COND_RE.test(combined) ||
     (entryUrl && COMMERCE_HOST_RE.test(entryUrl) && !/form\.|survey|event/i.test(entryUrl)) ||
     (priceKrw >= 5000 && !isRewardAmountTitle);
@@ -434,8 +443,10 @@ export function detectEntryMethod({ title = '', snippet = '', url = '', entryUrl
   }
 
   // 구매형 상품 페이지·구매 조건 이벤트는 '구매 후 응모'로 명확히 구분
-  const isRewardAmountTitle = /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
+  const isCommercePrice = COMMERCE_PRICE_RE.test(title);
+  const isRewardAmountTitle = !isCommercePrice && /상품권|기프티콘|포인트\s*지급|원\s*증정|원\s*지급|현금성|바로\s*받고|최대\s*\d+\s*만/i.test(title);
   const isPurchase =
+    isCommercePrice ||
     PURCHASE_COND_RE.test(text) ||
     (outUrl && COMMERCE_HOST_RE.test(outUrl) && !/form\.|survey|event/i.test(outUrl)) ||
     (priceKrw >= 5000 && !isRewardAmountTitle);
@@ -559,6 +570,19 @@ export function isItemExpired(item, { retentionHours = 72 } = {}) {
   if (item.deadlineTs && item.deadlineTs > 0 && now > item.deadlineTs) return true;
   if (isPastDailyEvent(item.title || '', item.primaryCategory, item.publishedAt)) return true;
 
+  // "[12/21 무료 온라인]", "[12/23 세미나]" 등 이미 지나간 단일 행사일 자동 만료
+  if (!item.deadlineTs) {
+    const bracketDate = (item.title || '').match(/\[\s*(\d{1,2})[./](\d{1,2})(?!\s*~)\s+[^\]]*\]/);
+    if (bracketDate) {
+      const nowKst = new Date(now + 9 * 3600 * 1000);
+      const curM = nowKst.getUTCMonth() + 1;
+      const curD = nowKst.getUTCDate();
+      const bm = Number(bracketDate[1]);
+      const bd = Number(bracketDate[2]);
+      if ((bm === curM && bd < curD) || (bm < curM && !(curM === 12 && bm === 1))) return true;
+    }
+  }
+
   const pubTs = new Date(item.publishedAt || now).getTime();
   if (!Number.isNaN(pubTs)) {
     const hasFutureDeadline = item.deadlineTs && item.deadlineTs > now;
@@ -589,12 +613,15 @@ function extractPriceInfo(title) {
     return { priceText: `${manMatch[1]}만원`, approxKrw: '', priceKrw: num };
   }
 
-  const usdMatch = title.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/) || title.match(/(\d+(?:\.\d{1,2})?)\s*(?:달러|불)/);
+  const usdMatch =
+    title.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/) ||
+    title.match(/(\d+(?:\.\d{1,2})?)\s*(?:달러|불)/) ||
+    (/아마존|amazon/i.test(title) ? title.match(/\b(\d{1,4}\.\d{2})\b/) : null);
   if (usdMatch) {
     const val = Number(usdMatch[1].replace(/,/g, ''));
     const krw = Math.round((val * USD_TO_KRW) / 1000) * 1000;
     const approx = krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`;
-    const priceText = title.includes('$') ? `$${usdMatch[1]}` : `${usdMatch[1]}달러`;
+    const priceText = (title.includes('$') || /아마존|amazon/i.test(title)) ? `$${usdMatch[1]}` : `${usdMatch[1]}달러`;
     return { priceText, approxKrw: val > 0 ? approx : '', priceKrw: krw };
   }
 
@@ -620,6 +647,15 @@ function detectTechSubcategory(title) {
 
 function evaluateTechBargain(item, source, title, snippet, isEnded, isGame) {
   if (isGame) {
+    return { isTech: false, isHotTechDeal: false, techSub: '', techSubLabel: '', techSubEmoji: '', bargainScore: 0, bargainReasons: [] };
+  }
+
+  // 다나와 체험단·룰렛·OX퀴즈·경품추첨 이벤트는 IT '초특가 구매딜'이 아니라 기프티콘/쌀먹 이벤트 영역으로 분리
+  if (
+    source?.id === 'danawa-official' ||
+    source?.id === 'eventskr-main' ||
+    /(?:체험단|룰렛|OX\s*퀴즈|퀴즈\s*이벤트|상품의견\s*이벤트|경품\s*추첨|만족도\s*조사|로또\s*이벤트|인플루언서\s*모집|서포터즈\s*모집)/i.test(title)
+  ) {
     return { isTech: false, isHotTechDeal: false, techSub: '', techSubLabel: '', techSubEmoji: '', bargainScore: 0, bargainReasons: [] };
   }
 

@@ -375,9 +375,10 @@ function parseCoolenjoyHtml(html, source) {
         url,
         snippet: '쿨엔조이 공식 특가존',
         author: '',
-        thumbnail: normalizeUrl(thumb),
+        thumbnail: sanitizeThumbnailUrl(thumb),
         boardCategory: 'PC/IT',
         publishedAt: new Date().toISOString(),
+        syntheticDate: true,
         comments: 0,
         likes: 3,
         views: 0,
@@ -637,10 +638,16 @@ function parseEventsKrHtml(html, source) {
 
     const prizeMatch = tr.match(/class="prize-tooltip"[^>]*>([\s\S]*?)<\/span>/i);
     const prize = prizeMatch ? stripHtml(prizeMatch[1]) : '';
+    // 세미나/취업특강/인플루언서 모집 등 기프티콘·경품과 무관한 글 필터링
+    if (!prize && /(?:세미나|취업\s*준비|직무|인플루언서\s*모집|서포터즈\s*모집|온라인\s*강의)/i.test(rawTitle)) continue;
+
+    const dlLabelMatch = tr.match(/마감\s*[:：]\s*(\d{1,2}[./]\d{1,2})/);
     const dateMatch = tr.match(/(\d{4}[./-]\d{2}[./-]\d{2})|(\d{1,2}[./]\d{1,2}\s*~\s*\d{1,2}[./]\d{1,2})|(\d{1,2}[./]\d{1,2}\s*마감)/);
     const ddayMatch = tr.match(/D-(\d+|DAY)/i);
     let deadlineNote = '';
-    if (dateMatch) {
+    if (dlLabelMatch) {
+      deadlineNote = `~${dlLabelMatch[1].replace(/\./g, '/')}`;
+    } else if (dateMatch) {
       const m = dateMatch[0];
       const ymd = m.match(/^(\d{4})[./-](\d{2})[./-](\d{2})$/);
       deadlineNote = ymd ? `~${Number(ymd[2])}/${Number(ymd[3])}` : m;
@@ -650,7 +657,7 @@ function parseEventsKrHtml(html, source) {
       deadlineNote = `~${target.getUTCMonth() + 1}/${target.getUTCDate()}`;
     }
 
-    const fullTitle = `${host ? `${host} ` : ''}${rawTitle}${deadlineNote ? ` (${deadlineNote})` : ''}`;
+    const fullTitle = `${host ? `${host} ` : ''}${rawTitle}${deadlineNote && !rawTitle.includes(deadlineNote) ? ` (${deadlineNote})` : ''}`;
     const snippetParts = [];
     if (prize) snippetParts.push(`경품: ${prize}`);
     if (cat) snippetParts.push(`방식: ${cat}`);
@@ -668,6 +675,7 @@ function parseEventsKrHtml(html, source) {
       thumbnail: '',
       boardCategory: cat || '경품이벤트',
       publishedAt: new Date().toISOString(),
+      syntheticDate: true,
       comments: 0,
       likes: 2,
       views: 0,
@@ -733,6 +741,7 @@ function parseDanawaOfficialHtml(html, source) {
       thumbnail,
       boardCategory: obj.typeBadge === 'exp' ? '체험단' : '공식이벤트',
       publishedAt: new Date().toISOString(),
+      syntheticDate: true,
       comments: 0,
       likes: 3,
       views: 0,
@@ -817,6 +826,7 @@ function parseSteamSpecialsJson(rawJson, source) {
       thumbnail: el.large_capsule_image || el.header_image || '',
       boardCategory: '게임',
       publishedAt: new Date().toISOString(),
+      syntheticDate: true,
       comments: 0,
       likes: 4,
       views: 0,
@@ -996,6 +1006,7 @@ function parseSteamFreeJson(rawJson, source) {
       thumbnail: el.logo || '',
       boardCategory: '게임',
       publishedAt: new Date().toISOString(),
+      syntheticDate: true,
       comments: 0,
       likes: 5,
       views: 0,

@@ -2193,7 +2193,7 @@ export function renderHtml(payload) {
 
       const prefs = loadJson(PREF_KEY, { watch: [], mute: [] });
       const bmProfile = loadJson(BM_KEY, { name: '', phone: '', email: '' });
-      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: false, dailyCollapsed: false });
+      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: true, dailyCollapsed: true });
       const storedVisit = Number(localStorage.getItem(LAST_VISIT_KEY) || 0);
       const initialSinceTs = storedVisit > 0 ? storedVisit : (Date.now() - 6 * 3600 * 1000);
       try { localStorage.setItem(LAST_VISIT_KEY, String(Date.now())); } catch {}
@@ -2212,8 +2212,8 @@ export function renderHtml(payload) {
         onlyUnseen: false,
         sinceTs: initialSinceTs,
         hideDone: uiFlags.hideDone !== false,
-        hideNews: Boolean(uiFlags.hideNews),
-        dailyCollapsed: Boolean(uiFlags.dailyCollapsed),
+        hideNews: uiFlags.hideNews !== false,
+        dailyCollapsed: uiFlags.dailyCollapsed !== false,
         routines: loadJson(ROUTINES_KEY, DEFAULT_ROUTINES),
         routineChecked: initialRoutineChecked,
         wallet: loadJson(WALLET_KEY, []),

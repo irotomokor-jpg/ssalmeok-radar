@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **32개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 28. 22:32` · 수집 소스 `36/37` 정상 · 라이브 `594건` (IT 초특가 `39` · 기프티콘 `58` · 금융·코인 `9`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 28. 22:36` · 수집 소스 `37/37` 정상 · 라이브 `582건` (IT 초특가 `31` · 기프티콘 `46` · 금융·코인 `8`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
 
@@ -15,7 +15,7 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
-| [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | - | 아마존 |
+| [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [최저 높이 48cm부터! 좌식,소파 앞 활용 제닉스 듀얼핏 모션데스크 특가 134,00… (1](https://coolenjoy.net/bbs/jirum/3609953) | 134,000원 | 네이버 |
 | [[ 카멜마운트 ] 겨울 가전 특별전! 모니터암·TV스탠드 최대 78% 할인 (~1/3) (53](https://bit.ly/3W8euEd) | 53,100원 · 78%↓ | 네이버 |
 | [Apple 애플워치 SE3 5만원 할인 / 12 시리즈 7만9천원 할인](https://shop.coupang.com/apple/517875) | 5만원 | 쿠팡 |
@@ -25,11 +25,11 @@
 
 | 이벤트명 | 경품 · 방식 | 마감 |
 |---|---|---|
-| [[보건복지부 / 한국건강증진개발원] 제16차 미래 건강전략 포럼 실시간 시청 & 사전등록 이벤](https://answer.moaform.com/answers/MPx30D) | 🎁사전등록 이벤트 테블릿PC 1명 / 디지털 혈압계 1명 / 기프트카드 1만원권 · 1명 추첨 | 진행중 |
 | [[배스킨라빈스] 1만원 이상 구입시 50% 할인 해피앱 쿠폰 (12/28...](https://napi.happypointcard.com/page/event/event-view.spc?eventseq=ae6f4ca9a9a8aab6b1e327dd7d9aad85) | 배스킨라빈스 | 진행중 |
 | [카카오페이 굿딜 아메리카노 100원 쿠폰 선착순](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551035) | 웹페이지 응모 | 진행중 |
-| [[권리지켜] 전자문서 발송하면 스타벅스 상품권 (선착순 300장)](https://www.allrights.kr/encore-event/) | 스타벅스 5천원 상품권, 발송 1건당 1장 / ... · 선착순 300장 | 12.24 ~ 1.31 |
+| [[권리지켜] 전자문서 발송하면 스타벅스 상품권 (선착순 300장)](https://www.allrights.kr/encore-event/) | 스타벅스 5천원 상품권, 발송 1건당 1장 / ... | 12.24 ~ 1.31 |
 | [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트! (](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | ~12/30 |
+| [[파인인포] ESSENCORE KLEVV CRAS C910G M.2 NVMe (500GB) 룰](https://event.danawa.com/pineinfoa_261222) | 네이버페이 포인트 1만원권 | 진행중 |
 <!-- LIVE_BOARD_END -->
 
 ---

@@ -268,8 +268,11 @@ export async function runUpdate() {
         continue;
       }
       const prev = prevById.get(fresh.id);
+      // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
+      const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
       const merged = {
         ...fresh,
+        publishedAt: stablePublishedAt,
         firstSeenAt: prev?.firstSeenAt || nowIso,
         entryUrl: prev?.entryUrl || '',
         formType: prev?.formType || '',
