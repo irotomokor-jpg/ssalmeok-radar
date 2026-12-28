@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
-import { enrichEntryLinks, recheckHotDealsLiveness } from './enricher.mjs';
+import { enrichEntryLinks, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -244,14 +244,15 @@ export async function runUpdate() {
       };
       const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
       if (isItemExpired(reclass, { retentionHours })) continue;
+      const keepEntry = oldItem.entryUrl && (oldItem.entryUrl === oldItem.url || isValidEntryUrlForItem(reclass, oldItem.entryUrl));
       mergedMap.set(oldItem.id, {
         ...hydrated,
         ...reclass,
         firstSeenAt: oldItem.firstSeenAt || oldItem.publishedAt || nowIso,
-        entryUrl: oldItem.entryUrl || '',
-        formType: oldItem.formType || '',
-        entryCta: oldItem.entryCta || '',
-        entryChecked: Boolean(oldItem.entryChecked),
+        entryUrl: keepEntry ? oldItem.entryUrl : '',
+        formType: keepEntry ? (oldItem.formType || '') : '',
+        entryCta: keepEntry ? (oldItem.entryCta || '') : '',
+        entryChecked: keepEntry ? Boolean(oldItem.entryChecked) : false,
         thumbChecked: Boolean(oldItem.thumbChecked),
         lastLivenessAt: Number(oldItem.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(oldItem.thumbnail || ''),
@@ -270,23 +271,21 @@ export async function runUpdate() {
       const prev = prevById.get(fresh.id);
       // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
       const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
+      const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
       const merged = {
         ...fresh,
         publishedAt: stablePublishedAt,
         firstSeenAt: prev?.firstSeenAt || nowIso,
-        entryUrl: prev?.entryUrl || '',
-        formType: prev?.formType || '',
-        formLabel: prev?.formLabel || '',
-        entryCta: prev?.entryCta || '',
-        entryChecked: Boolean(prev?.entryChecked),
+        entryUrl: fresh.entryUrl || (keepPrevEntry ? prev.entryUrl : ''),
+        formType: fresh.formType || (keepPrevEntry ? prev.formType : ''),
+        formLabel: fresh.formLabel || (keepPrevEntry ? prev.formLabel : ''),
+        entryCta: fresh.entryCta || (keepPrevEntry ? prev.entryCta : ''),
+        entryChecked: Boolean(fresh.entryChecked) || (keepPrevEntry ? Boolean(prev?.entryChecked) : false),
         thumbChecked: Boolean(prev?.thumbChecked),
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
         affiliateConverted: Boolean(prev?.affiliateConverted),
         isAffiliate: Boolean(prev?.isAffiliate),
-        naverChecked: Boolean(prev?.naverChecked),
-        marketPriceKrw: prev?.marketPriceKrw || 0,
-        marketDiscountPct: prev?.marketDiscountPct || 0,
         alsoOn: [],
       };
       mergedMap.set(fresh.id, merged);
