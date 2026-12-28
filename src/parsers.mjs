@@ -330,13 +330,14 @@ function parseCoolenjoyHtml(html, source) {
 
     const isEnded = /line-through|종료|품절/i.test(row.slice(0, 900));
 
+    const hasPriceInTitle = /\d{1,3}(?:,\d{3})+\s*원|\d+(?:\.\d+)?\s*만\s*원|\$\s*\d+/i.test(title);
     items.push({
       id: makeStableId(source.id, url),
       sourceId: source.id,
       sourceName: source.name,
       sourceShort: source.shortName,
       sourceColor: source.color,
-      title: priceSnippet && !title.includes(priceSnippet) ? `${title} (${priceSnippet})` : title,
+      title: priceSnippet && !hasPriceInTitle && !title.includes(priceSnippet) ? `${title} (${priceSnippet})` : title,
       url,
       snippet: '',
       author: '',

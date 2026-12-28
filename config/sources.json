@@ -20,18 +20,6 @@
       "limit": 30
     },
     {
-      "id": "fmkorea-hotdeal",
-      "name": "에펨코리아 핫딜",
-      "shortName": "펨코",
-      "type": "fmkorea-html",
-      "url": "https://www.fmkorea.com/hotdeal",
-      "siteUrl": "https://www.fmkorea.com/hotdeal",
-      "color": "#4f46e5",
-      "defaultSsalmeok": false,
-      "onlySsalmeok": false,
-      "limit": 30
-    },
-    {
       "id": "ppomppu-ali",
       "name": "뽐뿌 알리뽐뿌",
       "shortName": "알리뽐뿌",

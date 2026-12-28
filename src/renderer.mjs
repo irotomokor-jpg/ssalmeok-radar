@@ -1025,6 +1025,44 @@ export function renderHtml(payload) {
       user-select: none;
     }
 
+    /* Detail Quick-Peek Sheet */
+    .detail-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--text-1);
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
+    .detail-price-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .detail-snippet {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
     /* Toss Floating Toast */
     .toast {
       position: fixed;
@@ -1325,6 +1363,14 @@ export function renderHtml(payload) {
     </div>
   </div>
 
+  <!-- Detail Quick-Peek Bottom Sheet -->
+  <div class="sheet-backdrop" id="detailSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script id="radar-data" type="application/json">${embeddedData}</script>
@@ -1477,6 +1523,8 @@ export function renderHtml(payload) {
         { key: 'ts:peripheral', label: '⌨️ 키보드·마우스' },
         { key: 'ts:mobile', label: '📱 모바일·충전' },
         { key: 'ts:appliance', label: '🏠 스마트가전' },
+        { key: 'under50k', label: '5만원 이하' },
+        { key: 'usd', label: '해외직구($)' },
         { key: 'new', label: '방금 뜬 글' },
         { key: 'star', label: '저장함' },
       ];
@@ -1693,6 +1741,8 @@ export function renderHtml(payload) {
           if (state.chip === 'star' && !state.stars.has(item.id)) return false;
           if (state.chip === 'undone' && state.done.has(item.id)) return false;
           if (state.chip.startsWith('ts:') && item.techSub !== state.chip.slice(3)) return false;
+          if (state.chip === 'under50k' && !(item.priceKrw > 0 && item.priceKrw <= 50000)) return false;
+          if (state.chip === 'usd' && !item.approxKrw) return false;
           if (state.chip === 'cat:tech' && !item.isTech) return false;
           if (state.chip === 'cat:food' && item.generalCategory !== 'food') return false;
           if (state.chip === 'cat:life' && item.generalCategory !== 'life') return false;
@@ -1835,7 +1885,7 @@ export function renderHtml(payload) {
                   (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
                   metaParts.join('<span>·</span>') +
                 '</div>' +
-                '<a class="row-title" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + '</a>' +
+                '<a class="row-title" href="' + esc(item.url) + '" data-action="peek" data-id="' + esc(item.id) + '">' + esc(item.title) + '</a>' +
                 (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
@@ -1940,6 +1990,103 @@ export function renderHtml(payload) {
       }, { passive: true });
       topFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+      // Detail Quick-Peek Bottom Sheet
+      const detailSheet = document.getElementById('detailSheet');
+      const detailBody = document.getElementById('detailBody');
+
+      function openDetailSheet(id) {
+        const item = (DATA.items || []).find((i) => i.id === id);
+        if (!item) return;
+        const directHref = item.entryUrl || item.url;
+        const primaryLabel = item.entryUrl
+          ? (item.entryCta || (item.formType === 'shop' ? '🛒 상품 바로가기' : '🚀 바로 응모하기'))
+          : '원문 페이지 열기';
+        const done = state.done.has(item.id);
+        const star = state.stars.has(item.id);
+
+        const meta = [item.shopName, item.sourceName, relTime(item.publishedAt), item.comments ? '댓글 ' + item.comments : '', item.likes ? '추천 ' + item.likes : '']
+          .filter(Boolean)
+          .join(' · ');
+
+        const badges = [];
+        if (item.techSubLabel) badges.push('<span class="reason-pill neutral">' + esc(item.techSubEmoji + ' ' + item.techSubLabel) + '</span>');
+        if (item.entryMethodLabel) badges.push('<span class="reason-pill green">' + esc(item.entryMethodLabel) + '</span>');
+        if (item.priceBadge) badges.push('<span class="reason-pill green">' + esc(item.priceBadge) + '</span>');
+        if (item.deadline) badges.push('<span class="reason-pill blue">마감 ' + esc(item.deadline) + '</span>');
+        (item.bargainReasons || []).forEach((r) => badges.push('<span class="reason-pill">' + esc(r) + '</span>'));
+
+        detailBody.innerHTML =
+          '<div class="detail-meta">' + esc(meta) + '</div>' +
+          '<div class="detail-title">' + esc(item.title) + '</div>' +
+          (badges.length ? '<div class="row-highlight" style="margin-bottom:12px;">' + badges.join('') + '</div>' : '') +
+          (item.priceText
+            ? '<div class="detail-price-box">' +
+                '<div><span class="price-strong" style="font-size:18px;">' + esc(item.priceText) + '</span>' +
+                (item.approxKrw ? ' <span class="price-approx">(' + esc(item.approxKrw) + ')</span>' : '') + '</div>' +
+                (item.priceNote ? '<span class="price-approx">' + esc(item.priceNote) + '</span>' : '') +
+              '</div>'
+            : '') +
+          (item.quickAnswer
+            ? '<button class="answer-chip" style="margin:0 0 12px;" data-dact="copy-ans" data-ans="' + esc(item.quickAnswer) + '">💡 정답: ' + esc(item.quickAnswer) + ' · 탭해서 복사</button>'
+            : '') +
+          (item.snippet ? '<div class="detail-snippet">' + esc(item.snippet) + '</div>' : '') +
+          '<div class="btn-row" style="margin-bottom:8px;">' +
+            '<a class="btn-full" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-dact="mark-open" data-id="' + esc(item.id) + '">' + esc(primaryLabel) + '</a>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            (item.entryUrl ? '<a class="btn-full gray" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">커뮤니티 원문</a>' : '') +
+            '<button class="btn-full soft" data-dact="share" data-id="' + esc(item.id) + '">공유</button>' +
+            '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + (star ? '★ 저장됨' : '☆ 저장') + '</button>' +
+            '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + (done ? '✓ 완료됨' : '완료') + '</button>' +
+          '</div>';
+        detailSheet.classList.add('open');
+      }
+
+      detailSheet.addEventListener('click', (e) => {
+        if (e.target === detailSheet) { detailSheet.classList.remove('open'); return; }
+        const btn = e.target.closest('[data-dact]');
+        if (!btn) return;
+        const act = btn.dataset.dact;
+        const id = btn.dataset.id;
+        if (act === 'copy-ans') {
+          const ans = btn.dataset.ans || '';
+          navigator.clipboard?.writeText(ans).then(() => showToast('정답 "' + ans + '" 복사했어요'));
+        } else if (act === 'share') {
+          shareItemById(id);
+        } else if (act === 'star') {
+          if (state.stars.has(id)) state.stars.delete(id); else state.stars.add(id);
+          saveSet(STAR_KEY, state.stars);
+          renderFeed();
+          openDetailSheet(id);
+        } else if (act === 'done') {
+          if (state.done.has(id)) state.done.delete(id); else state.done.add(id);
+          saveSet(DONE_KEY, state.done);
+          renderHero();
+          renderFeed();
+          openDetailSheet(id);
+        } else if (act === 'mark-open') {
+          state.done.add(id);
+          saveSet(DONE_KEY, state.done);
+          detailSheet.classList.remove('open');
+          setTimeout(() => { renderHero(); renderFeed(); }, 250);
+        }
+      });
+
+      function shareItemById(id) {
+        const item = (DATA.items || []).find((i) => i.id === id);
+        if (!item) return;
+        const tag = item.isHotTechDeal ? '[IT 초특가]' : item.isGifticon ? '[기프티콘]' : item.isFinance ? '[금융·코인]' : '[쌀먹]';
+        const priceBit = item.priceText ? ' (' + item.priceText + (item.approxKrw ? ' / ' + item.approxKrw : '') + ')' : '';
+        const link = item.entryUrl || item.url;
+        const siteUrl = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomokor-jpg.github.io/ssalmeok-radar/';
+        const text = tag + ' ' + item.title + priceBit + '\\n바로가기: ' + link + '\\n더 많은 특가: ' + siteUrl;
+        if (navigator.share) {
+          navigator.share({ title: item.title, text }).catch(() => {});
+        } else {
+          navigator.clipboard?.writeText(text).then(() => showToast('단톡방 공유용 1줄 복사 완료!')).catch(() => showToast('복사에 실패했어요'));
+        }
+      }
+
       // Feed item actions
       document.getElementById('feedList').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
@@ -1947,6 +2094,11 @@ export function renderHtml(payload) {
         const action = btn.dataset.action;
         const id = btn.dataset.id;
 
+        if (action === 'peek') {
+          e.preventDefault();
+          openDetailSheet(id);
+          return;
+        }
         if (action === 'load-more') {
           state.pageSize += 40;
           renderFeed();
@@ -1958,18 +2110,7 @@ export function renderHtml(payload) {
           return;
         }
         if (action === 'share') {
-          const item = (DATA.items || []).find((i) => i.id === id);
-          if (!item) return;
-          const tag = item.isHotTechDeal ? '[IT 초특가]' : item.isGifticon ? '[기프티콘]' : item.isFinance ? '[금융·코인]' : '[쌀먹]';
-          const priceBit = item.priceText ? ' (' + item.priceText + (item.approxKrw ? ' / ' + item.approxKrw : '') + ')' : '';
-          const link = item.entryUrl || item.url;
-          const siteUrl = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomokor-jpg.github.io/ssalmeok-radar/';
-          const text = tag + ' ' + item.title + priceBit + '\\n바로가기: ' + link + '\\n더 많은 특가: ' + siteUrl;
-          if (navigator.share) {
-            navigator.share({ title: item.title, text }).catch(() => {});
-          } else {
-            navigator.clipboard?.writeText(text).then(() => showToast('단톡방 공유용 1줄 복사 완료!')).catch(() => showToast('복사에 실패했어요'));
-          }
+          shareItemById(id);
           return;
         }
         if (action === 'done') {

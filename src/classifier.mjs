@@ -22,7 +22,8 @@ const RULES = [
     weight: 44,
     patterns: [
       /기프티콘|기프티쇼|기프트콘|모바일\s*상품권|문화\s*상품권|신세계\s*상품권|해피머니|배민\s*상품권|배달의민족\s*상품권|네이버페이\s*상품권/i,
-      /스타벅스|스벅|아메리카노|커피\s*(?:쿠폰|증정|교환권|기프티콘|추첨|이벤트)|치킨\s*(?:쿠폰|기프티콘|증정|추첨)|편의점\s*(?:상품권|쿠폰|모바일)|CU\s*(?:상품권|모바일|기프티콘)|GS25\s*(?:상품권|모바일|기프티콘)|메가커피|컴포즈|이디야|투썸|베스킨|배스킨|파리바게뜨|올리브영\s*(?:기프트카드|상품권)/i,
+      /(?:스타벅스|스벅|메가커피|컴포즈|이디야|투썸|베스킨|배스킨|파리바게뜨|올리브영|CU|GS25).*(?:쿠폰|상품권|기프티콘|기프트카드|증정|추첨|이벤트|할인|무료|100원|반값|50%)/i,
+      /아메리카노\s*(?:쿠폰|증정|무료|100원|추첨|기프티콘)|커피\s*(?:쿠폰|증정|교환권|기프티콘|추첨|이벤트)|치킨\s*(?:쿠폰|기프티콘|증정|추첨)|편의점\s*(?:상품권|쿠폰|모바일)/i,
       /설문\s*조사|만족도\s*조사|이용자\s*조사|수요\s*조사|인식\s*조사|모니터링\s*설문|경품\s*(?:추첨|증정|이벤트)|공유\s*이벤트|댓글\s*이벤트|응모\s*이벤트|사전\s*등록\s*이벤트|참여\s*이벤트|퀴즈\s*응모/i,
       /(?:추첨|전원|선착순).*(?:증정|지급|제공|발송|선물|쿠폰|커피|상품권|포인트)/i,
     ],
@@ -102,26 +103,26 @@ const TECH_SUBCATEGORIES = [
     key: 'mobile',
     label: '모바일·충전·네트워크',
     emoji: '📱',
-    re: /(?:아이폰|iphone|갤럭시(?!북)|galaxy|아이패드|ipad|갤럭시탭|태블릿|애플워치|스마트워치|갤럭시워치|가민|전자책|이북리더|크레마|킨들|오닉스|충전기|보조배터리|파워뱅크|gan\s*\d|맥세이프|magsafe|c타입\s*케이블|pd\s*충전|usb\s*허브|도킹스테이션|멀티탭|누전차단기|공유기|와이파이|wi-?fi|be\d{4}|ax\d{4}|\bnas\b|앤커|anker|유그린|ugreen|벨킨|베이스어스|baseus|벤션|샤오미\s*(?:공유기|보조배터리|패드|워치)|wearos)/i,
+    re: /(?:아이폰|iphone|갤럭시(?!북)|galaxy|아이패드|ipad|갤럭시탭|태블릿|애플워치|스마트워치|갤럭시워치|가민|전자책|이북리더|크레마|킨들|오닉스|충전기|보조배터리|파워뱅크|gan\s*\d|맥세이프|magsafe|c타입\s*케이블|pd\s*충전|usb\s*허브|도킹스테이션|멀티탭|누전차단기|공유기|와이파이|wi-?fi|be\d{4}|ax\d{4}|\bnas\b|앤커|anker|유그린|ugreen|벨킨|베이스어스|baseus|벤션|샤오미\s*(?:공유기|보조배터리|패드|워치))/i,
   },
   {
     key: 'appliance',
     label: '스마트가전·카메라',
     emoji: '🏠',
-    re: /(?:스마트tv|oled\s*tv|qled|프로젝터|빔프로젝터|로봇청소기|로보락|드리미|에코백스|다이슨|공기청정기|제습기|가습기|복합환풍기|전기면도기|면도기|전동칫솔|드라이기|에어프라이어|커피머신|전자레인지|식기세척기|인덕션|전기요|탄소매트|카본매트|카메라|미러리스|렌즈|고프로|액션캠|인스타360|드론|dji|짐벌|모션데스크)/i,
+    re: /(?:스마트tv|oled\s*tv|qled|프로젝터|빔프로젝터|로봇청소기|로보락|드리미|에코백스|다이슨|공기청정기|제습기|가습기|복합환풍기|전기면도기|면도기|전동칫솔|드라이기|에어프라이어|커피머신|전자레인지|식기세척기|인덕션(?!\s*(?:프라이팬|후라이팬|궁중팬|냄비|팬|겸용))|전기요|탄소매트|카본매트|카메라|미러리스|렌즈|고프로|액션캠|인스타360|드론|dji|짐벌|모션데스크)/i,
   },
 ];
 
-// 비-IT 식품·영양제·생활·패션 오탐 강력 차단
+// 비-IT 식품·영양제·주방용품·생활·패션·워치페이스 오탐 강력 차단
 const NON_TECH_EXCLUDE_RE =
-  /(?:아이허브|iherb|크레아틴|유산균|비타민|오메가|프로틴|단백질|콜라겐|영양제|멜라토닌|루테인|마그네슘|뉴트리션|건강기능|돼지갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피\s*원두|캡슐커피|샴푸|세제|물티슈|화장지|기저귀|리필봉투|러닝화|운동화|패딩|자켓|벤치파카|후드|청바지|매트리스|후라이팬|무쇠팬|백팩|가방|시계|사료|고양이|강아지|펫\s|도서|책\s*세트|파친코)/i;
+  /(?:아이허브|iherb|크레아틴|유산균|비타민|오메가|프로틴|단백질|콜라겐|영양제|멜라토닌|루테인|마그네슘|뉴트리션|건강기능|돼지갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피\s*원두|캡슐커피|샴푸|세제|물티슈|화장지|기저귀|리필봉투|러닝화|운동화|패딩|자켓|벤치파카|후드|청바지|매트리스|프라이팬|후라이팬|궁중팬|냄비|밀폐용기|글라스락|백팩|가방|사료|고양이|강아지|펫\s|도서|책\s*세트|파친코|wearos|워치페이스|watchface)/i;
 
 // 일반 생활 카테고리 (전체 탭 가독성용)
 const FOOD_RE = /(?:식품|음식|먹거리|갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|커피|음료|우유|요거트|잡곡|쌀|과일|사과|귤|배달|도미노|맥도날드|버거킹|요기요|비타민|유산균|영양제|크레아틴|아이허브)/i;
 const LIFE_FASHION_RE = /(?:의류|잡화|패션|러닝화|운동화|패딩|자켓|파카|백팩|가방|시계|샴푸|세제|물티슈|화장지|기저귀|매트리스|후라이팬|무쇠팬|리필|침구|의자|도서|책)/i;
 
 const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁금합니다|질문|문의\s*해|추천\s*부탁|고민|어디가\s*좋을까요)/i;
-const BAD_NEWS_RE = /(?:해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진)/i;
+const BAD_NEWS_RE = /(?:해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진|영업\s*종료|폐점|임대차|계약\s*만료)/i;
 const COMMERCE_PRICE_RE = /\(\s*\d{1,3}(?:,\d{3})+\s*원\s*\/|\d{1,3},\d{3}원\s*(?:무배|무료)/;
 
 // 판매처(쇼핑몰) 자동 추출
@@ -302,6 +303,7 @@ function isPastDailyEvent(title, primaryCategory, publishedAt) {
 
 export function isItemExpired(item, { retentionHours = 72 } = {}) {
   if (item.isEnded) return true;
+  if (BAD_NEWS_RE.test(item.title || '')) return true;
   const now = Date.now();
   const effectiveRetention = item.retentionHours || retentionHours;
 
@@ -332,7 +334,7 @@ function extractPriceInfo(title) {
     return { priceText: krwMatch[1].replace(/\s+/g, ''), approxKrw: '', priceKrw: num };
   }
 
-  const manMatch = title.match(/(\d+(?:\.\d+)?)\s*만\s*원/);
+  const manMatch = title.match(/(\d+(?:\.\d+)?)\s*만\s*원/) || title.match(/[\(\/]\s*(\d+(?:\.\d+)?)\s*만\s*(?:[\)\/]|$)/);
   if (manMatch) {
     const num = Math.round(Number(manMatch[1]) * 10000);
     return { priceText: `${manMatch[1]}만원`, approxKrw: '', priceKrw: num };
@@ -372,11 +374,11 @@ function evaluateTechBargain(item, source, title, snippet, isEnded, isGame) {
     return { isTech: false, isHotTechDeal: false, techSub: '', techSubLabel: '', techSubEmoji: '', bargainScore: 0, bargainReasons: [] };
   }
 
-  // 명백한 식품/영양제/의류/도서 등 오탐 먼저 차단
-  const sub = detectTechSubcategory(title);
-  if (NON_TECH_EXCLUDE_RE.test(title) && !sub) {
+  // 명백한 식품/영양제/주방용품/워치페이스 오탐 먼저 차단 (주방용품 '프라이팬/냄비'는 절대 IT 아님)
+  if (NON_TECH_EXCLUDE_RE.test(title)) {
     return { isTech: false, isHotTechDeal: false, techSub: '', techSubLabel: '', techSubEmoji: '', bargainScore: 0, bargainReasons: [] };
   }
+  const sub = detectTechSubcategory(title);
   if (!sub) {
     return { isTech: false, isHotTechDeal: false, techSub: '', techSubLabel: '', techSubEmoji: '', bargainScore: 0, bargainReasons: [] };
   }

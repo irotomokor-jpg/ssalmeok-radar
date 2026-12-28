@@ -5,7 +5,6 @@ import { applyAffiliateLinks } from './affiliate.mjs';
 import { classifyItem, detectEntryMethod, detectShopName, isItemExpired } from './classifier.mjs';
 import { enrichEntryLinks } from './enricher.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
-import { enrichWithNaverMarketPrice } from './naver_price.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
@@ -274,11 +273,9 @@ export async function runUpdate() {
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(allItems, prevHistory, nowIso);
-  const naverStats = await enrichWithNaverMarketPrice(allItems, { maxLookups: 12 });
   const affStats = await applyAffiliateLinks(allItems);
 
   const extraLogs = [];
-  if (naverStats.active) extraLogs.push(`네이버 시세 ${naverStats.matched}/${naverStats.checked}건 매칭`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
