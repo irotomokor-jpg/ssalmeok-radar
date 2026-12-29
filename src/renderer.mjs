@@ -20,9 +20,11 @@ function pickInitialPayload(payload) {
   };
   // 첫 화면 즉각 렌더링용 핵심 60건만 인라인 (나머지 전체는 웹에서 data.json 비동기 로드)
   all.filter((i) => i.isHotTechDeal && !i.isGame).slice(0, 25).forEach(push);
+  all.filter((i) => i.techSub && !i.isGame && !i.isGifticon && !(i.techSub === 'appliance' && i.livingSub)).slice(0, 25).forEach(push);
   all.filter((i) => i.isGifticon).slice(0, 15).forEach(push);
   all.filter((i) => i.isSsalmeok && !i.isGame).slice(0, 15).forEach(push);
   all.filter((i) => i.livingSub).slice(0, 15).forEach(push);
+  all.filter((i) => i.generalCategory === 'food').slice(0, 15).forEach(push);
   all.filter((i) => i.isGame).slice(0, 8).forEach(push);
   all.slice(0, 20).forEach(push);
   return {
@@ -901,6 +903,7 @@ export function renderHtml(payload) {
     .reason-pill.green { background: var(--green-soft); color: var(--green); }
     .reason-pill.amber { background: var(--amber-soft); color: var(--amber); }
     .reason-pill.target { background: var(--green); color: #ffffff; }
+    .reason-pill.hot { background: var(--blue); color: #ffffff; }
     .reason-pill.neutral { background: var(--chip-bg); color: var(--text-2); }
 
     /* v4 Utility Bar (New-only / Hide-Done / Hide-News / Quick Sort) */
@@ -1305,7 +1308,7 @@ export function renderHtml(payload) {
       -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
       padding: 6px 6px calc(6px + var(--safe-bottom));
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
     }
 
     .mnav-btn {
@@ -2092,8 +2095,9 @@ export function renderHtml(payload) {
       </div>
 
       <nav class="tab-bar" id="mainTabs">
-        <button class="tab-item active" data-tab="tech">IT 초특가<span class="num" id="cntTech">0</span></button>
+        <button class="tab-item active" data-tab="tech">IT·전자<span class="num" id="cntTech">0</span></button>
         <button class="tab-item" data-tab="living">생활용품<span class="num" id="cntLiving">0</span></button>
+        <button class="tab-item" data-tab="food">식품<span class="num" id="cntFood">0</span></button>
         <button class="tab-item" data-tab="gifticon">기프티콘<span class="num" id="cntGift">0</span></button>
         <button class="tab-item" data-tab="ssalmeok">쌀먹·혜택<span class="num" id="cntSsal">0</span></button>
         <button class="tab-item" data-tab="all">전체<span class="num" id="cntAll">0</span></button>
@@ -2203,11 +2207,15 @@ export function renderHtml(payload) {
   <nav class="mobile-nav" id="mobileTabs" aria-label="모바일 하단 메뉴">
     <button class="mnav-btn active" data-tab="tech">
       <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><path d="M2 20h20"/></svg><span class="mnav-badge" id="mCntTech">0</span></span>
-      <span class="mnav-label">IT특가</span>
+      <span class="mnav-label">IT</span>
     </button>
     <button class="mnav-btn" data-tab="living">
       <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="mnav-badge" id="mCntLiving">0</span></span>
       <span class="mnav-label">생활</span>
+    </button>
+    <button class="mnav-btn" data-tab="food">
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span class="mnav-badge" id="mCntFood">0</span></span>
+      <span class="mnav-label">식품</span>
     </button>
     <button class="mnav-btn" data-tab="gifticon">
       <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span class="mnav-badge" id="mCntGift">0</span></span>
@@ -2762,14 +2770,41 @@ export function renderHtml(payload) {
         return age >= -10 * 60 * 1000 && age <= newMs;
       };
 
+      // IT 탭: IT 딜 전체. 커피머신·면도기 같은 생활가전은 생활용품 탭에서만 노출
+      const isItDeal = (i) => Boolean(i.techSub) && !i.isGame && !i.isGifticon && !(i.techSub === 'appliance' && i.livingSub);
+
+      // 패션·뷰티는 생활용품 탭에서 함께 노출
+      const isLivingDeal = (i) => Boolean(i.livingSub) || (i.generalCategory === 'fashion' && !i.techSub && !i.isGame && !i.isGifticon);
+      const isFoodDeal = (i) => i.generalCategory === 'food' && !i.isGame && !i.isGifticon && !i.isNewsArticle;
+      const FOOD_SUBS = [
+        ['health', '건강식품', /비타민|유산균|오메가|홍삼|콘드로|커큐민|영양제|프로바이오|이뮨|아르기닌|마그네슘|단백질|프로틴|추출물|글리세롤|뉴케어|호박즙|브로콜리즙|철분|버닝/],
+        ['ready', '간편식', /국밥|갈비탕|곰탕|설렁탕|감자탕|곱도리탕|마라탕|북엇국|찌개|라면|스낵면|우동|만두|교자|햇반|즉석밥|볶음밥|덮밥|밀키트|돈까스|까스|떡볶이|쫄볶이|치킨|통닭|피자|버거|와퍼|족발|막창|낙곱새|감바스|떡국|파스타|쌀국수|김치|너겟|닭갈비|순대|어묵|찐빵|반찬|부각/],
+        ['drink', '커피·음료', /커피|원두|생수|샘물|삼다수|백산수|아이시스|해양심층수|음료|탄산|사이다|펩시|콜라|두유|우유|주스|아메리카노|라떼|아이스티|홍차|에이드|소다|비타500|부스터|초록매실|스파클링|암바사/],
+        ['snack', '간식·빵', /과자|초코|초콜릿|쿠키|빵|도넛|타르트|아이스크림|젤라또|끌레도르|설레임|구구콘|티코|스낵|칩|팝콘|케이크|브라우니|견과|아몬드|다이제|파이|와플|오란다|꼬북|땅콩|시리얼|그래놀라|죠리퐁|몽쉘|츄러스|프링글스|브이콘|쿠크다스|빼빼로|신짱|치즈샌드|붕어싸만코|호빵|요거트|비요뜨|꿀/],
+        ['meat', '고기·수산', /한우|한돈|삼겹|목살|갈비|소고기|돼지|돈구이|닭|오리고기|생굴|굴 석화|통영|오징어|연어|숭어|방어|고등어|낙지|문어|과메기|게장|새우|채끝|살치|치마살|등심|국거리|소시지|스팸|햄|육포|유정란|반숙란|계란|미트볼|학센|캔김|곱창/],
+        ['fresh', '과일·채소·쌀', /사과|감귤|귤|딸기|고구마|감자|당근|토마토|파인애플|아보카도|레드향|샐러드|마늘|천수무|현미|경기미|새청무|쌀|곶감|버섯|깻잎|우미부도|오일|카놀라유|버터/],
+      ];
+      const foodSub = (i) => (FOOD_SUBS.find((f) => f[2].test(i.title || '')) || ['etc', '기타 식품'])[0];
+      const foodLabel = (i) => (FOOD_SUBS.find((f) => f[2].test(i.title || '')) || ['etc', '기타 식품'])[1];
+      const FOOD_CHIPS = [
+        { key: 'all', label: '전체 식품' },
+        ...FOOD_SUBS.map((f) => ({ key: 'fd:' + f[0], label: f[1] })),
+        { key: 'fd:etc', label: '기타 식품' },
+        { key: 'under10k', label: '1만원 이하' },
+        { key: 'freeship', label: '무료배송' },
+        { key: 'recent', label: '최근 본' },
+        { key: 'star', label: '저장함' },
+      ];
+
       const TECH_CHIPS = [
         { key: 'all', label: '전체 IT' },
+        { key: 'hot', label: '초특가만' },
         { key: 'lowest', label: '관측 최저가' },
         { key: 'ts:audio', label: '음향·이어폰' },
         { key: 'ts:pc', label: 'PC·모니터' },
         { key: 'ts:peripheral', label: '키보드·마우스' },
         { key: 'ts:mobile', label: '모바일·충전' },
-        { key: 'ts:appliance', label: '스마트가전' },
+        { key: 'ts:appliance', label: 'TV·카메라' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
         { key: 'shop:아마존', label: '아마존' },
@@ -2783,6 +2818,7 @@ export function renderHtml(payload) {
       const LIVING_CHIPS = [
         { key: 'all', label: '전체 생활' },
         ...Object.entries(LIVING_LABELS).map(([k, label]) => ({ key: 'lv:' + k, label })),
+        { key: 'cat:fashion', label: '패션·뷰티' },
         { key: 'under10k', label: '1만원 이하' },
         { key: 'freeship', label: '무료배송' },
         { key: 'recent', label: '최근 본' },
@@ -2796,6 +2832,7 @@ export function renderHtml(payload) {
         { key: 'cat:food', label: '식품·음료' },
         { key: 'cat:fashion', label: '패션·뷰티' },
         { key: 'cat:living', label: '생활용품' },
+        { key: 'cat:hotdeal', label: '여행·티켓·기타' },
         { key: 'finance', label: '금융·코인' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
@@ -2832,9 +2869,11 @@ export function renderHtml(payload) {
       function renderChips() {
         const chips =
           state.tab === 'tech'
-            ? TECH_CHIPS.filter((c) => c.key !== 'lowest' || state.chip === 'lowest' || (DATA.items || []).some((i) => i.priceBadge && i.isHotTechDeal))
+            ? TECH_CHIPS.filter((c) => c.key !== 'lowest' || state.chip === 'lowest' || (DATA.items || []).some((i) => i.priceBadge && isItDeal(i)))
             : state.tab === 'living'
             ? LIVING_CHIPS
+            : state.tab === 'food'
+            ? FOOD_CHIPS
             : state.tab === 'gifticon'
               ? GIFTICON_CHIPS
               : state.tab === 'all'
@@ -2857,8 +2896,9 @@ export function renderHtml(payload) {
       function renderUtilBar() {
         const tabPool = (DATA.items || []).filter((item) => {
           if (!isLiveItem(item) || matchesMute(item)) return false;
-          if (state.tab === 'tech') return item.isHotTechDeal && !item.isGame;
-          if (state.tab === 'living') return Boolean(item.livingSub);
+          if (state.tab === 'tech') return isItDeal(item);
+          if (state.tab === 'living') return isLivingDeal(item);
+          if (state.tab === 'food') return isFoodDeal(item);
           if (state.tab === 'gifticon') return item.isGifticon;
           if (state.tab === 'ssalmeok') return item.isSsalmeok && !item.isGame;
           if (state.tab === 'game') return item.isGame;
@@ -2885,18 +2925,22 @@ export function renderHtml(payload) {
 
       function renderHero() {
         const items = (DATA.items || []).filter(isLiveItem);
-        const totalTech = items.filter((i) => i.isHotTechDeal && !i.isGame).length;
+        const totalTech = items.filter(isItDeal).length;
         const totalGift = items.filter((i) => i.isGifticon).length;
         const totalSsal = items.filter((i) => i.isSsalmeok && !i.isGame).length;
         const totalGame = items.filter((i) => i.isGame).length;
 
-        const techCount = items.filter((i) => i.isHotTechDeal && !i.isGame && !state.done.has(i.id)).length;
+        const techCount = items.filter((i) => isItDeal(i) && !state.done.has(i.id)).length;
+        const techHotCount = items.filter((i) => isItDeal(i) && i.isHotTechDeal && !state.done.has(i.id)).length;
         const giftCount = items.filter((i) => i.isGifticon && !state.done.has(i.id)).length;
         const ssalCount = items.filter((i) => i.isSsalmeok && !i.isGame && !state.done.has(i.id)).length;
-        const techNewCount = items.filter((i) => i.isHotTechDeal && !i.isGame && isNewItem(i)).length;
+        const techNewCount = items.filter((i) => isItDeal(i) && isNewItem(i)).length;
 
         document.getElementById('cntTech').textContent = totalTech;
-        const totalLiving = items.filter((i) => i.livingSub).length;
+        const totalFood = items.filter(isFoodDeal).length;
+        document.getElementById('cntFood').textContent = totalFood;
+        document.getElementById('mCntFood').textContent = totalFood;
+        const totalLiving = items.filter(isLivingDeal).length;
         document.getElementById('cntLiving').textContent = totalLiving;
         document.getElementById('mCntLiving').textContent = totalLiving;
         document.getElementById('cntGift').textContent = totalGift;
@@ -2922,8 +2966,8 @@ export function renderHtml(payload) {
           cta.className = 'hero-cta';
           cta.onclick = () => openBatchGifticons(5);
         } else if (state.tab === 'tech') {
-          eyebrow.textContent = '키워드 없이 자동 선별 · ' + (DATA.sources || []).length + '개 소스';
-          headline.innerHTML = '지금 싼 IT·전자기기 <strong>' + techCount + '건</strong>';
+          eyebrow.textContent = '초특가 ' + techHotCount + '건 포함 · ' + (DATA.sources || []).length + '개 소스';
+          headline.innerHTML = 'IT·전자 딜 <strong>' + techCount + '건</strong>';
           cta.textContent = state.chip === 'new' ? '전체 보기' : '방금 뜬 글 ' + techNewCount;
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -2932,8 +2976,20 @@ export function renderHtml(payload) {
             renderHero();
             renderFeed();
           };
+        } else if (state.tab === 'food') {
+          const foodLeft = items.filter((i) => isFoodDeal(i) && !state.done.has(i.id)).length;
+          eyebrow.textContent = '간편식 · 고기 · 과일 · 커피 · 간식';
+          headline.innerHTML = '식품 특가 <strong>' + foodLeft + '건</strong>';
+          cta.textContent = state.chip === 'under10k' ? '전체 보기' : '1만원 이하';
+          cta.className = 'hero-cta soft';
+          cta.onclick = () => {
+            state.chip = state.chip === 'under10k' ? 'all' : 'under10k';
+            renderChips();
+            renderHero();
+            renderFeed();
+          };
         } else if (state.tab === 'living') {
-          const livingLeft = items.filter((i) => i.livingSub && !state.done.has(i.id)).length;
+          const livingLeft = items.filter((i) => isLivingDeal(i) && !state.done.has(i.id)).length;
           eyebrow.textContent = '주방 · 세제 · 난방 · 가구 · 공구';
           headline.innerHTML = '생활용품 특가 <strong>' + livingLeft + '건</strong>';
           cta.textContent = state.chip === 'under10k' ? '전체 보기' : '1만원 이하';
@@ -2989,14 +3045,15 @@ export function renderHtml(payload) {
         const pickPool = items.filter((it) => {
           if (state.done.has(it.id) || matchesMute(it)) return false;
           if (state.tab === 'tech') return it.isHotTechDeal && !it.isGame;
-          if (state.tab === 'living') return Boolean(it.livingSub);
+          if (state.tab === 'living') return isLivingDeal(it);
+          if (state.tab === 'food') return isFoodDeal(it);
           if (state.tab === 'gifticon') return it.isGifticon;
           if (state.tab === 'ssalmeok') return it.isSsalmeok && !it.isGame;
           if (state.tab === 'game') return it.isGame;
           return it.isHotTechDeal || it.isFinance || it.isGifticon;
         });
         // 생활용품은 IT 점수가 없으므로 추천·댓글이 많은 순으로 고름
-        if (state.tab === 'living') pickPool.sort((a, b) => ((b.likes || 0) * 3 + (b.comments || 0)) - ((a.likes || 0) * 3 + (a.comments || 0)) || (b._ts || 0) - (a._ts || 0));
+        if (state.tab === 'living' || state.tab === 'food') pickPool.sort((a, b) => ((b.likes || 0) * 3 + (b.comments || 0)) - ((a.likes || 0) * 3 + (a.comments || 0)) || (b._ts || 0) - (a._ts || 0));
         else pickPool.sort((a, b) => ((b.bargainScore || 0) + (b.ssalmeokScore || 0) + (b.priceBadge ? 20 : 0)) - ((a.bargainScore || 0) + (a.ssalmeokScore || 0) + (a.priceBadge ? 20 : 0)));
         const topCards = pickPool.slice(0, 6);
         if (topCards.length >= 2) {
@@ -3005,6 +3062,8 @@ export function renderHtml(payload) {
               ? '놓치면 아쉬운 기프티콘 TOP'
               : state.tab === 'living'
               ? '반응 좋은 생활용품 TOP'
+              : state.tab === 'food'
+              ? '반응 좋은 식품 TOP'
               : state.tab === 'ssalmeok'
                 ? '오늘 인기 쌀먹·금융 TOP'
                 : state.tab === 'game'
@@ -3018,7 +3077,7 @@ export function renderHtml(payload) {
               : it.thumbnail
                 ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
                 : svgIcon(fbKey, 20);
-            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : state.tab === 'living' ? (LIVING_LABELS[it.livingSub] || '생활') : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
+            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : state.tab === 'living' ? (LIVING_LABELS[it.livingSub] || '패션·뷰티') : state.tab === 'food' ? foodLabel(it) : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
             const badgeText = rawBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || rawBadge;
             const badgeCls = it.priceBadge ? 'green' : (it.isFinance || it.isGifticon) ? 'blue' : '';
             const shownTitle = it.displayTitle || it.title;
@@ -3105,8 +3164,10 @@ export function renderHtml(payload) {
         let list = (DATA.items || []).filter((item) => {
           if (!isLiveItem(item)) return false;
           if (matchesMute(item)) return false;
-          if (state.tab === 'tech' && (!item.isHotTechDeal || item.isGame)) return false;
-          if (state.tab === 'living' && !item.livingSub) return false;
+          if (state.tab === 'tech' && !isItDeal(item)) return false;
+          if (state.chip === 'hot' && !item.isHotTechDeal) return false;
+          if (state.tab === 'living' && !isLivingDeal(item)) return false;
+          if (state.tab === 'food' && !isFoodDeal(item)) return false;
           if (state.tab === 'gifticon' && !item.isGifticon) return false;
           if (state.tab === 'ssalmeok' && (!item.isSsalmeok || item.isGame)) return false;
           if (state.tab === 'game' && !item.isGame) return false;
@@ -3141,6 +3202,8 @@ export function renderHtml(payload) {
           if (state.chip === 'cat:food' && item.generalCategory !== 'food') return false;
           if (state.chip === 'cat:fashion' && item.generalCategory !== 'fashion') return false;
           if (state.chip === 'cat:living' && item.generalCategory !== 'living') return false;
+          if (state.chip === 'cat:hotdeal' && (item.generalCategory !== 'hotdeal' || item.isGame || item.isGifticon || item.isSsalmeok || item.isNewsArticle)) return false;
+          if (state.chip.startsWith('fd:') && foodSub(item) !== state.chip.slice(3)) return false;
           if (state.chip === 'em:form' && item.entryMethodGroup !== 'form') return false;
           if (state.chip === 'em:insta' && item.entryMethodGroup !== 'sns' && item.entryMethod !== 'insta') return false;
           if (state.chip === 'em:youtube' && item.entryMethod !== 'youtube') return false;
@@ -3399,10 +3462,13 @@ export function renderHtml(payload) {
             highlightParts.push('<span class="free-ship-tag">' + esc(item.shippingText) + '</span>');
           }
           if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
+          if (state.tab === 'tech' && item.isHotTechDeal) highlightParts.push('<span class="reason-pill hot">초특가</span>');
           if (item.techSubLabel && state.tab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
-          } else if (item.livingSub && state.tab === 'living') {
-            highlightParts.push('<span class="reason-pill neutral">' + esc(LIVING_LABELS[item.livingSub] || '생활') + '</span>');
+          } else if (state.tab === 'living') {
+            highlightParts.push('<span class="reason-pill neutral">' + esc(LIVING_LABELS[item.livingSub] || '패션·뷰티') + '</span>');
+          } else if (state.tab === 'food') {
+            highlightParts.push('<span class="reason-pill neutral">' + esc(foodLabel(item)) + '</span>');
           } else if (item.generalCategoryLabel && state.tab === 'all') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.generalCategoryLabel) + '</span>');
           }

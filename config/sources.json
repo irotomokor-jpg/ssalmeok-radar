@@ -415,6 +415,19 @@
       "limit": 12
     },
     {
+      "id": "gigglehd-hotdeal",
+      "name": "기글하드웨어 핫딜",
+      "shortName": "기글하드웨어",
+      "type": "gigglehd-html",
+      "url": "https://gigglehd.com/gg/bbs/category/856796",
+      "siteUrl": "https://gigglehd.com/gg/bbs/category/856796",
+      "color": "#475569",
+      "defaultSsalmeok": false,
+      "onlySsalmeok": false,
+      "retentionHours": 168,
+      "limit": 20
+    },
+    {
       "id": "meeco-price",
       "name": "미코(미니기기) 특가",
       "shortName": "미코 특가",

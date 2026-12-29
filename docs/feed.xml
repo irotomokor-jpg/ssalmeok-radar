@@ -6,15 +6,15 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 16:16:56 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 16:49:18 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Tue, 29 Dec 2026 16:16:56 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Tue, 29 Dec 2026 16:49:18 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
     </item>
     <item>
       <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
@@ -105,20 +105,20 @@
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
+      <title>[핫딜] 이디야 디카페인 아메리카노 500mL 12개 (16,990원/무료배송) · 16,990원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4940970355</link>
+      <guid isPermaLink="false">meeco-price:42657114</guid>
+      <pubDate>Tue, 29 Dec 2026 15:33:59 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 16,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
+    </item>
+    <item>
       <title>[금융·코인] &quot;모니모 첫 가입하면 5000원&quot;… 31일까지 이벤트</title>
       <link>https://news.google.com/rss/articles/CBMijgFBVV95cUxNSXpYV28yUV9CdlBSX2hPZFhiMWR3aDg0V0JHRTh3aEY5OUFVTWdfWmNmLXR3d1ZaSUVjUEdPVnZBcmJYcjdPRGdaUWFRMjIwUEFUeE80LTJfTkpsSUxONmVacjdWQW81dXF3RG5SUkQ3MlJpUlp6bG5BYVJYc2pROHh3SjlJZmhfdGw4NVFR?oc=5</link>
       <guid isPermaLink="false">gnews-finance-event:G5BYVJYc2pROHh3SjlJZmhfdGw4NVFR?oc=5</guid>
       <pubDate>Tue, 29 Dec 2026 15:33:20 GMT</pubDate>
       <category>금융·코인</category>
       <description>방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 이디야 디카페인 아메리카노 500mL 12개 (16,990원/무료배송) · 16,990원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4940970355</link>
-      <guid isPermaLink="false">meeco-price:42657114</guid>
-      <pubDate>Tue, 29 Dec 2026 15:31:06 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 16,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 국내산 깻잎김치 500g (9,800원/무배) · 9,800원</title>
@@ -133,7 +133,7 @@
       <link>https://pulsesmall.com/surl/P/473</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759617</guid>
       <pubDate>Tue, 29 Dec 2026 15:28:30 GMT</pubDate>
-      <category>핫딜</category>
+      <category>식품·음료</category>
       <description>가격: 22,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -151,6 +151,22 @@
       <pubDate>Tue, 29 Dec 2026 15:26:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 섬백리향 오드퍼퓸 50ml (8,990원/무료배송) · 8,990원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=877610305</link>
+      <guid isPermaLink="false">meeco-price:42657076</guid>
+      <pubDate>Tue, 29 Dec 2026 15:23:59 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 8,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
+    </item>
+    <item>
+      <title>[핫딜] 웅진 푸룬부스터 200ml 12개 (12,900원/무료배송) · 12,900원</title>
+      <link>https://smartstore.naver.com/salim84/products/13983159661</link>
+      <guid isPermaLink="false">meeco-price:42657074</guid>
+      <pubDate>Tue, 29 Dec 2026 15:23:59 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
       <title>[핫딜] [네이버페이] 혜택, 보험상담, 연말 럭키드로우 3원 받으세요</title>
@@ -217,22 +233,6 @@
       <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] 섬백리향 오드퍼퓸 50ml (8,990원/무료배송) · 8,990원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=877610305</link>
-      <guid isPermaLink="false">meeco-price:42657076</guid>
-      <pubDate>Tue, 29 Dec 2026 15:17:06 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 8,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] 웅진 푸룬부스터 200ml 12개 (12,900원/무료배송) · 12,900원</title>
-      <link>https://smartstore.naver.com/salim84/products/13983159661</link>
-      <guid isPermaLink="false">meeco-price:42657074</guid>
-      <pubDate>Tue, 29 Dec 2026 15:17:06 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,900원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
       <title>[핫딜] [네이버페이] 버드앱 최초 접속 400원 받으세요</title>
       <link>https://ofw.adison.co/u/naverpay/ads/1318641</link>
       <guid isPermaLink="false">ppomppu-coupon:122491</guid>
@@ -245,7 +245,7 @@
       <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123001_2612_1035</link>
       <guid isPermaLink="false">ruliweb-hotdeal:110268</guid>
       <pubDate>Tue, 29 Dec 2026 15:14:00 GMT</pubDate>
-      <category>게임</category>
+      <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
@@ -285,7 +285,7 @@
       <link>https://store.ohou.se/goods/3109414</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759614</guid>
       <pubDate>Tue, 29 Dec 2026 15:09:28 GMT</pubDate>
-      <category>핫딜</category>
+      <category>식품·음료</category>
       <description>가격: 10,714원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -305,7 +305,7 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] 오발 대왕발 10개(10,360원), 다리다리롱 20개(8,633원), 바베큐 오징어 1kg(23,638원), 꼬마구이 쥐포 1kg(21,366원) · 10,360원</title>
+      <title>[핫딜] 오발 대왕발 10개(10,360원), 다리다리롱 20개(8,633원), 바베큐 오징어 1kg(... · 10,360원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110274</link>
       <guid isPermaLink="false">ppomppu-ali:110274</guid>
       <pubDate>Tue, 29 Dec 2026 15:08:51 GMT</pubDate>
@@ -317,8 +317,8 @@
       <link>https://m.gmarket.co.kr/vi/product/4147349857</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759613</guid>
       <pubDate>Tue, 29 Dec 2026 15:08:33 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>경품: 네이버페이 1천원 | 가격: 13,900원 | 체감 12,900원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
+      <category>생활용품</category>
+      <description>가격: 13,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [Hpoint] 퀴즈 정답</title>
@@ -327,14 +327,6 @@
       <pubDate>Tue, 29 Dec 2026 15:08:16 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[금융·코인] 무지성으로 쓰기 좋은 카드 추천해주세요~</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551093</link>
-      <guid isPermaLink="false">ppomppu-money:551093</guid>
-      <pubDate>Tue, 29 Dec 2026 15:07:52 GMT</pubDate>
-      <category>금융·코인</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
     </item>
     <item>
       <title>[핫딜] 비비 고 사골곰탕 500g 18봉 (15,900원/무료배송) · 15,900원</title>
@@ -357,7 +349,7 @@
       <link>https://item.gmarket.co.kr/Item?goodscode=4441849180</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759611</guid>
       <pubDate>Tue, 29 Dec 2026 15:05:46 GMT</pubDate>
-      <category>쿠폰·혜택</category>
+      <category>생활용품</category>
       <description>가격: 6,530원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -373,7 +365,7 @@
       <link>https://toss.shopping/t/111560397</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759610</guid>
       <pubDate>Tue, 29 Dec 2026 15:05:02 GMT</pubDate>
-      <category>쿠폰·혜택</category>
+      <category>식품·음료</category>
       <description>가격: 14,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -433,20 +425,20 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) 숨 각티슈 280매 12각(12,773원)/무료 · 16,998원</title>
+      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) ... · 16,998원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110273</link>
       <guid isPermaLink="false">ppomppu-ali:110273</guid>
       <pubDate>Tue, 29 Dec 2026 15:00:51 GMT</pubDate>
       <category>생활용품</category>
-      <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: 16,998원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
+      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나... · 10,763원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110272</link>
       <guid isPermaLink="false">ppomppu-ali:110272</guid>
       <pubDate>Tue, 29 Dec 2026 15:00:09 GMT</pubDate>
       <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: 10,763원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [네이버페이] SK T로밍, HD현대 등 (&amp; 라이브, 운세, 보험, 랜덤, 마이펫)</title>
@@ -473,20 +465,28 @@
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [코인딜] 구스다운 이불($67), 국내산 한일 카본 전기요(46,159원), 26년형 일월 워셔블 전기요(37,962원)/무료 · 46,159원</title>
+      <title>[핫딜] [코인딜] 구스다운 이불($67), 국내산 한일 카본 전기요(46,159원), 26년형 일월 ... · 46,159원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110270</link>
       <guid isPermaLink="false">ppomppu-ali:110270</guid>
       <pubDate>Tue, 29 Dec 2026 14:59:58 GMT</pubDate>
-      <category>쿠폰·혜택</category>
-      <description>가격: 46,159원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <category>생활용품</category>
+      <description>가격: 46,159원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 1+1 남성 기모 와이드 트레이닝 팬츠(17,003원), 남성 기모 일자핏 트레이닝 팬츠(15,967원), 1+1 남성 융털 플리스 밴딩 바지(26,611원) · 17,003원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110271</link>
+      <title>[핫딜] 1+1 남성 기모 와이드 트레이닝 팬츠(17,003원), 남성 기모 일자핏 트레이닝 팬츠... · 17,003원</title>
+      <link>https://s.click.aliexpress.com/e/./_c3JCpbn2</link>
       <guid isPermaLink="false">ppomppu-ali:110271</guid>
       <pubDate>Tue, 29 Dec 2026 14:59:57 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 17,003원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 12시 자정 대기하는 네이버페이 12원 티로밍</title>
+      <link>https://point.pay.naver.com/mission-detail?dataType=category&amp;rank=16&amp;pageKey=quickreward&amp;rankType=RANDOM&amp;mssCode=quickreward</link>
+      <guid isPermaLink="false">ppomppu-coupon:122477</guid>
+      <pubDate>Tue, 29 Dec 2026 14:59:42 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 0명 추첨 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>

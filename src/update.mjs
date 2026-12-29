@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
-import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired } from './classifier.mjs';
+import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
 import { cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
@@ -126,13 +126,15 @@ export function deduplicateAndBoost(items) {
       if (timeDiffHrs > 48) continue;
 
       const sim = jaccard(tokens, tokenCache[i]);
+      // 같은 소식을 여러 언론사가 쓴 기사는 제목 표현이 달라 기준을 낮춰 묶음
+      const bothNews = item.sourceId?.startsWith('gnews-') && target.sourceId?.startsWith('gnews-');
       // 기획전·쿠폰 페이지처럼 주소만 같은 다른 상품이 합쳐지지 않도록 제목도 일부 겹칠 때만 병합
       // 단, 개별 상품 페이지 주소가 같으면 제목 언어·표기가 달라도 같은 딜
       const urlKey = productUrlKey(item.entryUrl);
       const sameUrl =
         (urlKey && urlKey === productUrlKey(target.entryUrl)) ||
         (item.entryUrl && item.entryUrl === target.entryUrl && sim >= 0.2);
-      if (sameUrl || sim >= 0.62) {
+      if (sameUrl || sim >= (bothNews ? 0.35 : 0.62)) {
         dupIdx = i;
         break;
       }
@@ -348,6 +350,7 @@ export async function runUpdate() {
   }
 
   const sortedRaw = [...mergedMap.values()]
+    .filter((it) => !isNoiseItem(it))
     .filter((it) => !isItemExpired(it, { retentionHours }))
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .slice(0, config.maxItems || 600);

@@ -377,6 +377,15 @@ function parseClienDetail(html) {
   return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
+function parseGigglehdDetail(html) {
+  const bodyChunk = html.match(/<!--BeforeDocument[\s\S]*?<!--AfterDocument/i)?.[0] || '';
+  return {
+    candidates: extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
+    thumb: extractFirstProductImage(bodyChunk),
+    ended: detectEndedInHtml(html),
+  };
+}
+
 function parseRuliwebDetail(html) {
   const ended = detectEndedInHtml(html);
   const headerChunk = (html.match(/<div class="source_url[^"]*"[\s\S]*?<\/div>/gi) || []).join('\n');
@@ -643,6 +652,9 @@ async function extractDetailForItem(item) {
   } else if (item.sourceId === 'meeco-price') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 0 });
     parsed = parseMeecoDetail(html);
+  } else if (item.sourceId === 'gigglehd-hotdeal') {
+    const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 0 });
+    parsed = parseGigglehdDetail(html);
   } else if (item.sourceId === 'eventskr-main') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseEventsKrDetail(html);
@@ -653,7 +665,7 @@ async function extractDetailForItem(item) {
 }
 
 // 상세 페이지에서 직행 링크를 뽑을 수 있는 소스
-const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|coolenjoy-|clien-jirum$|ruliweb-hotdeal$|meeco-price$|eventskr-main$)/;
+const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|coolenjoy-|clien-jirum$|ruliweb-hotdeal$|meeco-price$|gigglehd-hotdeal$|eventskr-main$)/;
 // 상세 수집을 전체 딜로 넓히지 않고 기존 범위(초특가·모음글)만 유지하는 소스
 const LIMITED_DETAIL_RE = /^coolenjoy-/;
 const MAX_ENTRY_TRIES = 3;

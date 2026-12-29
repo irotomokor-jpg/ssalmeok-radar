@@ -843,6 +843,43 @@ function parseSteamSpecialsJson(rawJson, source) {
   return items;
 }
 
+// 기글하드웨어 핫딜 게시판 (XE/Rhymix 목록)
+function parseGigglehdHtml(html, source) {
+  const items = [];
+  for (const row of html.split(/<tr data-gg-block-kind="entry">/i).slice(1)) {
+    if (items.length >= (source.limit || 20)) break;
+    const aMatch = row.match(/<a href="\/gg\/bbs\/(\d+)[^"]*" class="hx"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!aMatch) continue;
+    const title = stripHtml(aMatch[2]);
+    if (!title) continue;
+    const url = `https://gigglehd.com/gg/bbs/${aMatch[1]}`;
+    // title 속성: 24시간 이내는 "13시간 전", 그 이후는 "HH:mm"
+    const time = row.match(/class="time" title="([^"]*)">\s*(\d{4}\.\d{2}\.\d{2})/i);
+    const rawDate = !time ? '' : /전$/.test(time[1]) ? time[1] : `${time[2]} ${time[1]}`;
+    const cmtMatch = row.match(/class="replyNum"[^>]*>\s*(\d+)/i);
+    items.push({
+      id: makeStableId(source.id, url),
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceShort: source.shortName,
+      sourceColor: source.color,
+      title,
+      url,
+      snippet: '',
+      author: '',
+      thumbnail: '',
+      boardCategory: '',
+      publishedAt: parseDateSafe(rawDate),
+      comments: cmtMatch ? Number(cmtMatch[1]) || 0 : 0,
+      likes: 0,
+      views: 0,
+      isEnded: /종료|품절|마감|쿠폰\s*소진/.test(title),
+      ...(time ? {} : { syntheticDate: true }),
+    });
+  }
+  return items;
+}
+
 function parseMeecoHtml(html, source) {
   const items = [];
   const listSection = html.split(/<ul class="list-doc/i)[1] || html;
@@ -1055,6 +1092,8 @@ function parseByType(text, source) {
       return parseRuliwebHtml(text, source);
     case 'meeco-html':
       return parseMeecoHtml(text, source);
+    case 'gigglehd-html':
+      return parseGigglehdHtml(text, source);
     case 'google-news-rss':
       return parseGoogleNewsRss(text, source);
     case 'epic-free-json':

@@ -4,10 +4,10 @@
 [![Live Dashboard](https://img.shields.io/badge/Live-GitHub%20Pages-3182F6?logo=github)](https://irotomokor-jpg.github.io/ssalmeok-radar/)
 [![RSS Feed](https://img.shields.io/badge/RSS-feed.xml-F26522?logo=rss)](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)
 
-한국 주요 커뮤니티와 공식 API **32개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
+한국 주요 커뮤니티와 공식 API **38개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 01:16` · 수집 소스 `28/37` 정상 · 라이브 `832건` (IT 초특가 `12` · 기프티콘 `64` · 금융·코인 `27`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 01:49` · 수집 소스 `38/38` 정상 · 라이브 `796건` (IT 초특가 `16` · 기프티콘 `59` · 금융·코인 `18`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
 
@@ -15,11 +15,11 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
+| [시소닉 FOCUS PX-1000 80PLUS플래티넘 풀모듈러 ATX3.1 ROSSO Limit](https://coolenjoy.net/bbs/29/332179) | - | 쿨엔 특가존 |
+| [[하이마트] ROG 20주년 세트 15,990,000원](https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0074896575) | 15,990,000원 | 루리웹 |
 | [A[네이버] (2026 마지막 라이브 특가) LG 모니터 32GX870B / 27G61… (1](https://coolenjoy.net/bbs/jirum/3610456) | 1,453,660원 | 네이버 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
 | [[코인특가] 1+1 국산 원스탑 4000W 고용량 멀티탭 누전차단기(2.2만)/무료](https://s.click.aliexpress.com/e/./_c3V4oXel) | 2.2만원 · 무료배송 | 알리 |
-| [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
-| [[보조배터리 특가] 벤션 65W 2만 ($22) CCC인증 22.5W 1만 ($9) 45W 2](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110138) | $22 | 알리뽐뿌 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
@@ -36,7 +36,7 @@
 
 ## 주요 기능 (v4.2)
 
-- **32개 실시간 소스 통합 수집**: 뽐뿌(국내/해외/알리/이벤트/쿠폰/재테크), 쿨엔조이(지름·특가존), 클리앙, 루리웹, 딜바다(국내/해외/무료응모/쿠폰), 이벤트코리아(`events.kr`), 다나와 공식 이벤트 & DPG, 업비트·코인원 공식 이벤트 API, 에픽·스팀 공식 API, GitHub 커뮤니티 제보 등
+- **38개 실시간 소스 통합 수집**: 뽐뿌(국내/해외/알리/이벤트/쿠폰/재테크), 쿨엔조이(지름·특가존), 클리앙, 루리웹, 딜바다(국내/해외/무료응모/쿠폰), 이벤트코리아(`events.kr`), 다나와 공식 이벤트 & DPG, 업비트·코인원 공식 이벤트 API, 에픽·스팀 공식 API, GitHub 커뮤니티 제보 등
 - **가격 분석 & 사기·낚시 방지**: 정가 대비 할인율(`%↓`), 적립·쿠폰 차감 체감가, **배송비 포함 총액**, 인라인 SVG **가격 추이 그래프**, 네이버 최저가·다나와 시세·유튜브 리뷰 원탭 비교
 - **기프티콘·이벤트 정밀 필터**: 마감 **D-day 배지**, **경품·인원 한 줄 요약**, 참여 조건(`로그인 필요`, `구매 필요`, `본인인증·직접참여`, `보도자료·기사`), 폼·인스타·로그인별 필터, **완료 시 자동 숨김**, **새 항목만 보기** 토글
 - **GitHub 네이티브 무료 백엔드 (서버비 0원)**:
