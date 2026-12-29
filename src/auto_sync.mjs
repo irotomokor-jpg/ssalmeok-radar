@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -33,6 +34,7 @@ function nowKstLabel() {
 
 const SELF_PATH = fileURLToPath(import.meta.url);
 const RESTART_EXIT_CODE = 75; // auto_sync_github.bat이 이 코드를 받으면 새 코드로 다시 실행
+const ALREADY_RUNNING_EXIT_CODE = 76; // 이미 켜져 있으면 bat 창도 바로 닫힘
 const ALERT_AFTER_FAILURES = 3;
 const GENERATED = ['docs/data.json', 'docs/index.html', 'docs/feed.xml', 'docs/manifest.json', 'docs/price_history.json', 'docs/sw.js', 'docs/icon.svg', 'README.md'];
 const selfMtime = (await fs.stat(SELF_PATH)).mtimeMs;
@@ -125,6 +127,18 @@ async function syncOnce() {
     }
     console.log(`⏱️  다음 자동 갱신: ${INTERVAL_MIN}분 뒤... (종료: Ctrl+C)`);
   }
+}
+
+// 로그인 자동 실행과 바탕화면 아이콘이 겹쳐도 하나만 돌도록 이름 있는 파이프를 잠금으로 사용
+if (process.platform === 'win32') {
+  const lock = net.createServer();
+  await new Promise((resolve) => {
+    lock.once('error', () => {
+      console.log('이미 자동 동기화가 실행 중입니다.');
+      process.exit(ALREADY_RUNNING_EXIT_CODE);
+    });
+    lock.listen(process.env.RADAR_LOCK || '\\\\.\\pipe\\ssalmeok-radar-sync', resolve);
+  });
 }
 
 console.log('==============================================================');

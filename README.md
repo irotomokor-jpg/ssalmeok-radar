@@ -55,6 +55,9 @@ node src/update.mjs
 
 # Windows 10분마다 자동 수집 & GitHub 푸시 (충돌 방지)
 auto_sync_github.bat
+
+# 바탕화면 아이콘 + 윈도우 로그인 시 자동 실행 등록 (다른 PC는 Node.js·Git 설치 후 저장소를 받아 실행, 해제는 -Remove)
+install_windows.bat
 ```
 
 > 참고: Cloudflare 봇 인증(Challenge)이 걸린 사이트는 안정성과 정책 준수를 위해 수집 대상에서 제외합니다.
