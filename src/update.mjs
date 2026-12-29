@@ -70,6 +70,8 @@ const BILINGUAL_MAP = [
   [/스피커|speaker/gi, ' speaker '],
   [/헤드폰|headphone/gi, ' headphone '],
   [/이어폰|earbuds?/gi, ' earbuds '],
+  [/에이리언|alien/gi, ' alien '],
+  [/아이솔레이션|isolation/gi, ' isolation '],
   [/세대/gi, ' '],
 ];
 
@@ -102,6 +104,12 @@ function jaccard(setA, setB) {
   return Math.max(union ? inter / union : 0, overlap >= 0.8 ? 0.72 : 0);
 }
 
+const PRODUCT_URL_RE = /\/(?:products?|goods|dp|gp\/product|p)\/(?:detail\/|product\/)?[\w-]*\d|[?&](?:goodscode|itemno|product_no)=\w+/i;
+function productUrlKey(url = '') {
+  if (!url || !PRODUCT_URL_RE.test(url)) return '';
+  return url.replace(/(store\.epicgames\.com)\/[a-z]{2}(?:-[A-Z]{2})?\/p\//, '$1/p/');
+}
+
 // 여러 커뮤니티에 동시에 뜬 동일 딜을 하나로 묶고 '🔥 N곳 동시 포착' 보너스 부여
 export function deduplicateAndBoost(items) {
   const kept = [];
@@ -117,8 +125,13 @@ export function deduplicateAndBoost(items) {
       const timeDiffHrs = Math.abs(new Date(item.publishedAt) - new Date(target.publishedAt)) / 3600000;
       if (timeDiffHrs > 48) continue;
 
-      const sameUrl = item.entryUrl && target.entryUrl && item.entryUrl === target.entryUrl;
       const sim = jaccard(tokens, tokenCache[i]);
+      // 기획전·쿠폰 페이지처럼 주소만 같은 다른 상품이 합쳐지지 않도록 제목도 일부 겹칠 때만 병합
+      // 단, 개별 상품 페이지 주소가 같으면 제목 언어·표기가 달라도 같은 딜
+      const urlKey = productUrlKey(item.entryUrl);
+      const sameUrl =
+        (urlKey && urlKey === productUrlKey(target.entryUrl)) ||
+        (item.entryUrl && item.entryUrl === target.entryUrl && sim >= 0.2);
       if (sameUrl || sim >= 0.62) {
         dupIdx = i;
         break;
@@ -166,6 +179,13 @@ export function deduplicateAndBoost(items) {
   }
 
   return kept;
+}
+
+// 처음 발견한 시각보다 나중에 게시됐을 수는 없으므로, 잘못 읽힌 미래·수집 시각을 바로잡음
+function clampPublishedAt(publishedAt, firstSeenAt, nowIso) {
+  const limit = Math.min(Date.parse(firstSeenAt || nowIso) || Date.now(), Date.parse(nowIso));
+  const ts = Date.parse(publishedAt);
+  return Number.isNaN(ts) || ts > limit ? new Date(limit).toISOString() : publishedAt;
 }
 
 export async function runUpdate() {
@@ -235,7 +255,15 @@ export async function runUpdate() {
   const retentionHours = config.retentionHours || 72;
 
   const sourceLookup = new Map(config.sources.map((s) => [s.id, s]));
-  for (const oldItem of previous.items || []) {
+  // 현재 진행 중인 목록을 통째로 주는 공식 API(snapshot)는 목록에서 사라지면 바로 내림
+  const snapshotIds = new Map(
+    results
+      .filter((r) => r.status.ok && sourceLookup.get(r.status.id)?.snapshot)
+      .map((r) => [r.status.id, new Set(r.items.map((it) => it.id))])
+  );
+  for (const rawOld of previous.items || []) {
+    if (snapshotIds.has(rawOld.sourceId) && !snapshotIds.get(rawOld.sourceId).has(rawOld.id)) continue;
+    const oldItem = { ...rawOld, publishedAt: clampPublishedAt(rawOld.publishedAt, rawOld.firstSeenAt, nowIso) };
     if (!isItemExpired(oldItem, { retentionHours })) {
       const src = sourceLookup.get(oldItem.sourceId);
       const hydrated = {
@@ -295,7 +323,9 @@ export async function runUpdate() {
       const cleanPrevCoupon = prev?.couponUrl && isValidEntryUrlForItem(fresh, prev.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? prev.couponUrl : '';
       const merged = {
         ...fresh,
-        publishedAt: stablePublishedAt,
+        publishedAt: clampPublishedAt(stablePublishedAt, prev?.firstSeenAt, nowIso),
+        entryTries: Number(prev?.entryTries || 0),
+        entryTriedAt: Number(prev?.entryTriedAt || 0),
         firstSeenAt: prev?.firstSeenAt || nowIso,
         entryUrl: fresh.entryUrl || (keepPrevEntry ? prev.entryUrl : ''),
         formType: fresh.formType || (keepPrevEntry ? prev.formType : ''),
@@ -325,7 +355,7 @@ export async function runUpdate() {
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
 
-  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 30 });
+  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
   // 본문 확인 + 실시간 품절 재검증 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
   let soldOutRemoved = 0;
@@ -371,7 +401,7 @@ export async function runUpdate() {
 // 출력 JSON 크기 대폭 절감용 초경량 직렬화 (프론트엔드에서 sources/카테고리 맵으로 0.2ms 자동 복원)
 const DROP_KEYS = new Set([
   'naverChecked', 'marketPriceKrw', 'marketDiscountPct', 'views', 'sourceColor',
-  'author', 'primaryCategoryEmoji', 'techSubEmoji', 'formLabel', 'boardCategory',
+  'author', 'primaryCategoryEmoji', 'techSubEmoji', 'formLabel',
   'sourceName', 'sourceShort', 'sourceType', 'generalCategoryLabel', 'primaryCategoryLabel',
   'entryMethodGroup',
 ]);
@@ -394,6 +424,7 @@ function compactItem(item) {
   return out;
 }
 
+  const livingCount = liveItems.filter((i) => i.livingSub).length;
   const ssalmeokCount = liveItems.filter((i) => i.isSsalmeok && !i.isGame).length;
   const gifticonCount = liveItems.filter((i) => i.isGifticon).length;
   const techHotCount = liveItems.filter((i) => i.isHotTechDeal && !i.isGame).length;
@@ -409,6 +440,7 @@ function compactItem(item) {
     techHotCount,
     financeCount,
     gameCount,
+    livingCount,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
     items: liveItems,
@@ -437,7 +469,7 @@ function compactItem(item) {
   }
 
   console.log(
-    `✨ 완료! 전체 ${allItems.length}건 (IT 초특가 ${techHotCount}건 / 금융·코인 ${financeCount}건 / 기프티콘 ${gifticonCount}건 / 쌀먹 추천 ${ssalmeokCount}건) → docs/index.html 생성 (${Date.now() - startedAt}ms)`
+    `✨ 완료! 전체 ${allItems.length}건 (IT 초특가 ${techHotCount}건 / 생활용품 ${livingCount}건 / 금융·코인 ${financeCount}건 / 기프티콘 ${gifticonCount}건 / 쌀먹 추천 ${ssalmeokCount}건) → docs/index.html 생성 (${Date.now() - startedAt}ms)`
   );
   return payload;
 }

@@ -348,6 +348,24 @@ function parsePpomppuDetail(html) {
   return { candidates: [...headerCands, ...bodyCands], thumb, ended };
 }
 
+function parseMeecoDetail(html) {
+  // 작성자가 입력한 "상품 링크" 칸만 사용 (본문 하단·사이드 제휴 배너 제외)
+  const row = (html.match(/<th>\s*상품\s*링크\s*<\/th>\s*<td>([\s\S]*?)<\/td>/i) || [])[1] || '';
+  const a = row.match(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+  const candidates = [];
+  if (a) {
+    // 화면에 보이는 원래 상품 주소를 우선하고, 말줄임이면 링크의 tu(목적지) 값을 사용
+    const shown = decodeEntities(a[2].replace(/<[^>]+>/g, '')).trim();
+    const tu = (decodeEntities(a[1]).match(/[?&]tu=([^&]+)/) || [])[1];
+    let raw = shown;
+    if (!isUsableEntryUrl(raw)) {
+      try { raw = tu ? decodeURIComponent(tu) : decodeEntities(a[1]); } catch { raw = ''; }
+    }
+    if (isUsableEntryUrl(raw)) candidates.push({ url: normalizeUrl(raw), label: '', contextText: '', priceHint: '', fromHeader: true, hasHumanLabel: false });
+  }
+  return { candidates, thumb: extractFirstProductImage((html.split(/rhymix_content xe_content">/i)[1] || '').slice(0, 6000)), ended: detectEndedInHtml(row) };
+}
+
 function parseClienDetail(html) {
   const ended = detectEndedInHtml(html) || /class="[^"]*sold_out[^"]*"/i.test(html);
   const headerChunk = (html.match(/<div class="attached_link"[\s\S]*?<\/div>/gi) || []).join('\n');
@@ -622,6 +640,9 @@ async function extractDetailForItem(item) {
   } else if (item.sourceId.startsWith('coolenjoy-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseCoolenjoyDetail(html);
+  } else if (item.sourceId === 'meeco-price') {
+    const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 0 });
+    parsed = parseMeecoDetail(html);
   } else if (item.sourceId === 'eventskr-main') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseEventsKrDetail(html);
@@ -631,20 +652,43 @@ async function extractDetailForItem(item) {
   return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended) };
 }
 
-export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
+// 상세 페이지에서 직행 링크를 뽑을 수 있는 소스
+const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|coolenjoy-|clien-jirum$|ruliweb-hotdeal$|meeco-price$|eventskr-main$)/;
+// 상세 수집을 전체 딜로 넓히지 않고 기존 범위(초특가·모음글)만 유지하는 소스
+const LIMITED_DETAIL_RE = /^coolenjoy-/;
+const MAX_ENTRY_TRIES = 3;
+const RETRY_AFTER_MS = 6 * 3600 * 1000;
+
+function needsEntryLookup(it, now) {
+  if (it.isEnded || !DETAIL_SOURCE_RE.test(it.sourceId)) return false;
+  const isPriority = it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || '');
+  if (LIMITED_DETAIL_RE.test(it.sourceId) && !isPriority) return false;
+  // 확인했지만 링크가 없던 글이 매 주기 조회 한도를 차지하지 않도록 간격을 두고 최대 3번만 재시도
+  const tries = Number(it.entryTries || 0);
+  if (tries > 0 && !it.entryUrl && (tries >= MAX_ENTRY_TRIES || now - Number(it.entryTriedAt || 0) < RETRY_AFTER_MS)) return false;
+  return !it.entryChecked || Number(it.linkVer || 0) < LINK_SCHEMA_VERSION || (!it.thumbnail && isPriority && !it.thumbChecked);
+}
+
+const PPOMPPU_START_DELAY_MS = 25000;
+const PPOMPPU_GAP_MS = 9000;
+const isPpomppu = (it) => it.sourceId.startsWith('ppomppu-');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18, maxMeeco = 1 } = {}) {
+  const now = Date.now();
+  let ppomppuLeft = maxPpomppu; // 한 주기에 뽐뿌 상세를 너무 많이 열면 429가 발생하므로 상한을 두고 여러 주기에 나눠 처리
+  let meecoLeft = maxMeeco; // meeco robots.txt의 Crawl-delay(20초)를 지키기 위해 주기당 1건
+  const prio = (it) => (isMultiProductTitle(it.title || '') ? 4 : 0) + (it.isHotTechDeal ? 2 : it.isGifticon ? 1 : 0);
   const targets = items
-    .filter(
-      (it) =>
-        !it.isEnded &&
-        (!it.entryChecked || Number(it.linkVer || 0) < LINK_SCHEMA_VERSION || (!it.thumbnail && (it.isHotTechDeal || it.isGifticon) && !it.thumbChecked)) &&
-        (it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || ''))
-    )
-    .sort((a, b) => {
-      const pa = (isMultiProductTitle(a.title || '') ? 4 : 0) + (a.isHotTechDeal ? 2 : a.isGifticon ? 1 : 0);
-      const pb = (isMultiProductTitle(b.title || '') ? 4 : 0) + (b.isHotTechDeal ? 2 : b.isGifticon ? 1 : 0);
-      return pb - pa;
-    })
-    .slice(0, maxLookups);
+    .filter((it) => needsEntryLookup(it, now))
+    .sort((a, b) => prio(b) - prio(a) || new Date(b.publishedAt) - new Date(a.publishedAt))
+    .filter((it) => it.sourceId !== 'meeco-price' || meecoLeft-- > 0)
+    .filter((it) => !it.sourceId.startsWith('ppomppu-') || ppomppuLeft-- > 0)
+    .slice(0, maxLookups)
+    // 뽐뿌는 직전 목록 수집과 요청이 겹치지 않도록 맨 뒤에서 천천히 조회
+    .sort((a, b) => Number(isPpomppu(a)) - Number(isPpomppu(b)));
+  const startedAt = Date.now();
+  const blockedHosts = new Set();
 
   if (!targets.length) return { checked: 0, found: 0, multiFound: 0, thumbsFound: 0, endedFound: 0 };
 
@@ -654,12 +698,21 @@ export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
   let endedFound = 0;
   const chunkSize = 3;
   for (let i = 0; i < targets.length; i += chunkSize) {
-    if (i > 0) await new Promise((r) => setTimeout(r, 250));
     const batch = targets.slice(i, i + chunkSize);
+    if (batch.some(isPpomppu) && !blockedHosts.has('www.ppomppu.co.kr')) {
+      const untilStart = PPOMPPU_START_DELAY_MS - (Date.now() - startedAt);
+      await sleep(Math.max(PPOMPPU_GAP_MS, untilStart));
+    } else if (i > 0) {
+      await sleep(250);
+    }
     await Promise.all(
       batch.map(async (item) => {
+        const host = new URL(item.url).hostname;
+        if (blockedHosts.has(host)) return;
         try {
           const { linkInfo, couponUrl, subLinks, thumb, ended } = await extractDetailForItem(item);
+          item.entryTriedAt = now;
+          item.entryTries = linkInfo || subLinks.length >= 2 ? 0 : Number(item.entryTries || 0) + 1;
           item.entryChecked = true;
           item.thumbChecked = true;
           item.linkVer = LINK_SCHEMA_VERSION;
@@ -693,8 +746,12 @@ export async function enrichEntryLinks(items, { maxLookups = 30 } = {}) {
             item.thumbnail = thumb;
             thumbsFound++;
           }
-        } catch {
-          // Retry next run
+        } catch (err) {
+          // 429/403이면 이번 주기에는 해당 사이트 조회를 즉시 중단하고 다음 주기에 재시도
+          if (/HTTP (?:429|403)/.test(err?.message || '') && !blockedHosts.has(host)) {
+            blockedHosts.add(host);
+            console.warn(`  ⚠️ ${host} 상세 조회 제한 감지(${err.message}) — 이번 주기 조회 중단`);
+          }
         }
       })
     );
@@ -721,9 +778,11 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
   if (!candidates.length) return { rechecked: 0, soldOutFound: 0 };
 
   let soldOutFound = 0;
-  const chunkSize = 4;
-  for (let i = 0; i < candidates.length; i += chunkSize) {
+  const chunkSize = 3;
+  let limited = false;
+  for (let i = 0; i < candidates.length && !limited; i += chunkSize) {
     const batch = candidates.slice(i, i + chunkSize);
+    await sleep(batch.some(isPpomppu) ? PPOMPPU_GAP_MS : 250);
     await Promise.all(
       batch.map(async (item) => {
         try {
@@ -735,6 +794,7 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
             soldOutFound++;
           }
         } catch (err) {
+          if (/HTTP (?:429|403)/.test(err?.message || '')) limited = true;
           if (/HTTP (?:404|410)/.test(err?.message || '')) {
             item.isEnded = true;
             item.isExpired = true;

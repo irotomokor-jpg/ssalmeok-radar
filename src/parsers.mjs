@@ -142,6 +142,12 @@ function parseEpicFreeJson(rawJson, source) {
     const isCurrentFree = discountPrice === 0 && (origPrice > 0 || /mystery|free/i.test(el.title || '') === false);
     if (!isCurrentFree) continue;
     if (/mystery game/i.test(el.title || '')) continue;
+    // effectiveDate는 2060년 같은 자리표시 값이 섞여 있어, 실제 진행 중인 무료 배포 기간(startDate~endDate)만 신뢰
+    const nowTs = Date.now();
+    const offer = (el.promotions?.promotionalOffers || [])
+      .flatMap((g) => g.promotionalOffers || [])
+      .find((o) => o.discountSetting?.discountPercentage === 0 && Date.parse(o.startDate) <= nowTs && nowTs < Date.parse(o.endDate));
+    if (!offer) continue;
 
     const slug = el.productSlug || el.catalogNs?.mappings?.[0]?.pageSlug || el.urlSlug || '';
     const url = slug ? `https://store.epicgames.com/ko/p/${slug.replace(/\/home$/, '')}` : 'https://store.epicgames.com/ko/free-games';
@@ -163,7 +169,8 @@ function parseEpicFreeJson(rawJson, source) {
       author: 'Epic Games',
       thumbnail: thumb,
       boardCategory: '게임',
-      publishedAt: el.effectiveDate || new Date().toISOString(),
+      publishedAt: new Date(offer.startDate).toISOString(),
+      offerEndsTs: Date.parse(offer.endDate),
       comments: 0,
       likes: 5,
       views: 0,
@@ -839,7 +846,8 @@ function parseSteamSpecialsJson(rawJson, source) {
 function parseMeecoHtml(html, source) {
   const items = [];
   const listSection = html.split(/<ul class="list-doc/i)[1] || html;
-  const rows = listSection.split(/<li(?:\s+[^>]*)?>/i).slice(1);
+  // 작성 시각이 제목과 다른 <li>에 있어 글 단위(ldd-title)로 잘라야 날짜를 읽을 수 있음
+  const rows = listSection.split(/<div class="ldd-title">/i).slice(1);
   const seen = new Set();
 
   for (const row of rows) {
@@ -860,7 +868,7 @@ function parseMeecoHtml(html, source) {
     const comments = cmtMatch ? Number(cmtMatch[1]) || 0 : 0;
     const likeMatch = row.match(/class="[^"]*vote[^"]*"[^>]*>\s*(\d+)/i);
     const likes = likeMatch ? Number(likeMatch[1]) || 0 : 0;
-    const dateMatch = row.match(/(\d{2}\.\d{2}\.\d{2}|\d{4}\.\d{2}\.\d{2}|\d{2}:\d{2})/);
+    const dateMatch = row.match(/<li class="num">\s*([^<]+?)\s*<\/li>/i);
     const publishedAt = parseDateSafe(dateMatch ? dateMatch[1] : '');
     const isEnded = /line-through|종료|품절|마감/i.test(row.slice(0, 600));
 
@@ -881,6 +889,7 @@ function parseMeecoHtml(html, source) {
       likes,
       views: 0,
       isEnded,
+      ...(dateMatch ? {} : { syntheticDate: true }),
     });
   }
   return items;

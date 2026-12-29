@@ -23,6 +23,8 @@ export async function fetchWithRetry(url, { encoding = 'utf-8', timeoutMs = 1200
     } catch (err) {
       clearTimeout(timer);
       lastErr = err;
+      // 접속 제한 응답에 곧바로 재시도하면 제한이 길어지므로 즉시 중단
+      if (/HTTP (?:429|403)/.test(err?.message || '')) break;
       if (attempt < retries) {
         await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
       }
@@ -78,7 +80,7 @@ export function stripHtml(str = '') {
 }
 
 export function normalizeUrl(url = '') {
-  const cleaned = decodeEntities(url).trim();
+  const cleaned = decodeEntities(url).replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
   if (cleaned.startsWith('//')) return 'https:' + cleaned;
   if (cleaned.startsWith('http://www.ppomppu.co.kr') || cleaned.startsWith('http://cdn.dealbada.com')) {
     return cleaned.replace(/^http:\/\//, 'https://');
@@ -101,7 +103,22 @@ export function sanitizeThumbnailUrl(raw = '') {
 
 export function parseDateSafe(raw, fallbackIso = new Date().toISOString()) {
   if (!raw) return fallbackIso;
-  const trimmed = raw.trim();
+  const trimmed = raw.trim().replace(/\.$/, '');
+
+  // "방금 전", "29분 전", "12시간 전", "2일 전" (상대 시각)
+  if (/^방금/.test(trimmed)) return new Date().toISOString();
+  const rel = trimmed.match(/^(\d+)\s*(초|분|시간|일)\s*전$/);
+  if (rel) {
+    const unitMs = { 초: 1000, 분: 60000, 시간: 3600000, 일: 86400000 }[rel[2]];
+    return new Date(Date.now() - Number(rel[1]) * unitMs).toISOString();
+  }
+
+  // YY.MM.DD (날짜만 있는 목록, KST 정오로 간주하되 미래가 되지 않게 제한)
+  const ymdShort = trimmed.match(/^(\d{2})[./-](\d{2})[./-](\d{2})$/);
+  if (ymdShort) {
+    const dt = new Date(`20${ymdShort[1]}-${ymdShort[2]}-${ymdShort[3]}T12:00:00+09:00`);
+    if (!Number.isNaN(dt.getTime())) return new Date(Math.min(dt.getTime(), Date.now())).toISOString();
+  }
 
   // YY.MM.DD HH:mm:ss (Ppomppu HTML title attribute, KST)
   const kstShort = trimmed.match(/^(\d{2})[./-](\d{2})[./-](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);

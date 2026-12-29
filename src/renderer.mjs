@@ -22,6 +22,7 @@ function pickInitialPayload(payload) {
   all.filter((i) => i.isHotTechDeal && !i.isGame).slice(0, 25).forEach(push);
   all.filter((i) => i.isGifticon).slice(0, 15).forEach(push);
   all.filter((i) => i.isSsalmeok && !i.isGame).slice(0, 15).forEach(push);
+  all.filter((i) => i.livingSub).slice(0, 15).forEach(push);
   all.filter((i) => i.isGame).slice(0, 8).forEach(push);
   all.slice(0, 20).forEach(push);
   return {
@@ -161,6 +162,16 @@ export function renderHtml(payload) {
       letter-spacing: -0.03em;
     }
 
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .fresh-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+    .fresh-label.stale { color: var(--amber); font-weight: 700; }
+
     .brand-mark {
       width: 26px;
       height: 26px;
@@ -224,9 +235,9 @@ export function renderHtml(payload) {
     .circle-btn:hover { background: var(--surface); color: var(--text-1); }
     .circle-btn:active { transform: scale(0.9); }
     .circle-btn.is-on { color: var(--blue); background: var(--blue-soft); }
-    .ico-sun { display: none; }
-    html[data-theme="dark"] .ico-sun { display: block; }
-    html[data-theme="dark"] .ico-moon { display: none; }
+    .circle-btn .ico-sun { display: none; }
+    html[data-theme="dark"] .circle-btn .ico-sun { display: block; }
+    html[data-theme="dark"] .circle-btn .ico-moon { display: none; }
 
     /* Expandable Search Bar */
     .search-drawer {
@@ -1031,7 +1042,8 @@ export function renderHtml(payload) {
       margin-top: 8px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 6px;
+      margin-left: -6px;
       font-size: 12px;
       color: var(--text-3);
     }
@@ -1043,7 +1055,10 @@ export function renderHtml(payload) {
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 0;
+      min-height: 36px;
+      padding: 0 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1290,7 +1305,7 @@ export function renderHtml(payload) {
       -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
       padding: 6px 6px calc(6px + var(--safe-bottom));
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
     }
 
     .mnav-btn {
@@ -1515,6 +1530,8 @@ export function renderHtml(payload) {
       justify-content: center;
       gap: 6px;
     }
+    .btn-row.compact { gap: 6px; }
+    .btn-row.compact .btn-full { flex: 1 1 auto; padding: 0 9px; font-size: 13px; white-space: nowrap; }
     .btn-full:active { transform: scale(0.97); }
     .btn-full.soft { background: var(--blue-soft); color: var(--blue); }
     .btn-full.gray { background: var(--chip-bg); color: var(--text-2); }
@@ -1944,24 +1961,48 @@ export function renderHtml(payload) {
       .tab-bar { display: none; }
       .mobile-nav { display: grid; }
 
+      /* 첫 화면에 딜이 2개 이상 보이도록 상단을 한 줄 요약 + 낮은 추천 카드로 압축 */
       .hero-card {
-        margin-top: 10px;
-        padding: 18px;
-        border-radius: 22px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        margin-top: 4px;
+        padding: 0 2px;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        gap: 10px;
       }
+      .hero-eyebrow { display: none; }
+      .hero-headline { font-size: 16.5px; }
+      .hero-cta { height: 36px; padding: 0 12px; border-radius: 11px; font-size: 13px; }
 
-      .hero-headline { font-size: 18.5px; }
-      .hero-cta { width: 100%; height: 44px; border-radius: 14px; font-size: 14.5px; }
+      .carousel-section { margin-top: 6px; }
+      .carousel-head { display: none; }
+      .trend-card {
+        flex-basis: 236px;
+        padding: 9px 11px;
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        column-gap: 10px;
+        row-gap: 1px;
+      }
+      .trend-top { display: contents; }
+      .trend-thumb { width: 38px; height: 38px; border-radius: 11px; grid-row: 1 / span 2; }
+      .trend-meta { display: none; }
+      .trend-title { -webkit-line-clamp: 1; min-height: 0; font-size: 13px; }
+      .trend-price-row { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+      .trend-price { font-size: 14px; }
 
-      .filter-row { margin: 12px 0 10px; }
+      .filter-row { margin: 8px 0 6px; }
+      .util-bar { margin: 0 0 8px; }
+      .row-sub-actions { margin-top: 2px; gap: 2px; }
+      .text-action { padding: 0 5px; }
+      @media (max-width: 345px) { .row-sub-actions { flex-wrap: wrap; } }
+      .mnav-label { font-size: 10.5px; }
 
       .feed-card { border-radius: 22px; }
 
       .feed-row {
-        padding: 15px 14px;
+        padding: 12px 14px 4px;
         column-gap: 11px;
         row-gap: 0;
       }
@@ -2017,8 +2058,10 @@ export function renderHtml(payload) {
           <span class="brand-mark" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></svg>
           </span>
-          <span>쌀먹 레이더</span>
-          <span class="brand-dot" title="실시간 수집 중"></span>
+          <span class="brand-text">
+            <span>쌀먹 레이더</span>
+            <span class="fresh-label" id="freshLabel">${updatedKst} 갱신</span>
+          </span>
         </div>
         <div class="header-actions">
           <button class="circle-btn" id="searchToggleBtn" title="검색 (/)" aria-label="검색">
@@ -2050,6 +2093,7 @@ export function renderHtml(payload) {
 
       <nav class="tab-bar" id="mainTabs">
         <button class="tab-item active" data-tab="tech">IT 초특가<span class="num" id="cntTech">0</span></button>
+        <button class="tab-item" data-tab="living">생활용품<span class="num" id="cntLiving">0</span></button>
         <button class="tab-item" data-tab="gifticon">기프티콘<span class="num" id="cntGift">0</span></button>
         <button class="tab-item" data-tab="ssalmeok">쌀먹·혜택<span class="num" id="cntSsal">0</span></button>
         <button class="tab-item" data-tab="all">전체<span class="num" id="cntAll">0</span></button>
@@ -2160,6 +2204,10 @@ export function renderHtml(payload) {
     <button class="mnav-btn active" data-tab="tech">
       <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><path d="M2 20h20"/></svg><span class="mnav-badge" id="mCntTech">0</span></span>
       <span class="mnav-label">IT특가</span>
+    </button>
+    <button class="mnav-btn" data-tab="living">
+      <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="mnav-badge" id="mCntLiving">0</span></span>
+      <span class="mnav-label">생활</span>
     </button>
     <button class="mnav-btn" data-tab="gifticon">
       <span class="mnav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span class="mnav-badge" id="mCntGift">0</span></span>
@@ -2389,7 +2437,7 @@ export function renderHtml(payload) {
         saveJson(ROUTINE_DAY_KEY, { date: getKstDateStr(), checked: [...state.routineChecked] });
       }
 
-      const CAT_LABELS = { tech: 'IT·전자', appliance: '생활가전', food: '식품·음료', fashion: '패션·뷰티', living: '생활·주방', hotdeal: '핫딜' };
+      const CAT_LABELS = { tech: 'IT·전자', appliance: '생활가전', food: '식품·음료', fashion: '패션·뷰티', living: '생활용품', hotdeal: '핫딜' };
       const FORM_METHODS = new Set(['naver-form', 'google-form', 'survey-form']);
       const SNS_METHODS = new Set(['insta', 'youtube', 'blog', 'kakao', 'comment']);
 
@@ -2685,6 +2733,16 @@ export function renderHtml(payload) {
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
 
+      // 마지막 수집 시각을 헤더에 항상 표시하고, 1시간 넘게 멈추면 색으로 알림
+      function renderFreshness() {
+        const el = document.getElementById('freshLabel');
+        const ageMin = Math.floor((Date.now() - new Date(DATA.updatedAt).getTime()) / 60000);
+        if (!el || Number.isNaN(ageMin)) return;
+        const stale = ageMin >= 60;
+        el.textContent = (ageMin < 1 ? '방금' : relTime(DATA.updatedAt)) + ' 갱신' + (stale ? ' · 지연' : '');
+        el.classList.toggle('stale', stale);
+      }
+
       const relTime = (iso) => {
         const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
         if (sec < 60) return '방금 전';
@@ -2706,7 +2764,7 @@ export function renderHtml(payload) {
 
       const TECH_CHIPS = [
         { key: 'all', label: '전체 IT' },
-        { key: 'lowest', label: '역대 최저가' },
+        { key: 'lowest', label: '관측 최저가' },
         { key: 'ts:audio', label: '음향·이어폰' },
         { key: 'ts:pc', label: 'PC·모니터' },
         { key: 'ts:peripheral', label: '키보드·마우스' },
@@ -2721,13 +2779,23 @@ export function renderHtml(payload) {
         { key: 'star', label: '저장함' },
       ];
 
+      const LIVING_LABELS = { season: '난방·계절', appliance: '생활가전', kitchen: '주방', clean: '세제·욕실', home: '가구·침구', tool: '공구·차량', family: '육아·반려·문구', etc: '기타 생활' };
+      const LIVING_CHIPS = [
+        { key: 'all', label: '전체 생활' },
+        ...Object.entries(LIVING_LABELS).map(([k, label]) => ({ key: 'lv:' + k, label })),
+        { key: 'under10k', label: '1만원 이하' },
+        { key: 'freeship', label: '무료배송' },
+        { key: 'recent', label: '최근 본' },
+        { key: 'star', label: '저장함' },
+      ];
+
       const ALL_CHIPS = [
         { key: 'all', label: '전체' },
         { key: 'cat:tech', label: 'IT·전자' },
         { key: 'cat:appliance', label: '생활가전' },
         { key: 'cat:food', label: '식품·음료' },
         { key: 'cat:fashion', label: '패션·뷰티' },
-        { key: 'cat:living', label: '생활·주방' },
+        { key: 'cat:living', label: '생활용품' },
         { key: 'finance', label: '금융·코인' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
@@ -2764,7 +2832,9 @@ export function renderHtml(payload) {
       function renderChips() {
         const chips =
           state.tab === 'tech'
-            ? TECH_CHIPS
+            ? TECH_CHIPS.filter((c) => c.key !== 'lowest' || state.chip === 'lowest' || (DATA.items || []).some((i) => i.priceBadge && i.isHotTechDeal))
+            : state.tab === 'living'
+            ? LIVING_CHIPS
             : state.tab === 'gifticon'
               ? GIFTICON_CHIPS
               : state.tab === 'all'
@@ -2788,6 +2858,7 @@ export function renderHtml(payload) {
         const tabPool = (DATA.items || []).filter((item) => {
           if (!isLiveItem(item) || matchesMute(item)) return false;
           if (state.tab === 'tech') return item.isHotTechDeal && !item.isGame;
+          if (state.tab === 'living') return Boolean(item.livingSub);
           if (state.tab === 'gifticon') return item.isGifticon;
           if (state.tab === 'ssalmeok') return item.isSsalmeok && !item.isGame;
           if (state.tab === 'game') return item.isGame;
@@ -2825,6 +2896,9 @@ export function renderHtml(payload) {
         const techNewCount = items.filter((i) => i.isHotTechDeal && !i.isGame && isNewItem(i)).length;
 
         document.getElementById('cntTech').textContent = totalTech;
+        const totalLiving = items.filter((i) => i.livingSub).length;
+        document.getElementById('cntLiving').textContent = totalLiving;
+        document.getElementById('mCntLiving').textContent = totalLiving;
         document.getElementById('cntGift').textContent = totalGift;
         document.getElementById('cntSsal').textContent = totalSsal;
         document.getElementById('cntAll').textContent = items.length;
@@ -2854,6 +2928,18 @@ export function renderHtml(payload) {
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
             state.chip = state.chip === 'new' ? 'all' : 'new';
+            renderChips();
+            renderHero();
+            renderFeed();
+          };
+        } else if (state.tab === 'living') {
+          const livingLeft = items.filter((i) => i.livingSub && !state.done.has(i.id)).length;
+          eyebrow.textContent = '주방 · 세제 · 난방 · 가구 · 공구';
+          headline.innerHTML = '생활용품 특가 <strong>' + livingLeft + '건</strong>';
+          cta.textContent = state.chip === 'under10k' ? '전체 보기' : '1만원 이하';
+          cta.className = 'hero-cta soft';
+          cta.onclick = () => {
+            state.chip = state.chip === 'under10k' ? 'all' : 'under10k';
             renderChips();
             renderHero();
             renderFeed();
@@ -2903,17 +2989,22 @@ export function renderHtml(payload) {
         const pickPool = items.filter((it) => {
           if (state.done.has(it.id) || matchesMute(it)) return false;
           if (state.tab === 'tech') return it.isHotTechDeal && !it.isGame;
+          if (state.tab === 'living') return Boolean(it.livingSub);
           if (state.tab === 'gifticon') return it.isGifticon;
           if (state.tab === 'ssalmeok') return it.isSsalmeok && !it.isGame;
           if (state.tab === 'game') return it.isGame;
           return it.isHotTechDeal || it.isFinance || it.isGifticon;
         });
-        pickPool.sort((a, b) => ((b.bargainScore || 0) + (b.ssalmeokScore || 0) + (b.priceBadge ? 20 : 0)) - ((a.bargainScore || 0) + (a.ssalmeokScore || 0) + (a.priceBadge ? 20 : 0)));
+        // 생활용품은 IT 점수가 없으므로 추천·댓글이 많은 순으로 고름
+        if (state.tab === 'living') pickPool.sort((a, b) => ((b.likes || 0) * 3 + (b.comments || 0)) - ((a.likes || 0) * 3 + (a.comments || 0)) || (b._ts || 0) - (a._ts || 0));
+        else pickPool.sort((a, b) => ((b.bargainScore || 0) + (b.ssalmeokScore || 0) + (b.priceBadge ? 20 : 0)) - ((a.bargainScore || 0) + (a.ssalmeokScore || 0) + (a.priceBadge ? 20 : 0)));
         const topCards = pickPool.slice(0, 6);
         if (topCards.length >= 2) {
           carTitle.textContent =
             state.tab === 'gifticon'
               ? '놓치면 아쉬운 기프티콘 TOP'
+              : state.tab === 'living'
+              ? '반응 좋은 생활용품 TOP'
               : state.tab === 'ssalmeok'
                 ? '오늘 인기 쌀먹·금융 TOP'
                 : state.tab === 'game'
@@ -2927,7 +3018,7 @@ export function renderHtml(payload) {
               : it.thumbnail
                 ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
                 : svgIcon(fbKey, 20);
-            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
+            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : state.tab === 'living' ? (LIVING_LABELS[it.livingSub] || '생활') : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
             const badgeText = rawBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || rawBadge;
             const badgeCls = it.priceBadge ? 'green' : (it.isFinance || it.isGifticon) ? 'blue' : '';
             const shownTitle = it.displayTitle || it.title;
@@ -3015,6 +3106,7 @@ export function renderHtml(payload) {
           if (!isLiveItem(item)) return false;
           if (matchesMute(item)) return false;
           if (state.tab === 'tech' && (!item.isHotTechDeal || item.isGame)) return false;
+          if (state.tab === 'living' && !item.livingSub) return false;
           if (state.tab === 'gifticon' && !item.isGifticon) return false;
           if (state.tab === 'ssalmeok' && (!item.isSsalmeok || item.isGame)) return false;
           if (state.tab === 'game' && !item.isGame) return false;
@@ -3031,6 +3123,12 @@ export function renderHtml(payload) {
           if (state.chip === 'nologin' && item.requiresLogin) return false;
           if (state.chip === 'login' && !item.requiresLogin) return false;
           if (state.chip === 'nopurchase' && item.requiresPurchase) return false;
+          if (state.chip.startsWith('lv:') && item.livingSub !== state.chip.slice(3)) return false;
+          if (state.chip === 'freeship' && !item.isFreeShipping) return false;
+          if (state.chip === 'under10k') {
+            const tot = itemEffectiveSortPrice(item);
+            if (!(tot > 0 && tot <= 10000)) return false;
+          }
           if (state.chip.startsWith('ts:') && item.techSub !== state.chip.slice(3)) return false;
           if (state.chip.startsWith('shop:') && item.shopName !== state.chip.slice(5)) return false;
           if (state.chip === 'lowest' && !item.priceBadge) return false;
@@ -3248,7 +3346,7 @@ export function renderHtml(payload) {
               : item.requiresPurchase && !item.isHotTechDeal
                 ? '상품 보기'
                 : item.entryUrl
-                  ? (item.formType === 'shop' ? '사러가기' : '응모하기')
+                  ? (item.formType === 'shop' || (item.priceKrw > 0 && !item.isGifticon) ? '사러가기' : '응모하기')
                   : (item.isGifticon ? '보러가기' : '보기');
           const ctaIsPrimary = !item.isNewsArticle && (isMultiRoundup || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
 
@@ -3303,6 +3401,8 @@ export function renderHtml(payload) {
           if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
           if (item.techSubLabel && state.tab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
+          } else if (item.livingSub && state.tab === 'living') {
+            highlightParts.push('<span class="reason-pill neutral">' + esc(LIVING_LABELS[item.livingSub] || '생활') + '</span>');
           } else if (item.generalCategoryLabel && state.tab === 'all') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.generalCategoryLabel) + '</span>');
           }
@@ -3667,12 +3767,12 @@ export function renderHtml(payload) {
               : '') +
             officialSearchBtn +
           '</div>' +
-          '<div class="btn-row">' +
+          '<div class="btn-row compact">' +
             (item.entryUrl ? '<a class="btn-full gray" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">원문</a>' : '') +
             '<button class="btn-full soft" data-dact="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 14) + '공유</button>' +
             '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 14, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
             '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 14) + (done ? '완료됨' : '완료') + '</button>' +
-            '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">내 목록 숨김</button>' +
+            '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">숨기기</button>' +
           '</div>' +
           '<div style="text-align:center;margin-top:10px;">' +
             '<a href="' + esc(soldOutIssueUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--text-3);text-decoration:underline;">이 항목이 품절·종료됐나요? GitHub 전체 품절 제보 ›</a>' +
@@ -4359,6 +4459,8 @@ export function renderHtml(payload) {
       renderChips();
       renderHero();
       renderFeed();
+      renderFreshness();
+      setInterval(renderFreshness, 60 * 1000);
 
       // Hybrid v3.5 loader: HTML ships fast, full data.json & price_history.json hydrate silently
       if (location.protocol.startsWith('http')) {
@@ -4384,8 +4486,10 @@ export function renderHtml(payload) {
               indexItems(full.items, full.sources);
               DATA = full;
               full.items.forEach((i) => seenIds.add(i.id));
+              renderChips();
               renderHero();
               renderFeed();
+              renderFreshness();
             })
             .catch(() => {});
         }
