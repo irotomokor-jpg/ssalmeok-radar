@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 21:59:59 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:09:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Tue, 29 Dec 2026 21:59:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Tue, 29 Dec 2026 22:09:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [낚시스마트홈조명] 씨나이트 FALCAN IV 베이트캐스팅 릴(52,000원) 투야 지문인식... · 52,000원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110275</link>
+      <guid isPermaLink="false">ppomppu-ali:110275</guid>
+      <pubDate>Tue, 29 Dec 2026 22:09:27 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 52,000원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 올챌린지 100%천연펄프 3겹 화장지 30m 30롤 1팩+1팩 (19,900원/무료) · 19,900원</title>
@@ -103,14 +111,6 @@
       <pubDate>Tue, 29 Dec 2026 16:00:01 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽게임즈] 더 서바이벌리스트 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/the-survivalists-a43bfc</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110272</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5060 Ti 고스트 D7 8GB 룰렛!</title>
