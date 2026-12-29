@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 23:09:59 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 23:19:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Tue, 29 Dec 2026 23:09:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Tue, 29 Dec 2026 23:19:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[IT 초특가] 멀티탭 1+1 외 컬러 멀티탭 (10,840원~/무료) · 10,840원</title>
+      <link>https://m.gmarket.co.kr/vi/product/4540854603</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759625</guid>
+      <pubDate>Tue, 29 Dec 2026 23:17:29 GMT</pubDate>
+      <category>모바일·충전·네트워크</category>
+      <description>가격: 10,840원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 오늘 오후 5시 LIVE! LG OLED 27GX700A 최대혜택가 674,817원… · 674,817원</title>
+      <link>https://coolenjoy.net/bbs/jirum/3610854</link>
+      <guid isPermaLink="false">coolenjoy-jirum:3610854</guid>
+      <pubDate>Tue, 29 Dec 2026 23:14:00 GMT</pubDate>
+      <category>PC·모니터·노트북</category>
+      <description>가격: 674,817원 | 출처: 쿨엔조이 지름·알뜰</description>
     </item>
     <item>
       <title>[핫딜] 배추 겉절이 2kg (9,460원/무배) · 9,460원</title>
@@ -185,6 +201,14 @@
       <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
+      <title>[핫딜] [에픽게임즈] 더 서바이벌리스트 (무료) · 무료</title>
+      <link>https://store.epicgames.com/p/the-survivalists-a43bfc</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110272</guid>
+      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
       <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5060 Ti 고스트 D7 8GB 룰렛!</title>
       <link>https://event.danawa.com/dndcoma_261223</link>
       <guid isPermaLink="false">danawa-official:51168</guid>
@@ -297,22 +321,6 @@
       <description>출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] 섬백리향 오드퍼퓸 50ml (8,990원/무료배송) · 8,990원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=877610305</link>
-      <guid isPermaLink="false">meeco-price:42657076</guid>
-      <pubDate>Tue, 29 Dec 2026 15:23:59 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 8,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] 웅진 푸룬부스터 200ml 12개 (12,900원/무료배송) · 12,900원</title>
-      <link>https://smartstore.naver.com/salim84/products/13983159661</link>
-      <guid isPermaLink="false">meeco-price:42657074</guid>
-      <pubDate>Tue, 29 Dec 2026 15:23:59 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,900원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
       <title>[핫딜] [네이버페이] 혜택, 보험상담, 연말 럭키드로우 3원 받으세요</title>
       <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_seasonal_261230</link>
       <guid isPermaLink="false">ppomppu-coupon:122495</guid>
@@ -327,6 +335,22 @@
       <pubDate>Tue, 29 Dec 2026 15:20:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 섬백리향 오드퍼퓸 50ml (8,990원/무료배송) · 8,990원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=877610305</link>
+      <guid isPermaLink="false">meeco-price:42657076</guid>
+      <pubDate>Tue, 29 Dec 2026 15:19:59 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 8,990원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
+    </item>
+    <item>
+      <title>[핫딜] 웅진 푸룬부스터 200ml 12개 (12,900원/무료배송) · 12,900원</title>
+      <link>https://smartstore.naver.com/salim84/products/13983159661</link>
+      <guid isPermaLink="false">meeco-price:42657074</guid>
+      <pubDate>Tue, 29 Dec 2026 15:19:59 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
       <title>[핫딜] 국내산100% 오색떡국떡 600g 3봉 총 1.8kg 8,500원 무배 · 8,500원</title>
@@ -463,30 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 15:08:33 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 13,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [Hpoint] 퀴즈 정답</title>
-      <link>https://www.h-point.co.kr/cma/invite.nhd?scheme=quizMain</link>
-      <guid isPermaLink="false">ppomppu-coupon:122486</guid>
-      <pubDate>Tue, 29 Dec 2026 15:08:16 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 비비 고 사골곰탕 500g 18봉 (15,900원/무료배송) · 15,900원</title>
-      <link>https://toss.shopping/t/11878721</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759612</guid>
-      <pubDate>Tue, 29 Dec 2026 15:07:31 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 15,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 마이카 아이나비 랜덤포</title>
-      <link>https://mycar.naver.com/?from=infoPush</link>
-      <guid isPermaLink="false">ppomppu-coupon:122485</guid>
-      <pubDate>Tue, 29 Dec 2026 15:07:06 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
