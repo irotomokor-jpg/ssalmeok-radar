@@ -146,3 +146,20 @@ test('식품·생활용품 추천 순위', () => {
   assert.ok(deal({ sourceId: 'ppomppu-pmarket', comments: 273 }) < deal({}));
   assert.equal(deal({ priceKrw: 0 }), 0);
 });
+
+test('스팀이 들어간 가전·식품은 게임이 아님', () => {
+  for (const title of [
+    '[하이마트몰] 로보락 S10 MAXV ULTRA STEAM 신모델 배송비무료 일반형151/직배수형166',
+    '[코인딜] 에어보나 스팀 물걸레 청소기(32,704원)/무료',
+    '[지마켓] 스팀 통 닭가슴살 100g 12팩 (28,700원/무료)',
+    '스팀다리미 할인 (19,900원/무료)',
+    '[쿠팡] 메이플 시럽 250ml (9,900원/무료)',
+    '[쿠팡] 벽 스위치 2구 (3,900원/무료)',
+  ]) assert.equal(parse(title).isGame, false, title);
+  for (const title of [
+    '[스팀] It Takes Two (8,800원, 80% 할인)',
+    '[기타] 스팀 NBA 2K27 60% 할인 (33,920원)',
+    '[다이렉트게임즈] 바이오하자드 RE:4 스팀키 78% 할인 (10,800원/무료)',
+    '[네이버] 닌텐도 스위치 2 본체 (648,000원/무료)',
+  ]) assert.equal(parse(title).isGame, true, title);
+});
