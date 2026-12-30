@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 15:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [에픽게임즈] Another Crab&apos;s Treasure (무료/무료) · 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759797</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:06 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
       <link>https://store.ohou.se/goods/2958313</link>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 13:14:53 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $12.65 (약 1.8만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 스페클로 기모 롱드로즈 3장세트 (15,950원/무료) · 15,950원</title>
-      <link>https://www.lotteon.com/p/product/LO2838775259</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759783</guid>
-      <pubDate>Wed, 30 Dec 2026 13:13:28 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 15,950원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] BAS 탈취제 컴팩트 140g 코튼향(8,811원), 특대형 탈취제+소분용기+스푼(21,271원) · 8,811원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110346</link>
-      <guid isPermaLink="false">ppomppu-ali:110346</guid>
-      <pubDate>Wed, 30 Dec 2026 13:02:43 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 8,811원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
