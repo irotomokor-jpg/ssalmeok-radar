@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **38개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 11:26` · 수집 소스 `40/40` 정상 · 라이브 `855건` (IT 초특가 `17` · 기프티콘 `57` · 금융·코인 `19`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 11:36` · 수집 소스 `40/40` 정상 · 라이브 `856건` (IT 초특가 `17` · 기프티콘 `58` · 금융·코인 `19`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
 
@@ -29,7 +29,7 @@
 | [카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551095) | 웹페이지 응모 | 진행중 |
 | [[배스킨라빈스] 1만원 이상 구입시 50% 할인 해피앱 쿠폰 (12/28...](https://napi.happypointcard.com/page/event/event-view.spc?eventseq=ae6f4ca9a9a8aab6b1e327dd7d9aad85) | 배스킨라빈스 | 진행중 |
 | [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트! (](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | ~12/30 |
-| [[디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1](https://event.danawa.com/dndcoma_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
+| [[얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~](https://event.danawa.com/ultimakea_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
 <!-- LIVE_BOARD_END -->
 
 ---
