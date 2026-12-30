@@ -1,4 +1,5 @@
-import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
+import { readPageText } from './ai_summary.mjs';
+import { decodeEntities, fetchWithRetry as fetchPage, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
 export const LINK_SCHEMA_VERSION = 5;
 // 모음글 하위 상품 가격 판별 버전. 이보다 낮은 버전으로 저장된 가격은 버리고 다시 읽음
@@ -667,7 +668,15 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
   };
 }
 
+// 링크를 찾으려고 연 상세 페이지의 본문. 요약에 다시 쓰고 저장하지는 않음
+export const pageTexts = new Map();
+
 async function extractDetailForItem(item) {
+  const fetchWithRetry = async (...args) => {
+    const html = await fetchPage(...args);
+    pageTexts.set(item.id, readPageText(html, item.sourceId));
+    return html;
+  };
   let parsed = { candidates: [], thumb: '', ended: false };
   let fullTitle = '';
 
@@ -722,14 +731,14 @@ const RETRY_AFTER_MS = 6 * 3600 * 1000;
 // 링크 판별을 고친 시각. 그 전에 "링크 없음"으로 끝난 글은 새 기준으로 다시 확인
 const RESOLVER_FIXED_AT = Date.parse('2026-12-30T10:55:00+09:00');
 
-function needsEntryLookup(it, now) {
+function needsEntryLookup(it, now, wantSummary) {
   if (it.isEnded || !DETAIL_SOURCE_RE.test(it.sourceId)) return false;
   if (isCutTitle(it.title) && !it.titleChecked && FULL_TITLE_SOURCE_RE.test(it.sourceId)) return true;
   const isPriority = it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || '');
   // 확인했지만 링크가 없던 글이 매 주기 조회 한도를 차지하지 않도록 간격을 두고 최대 3번만 재시도
   const tries = Number(it.entryTriedAt || 0) < RESOLVER_FIXED_AT ? 0 : Number(it.entryTries || 0);
   if (it.entryTries && !tries && !it.entryUrl && !(it.subLinks || []).length) return true;
-  if (it.sourceId === 'eventskr-main' && !it.infoChecked) return true;
+  if (it.sourceId === 'eventskr-main' && (!it.infoChecked || (wantSummary && !it.aiRead && Number(it.sumTries || 0) < 2))) return true;
   if ((it.subLinks || []).length >= 2 && Number(it.subVer || 0) < SUB_PRICE_VERSION && isMultiProductTitle(it.title || '')) return true;
   if (tries > 0 && !it.entryUrl && (tries >= MAX_ENTRY_TRIES || now - Number(it.entryTriedAt || 0) < RETRY_AFTER_MS)) return false;
   return !it.entryChecked || Number(it.linkVer || 0) < LINK_SCHEMA_VERSION || (!it.thumbnail && isPriority && !it.thumbChecked);
@@ -741,13 +750,13 @@ const PPOMPPU_GAP_MS = 20000;
 const isPpomppu = (it) => it.sourceId.startsWith('ppomppu-');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15, maxMeeco = 1 } = {}) {
+export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15, maxMeeco = 1, wantSummary = false } = {}) {
   const now = Date.now();
   let ppomppuLeft = maxPpomppu; // 한 주기에 뽐뿌 상세를 너무 많이 열면 429가 발생하므로 상한을 두고 여러 주기에 나눠 처리
   let meecoLeft = maxMeeco; // meeco robots.txt의 Crawl-delay(20초)를 지키기 위해 주기당 1건
   const prio = (it) => (isMultiProductTitle(it.title || '') ? 4 : 0) + (it.isHotTechDeal ? 2 : it.isGifticon ? 1 : 0);
   const targets = items
-    .filter((it) => needsEntryLookup(it, now))
+    .filter((it) => needsEntryLookup(it, now, wantSummary))
     .sort((a, b) => prio(b) - prio(a) || new Date(b.publishedAt) - new Date(a.publishedAt))
     .filter((it) => it.sourceId !== 'meeco-price' || meecoLeft-- > 0)
     .filter((it) => !it.sourceId.startsWith('ppomppu-') || ppomppuLeft-- > 0)
@@ -790,6 +799,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15
               item.titleRestored = true;
             }
           }
+          if (wantSummary) item.sumTries = Number(item.sumTries || 0) + 1;
           item.entryTriedAt = now;
           item.entryTries = linkInfo || subLinks.length >= 2 ? 0 : Number(item.entryTries || 0) + 1;
           item.entryChecked = true;

@@ -73,6 +73,7 @@ function renderEventPage(item) {
     ['혜택', item.prizeSummary],
     ['응모 방법', item.entryMethodLabel],
     ['당첨 발표', item.announce],
+    ['참여 방법', item.aiNote],
     ['참여 조건', (item.conditions || []).join(', ')],
     ['정보 출처', item.sourceShort || item.sourceName],
   ].filter(([, v]) => v);

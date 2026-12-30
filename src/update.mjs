@@ -1,4 +1,5 @@
-import { applyAiCategories } from './ai_titles.mjs';
+import { applyAiSummaries } from './ai_summary.mjs';
+import { applyAiCategories, loadGeminiKey } from './ai_titles.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +7,7 @@ import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, endReasonOf, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
 import { markEnded, shouldKeepEnded, trackPpomppuEnded } from './ended.mjs';
 import { writeEventPages } from './event_pages.mjs';
-import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isCutTitle, isFullTitleOf, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
+import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, pageTexts, isCutTitle, isFullTitleOf, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -432,6 +433,12 @@ export async function runUpdate() {
         winners: prev?.winners || '',
         aiCat: prev?.title === fresh.title ? prev?.aiCat || '' : '',
         announce: prev?.announce || '',
+        aiRead: Boolean(prev?.aiRead),
+        sumTries: Number(prev?.sumTries || 0),
+        aiNote: prev?.aiNote || '',
+        aiNeeds: prev?.aiNeeds || [],
+        aiEffort: prev?.aiEffort || '',
+        aiSoldOut: Boolean(prev?.aiSoldOut),
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
         affiliateConverted: Boolean(prev?.affiliateConverted),
@@ -452,7 +459,7 @@ export async function runUpdate() {
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
 
-  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
+  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45, wantSummary: Boolean(await loadGeminiKey()) });
   // 제목을 원문대로 바꾼 글은 가격·분류를 바로 다시 읽음
   for (const item of allItems) {
     if (!item.titleRestored) continue;
@@ -492,6 +499,7 @@ export async function runUpdate() {
     item.thumbnail = sanitizeThumbnailUrl(item.thumbnail || '');
   }
   const aiStats = await applyAiCategories(liveItems);
+  const sumStats = await applyAiSummaries(liveItems, pageTexts);
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
   const units = applyUnitPrices(liveItems, previous.units || {});
@@ -504,6 +512,7 @@ export async function runUpdate() {
   if (totalEndedFound && !liveCheckStats.rechecked) extraLogs.push(`품절 자동제거 ${totalEndedFound}건`);
   extraLogs.push(`종료 추적 ${trackStats.pages}쪽 ${trackStats.checked}건 확인(종료 ${trackStats.endedFound}건) · 종료 표시 ${endedItems.length}건`);
   if (aiStats.asked || aiStats.applied || aiStats.error) extraLogs.push(`Gemini 분류 ${aiStats.applied}건(새로 ${aiStats.asked}건)${aiStats.error ? ' ' + aiStats.error.slice(0, 80) : ''}`);
+  if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
@@ -553,7 +562,7 @@ function compactItem(item) {
     financeCount,
     gameCount,
     livingCount,
-    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40) },
+    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40) },
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
     items: liveItems,

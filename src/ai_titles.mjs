@@ -31,25 +31,30 @@ const PROMPT = `아래는 한국 커뮤니티의 핫딜 글 제목 목록이다.
 - fashion: 의류, 신발, 가방, 액세서리, 화장품, 세안·목욕용품
 - other: 이용권, 숙박, 여행, 상품권, 쿠폰, 요금제, 이벤트, 질문, 서로 다른 종류의 상품을 모은 글, 확실하지 않은 글`;
 
-async function loadGeminiKey() {
+export async function loadGeminiKey() {
   const fromEnv = process.env.GEMINI_API_KEY?.trim();
   if (fromEnv) return fromEnv;
   const text = await fs.readFile(KEY_PATH, 'utf8').catch(() => '');
   return text.replace(/^\uFEFF/, '').trim();
 }
 
-/** 제목 목록을 한 번에 읽음. 반환: 제목 순서대로 카테고리(모르면 other) */
-async function readTitles(titles, key, fetchImpl = fetch) {
-  const list = titles.slice(0, BATCH_SIZE);
+/** Gemini에 한 번 묻고 JSON 배열을 받음. 구글 서버가 붐비면(503) 잠시 뒤 한 번 더 물어봄 */
+export async function askGemini(request, key, { fetchImpl = fetch, retryMs = 8000 } = {}) {
+  try {
+    return await askOnce(request, key, fetchImpl);
+  } catch (err) {
+    if (err.status !== 503) throw err;
+    await new Promise((r) => setTimeout(r, retryMs));
+    return askOnce(request, key, fetchImpl);
+  }
+}
+
+async function askOnce(request, key, fetchImpl) {
   const res = await fetchImpl(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: PROMPT }] },
-      contents: [{ role: 'user', parts: [{ text: list.map((t, i) => `${i + 1}. ${t.replace(/\s+/g, ' ').slice(0, 200)}`).join('\n') }] }],
-      generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA },
-    }),
-    signal: AbortSignal.timeout(25000),
+    body: JSON.stringify(request),
+    signal: AbortSignal.timeout(30000),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -59,7 +64,17 @@ async function readTitles(titles, key, fetchImpl = fetch) {
   }
   const text = (body.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
   const rows = JSON.parse(text);
-  const byNumber = new Map((Array.isArray(rows) ? rows : []).map((r) => [Number(r.n), r]));
+  return new Map((Array.isArray(rows) ? rows : []).map((r) => [Number(r.n), r]));
+}
+
+/** 제목 목록을 한 번에 읽음. 반환: 제목 순서대로 카테고리(모르면 other) */
+async function readTitles(titles, key, options) {
+  const list = titles.slice(0, BATCH_SIZE);
+  const byNumber = await askGemini({
+    systemInstruction: { parts: [{ text: PROMPT }] },
+    contents: [{ role: 'user', parts: [{ text: list.map((t, i) => `${i + 1}. ${t.replace(/\s+/g, ' ').slice(0, 200)}`).join('\n') }] }],
+    generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA },
+  }, key, options);
   return list.map((t, i) => (CATEGORIES.includes(byNumber.get(i + 1)?.category) ? byNumber.get(i + 1).category : 'other'));
 }
 
@@ -67,20 +82,14 @@ async function readTitles(titles, key, fetchImpl = fetch) {
 const isUnsorted = (i) => i.generalCategory === 'hotdeal' && !i.techSub && !i.isGame && !i.isGifticon && !i.isFinance && !i.isSsalmeok && !i.isNewsArticle && !String(i.sourceId || '').startsWith('gnews-');
 
 /** 읽어 둔 카테고리를 적용하고, 처음 보는 글은 한 번만 물어봄. 실패해도 수집은 그대로 진행 */
-export async function applyAiCategories(items, { key, fetchImpl } = {}) {
+export async function applyAiCategories(items, { key, fetchImpl, retryMs } = {}) {
   const unsorted = items.filter(isUnsorted);
   const todo = unsorted.filter((i) => !i.aiCat).slice(0, BATCH_SIZE);
   const apiKey = key ?? (todo.length ? await loadGeminiKey() : '');
   let error = '';
   if (todo.length && apiKey) {
     try {
-      const titles = todo.map((i) => i.title);
-      // 구글 서버가 붐비면(503) 잠시 뒤 한 번 더 물어봄
-      const got = await readTitles(titles, apiKey, fetchImpl).catch(async (err) => {
-        if (err.status !== 503) throw err;
-        await new Promise((r) => setTimeout(r, 8000));
-        return readTitles(titles, apiKey, fetchImpl);
-      });
+      const got = await readTitles(todo.map((i) => i.title), apiKey, { fetchImpl, retryMs });
       todo.forEach((item, n) => { item.aiCat = got[n]; });
     } catch (err) {
       error = err.message;
