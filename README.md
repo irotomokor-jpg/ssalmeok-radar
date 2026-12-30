@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **38개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 11:36` · 수집 소스 `40/40` 정상 · 라이브 `856건` (IT 초특가 `17` · 기프티콘 `58` · 금융·코인 `19`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 11:46` · 수집 소스 `40/40` 정상 · 라이브 `860건` (IT 초특가 `17` · 기프티콘 `58` · 금융·코인 `18`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
 
@@ -15,11 +15,11 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
+| [Vention CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($1..](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110258) | $9 | 알리뽐뿌 |
 | [가상 7.1채널 무선 게이밍 헤드셋이 3만원?! 제닉스 TITAN WH6 역대급 특가!](https://coolenjoy.net/bbs/jirum/3610862) | 3만원 | 네이버 |
 | [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
-| [Vention CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($1..](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110258) | $9 | 알리뽐뿌 |
-| [[보조배터리 특가] 벤션 65W 2만 ($22) CCC인증 22.5W 1만 ($9) 45W 2](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110138) | $22 | 알리뽐뿌 |
+| [2.4GHz 무선과 블루투스를 하나로, 제닉스 GE5 게이밍 이어폰 특가! (46,900원)](https://coolenjoy.net/bbs/jirum/3610861) | 46,900원 | 네이버 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
