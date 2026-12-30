@@ -714,9 +714,9 @@ function parseDanawaOfficialHtml(html, source) {
 
     const url = `https://event.danawa.com/${obj.eventId}`;
     let deadlineNote = '';
-    const dMatch = String(obj.dDay || '').match(/D-(\d+|DAY)/i);
+    const dMatch = String(obj.dDay || '').match(/D-(\d+|DAY)|오늘\s*마감/i);
     if (dMatch) {
-      const days = dMatch[1].toUpperCase() === 'DAY' ? 0 : Number(dMatch[1]);
+      const days = !dMatch[1] || dMatch[1].toUpperCase() === 'DAY' ? 0 : Number(dMatch[1]);
       const dt = new Date(Date.now() + days * 86400000 + 9 * 3600000);
       deadlineNote = `~${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`;
     }
@@ -754,6 +754,92 @@ function parseDanawaOfficialHtml(html, source) {
       views: 0,
       isEnded: false,
     });
+  }
+  return items;
+}
+
+// 'YYYY.MM.DD'의 그날 끝(KST) 시각
+function kstDayEnd(ymd) {
+  const m = String(ymd || '').match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/);
+  return m ? Date.parse(`${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}T23:59:59+09:00`) : 0;
+}
+
+function publicEventItem(source, { key, title, url, org, endTs, snippet }) {
+  return {
+    id: `${source.id}:${key}`,
+    sourceId: source.id,
+    sourceName: source.name,
+    sourceShort: source.shortName,
+    sourceColor: source.color,
+    title,
+    url,
+    entryUrl: url,
+    entryCta: '공식 페이지',
+    formType: 'event-page',
+    entryChecked: true,
+    snippet,
+    author: org,
+    thumbnail: '',
+    boardCategory: '공공기관',
+    publishedAt: new Date().toISOString(),
+    syntheticDate: true,
+    offerEndsTs: endTs,
+    isPublicOrg: true,
+    comments: 0,
+    likes: 0,
+    views: 0,
+    isEnded: false,
+  };
+}
+
+// 정책브리핑 '별별이벤트' (진행 중 목록). 이미지는 저작권 때문에 쓰지 않고, 위원·기자단 모집 같은 글은 제외
+function parseKoreaKrEventHtml(html, source) {
+  const items = [];
+  for (const m of html.matchAll(/<a href="(https?:[^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?<strong>([^<]+)<\/strong>(?:(?!<\/a>)[\s\S])*?기간\s*:\s*([\d.]+)\s*~\s*([\d.]+)/g)) {
+    const title = stripHtml(m[2]);
+    if (!/이벤트|경품|퀴즈|추첨|상품권|챌린지|공모전|경진대회|설문|체험단|한마디|첫\s*문장|투표/.test(title)) continue;
+    if (/자문단|기자단|서포터즈|패널|논문|지방정부|지자체/.test(title)) continue;
+    const endTs = kstDayEnd(m[4]);
+    if (!endTs || endTs < Date.now()) continue;
+    const url = normalizeUrl(decodeEntities(m[1]));
+    items.push(
+      publicEventItem(source, {
+        key: makeStableId('k', url).split(':').pop(),
+        title,
+        url,
+        org: (title.match(/^\[([^\]]+)\]/) || [])[1] || '정책브리핑',
+        endTs,
+        snippet: '정부 부처 공식 · 출처: 정책브리핑(korea.kr)',
+      })
+    );
+  }
+  return items;
+}
+
+// 서울시 '내 손안에 서울' 이벤트 (완료 표시가 없는 진행 중 이벤트만)
+function parseSeoulEventHtml(html, source) {
+  const items = [];
+  const seen = new Set();
+  for (const block of html.split(/<a href="(?=\/missions\/\d+")/).slice(1)) {
+    const key = block.match(/^\/missions\/(\d+)/)[1];
+    const title = stripHtml((block.match(/class="tit">([^<]+)<\/p>/) || [])[1] || '');
+    const text = stripHtml(block);
+    const period = text.match(/이벤트기간\s*(\d{4}\.\d{1,2}\.\d{1,2})\.?\s*~\s*(\d{4}\.\d{1,2}\.\d{1,2})/);
+    if (!title || !period || seen.has(key) || /flag_md closed/.test(block.split('</p>')[0])) continue;
+    const endTs = kstDayEnd(period[2]);
+    if (endTs < Date.now()) continue;
+    seen.add(key);
+    const target = (text.match(/참여대상\s*(.{2,40}?)\s*(?:문의|누리집|$)/) || [])[1] || '';
+    items.push(
+      publicEventItem(source, {
+        key,
+        title: `[서울시] ${title}`,
+        url: `https://mediahub.seoul.go.kr/missions/${key}`,
+        org: '서울시',
+        endTs,
+        snippet: ['서울시 공식', target ? `대상: ${target}` : ''].filter(Boolean).join(' · '),
+      })
+    );
   }
   return items;
 }
@@ -1072,6 +1158,10 @@ function parseByType(text, source) {
       return parseDanawaHtml(text, source);
     case 'danawa-official-html':
       return parseDanawaOfficialHtml(text, source);
+    case 'koreakr-event-html':
+      return parseKoreaKrEventHtml(text, source);
+    case 'seoul-event-html':
+      return parseSeoulEventHtml(text, source);
     case 'eventskr-html':
       return parseEventsKrHtml(text, source);
     case 'upbit-event-json':

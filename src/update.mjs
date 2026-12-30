@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
-import { cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness } from './enricher.mjs';
+import { writeEventPages } from './event_pages.mjs';
+import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
@@ -261,7 +262,8 @@ export async function runUpdate() {
   // 현재 진행 중인 목록을 통째로 주는 공식 API(snapshot)는 목록에서 사라지면 바로 내림
   const snapshotIds = new Map(
     results
-      .filter((r) => r.status.ok && sourceLookup.get(r.status.id)?.snapshot)
+      // 다나와처럼 늘 진행 중인 이벤트가 있는 곳이 0건이면 페이지 구조가 바뀐 것이므로 기존 항목을 유지
+      .filter((r) => r.status.ok && sourceLookup.get(r.status.id)?.snapshot && (r.items.length || !sourceLookup.get(r.status.id).neverEmpty))
       .map((r) => [r.status.id, new Set(r.items.map((it) => it.id))])
   );
   for (const rawOld of previous.items || []) {
@@ -283,7 +285,7 @@ export async function runUpdate() {
         ? oldItem.subLinks
             .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
             .filter((sl) => sl && sl.t && isValidEntryUrlForItem(reclass, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
-            .map((sl) => (sl.p ? sl : { t: sl.t, u: sl.u, r: sl.r }))
+            .map((sl) => (sl.p && oldItem.subVer >= SUB_PRICE_VERSION ? sl : { t: sl.t, u: sl.u, r: sl.r }))
         : [];
       const cleanCoupon = oldItem.couponUrl && isValidEntryUrlForItem(reclass, oldItem.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? oldItem.couponUrl : '';
       mergedMap.set(oldItem.id, {
@@ -321,7 +323,7 @@ export async function runUpdate() {
         ? prev.subLinks
             .map((sl) => (sl && sl.u ? { ...sl, t: cleanAnchorLabel(sl.t || ''), p: sl.p && !/^\d{3,}만$/.test(sl.p) ? sl.p : '' } : null))
             .filter((sl) => sl && sl.t && isValidEntryUrlForItem(fresh, sl.u, { allowMultiProduct: true, role: sl.r || '' }))
-            .map((sl) => (sl.p ? sl : { t: sl.t, u: sl.u, r: sl.r }))
+            .map((sl) => (sl.p && prev.subVer >= SUB_PRICE_VERSION ? sl : { t: sl.t, u: sl.u, r: sl.r }))
         : [];
       const cleanPrevCoupon = prev?.couponUrl && isValidEntryUrlForItem(fresh, prev.couponUrl, { allowMultiProduct: true, role: 'coupon' }) ? prev.couponUrl : '';
       const merged = {
@@ -339,6 +341,10 @@ export async function runUpdate() {
         linkVer: allowPrevSubs || keepPrevEntry ? Number(fresh.linkVer || prev?.linkVer || 0) : 0,
         entryChecked: Boolean(fresh.entryChecked) || ((keepPrevEntry || cleanPrevSubs.length >= 2) ? Boolean(prev?.entryChecked) : false),
         thumbChecked: Boolean(prev?.thumbChecked),
+        subVer: Number(prev?.subVer || 0),
+        infoChecked: Boolean(prev?.infoChecked),
+        winners: prev?.winners || '',
+        announce: prev?.announce || '',
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
         affiliateConverted: Boolean(prev?.affiliateConverted),
@@ -360,6 +366,7 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
+  applyEventInfo(allItems);
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
   // 본문 확인 + 실시간 품절 재검증 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
   let soldOutRemoved = 0;
@@ -451,12 +458,14 @@ function compactItem(item) {
     items: liveItems,
   };
 
+  await fs.mkdir(DOCS_DIR, { recursive: true });
+  await writeEventPages(DOCS_DIR, liveItems, nowIso);
+
   const payload = {
     ...fullPayload,
     items: liveItems.map(compactItem),
   };
 
-  await fs.mkdir(DOCS_DIR, { recursive: true });
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
   await fs.writeFile(HISTORY_PATH, JSON.stringify(nextHistory), 'utf-8');
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');

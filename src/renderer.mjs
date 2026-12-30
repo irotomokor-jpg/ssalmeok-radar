@@ -45,9 +45,19 @@ export function renderHtml(payload) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>쌀먹 레이더</title>
+  <title>쌀먹 레이더 | IT 초특가·기프티콘 이벤트 모음</title>
   <meta name="description" content="IT·전자 초특가와 기프티콘·무료 혜택을 한눈에 모아보는 실시간 피드" />
   <meta name="theme-color" content="#f2f4f6" />
+  <link rel="canonical" href="https://irotomokor-jpg.github.io/ssalmeok-radar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="쌀먹 레이더" />
+  <meta property="og:title" content="쌀먹 레이더" />
+  <meta property="og:description" content="IT·전자 초특가와 기프티콘·무료 혜택을 한눈에 모아보는 실시간 피드" />
+  <meta property="og:url" content="https://irotomokor-jpg.github.io/ssalmeok-radar/" />
+  <meta property="og:image" content="https://irotomokor-jpg.github.io/ssalmeok-radar/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="alternate" type="application/rss+xml" title="쌀먹 레이더 RSS" href="./feed.xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -2192,6 +2202,8 @@ export function renderHtml(payload) {
       <span>·</span>
       <a href="https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;text-decoration:underline;">특가·이벤트 제보</a>
       <span>·</span>
+      <a href="./e/" style="color:var(--text-2);font-weight:600;text-decoration:underline;">이벤트 목록</a>
+      <span>·</span>
       <a href="./feed.xml" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);font-weight:600;text-decoration:underline;">RSS</a>
     </footer>
     <p class="disclosure">
@@ -2477,6 +2489,17 @@ export function renderHtml(payload) {
         return !Number.isNaN(ts) && ts > state.sinceTs;
       }
 
+      const PUBLIC_ORG_RE = /^\\[?(?:[가-힣A-Za-z·\\s]*(?:특별시|광역시|특별자치[시도]|시청|구청|군청|도청|교육청|공단|공사|진흥원|위원회|경찰청|소방청|국세청|병무청|질병관리청|기상청|박물관|도서관|보건소|재단|[가-힣]{2,}부)|서울시|정부24)[^\\]]{0,20}\\]/;
+      function isPublicEvent(item) {
+        return Boolean(item.isPublicOrg) || (Boolean(item.isGifticon || item.isSsalmeok) && PUBLIC_ORG_RE.test(item.title || ''));
+      }
+
+      // 서로 다른 날 가격이 3번 이상 쌓인 상품만 시세로 보여 줌
+      const MIN_PRICE_DAYS = 3;
+      function hasPriceTrend(rec) {
+        return Boolean(rec && Array.isArray(rec.samples) && new Set(rec.samples.map((s) => s.t)).size >= MIN_PRICE_DAYS);
+      }
+
       function calcDday(deadlineTs) {
         if (!deadlineTs || deadlineTs <= 0) return null;
         const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
@@ -2485,7 +2508,8 @@ export function renderHtml(payload) {
         const endStart = Date.UTC(endKst.getUTCFullYear(), endKst.getUTCMonth(), endKst.getUTCDate());
         const days = Math.round((endStart - todayStart) / 86400000);
         if (days < 0) return null;
-        if (days === 0) return { label: 'D-DAY', urgent: true };
+        if (days === 0) return { label: '오늘 마감', urgent: true };
+        if (days === 1) return { label: '내일 마감', urgent: true };
         if (days <= 2) return { label: 'D-' + days, urgent: true };
         if (days <= 14) return { label: 'D-' + days, urgent: false };
         return null;
@@ -2844,6 +2868,7 @@ export function renderHtml(payload) {
       const DEFAULT_CHIPS = [
         { key: 'all', label: '전체' },
         { key: 'finance', label: '금융·코인' },
+        { key: 'public', label: '공공기관' },
         { key: 'em:form', label: '폼·설문' },
         { key: 'em:insta', label: '인스타·SNS' },
         { key: 'nologin', label: '로그인 불필요' },
@@ -2855,6 +2880,8 @@ export function renderHtml(payload) {
 
       const GIFTICON_CHIPS = [
         { key: 'all', label: '전체 응모' },
+        { key: 'today', label: '오늘 마감' },
+        { key: 'public', label: '공공기관' },
         { key: 'em:form', label: '폼·설문' },
         { key: 'em:insta', label: '인스타·SNS' },
         { key: 'nologin', label: '로그인 불필요' },
@@ -2917,7 +2944,7 @@ export function renderHtml(payload) {
         hideNewsBtn.style.display = showNewsToggle ? 'inline-flex' : 'none';
         hideNewsBtn.classList.toggle('on', state.hideNews);
         const priceDbBtn = document.getElementById('priceDbOpenBtn');
-        if (priceDbBtn) priceDbBtn.style.display = (state.tab === 'tech' || state.tab === 'all') ? 'inline-flex' : 'none';
+        if (priceDbBtn) priceDbBtn.style.display = (state.tab === 'tech' || state.tab === 'all') && Object.values(PRICE_DB).some(hasPriceTrend) ? 'inline-flex' : 'none';
         document.querySelectorAll('[data-qsort]').forEach((b) => {
           b.classList.toggle('on', b.dataset.qsort === state.sort);
         });
@@ -3182,6 +3209,8 @@ export function renderHtml(payload) {
           if (state.chip === 'star' && !state.stars.has(item.id)) return false;
           if (state.chip === 'recent' && !state.recent.includes(item.id)) return false;
           if (state.chip === 'undone' && state.done.has(item.id)) return false;
+          if (state.chip === 'public' && !isPublicEvent(item)) return false;
+          if (state.chip === 'today' && calcDday(item.deadlineTs)?.label !== '오늘 마감') return false;
           if (state.chip === 'nologin' && item.requiresLogin) return false;
           if (state.chip === 'login' && !item.requiresLogin) return false;
           if (state.chip === 'nopurchase' && item.requiresPurchase) return false;
@@ -3239,6 +3268,8 @@ export function renderHtml(payload) {
           if (wRankB !== wRankA) return wRankB - wRankA;
 
           if (state.sort === 'deadline') {
+            // 마감일이 없는 글끼리는 실제 응모 글을 기사보다 먼저
+            if (!a.deadlineTs && !b.deadlineTs && Boolean(a.isNewsArticle) !== Boolean(b.isNewsArticle)) return a.isNewsArticle ? 1 : -1;
             const da = a.deadlineTs || 9e15;
             const db = b.deadlineTs || 9e15;
             if (da !== db) return da - db;
@@ -3533,7 +3564,7 @@ export function renderHtml(payload) {
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
-                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 ? '시세·상세' : '상세') + '</button>' +
+                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 && hasPriceTrend(PRICE_DB[item.productKey]) ? '시세·상세' : '상세') + '</button>' +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
@@ -3726,10 +3757,9 @@ export function renderHtml(payload) {
       function renderPriceChartHtml(item) {
         if (!item.priceKrw || item.priceKrw < 3000) return '';
         const rec = item.productKey ? PRICE_DB[item.productKey] : null;
-        let samples = (rec && Array.isArray(rec.samples) ? rec.samples.slice() : []);
-        if (!samples.length) {
-          samples = [{ p: item.priceKrw, t: (item.publishedAt || '').slice(0, 10) || '오늘' }];
-        } else if (samples[samples.length - 1].p !== item.priceKrw) {
+        if (!hasPriceTrend(rec)) return '';
+        const samples = rec.samples.slice();
+        if (samples[samples.length - 1].p !== item.priceKrw) {
           samples.push({ p: item.priceKrw, t: '현재' });
         }
         return renderPriceChartFromSamples(samples, rec, item.priceKrw);
@@ -3813,6 +3843,7 @@ export function renderHtml(payload) {
           '<div class="detail-meta">' + esc(meta) + '</div>' +
           '<div class="detail-title">' + esc(item.title) + '</div>' +
           (item.prizeSummary ? '<div class="prize-line" style="margin:0 0 10px;">' + svgIcon('free', 14) + '<span>' + esc(item.prizeSummary) + '</span></div>' : '') +
+          (item.announce ? '<div class="detail-meta">당첨 발표 ' + esc(item.announce) + '</div>' : '') +
           (badges.length ? '<div class="row-highlight" style="margin-bottom:12px;">' + badges.join('') + '</div>' : '') +
           (item.priceText
             ? '<div class="detail-price-box">' +
@@ -3909,7 +3940,10 @@ export function renderHtml(payload) {
         const priceBit = item.priceText ? ' (' + item.priceText + (item.approxKrw ? ' / ' + item.approxKrw : '') + ')' : '';
         const link = item.entryUrl || item.url;
         const siteUrl = location.origin && location.origin !== 'null' ? (location.origin + location.pathname) : 'https://irotomokor-jpg.github.io/ssalmeok-radar/';
-        const text = tag + ' ' + item.title + priceBit + '\\n바로가기: ' + link + '\\n더 많은 특가: ' + siteUrl;
+        const slug = String(item.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+        const text = item.hasPage
+          ? tag + ' ' + item.title + '\\n' + siteUrl.replace(/index\\.html$/, '') + 'e/' + slug + '.html'
+          : tag + ' ' + item.title + priceBit + '\\n바로가기: ' + link + '\\n더 많은 특가: ' + siteUrl;
         if (navigator.share) {
           navigator.share({ title: item.title, text }).catch(() => {});
         } else {
@@ -4017,16 +4051,12 @@ export function renderHtml(payload) {
       const sortSheet = document.getElementById('sortSheet');
       const SORT_LABELS = { latest: '최신순', deadline: '마감임박', discount: '할인율순', price: '낮은가격', bargain: '추천순', popular: '인기순' };
 
-      // '초특가만'을 고르면 추천순으로 보여 주고, 벗어나면 원래 최신순으로 되돌림 (직접 고른 정렬은 유지)
+      // 기프티콘 탭은 마감 임박순, '초특가만'을 고르면 추천순으로 보여 주고, 벗어나면 원래 최신순으로 되돌림 (직접 고른 정렬은 유지)
       function syncHotSort() {
-        const wantHot = state.tab === 'tech' && state.chip === 'hot';
-        if (wantHot && state.sort === 'latest') {
-          state.sort = 'bargain';
-          state.autoSort = true;
-        } else if (!wantHot && state.autoSort) {
-          state.sort = 'latest';
-          state.autoSort = false;
-        } else return;
+        const want = state.tab === 'gifticon' ? 'deadline' : state.tab === 'tech' && state.chip === 'hot' ? 'bargain' : 'latest';
+        if (state.sort === want || (state.sort !== 'latest' && !state.autoSort) || (want !== 'latest' && state.keepLatest)) return;
+        state.sort = want;
+        state.autoSort = want !== 'latest';
         showSortLabel();
         renderUtilBar();
       }
@@ -4041,6 +4071,7 @@ export function renderHtml(payload) {
       function applySort(nextSort) {
         state.sort = nextSort;
         state.autoSort = false;
+        state.keepLatest = nextSort === 'latest';
         showSortLabel();
         renderUtilBar();
         renderFeed();
@@ -4333,7 +4364,7 @@ export function renderHtml(payload) {
 
       function searchPriceDb(query) {
         const q = (query || '').trim().toLowerCase();
-        const entries = Object.entries(PRICE_DB || {}).map(([key, rec]) => ({ key, ...rec }));
+        const entries = Object.entries(PRICE_DB || {}).filter(([, rec]) => hasPriceTrend(rec)).map(([key, rec]) => ({ key, ...rec }));
         const matched = q
           ? entries.filter((e) => (e.label + ' ' + e.key).toLowerCase().includes(q))
           : entries;
@@ -4566,6 +4597,7 @@ export function renderHtml(payload) {
             if (!hist || typeof hist.products !== 'object') return;
             PRICE_DB = hist.products;
             renderPriceDbBanner();
+            if (Object.values(PRICE_DB).some(hasPriceTrend)) { renderUtilBar(); renderFeed(); }
             if (activeDetailId && detailSheet.classList.contains('open')) {
               openDetailSheet(activeDetailId);
             }

@@ -1,6 +1,8 @@
 import { decodeEntities, fetchWithRetry, normalizeUrl, sanitizeThumbnailUrl } from './utils.mjs';
 
 export const LINK_SCHEMA_VERSION = 5;
+// 모음글 하위 상품 가격 판별 버전. 이보다 낮은 버전으로 저장된 가격은 버리고 다시 읽음
+export const SUB_PRICE_VERSION = 2;
 
 const IGNORED_HOST_RE =
   /(?:^|\.)(?:ppomppu\.co\.kr|clien\.net|ruliweb\.com|dealbada\.com|coolenjoy\.net|coolenjoy\.co\.kr|fmkorea\.com|events\.kr|webworks\.co\.kr|chatgpt\.com|chat\.openai\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|addtoany\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|w3\.org|googlesyndication\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|kakao\.com\/sdk|facebook\.com\/tr|schema\.org|imgur\.com|giphy\.com|youtube\.com\/iframe_api|googleapis\.com|gstatic\.com)$/i;
@@ -34,7 +36,7 @@ function classifyOutboundUrl(url) {
   if (/smartstore\.naver\.com|brand\.naver\.com|shopping\.naver\.com|mkt\.shopping\.naver\.com|shoppinglive\.naver\.com/i.test(url)) {
     return { type: 'shop', label: '네이버 직행', cta: '네이버 바로가기' };
   }
-  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com|talkstore\.kakao\.com|gift\.kakao\.com|store\.ohou\.se|ohou\.se|iherb\.com|oliveyoung\.co\.kr|e-himart\.co\.kr/i.test(url)) {
+  if (/gmarket\.co\.kr|auction\.co\.kr|11st\.co\.kr|ssg\.com|lotteon\.com|compuzone\.co\.kr|danawa\.com|apple\.com|samsung\.com|store\.steampowered\.com|store\.epicgames\.com|29cm\.co\.kr|musinsa\.com|talkstore\.kakao\.com|gift\.kakao\.com|store\.ohou\.se|ohou\.se|iherb\.com|oliveyoung\.co\.kr|\/\/oy\.run\/|e-himart\.co\.kr/i.test(url)) {
     return { type: 'shop', label: '쇼핑몰 직행', cta: '상품 바로가기' };
   }
   return { type: 'event-page', label: '외부 바로가기', cta: '바로 가기' };
@@ -59,35 +61,39 @@ export function classifyLinkRole(url, label = '', { isTechDeal = false } = {}) {
 }
 
 // 제목에 여러 상품·가격이 묶인 모음글인지 판별 (500만개, 2만mAh 등 수량/용량 오탐 차단)
-export function isMultiProductTitle(title = '') {
+export function isMultiProductTitle(rawTitle = '') {
+  // "(15,180원/3만무배)", "(8,900원/4,000원)"의 뒤쪽은 배송비라서 상품 가격으로 세지 않음
+  const title = String(rawTitle || '').replace(/(\d\s*원?)\s*\/\s*(?:\d{1,2}(?:\.\d)?\s*만\s*원?\s*(?:이상)?\s*무(?:료|배)[^)]*|\d{1,2}(?:,\d{3})\s*원?)\s*\)/g, '$1)');
   const usdPrices = title.match(/\$\s*\d+(?:\.\d+)?/g) || [];
   const krwPrices = title.match(/\d{1,3}(?:,\d{3})+\s*원|\d{1,3}(?:\.\d+)?\s*만\s*원?(?!\s*(?:개|명|건|회|팩|매|입|원대|이상|mAh|mah|보배|\(\s*\$))/gi) || [];
   if (usdPrices.length >= 2) return true;
   if (usdPrices.length >= 1 && krwPrices.length >= 1 && !/약\s*\d/.test(title)) return true;
   if (krwPrices.length >= 2 && !/정가|할인|적립|페이백|캐시백|체감|최대|이상|권/.test(title)) return true;
   if (/^\[\s*[^\]]*\+[^\]]*\]/.test(title)) return true;
+  // 뒤가 잘린 모음글 제목: "A(15,689원), B 6팩..."
+  if (usdPrices.length + krwPrices.length >= 1 && /(?:원|\$\s*[\d.]+)\s*\)?\s*,\s*[^,\d\s][^,]*(?:\.{3}|…)\s*$/.test(title)) return true;
   if (/,\s*[A-Z]{3,}\s+[A-Z0-9]{2,}/i.test(title) && /\(\$/.test(title)) return true;
   if (/(?:\d+\s*종|모음전?)\b/.test(title) && (usdPrices.length >= 1 || krwPrices.length >= 1)) return true;
   return false;
 }
 
 const TITLE_SHOP_GUARDS = [
-  { titleRe: /[\[(]\s*(?:지마켓|G마켓)\s*[\])]/i, hostRe: /gmarket\.co\.kr/i },
-  { titleRe: /[\[(]\s*옥션\s*[\])]/i, hostRe: /auction\.co\.kr/i },
-  { titleRe: /[\[(]\s*11번가\s*[\])]/i, hostRe: /11st\.co\.kr/i },
-  { titleRe: /[\[(]\s*쿠팡\s*[\])]/i, hostRe: /coupang\.com/i },
-  { titleRe: /[\[(]\s*(?:(?:미|일)아?마존|amazon(?:\.jp)?)\s*[\])]/i, hostRe: /amazon\.|amzn\.to/i },
-  { titleRe: /[\[(]\s*알리(?:익스프레스|단독|특가)?\s*[\])]/i, hostRe: /aliexpress\.com/i },
-  { titleRe: /[\[(]\s*네이버(?:쇼핑|스토어)?\s*[\])]/i, hostRe: /naver\.com|naver\.me/i },
-  { titleRe: /[\[(]\s*(?:카카오톡딜|톡딜|카카오선물하기|카카오)\s*[\])]/i, hostRe: /kakao\.com|kakaocorp\.com/i },
-  { titleRe: /[\[(]\s*오늘의집\s*[\])]/i, hostRe: /ohou\.se|bucketplace/i },
-  { titleRe: /[\[(]\s*롯데온\s*[\])]/i, hostRe: /lotteon\.com/i },
-  { titleRe: /[\[(]\s*SSG\s*[\])]/i, hostRe: /ssg\.com/i },
-  { titleRe: /[\[(]\s*아이허브\s*[\])]/i, hostRe: /iherb\.com/i },
-  { titleRe: /[\[(]\s*무신사\s*[\])]/i, hostRe: /musinsa\.com/i },
-  { titleRe: /[\[(]\s*컴퓨존\s*[\])]/i, hostRe: /compuzone\.co\.kr/i },
-  { titleRe: /[\[(]\s*올리브영\s*[\])]/i, hostRe: /oliveyoung\.co\.kr/i },
-  { titleRe: /[\[(]\s*하이마트\s*[\])]/i, hostRe: /e-himart\.co\.kr/i },
+  { titleRe: /(?:^|[\[(])\s*(?:지마켓|G마켓)\s*[\])]/i, hostRe: /gmarket\.co\.kr/i },
+  { titleRe: /(?:^|[\[(])\s*옥션\s*[\])]/i, hostRe: /auction\.co\.kr/i },
+  { titleRe: /(?:^|[\[(])\s*11번가\s*[\])]/i, hostRe: /11st\.co\.kr/i },
+  { titleRe: /(?:^|[\[(])\s*쿠팡\s*[\])]/i, hostRe: /coupang\.com/i },
+  { titleRe: /(?:^|[\[(])\s*(?:(?:미|일)아?마존|amazon(?:\.jp)?)\s*[\])]/i, hostRe: /amazon\.|amzn\.to/i },
+  { titleRe: /(?:^|[\[(])\s*알리(?:익스프레스|단독|특가)?\s*[\])]/i, hostRe: /aliexpress\.com/i },
+  { titleRe: /(?:^|[\[(])\s*네이버(?:쇼핑|스토어)?\s*[\])]/i, hostRe: /naver\.com|naver\.me/i },
+  { titleRe: /(?:^|[\[(])\s*(?:카카오톡딜|톡딜|카카오선물하기|카카오)\s*[\])]/i, hostRe: /kakao\.com|kakaocorp\.com/i },
+  { titleRe: /(?:^|[\[(])\s*오늘의집\s*[\])]/i, hostRe: /ohou\.se|bucketplace/i },
+  { titleRe: /(?:^|[\[(])\s*롯데온\s*[\])]/i, hostRe: /lotteon\.com/i },
+  { titleRe: /(?:^|[\[(])\s*SSG\s*[\])]/i, hostRe: /ssg\.com/i },
+  { titleRe: /(?:^|[\[(])\s*아이허브\s*[\])]/i, hostRe: /iherb\.com/i },
+  { titleRe: /(?:^|[\[(])\s*무신사\s*[\])]/i, hostRe: /musinsa\.com/i },
+  { titleRe: /(?:^|[\[(])\s*컴퓨존\s*[\])]/i, hostRe: /compuzone\.co\.kr/i },
+  { titleRe: /(?:^|[\[(])\s*올리브영\s*[\])]/i, hostRe: /oliveyoung\.co\.kr|\/\/oy\.run\//i },
+  { titleRe: /(?:^|[\[(])\s*하이마트\s*[\])]/i, hostRe: /e-himart\.co\.kr/i },
 ];
 
 const SHORT_LINK_HOST_RE = /^https?:\/\/(?:www\.)?(?:bit\.ly|vo\.la|han\.gl|t\.co|linktr\.ee)\//i;
@@ -147,9 +153,11 @@ const DECOR_EDGE_RE = /^[\s\-=><»›➢➤➔→←▶▷►●•★☆※👉
 
 export function cleanAnchorLabel(raw = '') {
   const rawStr = String(raw || '');
-  if (/(?:class|href|style|target)\s*=\s*["']/i.test(rawStr)) return '';
+  // 태그를 지운 뒤에도 속성 조각이 남으면 깨진 라벨 (<span style="..."> 안의 정상 상품명은 살림)
+  if (/(?:class|href|style|target)\s*=\s*["']/i.test(rawStr.replace(/<[^>]+>/g, ' '))) return '';
   let s = decodeEntities(rawStr.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
+    .replace(/^\s*(?:보기|구매)\s*[>»➔→]{2,}\s*/, '')
     .replace(DECOR_EDGE_RE, '')
     .replace(/^(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|가기|구매\s*링크|상품\s*링크|링크|구매하기|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*\s*/i, '')
     .replace(/\s*[:>\-»›➢➤➔→★☆·]*\s*(?:상품\s*바로가기|구매\s*바로가기|바로가기\s*링크|바로가기|구매\s*링크|상품\s*링크|링크|보러가기|클릭)\s*[:>\-»›➢➤➔→★☆·]*$/gi, '')
@@ -183,7 +191,26 @@ function extractPriceHint(text = '') {
 // 1) 링크 텍스트/같은 줄에 명시된 가격
 // 2) 링크 바로 윗줄에 같은 상품명 키워드와 함께 적힌 가격
 // 3) 링크 아래쪽에서 '최종가/체감가/할인가/결제가'로 명시된 가격만 추출 (다음 상품의 무라벨 가격은 절대 가져오지 않음)
-function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) {
+const FINAL_PRICE_RE = /(?:최종\s*(?:가|금액|[:=])|체감\s*(?:가|[:=])|할인가|결제가|적용가|실구매가)/;
+const plainLine = (raw = '') => decodeEntities(raw.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const isFinalPriceLine = (raw) => {
+  const plain = plainLine(raw);
+  return FINAL_PRICE_RE.test(plain) && Boolean(extractPriceHint(plain));
+};
+
+// 글마다 "가격 다음 링크" / "링크 다음 가격" 순서가 달라 한 칸씩 밀릴 수 있음. 글 전체에서 순서를 정하고, 애매하면 가격을 붙이지 않음
+function detectPriceLayout(lines) {
+  const linkIdx = lines
+    .map((l, i) => (/href=/i.test(l) && !/scrap_bx/i.test(l) && !COUPON_LABEL_RE.test(plainLine(l)) ? i : -1))
+    .filter((i) => i >= 0);
+  if (!linkIdx.length) return 'none';
+  const before = lines.slice(0, linkIdx[0]).some(isFinalPriceLine);
+  const after = lines.slice(linkIdx[linkIdx.length - 1] + 1).some(isFinalPriceLine);
+  if (before === after) return 'none';
+  return before ? 'before' : 'after';
+}
+
+function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors, layout) {
   const direct =
     extractPriceHint(anchorText) ||
     (/(?:할인|코드|쿠폰|기본가|정가)/.test(lineWithoutAnchors) ? '' : extractPriceHint(lineWithoutAnchors));
@@ -203,8 +230,11 @@ function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) 
     }
   }
 
+  if (layout === 'none') return '';
+  const step = layout === 'before' ? -1 : 1;
+  const found = [];
   let scanned = 0;
-  for (let j = startIdx + 1; j < lines.length && scanned < 9; j++) {
+  for (let j = startIdx + step; j >= 0 && j < lines.length && scanned < 30; j += step) {
     const rawLine = lines[j];
     const plain = decodeEntities(rawLine.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!plain) continue;
@@ -214,9 +244,14 @@ function extractBlockDealPrice(lines, startIdx, anchorText, lineWithoutAnchors) 
 
     const p = extractPriceHint(plain);
     if (!p) continue;
-    if (/(?:최종가|체감가|할인가|결제가|적용가|실구매가|최종\s*[:=]|체감\s*[:=])/.test(plain)) return p;
+    if (FINAL_PRICE_RE.test(plain)) found.push(p);
   }
-  return '';
+  // 옵션(4팩/6팩)마다 최종가가 따로 있으면 가장 싼 값에 "~"를 붙임. 통화가 섞이면 표시하지 않음
+  const uniq = [...new Set(found)];
+  if (uniq.length <= 1) return uniq[0] || '';
+  if (new Set(uniq.map((p) => p.startsWith('$'))).size > 1 || uniq.some((p) => /만/.test(p))) return '';
+  const num = (p) => Number(p.replace(/[^\d.]/g, ''));
+  return `${uniq.sort((a, b) => num(a) - num(b))[0]}~`;
 }
 
 function decodePpomppuHref(rawHref) {
@@ -240,6 +275,7 @@ function extractCandidatesFromHtml(chunk, { fromHeader = false, decodePpomppu = 
 
   const lines = cleaned.split('\n');
   const out = [];
+  const priceLayout = detectPriceLayout(lines);
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -279,7 +315,7 @@ function extractCandidatesFromHtml(chunk, { fromHeader = false, decodePpomppu = 
 
       const contextText = [prevLine, lineWithoutAnchors, anchorText, next1].filter(Boolean).join(' ').slice(0, 220);
       const isCouponAnchor = COUPON_LABEL_RE.test(anchorText || lineWithoutAnchors);
-      const priceHint = isCouponAnchor ? '' : extractBlockDealPrice(lines, i, anchorText, lineWithoutAnchors);
+      const priceHint = isCouponAnchor ? '' : extractBlockDealPrice(lines, i, anchorText, lineWithoutAnchors, priceLayout);
 
       out.push({
         url,
@@ -431,7 +467,21 @@ function parseEventsKrDetail(html) {
     candidates: extractCandidatesFromHtml(chunk, { fromHeader: false }),
     thumb: extractFirstProductImage(chunk),
     ended,
+    info: {
+      winners: decodeEntities((html.match(/총\s*당첨자\s*[:：]\s*<strong>([^<]{1,20})<\/strong>/) || [])[1] || '').trim(),
+      announce: decodeEntities((html.match(/발표일\s*[:：]\s*<strong>([^<]{1,24})<\/strong>/) || [])[1] || '').trim(),
+    },
   };
+}
+
+// 상세 페이지에서 확인한 당첨 인원을 경품 요약에 반영
+export function applyEventInfo(items) {
+  for (const it of items) {
+    if (!it.winners || !/^[\d,]+\s*(?:명|팀|분|개)?$/.test(it.winners)) continue;
+    const count = /\d$/.test(it.winners) ? `${it.winners}명` : it.winners;
+    if (/^0/.test(count) || /^(?:99|999|9,?999)(?!\d)/.test(count) || /추첨|선착순|전원/.test(it.prizeSummary || '')) continue;
+    it.prizeSummary = [`${count} 추첨`, it.prizeSummary].filter(Boolean).join(' · ');
+  }
 }
 
 function tokenizeKeywords(text = '') {
@@ -661,7 +711,7 @@ async function extractDetailForItem(item) {
   }
 
   const { linkInfo, couponUrl, subLinks } = resolveOutboundLinks(item, parsed.candidates || []);
-  return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended) };
+  return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended), info: parsed.info };
 }
 
 // 상세 페이지에서 직행 링크를 뽑을 수 있는 소스
@@ -670,19 +720,25 @@ const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|coolenjoy-|clien-jirum$|ruliweb
 const LIMITED_DETAIL_RE = /^coolenjoy-/;
 const MAX_ENTRY_TRIES = 3;
 const RETRY_AFTER_MS = 6 * 3600 * 1000;
+// 링크 판별을 고친 시각. 그 전에 "링크 없음"으로 끝난 글은 새 기준으로 다시 확인
+const RESOLVER_FIXED_AT = Date.parse('2026-12-30T10:55:00+09:00');
 
 function needsEntryLookup(it, now) {
   if (it.isEnded || !DETAIL_SOURCE_RE.test(it.sourceId)) return false;
   const isPriority = it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || '');
   if (LIMITED_DETAIL_RE.test(it.sourceId) && !isPriority) return false;
   // 확인했지만 링크가 없던 글이 매 주기 조회 한도를 차지하지 않도록 간격을 두고 최대 3번만 재시도
-  const tries = Number(it.entryTries || 0);
+  const tries = Number(it.entryTriedAt || 0) < RESOLVER_FIXED_AT ? 0 : Number(it.entryTries || 0);
+  if (it.entryTries && !tries && !it.entryUrl && !(it.subLinks || []).length) return true;
+  if (it.sourceId === 'eventskr-main' && !it.infoChecked) return true;
+  if ((it.subLinks || []).length >= 2 && Number(it.subVer || 0) < SUB_PRICE_VERSION && isMultiProductTitle(it.title || '')) return true;
   if (tries > 0 && !it.entryUrl && (tries >= MAX_ENTRY_TRIES || now - Number(it.entryTriedAt || 0) < RETRY_AFTER_MS)) return false;
   return !it.entryChecked || Number(it.linkVer || 0) < LINK_SCHEMA_VERSION || (!it.thumbnail && isPriority && !it.thumbChecked);
 }
 
-const PPOMPPU_START_DELAY_MS = 25000;
-const PPOMPPU_GAP_MS = 9000;
+// 뽐뿌는 1분에 약 10건을 넘기면 429로 막히므로 목록 수집 뒤 1분 이상 쉬고 3건씩 천천히 조회
+const PPOMPPU_START_DELAY_MS = 65000;
+const PPOMPPU_GAP_MS = 20000;
 const isPpomppu = (it) => it.sourceId.startsWith('ppomppu-');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -722,7 +778,12 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
         const host = new URL(item.url).hostname;
         if (blockedHosts.has(host)) return;
         try {
-          const { linkInfo, couponUrl, subLinks, thumb, ended } = await extractDetailForItem(item);
+          const { linkInfo, couponUrl, subLinks, thumb, ended, info } = await extractDetailForItem(item);
+          if (info) {
+            item.infoChecked = true;
+            item.winners = info.winners;
+            item.announce = info.announce;
+          }
           item.entryTriedAt = now;
           item.entryTries = linkInfo || subLinks.length >= 2 ? 0 : Number(item.entryTries || 0) + 1;
           item.entryChecked = true;
@@ -750,6 +811,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
           else delete item.couponUrl;
           if (subLinks.length) {
             item.subLinks = subLinks;
+            item.subVer = SUB_PRICE_VERSION;
             if (subLinks.length >= 2) multiFound++;
           } else {
             delete item.subLinks;
@@ -759,6 +821,12 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
             thumbsFound++;
           }
         } catch (err) {
+          // 원문이 지워진 글은 내림 (남겨 두면 매 주기 조회 한도를 차지함)
+          if (/HTTP (?:404|410)/.test(err?.message || '')) {
+            item.isEnded = true;
+            item.isExpired = true;
+            endedFound++;
+          }
           // 429/403이면 이번 주기에는 해당 사이트 조회를 즉시 중단하고 다음 주기에 재시도
           if (/HTTP (?:429|403)/.test(err?.message || '') && !blockedHosts.has(host)) {
             blockedHosts.add(host);

@@ -361,6 +361,34 @@
       "defaultBoardCategory": "IT",
       "defaultSsalmeok": true,
       "onlySsalmeok": false,
+      "limit": 40,
+      "snapshot": true,
+      "neverEmpty": true
+    },
+    {
+      "id": "koreakr-event",
+      "name": "정책브리핑 정부 이벤트·공모",
+      "shortName": "정책브리핑",
+      "type": "koreakr-event-html",
+      "url": "https://www.korea.kr/etc/byulBeforeList.do?period=ing&pageIndex=1",
+      "siteUrl": "https://www.korea.kr/etc/byulBeforeList.do",
+      "color": "#1e40af",
+      "defaultSsalmeok": true,
+      "onlySsalmeok": false,
+      "snapshot": true,
+      "limit": 20
+    },
+    {
+      "id": "seoul-event",
+      "name": "서울시 공식 이벤트",
+      "shortName": "서울시",
+      "type": "seoul-event-html",
+      "url": "https://mediahub.seoul.go.kr/event/eventList.do",
+      "siteUrl": "https://mediahub.seoul.go.kr/event/eventList.do",
+      "color": "#0369a1",
+      "defaultSsalmeok": true,
+      "onlySsalmeok": false,
+      "snapshot": true,
       "limit": 20
     },
     {

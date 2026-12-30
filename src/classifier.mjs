@@ -324,8 +324,8 @@ function extractPrizeSummary(title = '', snippet = '', { isGifticon, isSsalmeok,
   } else if (/전원\s*(?:증정|지급|제공|당첨)|100%\s*(?:지급|증정|당첨)/.test(combined)) {
     winnerText = '전원 지급';
   } else {
-    const cnt = combined.match(/(?:총\s*)?(\d{1,3}(?:,\d{3})*|\d+)\s*(?:명|분)(?:께|에게)?(?:\s*(?:추첨|선정|증정|지급))?/);
-    if (cnt) winnerText = `${cnt[1]}명 추첨`;
+    const cnt = combined.match(/(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d+)\s*(?:명(?!\s*이상)|분\s*(?:께|에게|을?\s*추첨))/);
+    if (cnt && Number(cnt[1].replace(/,/g, '')) > 0) winnerText = `${cnt[1]}명 추첨`;
   }
 
   let prizeText = '';
@@ -620,6 +620,8 @@ export function isItemExpired(item, { retentionHours = 72 } = {}) {
   const pubTs = new Date(item.publishedAt || now).getTime();
   if (!Number.isNaN(pubTs)) {
     const hasFutureDeadline = item.deadlineTs && item.deadlineTs > now;
+    // 공식 목록이 종료일을 알려 준 이벤트는 오래전에 시작했어도 종료일까지 유지
+    if (hasFutureDeadline && Number(item.offerEndsTs || 0) > now) return false;
     const maxAgeMs = (hasFutureDeadline ? 14 * 24 : effectiveRetention) * 3600 * 1000;
     if (now - pubTs > maxAgeMs) return true;
   }
