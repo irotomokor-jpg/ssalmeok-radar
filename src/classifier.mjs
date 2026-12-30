@@ -660,7 +660,7 @@ function extractPriceInfo(title) {
   }
 
   // 엔화 직구가 "(28980엔)" (엔비디아·엔진 같은 단어는 제외)
-  const jpyMatch = title.match(/(\d{1,3}(?:,\d{3})+|\d{3,6})\s*(?:엔(?![가-힣])|円)/);
+  const jpyMatch = title.match(/(\d{1,3}(?:,\d{3})+|\d{3,6})\s*(?:엔(?![가-힣])|円)(?!\s*(?:할인|적립|쿠폰|캐시백|이상|OFF))/i);
   if (jpyMatch) {
     const krw = Math.round((Number(jpyMatch[1].replace(/,/g, '')) * JPY_TO_KRW) / 1000) * 1000;
     const approx = krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`;
