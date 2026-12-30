@@ -6,15 +6,71 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 04:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 04:56:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 05:06:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 매일 브랜드뽑기 10원(14시 오픈)</title>
+      <link>https://campaign2.naver.com/npay/branddraw/?from=pointtab</link>
+      <guid isPermaLink="false">ppomppu-coupon:122506</guid>
+      <pubDate>Wed, 30 Dec 2026 05:03:54 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] 농부마음 유러피안 샐러드 1kg 2~4종 (5,840원~/무료) · 5,840원</title>
+      <link>https://www.lotteon.com/p/product/LO2647908201</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759692</guid>
+      <pubDate>Wed, 30 Dec 2026 05:02:19 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 5,840원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 키스틱 400g 4개 (12,500원/무료) · 12,500원</title>
+      <link>https://link.gmarket.co.kr/XZyoEmmUv</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759691</guid>
+      <pubDate>Wed, 30 Dec 2026 05:00:28 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [떠리몰] 까사디마마 포미트/포치즈피자 332g x 6판 / 피아디나 x 8팩 택1 (17,990원 / 무료) · 17,990원</title>
+      <link>https://thirtymall.com/detail?id=139149346</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759690</guid>
+      <pubDate>Wed, 30 Dec 2026 04:59:33 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [애슬러] 폴메디슨 옴므 올인원 로션 100ml 3종 세트 (7,900원/무료) · 7,900원</title>
+      <link>https://athler.kr/product/5774002</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759689</guid>
+      <pubDate>Wed, 30 Dec 2026 04:59:06 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 7,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 김시월 광천 재래 도시락김 4g 32봉 (9,900원/무료) · 9,900원</title>
+      <link>https://www.11st.co.kr/products/8861270840</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759688</guid>
+      <pubDate>Wed, 30 Dec 2026 04:58:59 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [NS몰] 크리넥스 럭스 시그니처 데코앤소프트 3겹 30m 24롤 X 2팩(28,900원/배송비쿠폰무료) · 28,900원</title>
+      <link>https://m.nsmall.com/goods/36356091</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759687</guid>
+      <pubDate>Wed, 30 Dec 2026 04:58:52 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>가격: 28,900원 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 오리온 초코파이 망고라씨맛 408g x 4개 (14,900원/무배) · 14,900원</title>
@@ -431,62 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:26:10 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] 메가 컴포즈 아메리 100원 카카오페이</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551103</link>
-      <guid isPermaLink="false">ppomppu-money:551103</guid>
-      <pubDate>Wed, 30 Dec 2026 02:25:27 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>경품: 컴포즈 | 방식: 웹페이지 응모 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] 리솜리조트 스파&amp;워터파크 이용권 덕산/제천/안면도 38% (24,700원~/무료) · 24,700원</title>
-      <link>https://www.ssg.com/item/itemView.ssg?itemId=1000913080922&amp;siteNo=6004&amp;salestrNo=6005</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759666</guid>
-      <pubDate>Wed, 30 Dec 2026 02:22:10 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 24,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 네파 투부스 다운 자켓 (57,800원/무료) · 57,800원</title>
-      <link>https://www.29cm.co.kr/products/2921136</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759665</guid>
-      <pubDate>Wed, 30 Dec 2026 02:20:37 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 57,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 기업은행, LG전자 가전 구독료 월 최대 4만원 할인 · 4만원</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vUG1kakhVOExQdlZDNnp5aWc4cHVERVQ4R3B2WG1xZUNlcnpNaXFlMTRGQ2ZidERYMkxaeDhYa3ZWR0N4VDhOakVwWG9xNTlzUUlFRFQwOEQ2OXRYMS1Tag?oc=5</link>
-      <guid isPermaLink="false">gnews-brand-it:wWG9xNTlzUUlFRFQwOEQ2OXRYMS1Tag?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 02:16:37 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 4만원 | 방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] [하이마트몰] 로보락 S10 MAXV ULTRA STEAM 신모델 배송비무료 일반형151/직배수형166</title>
-      <link>https://blog.naver.com/lala-fafa/224535646883</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759664</guid>
-      <pubDate>Wed, 30 Dec 2026 02:15:49 GMT</pubDate>
-      <category>게임</category>
-      <description>방식: 블로그 이웃·댓글 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 폴햄키즈 기모 맨투맨 (8,420원/무료) · 8,420원</title>
-      <link>https://store.kakao.com/polhamkids/products/343976706</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759663</guid>
-      <pubDate>Wed, 30 Dec 2026 02:12:39 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 8,420원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [홈카페자전거러닝] 스타시커 E64 커피 그라인더(445,983원) Thinkrider X2Max 스... · 445,983원</title>
-      <link>https://s.click.aliexpress.com/e/./_c2JpdNCc</link>
-      <guid isPermaLink="false">ppomppu-ali:110281</guid>
-      <pubDate>Wed, 30 Dec 2026 02:11:15 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 445,983원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
