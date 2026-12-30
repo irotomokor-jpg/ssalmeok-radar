@@ -6,15 +6,71 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 03:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 03:16:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 03:26:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 갓 오브 워 라그나로크 (37,680원, 40% 할인) · 37,680원</title>
+      <link>https://store.steampowered.com/app/2322010/</link>
+      <guid isPermaLink="false">steam:2322010</guid>
+      <pubDate>Wed, 30 Dec 2026 03:26:15 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 37,680원 | 출처: 스팀 공식 대폭할인</description>
+    </item>
+    <item>
+      <title>[핫딜] [옥션] 아쿠아 휩 세안 비누 100g 16개 (13,550원/무료) · 13,550원</title>
+      <link>https://itempage3.auction.co.kr/DetailView.aspx?itemno=D752313781</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759675</guid>
+      <pubDate>Wed, 30 Dec 2026 03:26:06 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 13,550원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 국내배송) 신지모루 무드등 가습기(8,811원), 에어보나 4L 무드등 어댑터분리 초음... · 8,811원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110287</link>
+      <guid isPermaLink="false">ppomppu-ali:110287</guid>
+      <pubDate>Wed, 30 Dec 2026 03:24:10 GMT</pubDate>
+      <category>스마트가전·카메라</category>
+      <description>가격: 8,811원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] ⭐삼성 세일 페스티벌 7주년 기념⭐ 신년 맞이 초특가 세일 얼리버드 쿠폰 다운받으러 가… (본문참고)</title>
+      <link>https://coolenjoy.net/bbs/jirum/3610869</link>
+      <guid isPermaLink="false">coolenjoy-jirum:3610869</guid>
+      <pubDate>Wed, 30 Dec 2026 03:24:00 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>방식: 선착순·즉시적립 | 출처: 쿨엔조이 지름·알뜰</description>
+    </item>
+    <item>
+      <title>[핫딜] 씨그램 라임 무라벨, 350ml, 24개 (10,230원/무료) · 10,230원</title>
+      <link>https://www.coupang.com/vp/products/8245804744?itemId=18010832129</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110279</guid>
+      <pubDate>Wed, 30 Dec 2026 03:23:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,230원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 라만트 베트남 커피 퓨어블랙 100개입 2팩(20,666원), 맥널티 스테비아 당제로 커... · 20,666원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110286</link>
+      <guid isPermaLink="false">ppomppu-ali:110286</guid>
+      <pubDate>Wed, 30 Dec 2026 03:22:51 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 20,666원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 필립스 1200시리즈 전자동 커피머신 라떼클래식 EP1220/19 (296,670원/무료) · 296,670원</title>
+      <link>https://brand.naver.com/philipsdomesticappliances/products/5653546719</link>
+      <guid isPermaLink="false">dealbada-domestic:573636</guid>
+      <pubDate>Wed, 30 Dec 2026 03:17:00 GMT</pubDate>
+      <category>스마트가전·카메라</category>
+      <description>가격: 296,670원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
     <item>
       <title>[핫딜] 모나리자 소프트리 순수 천연펄프 3겹 화장지 30m 60롤 (23,900원/무배) · 23,900원</title>
@@ -431,62 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 01:30:00 GMT</pubDate>
       <category>핫딜</category>
       <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 구룡포 황제 햇과메기 10마리 야채 풀세트 (19,900원/무료) · 19,900원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=1523542746</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759650</guid>
-      <pubDate>Wed, 30 Dec 2026 01:24:13 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 19,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [12/30 특가 시작] 하츠 티오람 미니 플러스 복합환풍기 신제품 특가! | 12/31까지</title>
-      <link>https://mkt.shopping.naver.com/link/6b0cefefa86fbf64b277fdb1</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304952</guid>
-      <pubDate>Wed, 30 Dec 2026 01:21:28 GMT</pubDate>
-      <category>생활용품</category>
-      <description>마감: 12/31까지 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 아임닭 치킨팝콘 돈까스맛 100g 20팩+1팩 임박상품 (24,900원/무료) · 24,900원</title>
-      <link>https://store.kakao.com/imdak/products/63547636</link>
-      <guid isPermaLink="false">dealbada-domestic:573635</guid>
-      <pubDate>Wed, 30 Dec 2026 01:20:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 24,900원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [옥션] 국산콩 100% 시골집 청국장 180g x 6개 (12,590원/무료) · 12,590원</title>
-      <link>https://itempage3.auction.co.kr/detailview.aspx?ItemNo=E895386955</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759649</guid>
-      <pubDate>Wed, 30 Dec 2026 01:19:09 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,590원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] 2.4GHz 무선과 블루투스를 하나로, 제닉스 GE5 게이밍 이어폰 특가! (46,900원) · 46,900원</title>
-      <link>https://coolenjoy.net/bbs/jirum/3610861</link>
-      <guid isPermaLink="false">coolenjoy-jirum:3610861</guid>
-      <pubDate>Wed, 30 Dec 2026 01:18:00 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: 46,900원 | 출처: 쿨엔조이 지름·알뜰</description>
-    </item>
-    <item>
-      <title>[핫딜] 아이깨끗해 핸드워시 리필 1.8L+용기 250ml + 250ml 공용기 증정 (9,984원/무배) · 9,984원</title>
-      <link>https://store.ohou.se/goods/1789536</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759648</guid>
-      <pubDate>Wed, 30 Dec 2026 01:16:14 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 9,984원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] IBK기업은행, LG전자 구독 할인 특화 카드 출시…구독료 월 최대 4만 원 청구할인 · 4만원</title>
-      <link>https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FcnhGaVNRT0NLcjBkU3lRNHZPVDVCTVdZcFp0MjBDOUFvUDFvWWVIOG1mZjVqYzRXNThScXd0Z0JnWjJEZUgyTEtJeWdMVUczUEw0WFVZVVRlNVNMVmJVT1dTT05CWVNT?oc=5</link>
-      <guid isPermaLink="false">gnews-brand-it:Ew0WFVZVVRlNVNMVmJVT1dTT05CWVNT?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 01:16:13 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 4만원 | 방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
   </channel>
 </rss>
