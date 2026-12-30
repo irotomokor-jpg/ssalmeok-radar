@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 05:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:02:48 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <link>https://event.danawa.com/dpg1_261223</link>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 06:02:48 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
     <item>
       <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
@@ -21,7 +29,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110300</link>
       <guid isPermaLink="false">ppomppu-ali:110300</guid>
       <pubDate>Wed, 30 Dec 2026 05:51:33 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
+      <category>모바일·충전</category>
       <description>가격: $27.27 (약 4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -37,7 +45,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110299</link>
       <guid isPermaLink="false">ppomppu-ali:110299</guid>
       <pubDate>Wed, 30 Dec 2026 05:49:24 GMT</pubDate>
-      <category>PC·모니터·노트북</category>
+      <category>PC·모니터·공유기</category>
       <description>가격: $11.9 (약 1.7만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -45,16 +53,8 @@
       <link>https://toss.shopping/t/2817285317</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759696</guid>
       <pubDate>Wed, 30 Dec 2026 05:42:19 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
+      <category>모바일·충전</category>
       <description>가격: 4,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[기프티콘] 설문조사 참여해 기프티콘 받는 AI비서…‘쌀먹 앱테크’에 난감한 정부와 업체들</title>
-      <link>https://news.google.com/rss/articles/CBMiVkFVX3lxTE81UUFCNk8xRnZLSGhLb243RHFXTkx6UjhpSC1kdDdDZ2FPMjlrc3BPM0gzRzU2WEsyZnBESkgybGVzNDRqNXNQQXE5bmFsNThQLWdJTVR3?oc=5</link>
-      <guid isPermaLink="false">gnews-gifticon:GVzNDRqNXNQQXE5bmFsNThQLWdJTVR3?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 05:26:53 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>방식: 설문폼 응모 | 출처: 전국 기프티콘·설문 뉴스</description>
     </item>
     <item>
       <title>[핫딜] (타겟쿠폰) 롯데 칸쵸 초코호빵 4입 x 2봉 (5,750원/무료) · 5,750원</title>
@@ -165,7 +165,7 @@
       <link>https://toss.shopping/t/2734066925</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759684</guid>
       <pubDate>Wed, 30 Dec 2026 04:29:34 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
+      <category>모바일·충전</category>
       <description>가격: 4,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -457,14 +457,6 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] 공정위, 네이버페이·업비트 결합금지…1위 뭉치면 경쟁사 밀려난다</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9jV0FMSlBFemZ1ZGtJVGtKSDR0UlREdWltVDNMWVQ2MUhaOWhXV2tXb182dmZsbmRoOVpPbTdFWUFjZ2NSRlZYMExrT0RnOFFWQUdYM2g4X2hsSkZjc3lTaEVWUmtEV1pZQ2MwaDE3Vlc?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:SkZjc3lTaEVWUmtEV1pZQ2MwaDE3Vlc?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 03:00:17 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
       <title>[핫딜] [W컨셉] 알레보 디엣지 냉동밥보관용기 380ml 6p (28,815원/무료) · 28,815원</title>
       <link>https://www.wconcept.co.kr/Product/308306142</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759671</guid>
@@ -481,12 +473,20 @@
       <description>가격: 39,700원 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] “네이버페이·업비트 한몸 되면 경쟁사 밀린다”…공정위, 네이버·두나무 결합 불허</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE9wWlRLYUZzaXhsUkxBU2dzcm5FY1djMm9vdkJhYjFyeUROam9IWmZwT0hoX0NQVEh5S2VhOGU4TXZYSDBfNTJLd24xZEZXbXV6TVB5a3R5anNoQW1nNnZQdg?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:xZEZXbXV6TVB5a3R5anNoQW1nNnZQdg?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
+      <title>[IT 초특가] 벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($15) /무료 · $9</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110283</link>
+      <guid isPermaLink="false">ppomppu-ali:110283</guid>
+      <pubDate>Wed, 30 Dec 2026 02:57:27 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $9 (약 1.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] BYC 겨울 내복 상하세트 모음 (9,060원/무료) · 9,060원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=170442804</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759670</guid>
+      <pubDate>Wed, 30 Dec 2026 02:46:34 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 9,060원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
