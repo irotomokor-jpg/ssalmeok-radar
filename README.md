@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 01:56` · 수집 소스 `36/37` 정상 · 라이브 `870건` (IT 초특가 `16` · 기프티콘 `52` · 금융·코인 `12`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 02:06` · 수집 소스 `36/37` 정상 · 라이브 `872건` (IT 초특가 `16` · 기프티콘 `50` · 금융·코인 `12`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -27,9 +27,9 @@
 |---|---|---|
 | [[카카오페이] 선착순 2천원 할인 타겟쿠폰 (12/30)](https://bbs.ruliweb.com/market/board/1020/read/110273) | 웹페이지 응모 | 진행중 |
 | [카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551095) | 웹페이지 응모 | 진행중 |
-| [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트!](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | 진행중 |
 | [[얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~](https://event.danawa.com/ultimakea_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
 | [[디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1](https://event.danawa.com/dndcoma_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
+| [[필립스] 필립스 에브니아 27M4N5500PT QHD 트리플 모드 540 지싱크 Ai HDR](https://event.danawa.com/philipsa_261230) | 네이버페이 포인트 1만원권 | ~1/5 |
 <!-- LIVE_BOARD_END -->
 
 ---

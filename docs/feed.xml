@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 17:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Wed, 30 Dec 2026 17:06:15 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크 (~1/2)</title>
+      <link>https://event.danawa.com/dpg1_261218</link>
+      <guid isPermaLink="false">danawa-official:51154</guid>
+      <pubDate>Wed, 30 Dec 2026 17:06:15 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 마감: ~1/2 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] Another Crab&apos;s Treasure 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">clien-jirum:19317684</guid>
+      <pubDate>Wed, 30 Dec 2026 17:01:51 GMT</pubDate>
+      <category>핫딜</category>
+      <description>출처: 클리앙 알뜰구매</description>
+    </item>
     <item>
       <title>[핫딜] 더마올로지 고보습 바디로션 1L 2개(1.2만), 퍼퓸 대용량 바디워시 1L 2개(1.2만), 고보습 8종 히알루론산 수분크림 1L(1.3만) 등 · 1.2만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110365</link>
@@ -41,12 +65,12 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] Another Crab&apos;s Treasure (무료/무료) · 무료</title>
+      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
       <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759797</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:06 GMT</pubDate>
+      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
       <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
@@ -377,6 +401,14 @@
       <description>가격: 9,112원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
+      <title>[핫딜] 더마올로지 고보습 바디로션 1L 2개(1.2만), 등드름 바디워시 1L 2개(1.2만), 저자극 폼클렌징 500ml 2개(1.3만), 8종 히알루론산 수분크림 1L(1.3만) · 1.2만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110358</link>
+      <guid isPermaLink="false">ppomppu-ali:110358</guid>
+      <pubDate>Wed, 30 Dec 2026 14:58:35 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 1.2만원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
       <title>[핫딜] [코인] 전기구이 몸통 오징어 200g(10,274원), 몸통 오징어 맥반석 구이 150g+소스(7,921원) 미국산 호두 500g(8,201원), /무료 · 10,274원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110357</link>
       <guid isPermaLink="false">ppomppu-ali:110357</guid>
@@ -455,38 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 13:37:34 GMT</pubDate>
       <category>핫딜</category>
       <description>방식: 보도자료·기사 | 출처: IT·전자 특가 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] Rocoren 5000mAh 휴대용 마그네틱 보조배터리 ($7.11/무료) · $7.11</title>
-      <link>https://s.click.aliexpress.com/e/_c4mXisss</link>
-      <guid isPermaLink="false">ppomppu-ali:110351</guid>
-      <pubDate>Wed, 30 Dec 2026 13:22:42 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $7.11 (약 1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [치이카와 모음] 피규어 6세트 ($9.65) 미니무드등($1.3) 다이어리($2.85) 필통 ($1.68) 인형 ($3.35) · $9.65</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110350</link>
-      <guid isPermaLink="false">ppomppu-ali:110350</guid>
-      <pubDate>Wed, 30 Dec 2026 13:22:14 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $9.65 (약 1.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 김은영베이커리 감자빵 고구마빵 4+4 (17,600원/무료) · 17,600원</title>
-      <link>http://m.11st.co.kr/products/ma/9753857433</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759784</guid>
-      <pubDate>Wed, 30 Dec 2026 13:20:51 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 17,600원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) 숨 각티슈 280매 12각(12,773원)/무료 · 16,998원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110349</link>
-      <guid isPermaLink="false">ppomppu-ali:110349</guid>
-      <pubDate>Wed, 30 Dec 2026 13:19:17 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
