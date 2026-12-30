@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 01:59:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:03:17 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 02:03:17 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [아임닭] 한입 볼 닭가슴살 100g 3종 21팩</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110279</link>
+      <guid isPermaLink="false">ppomppu-ali:110279</guid>
+      <pubDate>Wed, 30 Dec 2026 02:01:02 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [인사혁신처] 우리가 쓰는 국민추천제 첫 문장</title>
@@ -479,14 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 23:37:16 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[IT 초특가] Baseus Bowie MC2 AIR 클립형 이어폰 ($23) 무배 · $23</title>
-      <link>https://s.click.aliexpress.com/e/./_c3ZIAPoc?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;aff_fsk=_c43ZTv5&amp;aff_platform=api-new-link-generate&amp;sk=_c43ZTv5&amp;aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;terminal_id=b5d4d337f09b44b8bae43f5c32932b1f</link>
-      <guid isPermaLink="false">ppomppu-ali:110277</guid>
-      <pubDate>Tue, 29 Dec 2026 23:37:15 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $23 (약 3.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
