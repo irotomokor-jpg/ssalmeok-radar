@@ -32,6 +32,7 @@ function pickInitialPayload(payload) {
     isPartial: picked.length < all.length,
     endedItems: [],
     endedTrack: undefined,
+    units: undefined,
     items: picked,
   };
 }
@@ -3704,10 +3705,16 @@ export function renderHtml(payload) {
           if (item.effectivePriceText) {
             highlightParts.push('<span class="eff-price">' + esc(item.effectivePriceText) + '</span>');
           }
+          // 휴대폰에서는 한 줄만 보이므로 단가를 가격 바로 옆에 둠
+          if (item.unitText) {
+            highlightParts.push(item.unitCheapPct
+              ? '<span class="reason-pill green">단가 ' + item.unitCheapPct + '%↓</span>'
+              : '<span class="price-approx">' + esc(item.unitText) + '</span>');
+          }
           if (item.shippingKrw > 0 && item.totalPriceKrw > 0) {
             highlightParts.push('<span class="ship-total">배송비 +' + item.shippingKrw.toLocaleString() + '원 · 총 ' + item.totalPriceKrw.toLocaleString() + '원</span>');
           } else if (item.isFreeShipping) {
-            highlightParts.push('<span class="free-ship-tag">무료배송</span>');
+            highlightParts.push('<span class="free-ship-tag">' + (item.unitText ? '무배' : '무료배송') + '</span>');
           } else if (item.shippingText) {
             highlightParts.push('<span class="free-ship-tag">' + esc(item.shippingText) + '</span>');
           }
@@ -4128,6 +4135,7 @@ export function renderHtml(payload) {
                   : item.isFreeShipping
                     ? ' <span class="free-ship-tag">무료배송</span>'
                     : item.shippingText ? ' <span class="free-ship-tag">' + esc(item.shippingText) + '</span>' : '') + '</div>' +
+                (item.unitText ? '<div class="price-approx">' + esc(item.unitText + (item.unitNote ? ' · ' + item.unitNote : '')) + '</div>' : '') +
                 (item.priceNote ? '<span class="price-approx">' + esc(item.priceNote) + '</span>' : '') +
               '</div>'
             : '') +

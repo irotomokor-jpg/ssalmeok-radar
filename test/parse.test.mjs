@@ -1,0 +1,102 @@
+// 실제로 올라왔던 제목으로 가격·배송비·단가·제목 복원 규칙을 확인 (node --test)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { classifyItem } from '../src/classifier.mjs';
+import { applyUnitPrices, computeUnitPrice } from '../src/unit.mjs';
+import { isCutTitle, isFullTitleOf } from '../src/enricher.mjs';
+
+const source = { id: 'ppomppu-main', name: '뽐뿌', shortName: '뽐뿌', type: 'ppomppu' };
+const parse = (title) =>
+  classifyItem({ id: 't', sourceId: source.id, title, url: 'https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=1', publishedAt: new Date().toISOString() }, source);
+
+test('판매가를 읽음', () => {
+  for (const [title, krw] of [
+    ['[지마켓] 신라면 5입 (12,900원/무료)', 12900],
+    ['[토스] 스트랩 1개(4800/무료)', 4800],
+    ['[옥션] 윈터부츠 기획전 44910원/무배', 44910],
+    ['[네이버] 닭가슴살 유통기한 임박 (590원/유배)', 590],
+  ]) assert.equal(parse(title).priceKrw, krw, title);
+  assert.equal(parse('[쿠팡] 전기밥솥 10만원대 부터').priceText, '10만원대');
+  assert.equal(parse('[Bestbuy.com] HP Omnibook 5 (499.99/Free)').priceText, '$499.99');
+});
+
+test('할인액·상품권·요금제는 판매가가 아님', () => {
+  for (const title of [
+    '카드 100만원 썼는데도 6만원 할인이 안되네요',
+    '기업은행, 구독료 월 최대 4만원 할인 카드 출시',
+    '새해 이벤트…5만원권 경품 증정',
+    '모니모 신규 가입 고객에 5000원 지급',
+    '[KT 마이알뜰폰] 1GB 월990원부터',
+  ]) assert.equal(parse(title).priceKrw, 0, title);
+});
+
+test('조건부 무료배송을 구분', () => {
+  assert.equal(parse('[지마켓] 라면 (9,900원/무료)').isFreeShipping, true);
+  assert.equal(parse('[네이버] 홈캠 (34,900원/네멤무배)').isFreeShipping, false);
+  assert.equal(parse('[자사몰] 패밀리세일 (1,000원~/3만원이상무배)').shippingText, '3만원 이상 무료배송');
+  assert.equal(parse('[옥션] 후리스 집업 (45,000원/3만무배)').isFreeShipping, true);
+});
+
+const unit = (title, priceKrw, generalCategory = 'food') => computeUnitPrice({ title, priceKrw, generalCategory });
+test('단가 계산', () => {
+  assert.equal(unit('[G마켓] 냉동 삼겹살 구이용 3kg (27,200원/무료)', 27200).price, 906.7);
+  assert.equal(unit('[네이버] 동원샘물 생수 500ml 60병+20병증정 (14,790원/무료)', 14790).price, 37);
+  assert.equal(unit('[지마켓] 3겹화장지27mx30롤 3팩(25,860/무료)', 25860, 'living').price, 106.4);
+  assert.equal(unit('[카카오] 유정란 20구(8,800원/무료배송)', 8800).label, '1구당');
+});
+
+test('용량이 확실하지 않으면 단가를 내지 않음', () => {
+  for (const title of [
+    '[지마켓] 라면 골라담기 5종 (12,900원/무료)',
+    '[gsshop] 신선 딸기 보관용기 3.7L 2개 (11,900원/무료)',
+    '[네이버] 소머리국밥 600g 2팩+나주곰탕 600g 2팩 (14,400원/무료)',
+    '[네이버] 사과 5kg (9,900원) 귤 3kg (7,900원)',
+  ]) assert.equal(unit(title, 9900), null, title);
+});
+
+test('같은 종류 글이 충분할 때만 싸다고 표시', () => {
+  const make = (id, krw) => ({ id, title: `[G마켓] 생수 2L 12병 (${krw.toLocaleString()}원/무료)`, priceKrw: krw, generalCategory: 'food', publishedAt: new Date().toISOString() });
+  const few = [make('a', 6000), make('b', 12000)];
+  applyUnitPrices(few, {});
+  assert.equal(few[0].unitCheapPct, undefined);
+  const many = [make('a', 6000), ...Array.from({ length: 6 }, (_, i) => make(`n${i}`, 10000))];
+  applyUnitPrices(many, {});
+  assert.equal(many[0].unitCheapPct, 40);
+});
+
+test('잘린 제목 복원', () => {
+  assert.ok(isCutTitle('[지마켓] 펩시제로 30캔 +사이다제로 210ml 30캔 (23,900원...'));
+  assert.ok(isFullTitleOf('[지마켓] 펩시제로 30캔 +사이다제로 (23,900원/무료)', '[지마켓] 펩시제로 30캔 +사이다제로 (23,900원...'));
+  assert.ok(!isFullTitleOf('[종료] [지마켓] 펩시제로 30캔', '[지마켓] 펩시제로 30...'));
+});
+
+test('검수에서 찾은 가격 사례', () => {
+  for (const [title, krw] of [
+    ['[지마켓] 12월 29,900원 특가 점퍼 (19,900원/무료)', 19900],
+    ['[지마켓] 1월 특가 9,900원 (9,900원/무료)', 9900],
+    ['[하이마트] 냉장고 1,290,000원 (월 107,500원 12개월 무이자)', 1290000],
+    ['[지마켓] 신라면 20봉 (12,900원 카드할인/무료)', 12900],
+    ['[쿠팡] 모니터 199,000원 쿠폰할인 무배', 199000],
+  ]) assert.equal(parse(title).priceKrw, krw, title);
+  assert.equal(parse('[자사몰] 양말 (9,900원/1만5천원 이상 무료)').isFreeShipping, false);
+  assert.equal(parse('[아이허브] 비타민 $39.99 ($49 이상 무료배송)').shippingText.includes('49원'), false);
+  assert.equal(parse('[네이버] 생수 2L 12병 (9,900원/3,000원, 3만원이상 무배)').totalPriceKrw, 12900);
+});
+
+test('검수에서 찾은 단가 사례', () => {
+  const near = (title, krw, want, cat) => {
+    const got = unit(title, krw, cat);
+    assert.ok(got && Math.abs(got.price - want) < 1, `${title} → ${got?.price}`);
+  };
+  near('[지마켓] 햇반 210g 36입 (24,900원/무료)', 24900, 329.4);
+  near('[농심몰] 신라면 120g x 40개입 (24,000원)', 24000, 500);
+  near('[네이버] 생수 500ml 20병 x 2 (12,000원)', 12000, 60);
+  near('[네이버] 생수 2L 6병 x 4 (12,000원)', 12000, 25);
+  near('[네이버] 물티슈 100매x10 (9,900원)', 9900, 99, 'living');
+  near('[지마켓] 신라면 5입 8번들 (25,000원)', 25000, 625);
+  near('[네이버] 생수 2L 12병 (12,000원/무료) 1인 2개 제한', 12000, 50);
+  near('[신세계] 야채어묵바 150g(5개입)x10팩(13,900원/무료)', 13900, 926.7);
+  near('[카카오톡] 새우까스1kg(20개입) (13,950원/무료)', 13950, 1395);
+  assert.equal(unit('국내산 삼겹살 총 1kg x 3세트 (45,000원)', 45000), null);
+  assert.notEqual(unit('마스크 대란 KF94 100매 (9,900원)', 9900, 'living')?.unit, '구');
+});

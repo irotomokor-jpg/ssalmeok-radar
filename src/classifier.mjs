@@ -116,7 +116,7 @@ const TECH_SUBCATEGORIES = [
 
 // 비-IT 식품·영양제·주방용품·생활·패션·화장품·침구·워치페이스 오탐 강력 차단
 const NON_TECH_EXCLUDE_RE =
-  /(?:싱크\s*체어|환풍기|아이허브|iherb|크레아틴|유산균|비타민|오메가|프로틴|단백질|콜라겐|영양제|멜라토닌|루테인|마그네슘|뉴트리션|건강기능|돼지갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|야생화꿀|스틱꿀|벌꿀|커피\s*원두|캡슐커피|샴푸|세제|물티슈|화장지|기저귀|리필봉투|러닝화|런닝화|운동화|아디다스|나이키|패딩|자켓|벤치파카|후드|청바지|매트리스|프라이팬|후라이팬|궁중팬|냄비|밀폐용기|글라스락|백팩|가방(?!\s*증정)|사료|고양이|강아지|펫\s|도서|책\s*세트|파친코|wearos|워치페이스|watchface|미백크림|수분크림|선크림|바디로션|바디워시|폼클렌징|화장품|구스다운\s*이불|전기요|탄소매트|카본매트|전기매트|전기장판|핫팩|손난로|오징어|쥐포|육포|팝콘|파인애플|아보카도|호박즙|옛날\s*통닭|곱도리탕|마라탕|순살족발|버터쿠키|러그|카페트|방한커튼|암막커튼)/i;
+  /(?:렌즈\s*세척|인덕션\s*(?:클리너|세정|용)|싱크\s*체어|환풍기|아이허브|iherb|크레아틴|유산균|비타민|오메가|프로틴|단백질|콜라겐|영양제|멜라토닌|루테인|마그네슘|뉴트리션|건강기능|돼지갈비|순대국|부대찌개|고등어|생수|백산수|한우|삼겹살|치킨|피자|버거|라면|햇반|만두|김치|과자|초콜릿|야생화꿀|스틱꿀|벌꿀|커피\s*원두|캡슐커피|샴푸|세제|물티슈|화장지|기저귀|리필봉투|러닝화|런닝화|운동화|아디다스|나이키|패딩|자켓|벤치파카|후드|청바지|매트리스|프라이팬|후라이팬|궁중팬|냄비|밀폐용기|글라스락|백팩|가방(?!\s*증정)|사료|고양이|강아지|펫\s|도서|책\s*세트|파친코|wearos|워치페이스|watchface|미백크림|수분크림|선크림|바디로션|바디워시|폼클렌징|화장품|구스다운\s*이불|전기요|탄소매트|카본매트|전기매트|전기장판|핫팩|손난로|오징어|쥐포|육포|팝콘|파인애플|아보카도|호박즙|옛날\s*통닭|곱도리탕|마라탕|순살족발|버터쿠키|러그|카페트|방한커튼|암막커튼)/i;
 
 // 생활용품 세부 분류 (생활 탭 칩). 순서 중요: 구체적인 품목부터
 const LIVING_SUBS = [
@@ -210,9 +210,20 @@ export function cleanDisplayTitle(title = '', shopName = '') {
 
 function extractShippingInfo(title = '', snippet = '', priceKrw = 0) {
   const combined = `${title} ${snippet}`;
-  const isFree = /\/\s*(?:무료|무배|직배무료|한국\s*무료배송|미국내\s*(?:무료|free))|무료배송|무배(?![가-힣])|\(\s*무료\s*\)/i.test(title);
-  const condFreeMatch = title.match(/\/\s*((?:멤버십|유클|와우|로켓|스마일클럽)\s*무료|\d+(?:,\d{3})*\s*(?:만|원)\s*이상\s*(?:구매\s*시\s*)?무료)/i);
+  // "네멤무배", "3만원이상무배"처럼 조건이 붙은 무료배송
+  const memberFree = title.match(/((?:네이버\s*멤버십|네멤|티멤|멤버십|멤버스|유클|유니버스|와우|로켓|스마일클럽|우주패스)\s*(?:무료|무배)(?:배송)?)/i);
+  const minFree = title.match(/(?<![\d.,$만])(?:(\d+)\s*만\s*(?=\d\s*천))?(\d+(?:,\d{3})*(?:\.\d+)?)\s*(만|천)?\s*원?\s*(?:이상\s*(?:구매\s*시\s*)?|(?<=만))\s*(?:무료|무배)(?:배송)?/);
+  const minFreeKrw = minFree ? Number(minFree[1] || 0) * 10000 + Number(minFree[2].replace(/,/g, '')) * (minFree[3] === '만' ? 10000 : minFree[3] === '천' ? 1000 : 1) : 0;
+  const reachesMin = minFreeKrw > 0 && priceKrw >= minFreeKrw;
+  const isFree = reachesMin || (!memberFree && !minFree) && /\/\s*(?:무료|무배|직배무료|한국\s*무료배송|미국내\s*(?:무료|free))|무료배송|무배(?![가-힣])|\(\s*무료\s*\)/i.test(title);
+  const condFreeMatch = reachesMin ? null : minFree ? [0, `${minFreeKrw >= 10000 ? `${minFreeKrw / 10000}만원` : `${minFreeKrw.toLocaleString()}원`} 이상 무료배송`] : memberFree ? [0, memberFree[1].replace(/\s+/g, ' ').replace(/(?:무료|무배)(?:배송)?$/, ' 무료배송')] : title.match(/\/\s*((?:멤버십|유클|와우|로켓|스마일클럽)\s*무료|\d+(?:,\d{3})*\s*(?:만|원)\s*이상\s*(?:구매\s*시\s*)?무료)/i);
   let shippingKrw = 0;
+  // "(9,900원/3,000원, 3만원이상 무배)": 기준 금액에 못 미치면 적힌 배송비를 냄
+  if (minFree && !isFree) {
+    const fee = title.match(/\d\s*원?\s*\/\s*(\d{1,2},\d{3}|\d{4,5})\s*원?\s*[,)]/);
+    if (fee) shippingKrw = Number(fee[1].replace(/,/g, ''));
+    if (shippingKrw < 500 || shippingKrw > 10000) shippingKrw = 0;
+  }
 
   if (!isFree && !condFreeMatch) {
     // 1) 한국 핫딜 표준 "(가격/배송비)" 형식 예: (12,900원/3,000원), (9,900/2,500)
@@ -683,7 +694,30 @@ function extractQuickAnswer(title, snippet) {
   return '';
 }
 
-function extractPriceInfo(title) {
+// 할인액·적립액·상품권 액면처럼 판매가가 아닌 금액
+const AMOUNT = '(?:\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?\\s*만|\\d+(?:\\.\\d+)?\\s*천|\\d{3,7})\\s*원?';
+const NOT_PRICE_RE = new RegExp(
+  `(?<![\\d.,])${AMOUNT}\\s*(?:상당|어치|권(?![가-힣])|이상|넘게|썼|결제\\s*시|(?:즉시\\s*|추가\\s*|카드\\s*)?(?:할인(?!가)|적립|페이백|캐시백|환급|쿠폰(?!\\s*(?:적용|가)))|까지\\s*할인)`,
+  'g'
+);
+
+function extractPriceInfo(rawTitle) {
+  const found = readPrice(rawTitle.replace(NOT_PRICE_RE, ' '));
+  if (found.priceText && found.priceText !== '무료') return found;
+  // "(12,900원 카드할인/무료)", "199,000원 쿠폰할인 무배"는 할인 뒤의 판매가
+  if (/\d\s*원?\s*(?:카드|쿠폰|즉시|추가)?\s*(?:할인|쿠폰)[^/\d]{0,8}(?:무료|무배|유배|\/)/.test(rawTitle) && !/최대|이상/.test(rawTitle)) return readPrice(rawTitle);
+  return found;
+}
+
+function readPrice(masked) {
+  // "월990원" 같은 요금제는 물건값이 아니므로 표시만 하고 가격 비교에는 쓰지 않음
+  const MONTHLY_RE = /(?<![\d개])월\s*(\d{1,3}(?:,\d{3})+|\d{3,6})\s*원/;
+  const monthly = masked.match(MONTHLY_RE);
+  const title = masked.replace(new RegExp(MONTHLY_RE, 'g'), ' ');
+  if (monthly && !/\d{3}\s*원|\d\s*만\s*원|\$\s*\d/.test(title)) return { priceText: `월 ${Number(monthly[1].replace(/,/g, '')).toLocaleString()}원`, approxKrw: '', priceKrw: 0 };
+  // "(19,900원/무료)"처럼 배송비와 함께 적은 값이 하나뿐이면 그것이 판매가
+  const slots = [...title.matchAll(/\(\s*(\d{1,3}(?:,\d{3})+)\s*원?\s*\/\s*(?:무료|무배|유배|\d)/g)];
+  if (slots.length === 1) return { priceText: `${slots[0][1]}원`, approxKrw: '', priceKrw: Number(slots[0][1].replace(/,/g, '')) };
   const krwMatch = title.match(/(\d{1,3}(?:,\d{3})+\s*원)/);
   if (krwMatch) {
     const num = Number(krwMatch[1].replace(/[^\d]/g, '')) || 0;
@@ -693,7 +727,8 @@ function extractPriceInfo(title) {
   const manMatch = title.match(/(\d+(?:\.\d+)?)\s*만\s*원/) || title.match(/[\(\/]\s*(\d+(?:\.\d+)?)\s*만\s*(?:[\)\/]|$)/);
   if (manMatch) {
     const num = Math.round(Number(manMatch[1]) * 10000);
-    return { priceText: `${manMatch[1]}만원`, approxKrw: '', priceKrw: num };
+    const about = new RegExp(`${manMatch[1].replace('.', '\\.')}\\s*만\\s*원\\s*대`).test(title) ? '대' : '';
+    return { priceText: `${manMatch[1]}만원${about}`, approxKrw: '', priceKrw: num };
   }
 
   const usdMatch =
@@ -714,6 +749,24 @@ function extractPriceInfo(title) {
     const krw = Math.round((Number(jpyMatch[1].replace(/,/g, '')) * JPY_TO_KRW) / 1000) * 1000;
     const approx = krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`;
     return { priceText: `${Number(jpyMatch[1].replace(/,/g, '')).toLocaleString()}엔`, approxKrw: krw > 0 ? approx : '', priceKrw: krw };
+  }
+
+  // 쉼표 없이 적은 "8500원/무배", "(4800/무료)"
+  // "5000원 지급", "최초 접속 400원"은 받는 돈이라 제외
+  const isReward = /받(?:으|는|아|기|자)|지급|최초|첫\s*(?:가입|접속)|신규\s*가입/.test(title);
+  const plainMatch =
+    (!isReward && title.match(/(?<![\d.,+])(\d{3,7})\s*원(?![가-힣])/)) ||
+    title.match(/[(\/\s](\d{3,7})\s*\/\s*(?:무료|무배|유배|유료)/);
+  if (plainMatch) {
+    const num = Number(plainMatch[1]);
+    return { priceText: `${num.toLocaleString()}원`, approxKrw: '', priceKrw: num };
+  }
+
+  // 해외 직구 "(499.99/Free)"
+  const freeShipUsd = title.match(/\(\s*(\d{1,4}\.\d{2})\s*\/\s*(?:free|무료|무배|fs)/i);
+  if (freeShipUsd) {
+    const krw = Math.round((Number(freeShipUsd[1]) * USD_TO_KRW) / 1000) * 1000;
+    return { priceText: `$${freeShipUsd[1]}`, approxKrw: krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`, priceKrw: krw };
   }
 
   // '원'을 생략한 "(31,900/무료)" 형식

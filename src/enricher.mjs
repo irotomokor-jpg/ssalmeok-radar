@@ -669,16 +669,19 @@ export function resolveOutboundLinks(item, rawCandidates = []) {
 
 async function extractDetailForItem(item) {
   let parsed = { candidates: [], thumb: '', ended: false };
+  let fullTitle = '';
 
   if (item.sourceId.startsWith('ppomppu-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'euc-kr', timeoutMs: 8000, retries: 1 });
     parsed = parsePpomppuDetail(html);
+    fullTitle = parseFullTitle(html);
   } else if (item.sourceId === 'clien-jirum') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseClienDetail(html);
   } else if (item.sourceId === 'ruliweb-hotdeal') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseRuliwebDetail(html);
+    fullTitle = parseFullTitle(html);
   } else if (item.sourceId.startsWith('dealbada-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseDealbadaDetail(html);
@@ -688,13 +691,28 @@ async function extractDetailForItem(item) {
   } else if (item.sourceId === 'gigglehd-hotdeal') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 0 });
     parsed = parseGigglehdDetail(html);
+    fullTitle = parseFullTitle(html);
   } else if (item.sourceId === 'eventskr-main') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseEventsKrDetail(html);
   }
 
   const { linkInfo, couponUrl, subLinks } = resolveOutboundLinks(item, parsed.candidates || []);
-  return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended), info: parsed.info };
+  return { linkInfo, couponUrl, subLinks, thumb: parsed.thumb || '', ended: Boolean(parsed.ended), info: parsed.info, fullTitle };
+}
+
+// 목록에서 "..."로 잘린 제목은 원문의 전체 제목으로 바꿈
+const FULL_TITLE_SOURCE_RE = /^(?:ppomppu-|ruliweb-hotdeal$|gigglehd-hotdeal$)/;
+export const isCutTitle = (title = '') => /(?:\.{3}|…)\s*$/.test(title);
+const squash = (s) => s.replace(/\s+/g, '');
+export function isFullTitleOf(full = '', cut = '') {
+  const head = squash(cut.replace(/(?:\.{3}|…)\s*$/, ''));
+  return head.length >= 5 && !isCutTitle(full) && squash(full).startsWith(head);
+}
+
+function parseFullTitle(html) {
+  const og = (html.match(/property="og:title"\s+content="([^"]*)"\s*\/?>/i) || [])[1] || '';
+  return decodeEntities(og).replace(/^기글하드웨어\s*-\s*/, '').replace(/\s+/g, ' ').trim();
 }
 
 // 상세 페이지에서 직행 링크를 뽑을 수 있는 소스
@@ -706,6 +724,7 @@ const RESOLVER_FIXED_AT = Date.parse('2026-12-30T10:55:00+09:00');
 
 function needsEntryLookup(it, now) {
   if (it.isEnded || !DETAIL_SOURCE_RE.test(it.sourceId)) return false;
+  if (isCutTitle(it.title) && !it.titleChecked && FULL_TITLE_SOURCE_RE.test(it.sourceId)) return true;
   const isPriority = it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || '');
   // 확인했지만 링크가 없던 글이 매 주기 조회 한도를 차지하지 않도록 간격을 두고 최대 3번만 재시도
   const tries = Number(it.entryTriedAt || 0) < RESOLVER_FIXED_AT ? 0 : Number(it.entryTries || 0);
@@ -758,11 +777,18 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15
         const host = new URL(item.url).hostname;
         if (blockedHosts.has(host)) return;
         try {
-          const { linkInfo, couponUrl, subLinks, thumb, ended, info } = await extractDetailForItem(item);
+          const { linkInfo, couponUrl, subLinks, thumb, ended, info, fullTitle } = await extractDetailForItem(item);
           if (info) {
             item.infoChecked = true;
             item.winners = info.winners;
             item.announce = info.announce;
+          }
+          if (isCutTitle(item.title)) {
+            item.titleChecked = true;
+            if (isFullTitleOf(fullTitle, item.title)) {
+              item.title = fullTitle;
+              item.titleRestored = true;
+            }
           }
           item.entryTriedAt = now;
           item.entryTries = linkInfo || subLinks.length >= 2 ? 0 : Number(item.entryTries || 0) + 1;

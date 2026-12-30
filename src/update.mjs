@@ -5,11 +5,12 @@ import { applyAffiliateLinks } from './affiliate.mjs';
 import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, endReasonOf, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
 import { markEnded, shouldKeepEnded, trackPpomppuEnded } from './ended.mjs';
 import { writeEventPages } from './event_pages.mjs';
-import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
+import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isCutTitle, isFullTitleOf, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { applyBargainRank } from './ranking.mjs';
+import { applyUnitPrices } from './unit.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
@@ -205,6 +206,11 @@ function stablePublishedTime(fresh, prev) {
   return kstDay(before) === kstDay(now) || before < now ? prev.publishedAt : fresh.publishedAt;
 }
 
+const ENRICHED_KEYS = [
+  'publishedAt', 'firstSeenAt', 'entryUrl', 'formType', 'formLabel', 'entryCta', 'couponUrl', 'subLinks', 'subVer', 'linkVer', 'thumbnail', 'alsoOn',
+  'entryChecked', 'entryTries', 'entryTriedAt', 'thumbChecked', 'titleChecked', 'isEnded', 'isExpired', 'endReason', 'likes', 'comments',
+];
+
 export async function runUpdate() {
   const startedAt = Date.now();
   const nowIso = new Date().toISOString();
@@ -224,7 +230,11 @@ export async function runUpdate() {
         const t0 = Date.now();
         try {
           const rawItems = await fetchSourceItems(source);
-          const classified = rawItems.map((it) => classifyItem(it, source));
+          const classified = rawItems.map((it) => {
+            // 원문에서 확인한 전체 제목은 목록의 잘린 제목으로 되돌리지 않음
+            const known = prevById.get(it.id)?.title || '';
+            return classifyItem(isCutTitle(it.title) && isFullTitleOf(known, it.title) ? { ...it, title: known } : it, source);
+          });
           const kept = source.onlySsalmeok ? classified.filter((it) => it.isSsalmeok) : classified;
           const durationMs = Date.now() - t0;
           console.log(`  ✅ ${source.name}: ${rawItems.length}건 수집 → ${kept.length}건 반영 (${durationMs}ms)`);
@@ -378,6 +388,7 @@ export async function runUpdate() {
         thumbChecked: Boolean(prev?.thumbChecked),
         subVer: Number(prev?.subVer || 0),
         infoChecked: Boolean(prev?.infoChecked),
+        titleChecked: Boolean(prev?.titleChecked) && prev.title === fresh.title,
         winners: prev?.winners || '',
         announce: prev?.announce || '',
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
@@ -401,6 +412,14 @@ export async function runUpdate() {
   const mergedCount = sortedRaw.length - allItems.length;
 
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
+  // 제목을 원문대로 바꾼 글은 가격·분류를 바로 다시 읽음
+  for (const item of allItems) {
+    if (!item.titleRestored) continue;
+    delete item.titleRestored;
+    const kept = {};
+    for (const k of ENRICHED_KEYS) if (item[k]) kept[k] = item[k]; // 전체 제목에서 새로 드러난 종료 표시는 살림
+    Object.assign(item, classifyItem({ ...item }, sourceLookup.get(item.sourceId)), kept);
+  }
   applyEventInfo(allItems);
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
   // 뽐뿌 조회가 이번 주기에 막혔으면 목록 추적도 쉼
@@ -433,6 +452,7 @@ export async function runUpdate() {
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
+  const units = applyUnitPrices(liveItems, previous.units || {});
   applyBargainRank(liveItems);
   const affStats = await applyAffiliateLinks(liveItems);
 
@@ -503,6 +523,7 @@ function compactItem(item) {
     items: liveItems.map(compactItem),
     endedItems: endedItems.map(compactItem),
     endedTrack: trackStats.track,
+    units,
   };
 
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
