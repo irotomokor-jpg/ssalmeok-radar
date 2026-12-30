@@ -6,15 +6,47 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 23:59:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:09:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [다크플래쉬] darkFlash 아쿠아글로우360 ARGB (블랙) 상품의견 이벤트! (~1/5)</title>
+      <link>https://event.danawa.com/darkflasha_261230</link>
+      <guid isPermaLink="false">danawa-official:51193</guid>
+      <pubDate>Wed, 30 Dec 2026 00:09:59 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 네이버페이 포인트 1만원권 | 방식: 웹페이지 응모 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Tue, 29 Dec 2026 23:59:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 00:09:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 안동소주 21도 12병 (48,200, 무료)</title>
+      <link>https://link.gmarket.co.kr/ojvEl5QjDB</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759630</guid>
+      <pubDate>Wed, 30 Dec 2026 00:01:04 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 수협 생굴 1kg+1kg (18,610원/무료배송) · 18,610원</title>
+      <link>https://service.toss.im/shopping-discovery/c/2704964501</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759629</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:06 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,610원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 신한슈퍼SOL 밸런스게임</title>
+      <link>https://nssol.shinhan.com/link.html?pr_id=SP1326S0001F01&amp;prdCode=NSPC00000278</link>
+      <guid isPermaLink="false">ppomppu-money:551098</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:01 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
     </item>
     <item>
       <title>[핫딜] [쿠캣] 빽다방x미니언즈 세트(초코바나나라떼+시리얼볼+스푼) (10,380원 / 무료) · 10,380원</title>
@@ -249,14 +281,6 @@
       <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] 더 서바이벌리스트 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/the-survivalists-a43bfc</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110272</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
       <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5060 Ti 고스트 D7 8GB 룰렛!</title>
       <link>https://event.danawa.com/dndcoma_261223</link>
       <guid isPermaLink="false">danawa-official:51168</guid>
@@ -463,30 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 15:14:00 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [하나원큐] 슬기로운 금융생활 OX퀴즈 정답</title>
-      <link>https://mbp.hanabank.com/oneqplus.jsp?MENUM/mbp/resource/html/BCUS/BCUS13/BCUS1392078.html</link>
-      <guid isPermaLink="false">ppomppu-coupon:122490</guid>
-      <pubDate>Tue, 29 Dec 2026 15:12:31 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
-      <link>https://oqf.hanabank.com/oqf/oneqfirst.jsp?screenId=LFNL0401001501</link>
-      <guid isPermaLink="false">ppomppu-coupon:122489</guid>
-      <pubDate>Tue, 29 Dec 2026 15:11:15 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 모던홀릭 착한핫팩 5종 모음 (9,610원/무료배송) · 9,610원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=3486887425</link>
-      <guid isPermaLink="false">dealbada-domestic:573631</guid>
-      <pubDate>Tue, 29 Dec 2026 15:11:00 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 9,610원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
