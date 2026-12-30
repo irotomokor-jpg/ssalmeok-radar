@@ -13,7 +13,7 @@ export async function sendNotifications(newItems) {
 
   const hotTech = newItems
     .filter((i) => !i.isEnded && i.isHotTechDeal && i.bargainScore >= 42)
-    .sort((a, b) => b.bargainScore - a.bargainScore)
+    .sort((a, b) => (b.bargainRank || 0) - (a.bargainRank || 0))
     .slice(0, 6);
 
   const giftAndSsal = newItems

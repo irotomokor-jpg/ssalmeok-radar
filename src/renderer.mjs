@@ -3054,7 +3054,8 @@ export function renderHtml(payload) {
         });
         // 생활용품은 IT 점수가 없으므로 추천·댓글이 많은 순으로 고름
         if (state.tab === 'living' || state.tab === 'food') pickPool.sort((a, b) => ((b.likes || 0) * 3 + (b.comments || 0)) - ((a.likes || 0) * 3 + (a.comments || 0)) || (b._ts || 0) - (a._ts || 0));
-        else pickPool.sort((a, b) => ((b.bargainScore || 0) + (b.ssalmeokScore || 0) + (b.priceBadge ? 20 : 0)) - ((a.bargainScore || 0) + (a.ssalmeokScore || 0) + (a.priceBadge ? 20 : 0)));
+        else if (state.tab === 'tech') pickPool.sort((a, b) => dealRank(b) - dealRank(a) || (b._ts || 0) - (a._ts || 0));
+        else pickPool.sort((a, b) => (dealRank(b) + (b.ssalmeokScore || 0)) - (dealRank(a) + (a.ssalmeokScore || 0)));
         const topCards = pickPool.slice(0, 6);
         if (topCards.length >= 2) {
           carTitle.textContent =
@@ -3250,8 +3251,8 @@ export function renderHtml(payload) {
             const pb = b._sortPrice || itemEffectiveSortPrice(b) || 9e12;
             if (pa !== pb) return pa - pb;
           } else if (state.sort === 'bargain') {
-            const sb = (b.bargainScore || 0) + (b.isSsalmeok ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
-            const sa = (a.bargainScore || 0) + (a.isSsalmeok ? Math.round((a.ssalmeokScore || 0) * 0.4) : 0);
+            const sb = dealRank(b) + (b.isSsalmeok ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
+            const sa = dealRank(a) + (a.isSsalmeok ? Math.round((a.ssalmeokScore || 0) * 0.4) : 0);
             if (sb !== sa) return sb - sa;
           } else if (state.sort === 'popular') {
             const pb = (b.likes || 0) * 3 + (b.comments || 0);
@@ -3293,6 +3294,11 @@ export function renderHtml(payload) {
         if (item.primaryCategory === 'quiz') return 'tone-quiz';
         if (item.generalCategory === 'food') return 'tone-food';
         return '';
+      }
+
+      // 초특가는 수집 때 계산한 순위 점수, 나머지 IT 딜은 그 아래에 오도록 낮은 점수
+      function dealRank(i) {
+        return i.bargainRank || Math.min(20, Math.round((i.bargainScore || 0) * 0.3));
       }
 
       const expandedSubLinks = new Set();
@@ -3546,6 +3552,7 @@ export function renderHtml(payload) {
       function switchTab(nextTab) {
         state.tab = nextTab;
         state.chip = 'all';
+        syncHotSort();
         state.pageSize = 40;
         document.querySelectorAll('#mainTabs .tab-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === nextTab));
         document.querySelectorAll('#mobileTabs .mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === nextTab));
@@ -3570,6 +3577,7 @@ export function renderHtml(payload) {
         const btn = e.target.closest('.chip');
         if (!btn) return;
         state.chip = btn.dataset.chip;
+        syncHotSort();
         renderChips();
         renderHero();
         renderFeed();
@@ -4009,12 +4017,31 @@ export function renderHtml(payload) {
       const sortSheet = document.getElementById('sortSheet');
       const SORT_LABELS = { latest: '최신순', deadline: '마감임박', discount: '할인율순', price: '낮은가격', bargain: '추천순', popular: '인기순' };
 
-      function applySort(nextSort) {
-        state.sort = nextSort;
+      // '초특가만'을 고르면 추천순으로 보여 주고, 벗어나면 원래 최신순으로 되돌림 (직접 고른 정렬은 유지)
+      function syncHotSort() {
+        const wantHot = state.tab === 'tech' && state.chip === 'hot';
+        if (wantHot && state.sort === 'latest') {
+          state.sort = 'bargain';
+          state.autoSort = true;
+        } else if (!wantHot && state.autoSort) {
+          state.sort = 'latest';
+          state.autoSort = false;
+        } else return;
+        showSortLabel();
+        renderUtilBar();
+      }
+
+      function showSortLabel() {
         document.getElementById('sortLabel').textContent = SORT_LABELS[state.sort] || '최신순';
         document.querySelectorAll('[data-check]').forEach((c) => {
           c.textContent = c.dataset.check === state.sort ? '✓' : '';
         });
+      }
+
+      function applySort(nextSort) {
+        state.sort = nextSort;
+        state.autoSort = false;
+        showSortLabel();
         renderUtilBar();
         renderFeed();
       }

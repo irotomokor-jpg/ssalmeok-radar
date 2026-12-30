@@ -7,6 +7,7 @@ import { cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUr
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
 import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
+import { applyBargainRank } from './ranking.mjs';
 import { sendNotifications } from './notify.mjs';
 import { fetchSourceItems } from './parsers.mjs';
 import { renderHtml } from './renderer.mjs';
@@ -389,6 +390,7 @@ export async function runUpdate() {
   }
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
+  applyBargainRank(liveItems);
   const affStats = await applyAffiliateLinks(liveItems);
 
   const extraLogs = [];

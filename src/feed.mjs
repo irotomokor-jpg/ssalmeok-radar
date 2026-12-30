@@ -87,7 +87,7 @@ export function buildReadmeLiveSection(payload) {
 
   const topTech = live
     .filter((i) => i.isHotTechDeal && !i.isGame)
-    .sort((a, b) => (b.bargainScore || 0) - (a.bargainScore || 0))
+    .sort((a, b) => (b.bargainRank || 0) - (a.bargainRank || 0))
     .slice(0, 5);
 
   const topGift = live

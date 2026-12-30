@@ -1,6 +1,7 @@
 // 쌀먹(기프티콘·응모/무료/포인트/앱테크/퀴즈/쿠폰) + IT·전자기기 5대 세부 카테고리 + 판매처·원화환산 + 자동 만료 엔진
 
 const USD_TO_KRW = 1450;
+const JPY_TO_KRW = 8.2;
 
 const RULES = [
   {
@@ -657,6 +658,18 @@ function extractPriceInfo(title) {
     const priceText = (title.includes('$') || /아마존|amazon/i.test(title)) ? `$${usdMatch[1]}` : `${usdMatch[1]}달러`;
     return { priceText, approxKrw: val > 0 ? approx : '', priceKrw: krw };
   }
+
+  // 엔화 직구가 "(28980엔)" (엔비디아·엔진 같은 단어는 제외)
+  const jpyMatch = title.match(/(\d{1,3}(?:,\d{3})+|\d{3,6})\s*(?:엔(?![가-힣])|円)/);
+  if (jpyMatch) {
+    const krw = Math.round((Number(jpyMatch[1].replace(/,/g, '')) * JPY_TO_KRW) / 1000) * 1000;
+    const approx = krw >= 10000 ? `약 ${(krw / 10000).toFixed(1).replace(/\.0$/, '')}만원` : `약 ${krw.toLocaleString()}원`;
+    return { priceText: `${Number(jpyMatch[1].replace(/,/g, '')).toLocaleString()}엔`, approxKrw: krw > 0 ? approx : '', priceKrw: krw };
+  }
+
+  // '원'을 생략한 "(31,900/무료)" 형식
+  const bareMatch = title.match(/\(\s*(\d{1,3}(?:,\d{3})+)\s*\/\s*(?:무료|무배|\d)/);
+  if (bareMatch) return { priceText: `${bareMatch[1]}원`, approxKrw: '', priceKrw: Number(bareMatch[1].replace(/,/g, '')) };
 
   const freeMatch = title.match(/(\(\s*(?:0원|무료)\s*(?:\/|\)))/i);
   if (freeMatch) return { priceText: '무료', approxKrw: '', priceKrw: 0 };
