@@ -1017,6 +1017,35 @@ export function renderHtml(payload) {
     }
     .prize-line svg { width: 13px; height: 13px; color: var(--purple); flex-shrink: 0; }
 
+    /* 오늘의 추천 */
+    .picks-bar {
+      display: none;
+      width: 100%;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .picks-bar.show { display: flex; }
+    .picks-tag { color: var(--blue); font-weight: 700; flex-shrink: 0; }
+    .picks-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .picks-more { color: var(--text-2); font-size: 12px; flex-shrink: 0; }
+    .pick-row { display: flex; align-items: center; gap: 12px; padding: 11px 2px; }
+    .pick-row + .pick-row { border-top: 1px solid var(--divider); }
+    .pick-num { width: 20px; text-align: center; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+    .pick-main { flex: 1; min-width: 0; }
+    .pick-title { font-size: 14px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pick-why { margin-top: 3px; font-size: 12.5px; color: var(--text-2); line-height: 1.4; }
+    .pick-price { font-size: 13.5px; font-weight: 700; flex-shrink: 0; }
+
     /* 본문을 읽고 정리한 한 줄 */
     .note-line {
       margin-top: 4px;
@@ -1584,7 +1613,7 @@ export function renderHtml(payload) {
     .search-head strong { color: var(--blue); }
     .search-head .also { display: block; font-size: 12px; font-weight: 600; color: var(--text-3); }
     body.searching .search-head { display: block; }
-    body.searching :is(.hero-card, .carousel-section, .progress-wrap, .daily-card, .filter-row, .util-bar) { display: none !important; }
+    body.searching :is(.picks-bar, .hero-card, .carousel-section, .progress-wrap, .daily-card, .filter-row, .util-bar) { display: none !important; }
 
     .bookmarklet-box {
       padding: 14px;
@@ -2198,6 +2227,12 @@ export function renderHtml(payload) {
       <span>불러오기 ›</span>
     </div>
 
+    <button class="picks-bar" id="picksBar">
+      <span class="picks-tag" id="picksTag">오늘의 추천</span>
+      <span class="picks-text" id="picksText"></span>
+      <span class="picks-more">모두 보기 ›</span>
+    </button>
+
     <section class="hero-card" id="heroCard">
       <div class="hero-left">
         <div class="hero-eyebrow" id="heroEyebrow">실시간 감시 · ${updatedKst}</div>
@@ -2325,6 +2360,14 @@ export function renderHtml(payload) {
   </nav>
 
   <!-- Sort Bottom Sheet -->
+  <div class="sheet-backdrop" id="picksSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title" id="picksTitle">오늘의 추천</div>
+      <div class="sheet-list" id="picksList"></div>
+    </div>
+  </div>
+
   <div class="sheet-backdrop" id="sortSheet">
     <div class="sheet">
       <div class="sheet-handle"></div>
@@ -3099,7 +3142,37 @@ export function renderHtml(payload) {
         document.querySelector('[data-qsort="discount"]').style.display = isDaily && state.sort !== 'discount' ? 'none' : '';
       }
 
+      const picksSheet = document.getElementById('picksSheet');
+      function livePicks() {
+        return ((DATA.picks && DATA.picks.items) || [])
+          .map((p) => ({ why: p.why, item: (DATA.items || []).find((i) => i.id === p.id) }))
+          .filter((p) => p.item && isLiveItem(p.item) && !matchesMute(p.item));
+      }
+      function renderPicks() {
+        const picks = livePicks();
+        const show = picks.length >= 3 && (state.tab === 'tech' || state.tab === 'all');
+        document.getElementById('picksBar').classList.toggle('show', show);
+        if (!picks.length) return;
+        const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+        const [, m, d] = DATA.picks.date.split('-').map(Number);
+        const label = (DATA.picks.date === today ? '오늘의 추천' : m + '월 ' + d + '일 추천') + ' ' + picks.length + '개';
+        document.getElementById('picksTag').textContent = label;
+        document.getElementById('picksTitle').textContent = label;
+        document.getElementById('picksText').textContent = listTitle(picks[0].item, false);
+        document.getElementById('picksList').innerHTML = picks.map(({ item, why }, n) =>
+          '<a class="pick-row" href="' + esc(item.entryUrl || item.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="pick-num">' + (n + 1) + '</span>' +
+            '<span class="pick-main"><span class="pick-title">' + esc(listTitle(item, false)) + '</span>' +
+            (why ? '<span class="pick-why" style="display:block;">' + esc(why) + '</span>' : '') + '</span>' +
+            (item.priceText ? '<span class="pick-price">' + esc(item.priceText) + '</span>' : '') +
+          '</a>'
+        ).join('');
+      }
+      document.getElementById('picksBar').addEventListener('click', () => picksSheet.classList.add('open'));
+      picksSheet.addEventListener('click', (e) => { if (e.target === picksSheet) picksSheet.classList.remove('open'); });
+
       function renderHero() {
+        renderPicks();
         const items = (DATA.items || []).filter(isLiveItem);
         const todayItems = items.filter((i) => isPostedToday(i) && !matchesMute(i));
         const totalTech = todayItems.filter(isItDeal).length;

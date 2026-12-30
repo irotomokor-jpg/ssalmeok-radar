@@ -1,3 +1,4 @@
+import { makeDailyPicks } from './ai_picks.mjs';
 import { applyAiSummaries } from './ai_summary.mjs';
 import { applyAiCategories, loadGeminiKey } from './ai_titles.mjs';
 import fs from 'node:fs/promises';
@@ -504,6 +505,7 @@ export async function runUpdate() {
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
   const units = applyUnitPrices(liveItems, previous.units || {});
   applyBargainRank(liveItems);
+  const pickStats = await makeDailyPicks(liveItems, previous.picks);
   const affStats = await applyAffiliateLinks(liveItems);
 
   const extraLogs = [];
@@ -513,6 +515,7 @@ export async function runUpdate() {
   extraLogs.push(`종료 추적 ${trackStats.pages}쪽 ${trackStats.checked}건 확인(종료 ${trackStats.endedFound}건) · 종료 표시 ${endedItems.length}건`);
   if (aiStats.asked || aiStats.applied || aiStats.error) extraLogs.push(`Gemini 분류 ${aiStats.applied}건(새로 ${aiStats.asked}건)${aiStats.error ? ' ' + aiStats.error.slice(0, 80) : ''}`);
   if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
+  if (pickStats.made || pickStats.error) extraLogs.push(`오늘의 추천 ${pickStats.made ? pickStats.picks.items.length + '건 선정' : pickStats.error.slice(0, 80)}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
@@ -563,6 +566,7 @@ function compactItem(item) {
     gameCount,
     livingCount,
     ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40) },
+    picks: pickStats.picks,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
     items: liveItems,
