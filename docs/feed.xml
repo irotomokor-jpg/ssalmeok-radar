@@ -6,15 +6,95 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 01:49:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:59:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 01:49:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] [인사혁신처] 우리가 쓰는 국민추천제 첫 문장</title>
+      <link>https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&amp;mode=view&amp;cntId=1931</link>
+      <guid isPermaLink="false">koreakr-event:www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&amp;mode=view&amp;cntId=1931</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
+    </item>
+    <item>
+      <title>[핫딜] [기획예산처 복권위원회] 복권기금 아이디어 공모전</title>
+      <link>http://www.bokgwon.go.kr/civil/contestInfo.jsp</link>
+      <guid isPermaLink="false">koreakr-event:www.bokgwon.go.kr/civil/contestInfo.jsp</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
+    </item>
+    <item>
+      <title>[핫딜] [교육부] AI 온이음 DREAM 챌린지 AI 경진대회</title>
+      <link>https://dream-challenge.baze.cloud</link>
+      <guid isPermaLink="false">koreakr-event:dream-challenge.baze.cloud</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
+    </item>
+    <item>
+      <title>[핫딜] [과학기술정보통신부] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)</title>
+      <link>https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=311&amp;mPid=121&amp;bbsSeqNo=100&amp;nttSeqNo=3186922</link>
+      <guid isPermaLink="false">koreakr-event:www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=311&amp;mPid=121&amp;bbsSeqNo=100&amp;nttSeqNo=3186922</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>마감: ~1/7 | 출처: 정책브리핑 정부 이벤트·공모</description>
+    </item>
+    <item>
+      <title>[핫딜] 본죽 부산식 돼지국밥 9팩 + 다대기 9개 증정 (27,890원/무료) · 27,890원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759654</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759654</guid>
+      <pubDate>Wed, 30 Dec 2026 01:59:19 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 27,890원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [옥션] 춘천양념닭갈비 닭다리살 600g x 4팩 (17,760원/무료) · 17,760원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759653</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759653</guid>
+      <pubDate>Wed, 30 Dec 2026 01:58:47 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,760원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [옥션] 기장연화리 전복죽 200g *3팩/ 완도전복 듬뿍 식품첨가물 무첨가(18,950/무배) · 18,950원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759652</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759652</guid>
+      <pubDate>Wed, 30 Dec 2026 01:57:28 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,950원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 미니족발 500g, 2개 (10,900원/무료) · 10,900원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759651</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759651</guid>
+      <pubDate>Wed, 30 Dec 2026 01:52:33 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 농심 생생우동 16개입 (23,940원/무료) · 23,940원</title>
+      <link>https://www.lotteon.com/p/product/LO2575210118</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110277</guid>
+      <pubDate>Wed, 30 Dec 2026 01:51:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 23,940원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 배스킨라빈스, 12월 31데이 진행…사전예약 혜택도 마련</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTFA4MXRGZVRsU3ROTE5mOGVIZnZqa0R5WXdWRzBfeVQ1M0d4aFhrSWI2VW9KNmxpQ3ppT0dzTDRjZHJmNGtmN0NvODhVdFJIWWx1T2p4RG5QeXV5YXUxZ3hYVDh1ck5iV0RmY2NoeDFicW1VQQ?oc=5</link>
+      <guid isPermaLink="false">gnews-pay-point:xZ3hYVDh1ck5iV0RmY2NoeDFicW1VQQ?oc=5</guid>
+      <pubDate>Wed, 30 Dec 2026 01:49:10 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>경품: 배스킨라빈스 | 방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
     </item>
     <item>
       <title>[IT 초특가] 가상 7.1채널 무선 게이밍 헤드셋이 3만원?! 제닉스 TITAN WH6 역대급 특가! · 3만원</title>
@@ -23,6 +103,14 @@
       <pubDate>Wed, 30 Dec 2026 01:30:00 GMT</pubDate>
       <category>음향·이어폰</category>
       <description>가격: 3만원 | 출처: 쿨엔조이 지름·알뜰</description>
+    </item>
+    <item>
+      <title>[핫딜] 기업은행, LG전자 가전 구독 할인 카드 출시</title>
+      <link>https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1JNXdvdXBKS3NCNFlVTm5xX2pHYkRmN1NvQ25tb05kNC1JVFhNM094aUFrU3k2dC1hYmMxcTlwU0Npenc?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:M094aUFrU3k2dC1hYmMxcTlwU0Npenc?oc=5</guid>
+      <pubDate>Wed, 30 Dec 2026 01:30:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 구룡포 황제 햇과메기 10마리 야채 풀세트 (19,900원/무료) · 19,900원</title>
@@ -399,94 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 23:37:15 GMT</pubDate>
       <category>음향·이어폰</category>
       <description>가격: $23 (약 3.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 라방 랜덤 5원</title>
-      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110276</guid>
-      <pubDate>Tue, 29 Dec 2026 23:32:00 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 농협 무항생제 대패 오리슬라이스 200g x 4팩 (13,910원/무료) · 13,910원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4729308615</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759626</guid>
-      <pubDate>Tue, 29 Dec 2026 23:25:10 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 13,910원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] 멀티탭 1+1 외 컬러 멀티탭 (10,840원~/무료) · 10,840원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4540854603</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759625</guid>
-      <pubDate>Tue, 29 Dec 2026 23:17:29 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
-      <description>가격: 10,840원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 오늘 오후 5시 LIVE! LG OLED 27GX700A 최대혜택가 674,817원… · 674,817원</title>
-      <link>https://coolenjoy.net/bbs/jirum/3610854</link>
-      <guid isPermaLink="false">coolenjoy-jirum:3610854</guid>
-      <pubDate>Tue, 29 Dec 2026 23:14:00 GMT</pubDate>
-      <category>PC·모니터·노트북</category>
-      <description>가격: 674,817원 | 출처: 쿨엔조이 지름·알뜰</description>
-    </item>
-    <item>
-      <title>[핫딜] 배추 겉절이 2kg (9,460원/무배) · 9,460원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4496437065</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759624</guid>
-      <pubDate>Tue, 29 Dec 2026 23:09:04 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,460원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 하리보 골드베어 사우어 젤리 55개입870g (10,620원/무료) · 10,620원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4941009777</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759623</guid>
-      <pubDate>Tue, 29 Dec 2026 23:06:38 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,620원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [카카오뱅크] AI 퀴즈</title>
-      <link>https://kakaobank.onelink.me/ch/0qMi/jcwk0sbz</link>
-      <guid isPermaLink="false">ppomppu-coupon:122500</guid>
-      <pubDate>Tue, 29 Dec 2026 23:02:47 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 알리특가) 2026년형 신형 음이온 벽걸이형 헤어 드라이어($10.24) · $10.24</title>
-      <link>https://s.click.aliexpress.com/e/./_c4Mmf0us</link>
-      <guid isPermaLink="false">ppomppu-ali:110276</guid>
-      <pubDate>Tue, 29 Dec 2026 23:02:22 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $10.24 (약 1.5만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [다이렉트게임즈] 바이오하자드 RE:4 할인 (10,800원) · 10,800원</title>
-      <link>https://m.directg.net/game/game_view.html?product_id=43d65e59-b7a0-4944-91c8-a8de892b1de4&amp;sku=492cc1db-17fe-48f7-a607-8590287d589b</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110275</guid>
-      <pubDate>Tue, 29 Dec 2026 22:48:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 10,800원 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 롯데멤버스, 창립 60주년 맞이 이벤트…400만여 포인트 지급</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE9wazllMUFKVTFWcWlJRUV2cE9GMDdWYnRlc1hmalVCc0g1QmpROTZWbEtfX0FoM2FyWDRrZzNmX1J5UFdJa042VmpPREprRnhldlZwQm9ZTURhQXNyR2dEYTlpNnRWSWFxdlZvR0xnOXRqbnM?oc=5</link>
-      <guid isPermaLink="false">gnews-sns-form:R2dEYTlpNnRWSWFxdlZvR0xnOXRqbnM?oc=5</guid>
-      <pubDate>Tue, 29 Dec 2026 22:46:28 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 인스타·폼 응모 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 펩시제로 30캔 +사이다제로 210ml 30캔 (23,900원... · 23,900원</title>
-      <link>https://link.gmarket.co.kr/lUcaQsLT4</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110274</guid>
-      <pubDate>Tue, 29 Dec 2026 22:24:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 23,900원 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
