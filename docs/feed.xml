@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [엘포인트] 죠스 떡볶이 5000원권 (2500/무료) · 2,500원</title>
-      <link>https://m.lpoint.com/app/membership/LWMS100100.do?tabId=l</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759705</guid>
-      <pubDate>Wed, 30 Dec 2026 06:54:41 GMT</pubDate>
+      <title>[핫딜] 쿼드락 MAG케이스 (39,000원/무료) · 39,000원</title>
+      <link>https://smartstore.naver.com/quadlock_kr/products/13968313089</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759707</guid>
+      <pubDate>Wed, 30 Dec 2026 07:02:57 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 39,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 카프 휴대용 무선 핸디 롤링 스포츠 마사지건 KF-RL01, 화이트, 1개(16900/무료) · 16,900원</title>
+      <link>https://toss.shopping/t/2669837561</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759706</guid>
+      <pubDate>Wed, 30 Dec 2026 07:01:13 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 16,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [뚜레쥬르] 토스페이 3만원 이상 결제시 15000원 할인 (12/31 목요일)</title>
+      <link>https://www.tlj.co.kr:7008/community/event_tpl/view.asp?eventkey=922</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110282</guid>
+      <pubDate>Wed, 30 Dec 2026 06:56:00 GMT</pubDate>
       <category>식품·음료</category>
-      <description>가격: 2,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <description>출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 토스 50% 쿠폰이 계속 들어와요. 뭐 살까요? 정보 공유 해요</title>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 03:26:06 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 13,550원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내배송) 신지모루 무드등 가습기(8,811원), 에어보나 4L 무드등 어댑터분리 초음파 가습기(24,317원), 넥소버 초음파 가습기(17,729원) · 8,811원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110287</link>
-      <guid isPermaLink="false">ppomppu-ali:110287</guid>
-      <pubDate>Wed, 30 Dec 2026 03:24:10 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 8,811원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 씨그램 라임 무라벨, 350ml, 24개 (10,230원/무료) · 10,230원</title>
-      <link>https://www.coupang.com/vp/products/8245804744?itemId=18010832129</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110279</guid>
-      <pubDate>Wed, 30 Dec 2026 03:23:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,230원 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
