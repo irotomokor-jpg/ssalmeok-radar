@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [반다이몰] PG 유니콘 건담 2호기 밴시 노른 최종결전 / 276,000원 · 276,000원</title>
+      <link>https://www.bnkrmall.co.kr/goods/detail.do?gno=49119268</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110283</guid>
+      <pubDate>Wed, 30 Dec 2026 07:15:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 276,000원 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 교동식 짜장소스 300g3팩 (7,890원/3,500원) · 7,890원</title>
+      <link>https://brand.naver.com/lohasmart/products/13642015843</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759708</guid>
+      <pubDate>Wed, 30 Dec 2026 07:10:54 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 7,890원 | 배송비 +3,500원 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [창문로봇러닝스피커] HOMEFISH 창문 청소 로봇(171,800원) 361 메가 3 러닝화(127,800원) 에디파이어 ES20 스피커(48,804원) · 171,800원</title>
+      <link>https://s.click.aliexpress.com/e/./_c4oYGbvA</link>
+      <guid isPermaLink="false">ppomppu-ali:110304</guid>
+      <pubDate>Wed, 30 Dec 2026 07:09:58 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 171,800원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 쿼드락 MAG케이스 (39,000원/무료) · 39,000원</title>
       <link>https://smartstore.naver.com/quadlock_kr/products/13968313089</link>
@@ -463,30 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 03:27:09 GMT</pubDate>
       <category>쿠폰·혜택</category>
       <description>가격: 2.3만원 | 방식: 구매 후 응모 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 할머니가 담가주시던 그 맛! 시원한 옛날 동치미 무배</title>
-      <link>https://www.coupang.com/vp/products/9865386707?vendorItemId=96455576246</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304954</guid>
-      <pubDate>Wed, 30 Dec 2026 03:26:49 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>무료배송 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 갓 오브 워 라그나로크 (37,680원, 40% 할인) · 37,680원</title>
-      <link>https://store.steampowered.com/app/2322010/</link>
-      <guid isPermaLink="false">steam:2322010</guid>
-      <pubDate>Wed, 30 Dec 2026 03:26:15 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 37,680원 | 출처: 스팀 공식 대폭할인</description>
-    </item>
-    <item>
-      <title>[핫딜] [옥션] 아쿠아 휩 세안 비누 100g 16개 (13,550원/무료) · 13,550원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?itemno=D752313781</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759675</guid>
-      <pubDate>Wed, 30 Dec 2026 03:26:06 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 13,550원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
