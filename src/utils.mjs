@@ -106,11 +106,11 @@ export function parseDateSafe(raw, fallbackIso = new Date().toISOString()) {
   const trimmed = raw.trim().replace(/\.$/, '');
 
   // "방금 전", "29분 전", "12시간 전", "2일 전" (상대 시각)
-  if (/^방금/.test(trimmed)) return new Date().toISOString();
+  if (/^방금/.test(trimmed)) return new Date(Date.now() - 30000).toISOString();
   const rel = trimmed.match(/^(\d+)\s*(초|분|시간|일)\s*전$/);
   if (rel) {
     const unitMs = { 초: 1000, 분: 60000, 시간: 3600000, 일: 86400000 }[rel[2]];
-    return new Date(Date.now() - Number(rel[1]) * unitMs).toISOString();
+    return new Date(Date.now() - Math.max(Number(rel[1]) * unitMs, 30000)).toISOString();
   }
 
   // YY.MM.DD (날짜만 있는 목록, KST 정오로 간주하되 미래가 되지 않게 제한)

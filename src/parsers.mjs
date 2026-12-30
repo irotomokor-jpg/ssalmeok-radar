@@ -1105,6 +1105,15 @@ function parseByType(text, source) {
   }
 }
 
+// 목록에서 게시 시각을 읽지 못하면 parseDateSafe가 수집 시각을 돌려주므로, 그런 글은 게시일 모름으로 표시
+function flagUnknownDates(items) {
+  const now = Date.now();
+  for (const it of items) {
+    if (!it.syntheticDate && Math.abs(now - Date.parse(it.publishedAt)) < 3000) it.syntheticDate = true;
+  }
+  return items;
+}
+
 export async function fetchSourceItems(source) {
   const urls = Array.isArray(source.urls) && source.urls.length ? source.urls : [source.url];
   const all = [];
@@ -1113,7 +1122,7 @@ export async function fetchSourceItems(source) {
   try {
     for (const url of urls) {
       const text = await fetchWithRetry(url, { encoding: source.encoding || 'utf-8', timeoutMs: 11000, retries: 1 });
-      const parsed = parseByType(text, source);
+      const parsed = flagUnknownDates(parseByType(text, source));
       for (const item of parsed) {
         if (!seen.has(item.id)) {
           seen.add(item.id);
@@ -1126,7 +1135,7 @@ export async function fetchSourceItems(source) {
     // 해외 IP(GitHub Actions)에서 HTML이 차단될 때 공식 RSS로 자동 폴백
     if (source.fallbackRssUrl) {
       const rssText = await fetchWithRetry(source.fallbackRssUrl, { encoding: 'utf-8', timeoutMs: 11000, retries: 1 });
-      return source.type === 'ruliweb-html' ? parseRuliwebRss(rssText, source) : parsePpomppuRss(rssText, source);
+      return flagUnknownDates(source.type === 'ruliweb-html' ? parseRuliwebRss(rssText, source) : parsePpomppuRss(rssText, source));
     }
     throw err;
   }

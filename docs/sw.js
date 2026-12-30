@@ -1,13 +1,14 @@
 // 쌀먹 레이더 PWA Service Worker (v4)
-// - HTML 껍데기: Stale-While-Revalidate (0.05초 즉각 실행)
+// - HTML: Network-First (예전 화면이 먼저 뜨지 않게 항상 새로 받고, 4초 안에 못 받으면 저장본)
+// - 그 외 파일: Stale-While-Revalidate
 // - data.json: Network-First (항상 최신 딜 우선, 오프라인 시 캐시 폴백)
 
-const CACHE_NAME = 'ssalmeok-radar-v7';
+const CACHE_NAME = 'ssalmeok-radar-v8';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 
@@ -41,6 +42,24 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => caches.match(dataKey))
     );
+    return;
+  }
+
+  if (req.mode === 'navigate') {
+    const pageKey = new URL('./', self.registration.scope).href;
+    const network = fetch(req.url, { cache: 'no-cache' }).then((res) => {
+      if (res.ok) {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(pageKey, clone));
+      }
+      return res;
+    });
+    const saved = () => caches.match(pageKey);
+    const slow = new Promise((resolve) => setTimeout(resolve, 4000)).then(saved);
+    event.respondWith(
+      Promise.race([network, slow.then((res) => res || network)]).catch(() => saved().then((res) => res || Response.error()))
+    );
+    event.waitUntil(network.catch(() => {}));
     return;
   }
 

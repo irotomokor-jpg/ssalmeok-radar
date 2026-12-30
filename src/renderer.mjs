@@ -2826,8 +2826,12 @@ export function renderHtml(payload) {
         return Math.floor(hr / 24) + '일 전';
       };
 
+      // 원문에 게시일이 없는 글은 수집 시각을 게시 시각처럼 보여주지 않음
+      const postedLabel = (item) => (item.syntheticDate ? '게시일 미표기' : relTime(item.publishedAt));
+
       // 진짜 "방금 뜬 글": 실제 게시 시각이 현재 기준 2시간(120분) 이내인 글만
       const isNewItem = (item) => {
+        if (item.syntheticDate) return false;
         const newMs = (DATA.newBadgeMinutes || 120) * 60 * 1000;
         const published = new Date(item.publishedAt).getTime();
         if (Number.isNaN(published)) return false;
@@ -2835,9 +2839,9 @@ export function renderHtml(payload) {
         return age >= -10 * 60 * 1000 && age <= newMs;
       };
 
-      // 탭 갯수: 한국 시간으로 오늘 올라온 글만 셈
+      // 탭 갯수: 한국 시간으로 오늘 올라온 글만 셈. 게시일을 알 수 없는 글(공식 이벤트 목록 등)은 세지 않음
       const kstDay = (ts) => Math.floor((ts + 9 * 3600 * 1000) / 86400000);
-      const isPostedToday = (item) => item._ts > 0 && kstDay(item._ts) === kstDay(Date.now());
+      const isPostedToday = (item) => !item.syntheticDate && item._ts > 0 && kstDay(item._ts) === kstDay(Date.now());
 
       // IT 탭: IT 딜 전체. 커피머신·면도기 같은 생활가전은 생활용품 탭에서만 노출
       const isItDeal = (i) => Boolean(i.techSub) && !i.isGame && !i.isGifticon && !(i.techSub === 'appliance' && i.livingSub);
@@ -2939,7 +2943,7 @@ export function renderHtml(payload) {
       ];
 
       function renderChips() {
-        const chips =
+        const chips = [...(
           state.tab === 'tech'
             ? TECH_CHIPS.filter((c) => c.key !== 'lowest' || state.chip === 'lowest' || (DATA.items || []).some((i) => i.priceBadge && isItDeal(i)))
             : state.tab === 'living'
@@ -2950,7 +2954,9 @@ export function renderHtml(payload) {
               ? GIFTICON_CHIPS
               : state.tab === 'all'
                 ? ALL_CHIPS
-                : DEFAULT_CHIPS;
+                : DEFAULT_CHIPS
+        )];
+        chips.splice(1, 0, { key: 'posted', label: '오늘 올라온 글' });
         if (!chips.some((c) => c.key === state.chip)) state.chip = 'all';
         try { sessionStorage.setItem(VIEW_KEY, JSON.stringify({ tab: state.tab, chip: state.chip })); } catch {}
         const el = document.getElementById('quickChips');
@@ -2998,7 +3004,7 @@ export function renderHtml(payload) {
 
       function renderHero() {
         const items = (DATA.items || []).filter(isLiveItem);
-        const todayItems = items.filter(isPostedToday);
+        const todayItems = items.filter((i) => isPostedToday(i) && !matchesMute(i));
         const totalTech = todayItems.filter(isItDeal).length;
         const totalGift = todayItems.filter((i) => i.isGifticon).length;
         const totalSsal = todayItems.filter((i) => i.isSsalmeok && !i.isGame).length;
@@ -3159,7 +3165,7 @@ export function renderHtml(payload) {
                   '<div class="trend-thumb ' + pickToneClass(it) + '">' + thumb + '</div>' +
                   '<div class="trend-meta">' +
                     '<span class="trend-badge ' + badgeCls + '">' + esc(badgeText) + '</span>' +
-                    '<span class="trend-shop">' + esc(it.shopName || it.sourceShort) + ' · ' + esc(relTime(it.publishedAt)) + '</span>' +
+                    '<span class="trend-shop">' + esc(it.shopName || it.sourceShort) + ' · ' + esc(postedLabel(it)) + '</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="trend-title">' + esc(shownTitle) + '</div>' +
@@ -3361,8 +3367,11 @@ export function renderHtml(payload) {
           if (state.source !== 'all' && item.sourceId !== state.source) return false;
 
           if (state.onlyUnseen && !isUnseenItem(item)) return false;
-          if (state.hideDone && state.done.has(item.id) && state.chip !== 'star' && state.chip !== 'recent') return false;
-          if (state.hideNews && item.isNewsArticle) return false;
+          if (state.hideDone && state.done.has(item.id) && !['star', 'recent', 'posted'].includes(state.chip)) return false;
+          if (state.hideNews && item.isNewsArticle && state.chip !== 'posted') return false;
+
+          // 탭 숫자와 목록 갯수가 같도록 완료한 글과 기사도 함께 보여줌
+          if (state.chip === 'posted' && !isPostedToday(item)) return false;
 
           if (state.chip === 'new' && !isNewItem(item)) return false;
           if (state.chip === 'star' && !state.stars.has(item.id)) return false;
@@ -3629,7 +3638,7 @@ export function renderHtml(payload) {
           const metaParts = [];
           if (item.shopName) metaParts.push('<span class="shop-dot">' + esc(item.shopName) + '</span>');
           metaParts.push(esc(sourcesText));
-          metaParts.push(esc(relTime(item.publishedAt)));
+          metaParts.push(esc(postedLabel(item)));
           if (item.comments > 0) metaParts.push('댓글 ' + item.comments);
           if (item.likes > 0) metaParts.push('추천 ' + item.likes);
 
@@ -4051,7 +4060,7 @@ export function renderHtml(payload) {
         const dday = calcDday(item.deadlineTs);
         const watchInfo = evalWatch(item);
 
-        const meta = [item.shopName, item.sourceName, relTime(item.publishedAt), item.comments ? '댓글 ' + item.comments : '', item.likes ? '추천 ' + item.likes : '']
+        const meta = [item.shopName, item.sourceName, postedLabel(item), item.comments ? '댓글 ' + item.comments : '', item.likes ? '추천 ' + item.likes : '']
           .filter(Boolean)
           .join(' · ');
 
@@ -4846,12 +4855,44 @@ export function renderHtml(payload) {
       renderHero();
       renderFeed();
       renderFreshness();
-      setInterval(renderFreshness, 60 * 1000);
+      let shownDay = kstDay(Date.now());
+      setInterval(() => {
+        renderFreshness();
+        // 켜 둔 채 자정이 지나면 오늘 갯수를 다시 셈
+        if (kstDay(Date.now()) !== shownDay) {
+          shownDay = kstDay(Date.now());
+          renderHero();
+          renderFeed();
+        }
+      }, 60 * 1000);
+
+      // 앱을 다시 열었을 때 화면이 오래됐으면 새 목록으로 바꿈. 보던 중이면 안내 띠만 표시
+      const RELOAD_KEY = 'ssalmeok_reload_at';
+      async function refreshIfStale() {
+        if (document.visibilityState !== 'visible' || !location.protocol.startsWith('http')) return;
+        if (Date.now() - Date.parse(DATA.updatedAt) < 12 * 60 * 1000) return;
+        try {
+          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const latest = await res.json();
+          if (!latest.updatedAt || latest.updatedAt <= DATA.updatedAt) return;
+          const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+          const isBusy = isSearching() || isSheetOpen() || window.scrollY > 200;
+          if (isBusy || Date.now() - last < 3 * 60 * 1000) {
+            document.getElementById('updateBanner').classList.add('show');
+            return;
+          }
+          sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+          location.reload();
+        } catch {}
+      }
+      document.addEventListener('visibilitychange', refreshIfStale);
+      window.addEventListener('pageshow', refreshIfStale);
 
       // Hybrid v3.5 loader: HTML ships fast, full data.json & price_history.json hydrate silently
       if (location.protocol.startsWith('http')) {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
         }
         fetch('./price_history.json?t=' + Date.now(), { cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))

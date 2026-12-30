@@ -192,6 +192,18 @@ function clampPublishedAt(publishedAt, firstSeenAt, nowIso) {
   return Number.isNaN(ts) || ts > limit ? new Date(limit).toISOString() : publishedAt;
 }
 
+const kstDay = (ts) => Math.floor((ts + 9 * 3600 * 1000) / 86400000);
+
+// 목록은 시간이 지나면 "13시간 전"이나 날짜만 보여주므로 처음 읽은 정확한 시각을 유지하고, 더 이른 날짜로 확인될 때만 고침
+function stablePublishedTime(fresh, prev) {
+  if (!prev?.publishedAt) return fresh.publishedAt;
+  if (fresh.syntheticDate) return prev.publishedAt;
+  if (prev.syntheticDate) return fresh.publishedAt;
+  const before = Date.parse(prev.publishedAt);
+  const now = Date.parse(fresh.publishedAt);
+  return kstDay(before) === kstDay(now) || before < now ? prev.publishedAt : fresh.publishedAt;
+}
+
 export async function runUpdate() {
   const startedAt = Date.now();
   const nowIso = new Date().toISOString();
@@ -315,7 +327,7 @@ export async function runUpdate() {
       }
       const prev = prevById.get(fresh.id);
       // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
-      const stablePublishedAt = fresh.syntheticDate && prev?.publishedAt ? prev.publishedAt : fresh.publishedAt;
+      const stablePublishedAt = stablePublishedTime(fresh, prev);
       const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
       const allowPrevSubs = isMultiProductTitle(fresh.title || '') || Boolean(keepPrevEntry);
       const cleanPrevSubs = allowPrevSubs && Array.isArray(prev?.subLinks)
