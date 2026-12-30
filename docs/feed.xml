@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 04:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 04:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 04:06:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 04:16:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] [옥션] 아디다스 키즈 슈퍼스타 퀵온 (43,460원/무료) · 43,460원</title>
+      <link>https://itempage3.auction.co.kr/detailview.aspx?itemno=F752717991</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759682</guid>
+      <pubDate>Wed, 30 Dec 2026 04:15:47 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 43,460원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [르샤트라1802] 저자극 베이비 로션 블랑320ml (0원/4,000원) · 4,000원</title>
+      <link>https://lechatelard.co.kr/product/detail.html?product_no=614&amp;cate_no=161&amp;display_group=1</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759681</guid>
+      <pubDate>Wed, 30 Dec 2026 04:12:29 GMT</pubDate>
+      <category>0원·무료</category>
+      <description>가격: 4,000원 | 배송비 +4,000원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 파워바큠 진공용기 BEST 세트 모음전 (19,900원~/무료) · 19,900원</title>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:04:23 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 5,520원 | 배송비 +4,000원 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] HEAD 헤드 남녀 방수/발수 방한화 쿠셔닝 운동화 (45,900원/무료) · 45,900원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4905218121</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759657</guid>
-      <pubDate>Wed, 30 Dec 2026 02:04:05 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 45,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [하프클럽] ANDZ 블루종 립스탑 덕다운 하이넥 (60,600원/무료) · 60,600원</title>
-      <link>https://www.halfclub.com/product/406472929</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759656</guid>
-      <pubDate>Wed, 30 Dec 2026 02:03:26 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 60,600원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
