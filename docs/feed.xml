@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:36:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:46:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 우체국) 구운계란 2판 60알 (13,900원,무료) · 13,900원</title>
+      <link>https://mall.epost.go.kr/mo/goods/goodsDetailView.do?goodsCd=EA1015329&amp;pavlnDivCd=02&amp;goodsDispTypeCd=&amp;goodsDispTypeDtlCd=&amp;ctgryCd=103203000</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759704</guid>
+      <pubDate>Wed, 30 Dec 2026 06:42:54 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 13,900원 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 더바디샵 화이트 머스크 샤워젤 400ml 1+1 (27020원/무료) · 27,020원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=2450912875</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759703</guid>
+      <pubDate>Wed, 30 Dec 2026 06:41:43 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 27,020원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [신제품 할인] 벤티온 미니 45W GaN 고속 충전기 ($10), 벤션 22.5W 10000mAh 미니 보조 배터리($17)무배 · $10</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110303</link>
+      <guid isPermaLink="false">ppomppu-ali:110303</guid>
+      <pubDate>Wed, 30 Dec 2026 06:37:59 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $10 (약 1.5만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 데자와 로얄밀크티 500ml PET 1박스 (총24입) 임박 (13,400원/무료) · 13,400원</title>
       <link>https://www.lotteon.com/product/LO2841799271</link>
@@ -121,7 +145,7 @@
       <description>가격: $11.9 (약 1.7만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료) · 4,900원</title>
+      <title>[IT 초특가] 프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료) · 4,900원</title>
       <link>https://toss.shopping/t/2817285317</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759696</guid>
       <pubDate>Wed, 30 Dec 2026 05:42:19 GMT</pubDate>
@@ -463,30 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 03:22:51 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 20,666원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 필립스 1200시리즈 전자동 커피머신 라떼클래식 EP1220/19 (296,670원/무료) · 296,670원</title>
-      <link>https://brand.naver.com/philipsdomesticappliances/products/5653546719</link>
-      <guid isPermaLink="false">dealbada-domestic:573636</guid>
-      <pubDate>Wed, 30 Dec 2026 03:17:00 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 296,670원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 모나리자 소프트리 순수 천연펄프 3겹 화장지 30m 60롤 (23,900원/무배) · 23,900원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4147348242</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759674</guid>
-      <pubDate>Wed, 30 Dec 2026 03:12:40 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 23,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 발스낵 그랜드 감자칩 4개 (9,900원/무료) · 9,900원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4913591221</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759673</guid>
-      <pubDate>Wed, 30 Dec 2026 03:08:23 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
