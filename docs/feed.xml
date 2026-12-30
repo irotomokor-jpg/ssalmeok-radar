@@ -6,15 +6,71 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:59:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:09:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 00:59:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 01:09:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 마장동 1++등급 한우 갈비 큐브 스테이크 200g (17,900원/무료) · 17,900원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4953304377</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759641</guid>
+      <pubDate>Wed, 30 Dec 2026 01:09:22 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 면역포스V 멀티비타민 14병 외 (8,900원/무료) · 8,900원</title>
+      <link>https://brand.naver.com/leolee/store-content/detail/5003157671</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759640</guid>
+      <pubDate>Wed, 30 Dec 2026 01:08:55 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 8,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [우체국쇼핑] 2026 황토밭 무안 국내산 신선 양배추 3kg / 5kg (4,900/무료)</title>
+      <link>https://mall.epost.go.kr/fo/goods/goodsDetailView.do?goodsCd=EA2008850&amp;pavlnDivCd=02&amp;goodsDispTypeCd=03&amp;goodsDispTypeDtlCd=10025411&amp;ctgryCd=101204303</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759639</guid>
+      <pubDate>Wed, 30 Dec 2026 01:08:04 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 한샘 스타일랙 대형 이동식 빨래건조대 (47,980원/무배) · 47,980원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=2134793937</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759638</guid>
+      <pubDate>Wed, 30 Dec 2026 01:04:33 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 47,980원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 제닉스 인기 중역 게이밍의자! 아레나 프라임 메쉬 최대 252,000원 특가! · 252,000원</title>
+      <link>https://coolenjoy.net/bbs/jirum/3610860</link>
+      <guid isPermaLink="false">coolenjoy-jirum:3610860</guid>
+      <pubDate>Wed, 30 Dec 2026 01:02:00 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 252,000원 | 출처: 쿨엔조이 지름·알뜰</description>
+    </item>
+    <item>
+      <title>[핫딜] [KB Pay] 오늘의 퀴즈 12/30일자 정답 (&amp; 쇼핑라이브 10시 3개, 11시 2개, 12시 1개)</title>
+      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
+      <guid isPermaLink="false">ppomppu-coupon:122503</guid>
+      <pubDate>Wed, 30 Dec 2026 01:00:16 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] [카카오페이] 퀴즈</title>
+      <link>https://link.kakaopay.com/_/IQk4_9c</link>
+      <guid isPermaLink="false">ppomppu-coupon:122502</guid>
+      <pubDate>Wed, 30 Dec 2026 01:00:12 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
       <title>[핫딜] 총1.5kg 제주흑돼지 순살 고추장양념육 x 6팩(9,990원/네멤무배) · 9,990원</title>
@@ -119,14 +175,6 @@
       <pubDate>Wed, 30 Dec 2026 00:29:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] 베베앙 물티슈 75평량 70매 20팩 (10500/무료)</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759633</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759633</guid>
-      <pubDate>Wed, 30 Dec 2026 00:26:15 GMT</pubDate>
-      <category>생활용품</category>
-      <description>무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 알뜰폰 이용자 인터넷가입, KT·SK·LG 결합할인은 누구에게 적용될까?</title>
@@ -439,54 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 16:08:00 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽게임즈] The Survivalists (무료/무료) · 무료</title>
-      <link>https://store.epicgames.com/p/the-survivalists-a43bfc</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759619</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:01 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽게임즈] 더 서바이벌리스트 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/the-survivalists-a43bfc</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110272</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5060 Ti 고스트 D7 8GB 룰렛!</title>
-      <link>https://event.danawa.com/dndcoma_261223</link>
-      <guid isPermaLink="false">danawa-official:51168</guid>
-      <pubDate>Tue, 29 Dec 2026 15:43:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [코잇] ASUS PRIME B860M-A-CSM 코잇 룰렛!</title>
-      <link>https://event.danawa.com/coita_261223</link>
-      <guid isPermaLink="false">danawa-official:51167</guid>
-      <pubDate>Tue, 29 Dec 2026 15:43:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [이엠텍] PALIT 지포스 RTX 5060 INFINITY 2 OC D7 8GB 이엠텍 룰렛!</title>
-      <link>https://event.danawa.com/emteka_261223</link>
-      <guid isPermaLink="false">danawa-official:51165</guid>
-      <pubDate>Tue, 29 Dec 2026 15:43:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [STCOM] ASUS PRIME B760M-A D4 STCOM 룰렛!</title>
-      <link>https://event.danawa.com/stcoma_261223</link>
-      <guid isPermaLink="false">danawa-official:51166</guid>
-      <pubDate>Tue, 29 Dec 2026 15:43:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 맘스터치 상품권 2만원권 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
