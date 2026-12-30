@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
@@ -87,6 +87,14 @@
       <pubDate>Wed, 30 Dec 2026 16:09:55 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
@@ -417,6 +425,14 @@
       <description>가격: 9,112원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
+      <title>[핫딜] 더마올로지 고보습 바디로션 1L 2개(1.2만), 등드름 바디워시 1L 2개(1.2만), 저자극 폼클렌징 500ml 2개(1.3만), 8종 히알루론산 수분크림 1L(1.3만) · 1.2만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110358</link>
+      <guid isPermaLink="false">ppomppu-ali:110358</guid>
+      <pubDate>Wed, 30 Dec 2026 14:58:35 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 1.2만원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
       <title>[핫딜] [코인] 전기구이 몸통 오징어 200g(10,274원), 몸통 오징어 맥반석 구이 150g+소스(7,921원) 미국산 호두 500g(8,201원), /무료 · 10,274원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110357</link>
       <guid isPermaLink="false">ppomppu-ali:110357</guid>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 13:54:00 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 299,000원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 설향딸기 특품 로얄과 700g (18,680원/무료) · 18,680원</title>
-      <link>https://www.lotteon.com/product/LO2834049966</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759786</guid>
-      <pubDate>Wed, 30 Dec 2026 13:49:33 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 18,680원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [옥션] 덴마크 프리미엄 구강유산균 30정 2개 (13,200원/무배) · 13,200원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F746100426</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759785</guid>
-      <pubDate>Wed, 30 Dec 2026 13:40:39 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 13,200원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
