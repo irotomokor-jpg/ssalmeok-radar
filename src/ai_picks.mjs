@@ -61,8 +61,8 @@ function describe(item) {
     !deal && item.prizeSummary ? `혜택 ${item.prizeSummary}` : '',
     !deal && item.deadlineTs ? `마감 ${kstParts(item.deadlineTs).date}` : '',
     item.aiNote || '',
-    item.comments ? `댓글 ${item.comments}개` : '',
-    item.likes ? `추천 ${item.likes}개` : '',
+    item.comments >= 8 ? `댓글 ${item.comments}개` : '',
+    item.likes >= 5 ? `추천 ${item.likes}개` : '',
   ].filter(Boolean).join(' | ');
 }
 
