@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 13:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 13:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [공식몰] 프로스핀 경락 디바이스 (299,000원/무료) · 299,000원</title>
+      <link>https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&amp;wr_id=573643</link>
+      <guid isPermaLink="false">dealbada-domestic:573643</guid>
+      <pubDate>Wed, 30 Dec 2026 13:54:00 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 299,000원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 설향딸기 특품 로얄과 700g (18,680원/무료) · 18,680원</title>
+      <link>https://www.lotteon.com/product/LO2834049966</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759786</guid>
+      <pubDate>Wed, 30 Dec 2026 13:49:33 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,680원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [옥션] 덴마크 프리미엄 구강유산균 30정 2개 (13,200원/무배) · 13,200원</title>
       <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F746100426</link>
@@ -313,14 +329,6 @@
       <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 커피 원두 모음) 코케허니 1kg (29,381원) 아바야 게이샤 1kg(31,960원) 시다모 G2(13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g(13,112원) 브라질 세하도 500g(12,460원) 과테말라 SHB(14,418원) · 29,381원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110331</link>
-      <guid isPermaLink="false">ppomppu-ali:110331</guid>
-      <pubDate>Wed, 30 Dec 2026 11:42:18 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
       <title>[핫딜] 국내산 KF94 황사 방역 새부리형 대형 마스크 100매(6,720원/무배) · 6,720원</title>
       <link>http://www.11st.co.kr/products/2802217419/share</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759770</guid>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 10:20:02 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 9,112원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 컬럼비아 플리스 자켓 (32,200원/무배) · 32,200원</title>
-      <link>https://www.lotteon.com/p/product/LE1222543149?mall_no=2</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759755</guid>
-      <pubDate>Wed, 30 Dec 2026 10:17:58 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 32,200원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
