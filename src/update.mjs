@@ -267,6 +267,8 @@ export async function runUpdate() {
       .map((r) => [r.status.id, new Set(r.items.map((it) => it.id))])
   );
   for (const rawOld of previous.items || []) {
+    // 수집 목록에서 뺀 소스의 기존 글은 바로 내림
+    if (!sourceLookup.has(rawOld.sourceId)) continue;
     if (snapshotIds.has(rawOld.sourceId) && !snapshotIds.get(rawOld.sourceId).has(rawOld.id)) continue;
     const oldItem = { ...rawOld, publishedAt: clampPublishedAt(rawOld.publishedAt, rawOld.firstSeenAt, nowIso) };
     if (!isItemExpired(oldItem, { retentionHours })) {

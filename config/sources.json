@@ -4,22 +4,6 @@
   "newBadgeMinutes": 120,
   "sources": [
     {
-      "id": "coolenjoy-jirum",
-      "name": "쿨엔조이 지름·알뜰",
-      "shortName": "쿨엔조이",
-      "type": "coolenjoy-html",
-      "urls": [
-        "https://coolenjoy.net/bbs/jirum",
-        "https://coolenjoy.net/bbs/jirum?page=2",
-        "https://coolenjoy.net/bbs/jirum?page=3"
-      ],
-      "siteUrl": "https://coolenjoy.net/bbs/jirum",
-      "color": "#2563eb",
-      "defaultSsalmeok": false,
-      "onlySsalmeok": false,
-      "limit": 30
-    },
-    {
       "id": "ppomppu-ali",
       "name": "뽐뿌 알리뽐뿌",
       "shortName": "알리뽐뿌",
@@ -321,19 +305,6 @@
       "defaultSsalmeok": false,
       "onlySsalmeok": true,
       "limit": 25
-    },
-    {
-      "id": "coolenjoy-special",
-      "name": "쿨엔조이 특가존",
-      "shortName": "쿨엔 특가존",
-      "type": "coolenjoy-html",
-      "url": "https://coolenjoy.net/bbs/29",
-      "siteUrl": "https://coolenjoy.net/bbs/29",
-      "color": "#1d4ed8",
-      "defaultBoardCategory": "PC/IT",
-      "defaultSsalmeok": false,
-      "onlySsalmeok": false,
-      "limit": 20
     },
     {
       "id": "eventskr-main",

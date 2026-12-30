@@ -306,97 +306,6 @@ function parseDealbadaHtml(html, source) {
   return items;
 }
 
-function parseCoolenjoyHtml(html, source) {
-  const items = [];
-  const rows = html.split(/<li class="d-md-table-row/i).slice(1);
-
-  for (const row of rows) {
-    if (items.length >= (source.limit || 30)) break;
-    if (/bg-light|공지/.test(row.slice(0, 260))) continue;
-
-    const aMatch = row.match(/<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/(?:jirum|29|daybook)\/\d+)"[^>]*class="na-subject"[^>]*>([\s\S]*?)<\/a>/i);
-    if (!aMatch) continue;
-
-    const url = aMatch[1];
-    const title = stripHtml(aMatch[2]);
-    if (!title) continue;
-
-    const catMatch = row.match(/<div id="abcd">([\s\S]*?)<\/div>/i);
-    const boardCategory = catMatch ? stripHtml(catMatch[1]) : 'PC/IT';
-
-    const cmtMatch = row.match(/view_comment_f\.php[^>]+>(\d+)<\/a>/i);
-    const comments = cmtMatch ? Number(cmtMatch[1]) || 0 : 0;
-
-    const priceMatch = row.match(/<span class="sr-only">가격<\/span>[\s\S]*?<font[^>]*>([\s\S]*?)<\/font>/i);
-    const priceSnippet = priceMatch ? stripHtml(priceMatch[1]) : '';
-
-    const dateMatch = row.match(/<span class="sr-only">등록일<\/span>\s*([\d:.\-]+)/i);
-    const publishedAt = parseDateSafe(dateMatch ? dateMatch[1].replace(/\./g, '-') : '');
-
-    const likeMatch = row.match(/<span class="sr-only">추천<\/span>\s*(\d+)/i);
-    const likes = likeMatch ? Number(likeMatch[1]) || 0 : 0;
-
-    const isEnded = /line-through|종료|품절/i.test(row.slice(0, 900));
-
-    const hasPriceInTitle = /\d{1,3}(?:,\d{3})+\s*원|\d+(?:\.\d+)?\s*만\s*원|\$\s*\d+/i.test(title);
-    items.push({
-      id: makeStableId(source.id, url),
-      sourceId: source.id,
-      sourceName: source.name,
-      sourceShort: source.shortName,
-      sourceColor: source.color,
-      title: priceSnippet && !hasPriceInTitle && !title.includes(priceSnippet) ? `${title} (${priceSnippet})` : title,
-      url,
-      snippet: '',
-      author: '',
-      thumbnail: '',
-      boardCategory,
-      publishedAt,
-      comments,
-      likes,
-      views: 0,
-      isEnded,
-    });
-  }
-
-  if (items.length === 0) {
-    // 쿨엔조이 특가존(bbs/29) 갤러리 카드 레이아웃 지원
-    const seen = new Set();
-    const cardRe = /<a\s+href="(https:\/\/coolenjoy\.net\/bbs\/29\/(\d+))"[^>]*>\s*<img[^>]+src="([^"]+)"[^>]+alt="([^"]+)"/gi;
-    for (const m of html.matchAll(cardRe)) {
-      if (items.length >= (source.limit || 20)) break;
-      const [, url, id, thumb, rawTitle] = m;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const title = stripHtml(rawTitle);
-      if (!title || title.length < 4) continue;
-      const near = html.slice(m.index, Math.min(html.length, m.index + 900));
-      const isEnded = /종료|마감|완료/i.test(near.slice(0, 650));
-      items.push({
-        id: makeStableId(source.id, url),
-        sourceId: source.id,
-        sourceName: source.name,
-        sourceShort: source.shortName,
-        sourceColor: source.color,
-        title,
-        url,
-        snippet: '쿨엔조이 공식 특가존',
-        author: '',
-        thumbnail: sanitizeThumbnailUrl(thumb),
-        boardCategory: 'PC/IT',
-        publishedAt: new Date().toISOString(),
-        syntheticDate: true,
-        comments: 0,
-        likes: 3,
-        views: 0,
-        isEnded,
-      });
-    }
-  }
-
-  return items;
-}
-
 function parseFmkoreaHtml(html, source) {
   const items = [];
   const blocks = html.split(/<li class="li\s+/i).slice(1);
@@ -1192,8 +1101,6 @@ function parseByType(text, source) {
       return parseClienHtml(text, source);
     case 'dealbada-html':
       return parseDealbadaHtml(text, source);
-    case 'coolenjoy-html':
-      return parseCoolenjoyHtml(text, source);
     case 'fmkorea-html':
       return parseFmkoreaHtml(text, source);
     default:

@@ -17,16 +17,6 @@ const range = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => 
 
 const BACKFILL_SOURCES = [
   {
-    id: 'coolenjoy-jirum',
-    name: '쿨엔조이 지름·알뜰',
-    shortName: '쿨엔조이',
-    type: 'coolenjoy-html',
-    color: '#2563eb',
-    limit: 30,
-    delayMs: 350,
-    urls: range(1, 10).map((p) => (p === 1 ? 'https://coolenjoy.net/bbs/jirum' : `https://coolenjoy.net/bbs/jirum?page=${p}`)),
-  },
-  {
     id: 'ppomppu-overseas',
     name: '뽐뿌 해외뽐뿌',
     shortName: '해외뽐뿌',

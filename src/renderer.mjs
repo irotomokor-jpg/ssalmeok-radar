@@ -2794,6 +2794,10 @@ export function renderHtml(payload) {
         return age >= -10 * 60 * 1000 && age <= newMs;
       };
 
+      // 탭 갯수: 한국 시간으로 오늘 올라온 글만 셈
+      const kstDay = (ts) => Math.floor((ts + 9 * 3600 * 1000) / 86400000);
+      const isPostedToday = (item) => item._ts > 0 && kstDay(item._ts) === kstDay(Date.now());
+
       // IT 탭: IT 딜 전체. 커피머신·면도기 같은 생활가전은 생활용품 탭에서만 노출
       const isItDeal = (i) => Boolean(i.techSub) && !i.isGame && !i.isGifticon && !(i.techSub === 'appliance' && i.livingSub);
 
@@ -2952,27 +2956,29 @@ export function renderHtml(payload) {
 
       function renderHero() {
         const items = (DATA.items || []).filter(isLiveItem);
-        const totalTech = items.filter(isItDeal).length;
-        const totalGift = items.filter((i) => i.isGifticon).length;
-        const totalSsal = items.filter((i) => i.isSsalmeok && !i.isGame).length;
-        const totalGame = items.filter((i) => i.isGame).length;
+        const todayItems = items.filter(isPostedToday);
+        const totalTech = todayItems.filter(isItDeal).length;
+        const totalGift = todayItems.filter((i) => i.isGifticon).length;
+        const totalSsal = todayItems.filter((i) => i.isSsalmeok && !i.isGame).length;
+        const totalGame = todayItems.filter((i) => i.isGame).length;
+        const todayHeadline = (label, count) => count > 0
+          ? '오늘 올라온 ' + label + ' <strong>' + count + '건</strong>'
+          : '오늘 올라온 ' + label + ' 글이 아직 없어요';
 
-        const techCount = items.filter((i) => isItDeal(i) && !state.done.has(i.id)).length;
         const techHotCount = items.filter((i) => isItDeal(i) && i.isHotTechDeal && !state.done.has(i.id)).length;
         const giftCount = items.filter((i) => i.isGifticon && !state.done.has(i.id)).length;
-        const ssalCount = items.filter((i) => i.isSsalmeok && !i.isGame && !state.done.has(i.id)).length;
         const techNewCount = items.filter((i) => isItDeal(i) && isNewItem(i)).length;
 
         document.getElementById('cntTech').textContent = totalTech;
-        const totalFood = items.filter(isFoodDeal).length;
+        const totalFood = todayItems.filter(isFoodDeal).length;
         document.getElementById('cntFood').textContent = totalFood;
         document.getElementById('mCntFood').textContent = totalFood;
-        const totalLiving = items.filter(isLivingDeal).length;
+        const totalLiving = todayItems.filter(isLivingDeal).length;
         document.getElementById('cntLiving').textContent = totalLiving;
         document.getElementById('mCntLiving').textContent = totalLiving;
         document.getElementById('cntGift').textContent = totalGift;
         document.getElementById('cntSsal').textContent = totalSsal;
-        document.getElementById('cntAll').textContent = items.length;
+        document.getElementById('cntAll').textContent = todayItems.length;
         document.getElementById('cntGame').textContent = totalGame;
 
         document.getElementById('mCntTech').textContent = totalTech;
@@ -2985,16 +2991,14 @@ export function renderHtml(payload) {
         const cta = document.getElementById('heroCtaBtn');
 
         if (state.tab === 'gifticon') {
-          eyebrow.textContent = '응모 방식별 필터 · 자동입력 연동';
-          headline.innerHTML = giftCount > 0
-            ? '안 받은 기프티콘 <strong>' + giftCount + '개</strong>가 있어요'
-            : '오늘 기프티콘을 모두 확인했어요';
+          eyebrow.textContent = '안 받은 이벤트 ' + giftCount + '개 · 자동입력 연동';
+          headline.innerHTML = todayHeadline('기프티콘', totalGift);
           cta.textContent = '5개 한 번에 열기';
           cta.className = 'hero-cta';
           cta.onclick = () => openBatchGifticons(5);
         } else if (state.tab === 'tech') {
           eyebrow.textContent = '초특가 ' + techHotCount + '건 포함 · ' + (DATA.sources || []).length + '개 소스';
-          headline.innerHTML = 'IT·전자 딜 <strong>' + techCount + '건</strong>';
+          headline.innerHTML = todayHeadline('IT·전자 딜', totalTech);
           cta.textContent = state.chip === 'new' ? '전체 보기' : '방금 뜬 글 ' + techNewCount;
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -3004,9 +3008,8 @@ export function renderHtml(payload) {
             renderFeed();
           };
         } else if (state.tab === 'food') {
-          const foodLeft = items.filter((i) => isFoodDeal(i) && !state.done.has(i.id)).length;
           eyebrow.textContent = '간편식 · 고기 · 과일 · 커피 · 간식';
-          headline.innerHTML = '식품 특가 <strong>' + foodLeft + '건</strong>';
+          headline.innerHTML = todayHeadline('식품 특가', totalFood);
           cta.textContent = state.chip === 'under10k' ? '전체 보기' : '1만원 이하';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -3016,9 +3019,8 @@ export function renderHtml(payload) {
             renderFeed();
           };
         } else if (state.tab === 'living') {
-          const livingLeft = items.filter((i) => isLivingDeal(i) && !state.done.has(i.id)).length;
           eyebrow.textContent = '주방 · 세제 · 난방 · 가구 · 공구';
-          headline.innerHTML = '생활용품 특가 <strong>' + livingLeft + '건</strong>';
+          headline.innerHTML = todayHeadline('생활용품 특가', totalLiving);
           cta.textContent = state.chip === 'under10k' ? '전체 보기' : '1만원 이하';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -3029,7 +3031,7 @@ export function renderHtml(payload) {
           };
         } else if (state.tab === 'ssalmeok') {
           eyebrow.textContent = '금융·코인 · 무료 · 퀴즈 · 포인트';
-          headline.innerHTML = '바로 챙길 쌀먹 혜택 <strong>' + ssalCount + '건</strong>';
+          headline.innerHTML = todayHeadline('쌀먹 혜택', totalSsal);
           cta.textContent = state.chip === 'quiz' ? '전체 혜택' : '퀴즈만 보기';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -3040,7 +3042,7 @@ export function renderHtml(payload) {
           };
         } else if (state.tab === 'game') {
           eyebrow.textContent = '에픽 무료배포 · 스팀 · 콘솔';
-          headline.innerHTML = '게임 무료·할인 <strong>' + totalGame + '건</strong>';
+          headline.innerHTML = todayHeadline('게임 무료·할인', totalGame);
           cta.textContent = state.chip === 'free' ? '전체 게임' : '무료만 보기';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {
@@ -3050,8 +3052,8 @@ export function renderHtml(payload) {
             renderFeed();
           };
         } else {
-          eyebrow.textContent = '전체 커뮤니티 실시간 피드';
-          headline.innerHTML = '총 <strong>' + items.length + '건</strong>의 핫딜이 모여 있어요';
+          eyebrow.textContent = '최근 며칠 글까지 모두 ' + items.length + '건';
+          headline.innerHTML = todayHeadline('핫딜', todayItems.length);
           cta.textContent = state.source === 'all' ? '사이트 선택' : '필터 해제';
           cta.className = 'hero-cta soft';
           cta.onclick = () => {

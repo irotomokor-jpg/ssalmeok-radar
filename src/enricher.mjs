@@ -444,20 +444,6 @@ function parseDealbadaDetail(html) {
   return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
 }
 
-function parseCoolenjoyDetail(html) {
-  const ended = detectEndedInHtml(html);
-  const headerChunk = (html.match(/<section id="bo_v_link"[\s\S]*?<\/section>/gi) || []).join('\n');
-  const bodyChunk = [
-    ...(html.match(/<div id="bo_v_con"[\s\S]*?<\/div>/gi) || []),
-    ...(html.match(/<div class="view-content[\s\S]*?<\/div>/gi) || []),
-  ].join('\n');
-  const candidates = [
-    ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
-    ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
-  ];
-  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
-}
-
 function parseEventsKrDetail(html) {
   const ended = detectEndedInHtml(html);
   const beforeFooter = html.split(/<footer\b/i)[0] || html;
@@ -696,9 +682,6 @@ async function extractDetailForItem(item) {
   } else if (item.sourceId.startsWith('dealbada-')) {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
     parsed = parseDealbadaDetail(html);
-  } else if (item.sourceId.startsWith('coolenjoy-')) {
-    const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 1 });
-    parsed = parseCoolenjoyDetail(html);
   } else if (item.sourceId === 'meeco-price') {
     const html = await fetchWithRetry(item.url, { encoding: 'utf-8', timeoutMs: 8000, retries: 0 });
     parsed = parseMeecoDetail(html);
@@ -715,9 +698,7 @@ async function extractDetailForItem(item) {
 }
 
 // 상세 페이지에서 직행 링크를 뽑을 수 있는 소스
-const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|coolenjoy-|clien-jirum$|ruliweb-hotdeal$|meeco-price$|gigglehd-hotdeal$|eventskr-main$)/;
-// 상세 수집을 전체 딜로 넓히지 않고 기존 범위(초특가·모음글)만 유지하는 소스
-const LIMITED_DETAIL_RE = /^coolenjoy-/;
+const DETAIL_SOURCE_RE = /^(?:ppomppu-|dealbada-|clien-jirum$|ruliweb-hotdeal$|meeco-price$|gigglehd-hotdeal$|eventskr-main$)/;
 const MAX_ENTRY_TRIES = 3;
 const RETRY_AFTER_MS = 6 * 3600 * 1000;
 // 링크 판별을 고친 시각. 그 전에 "링크 없음"으로 끝난 글은 새 기준으로 다시 확인
@@ -726,7 +707,6 @@ const RESOLVER_FIXED_AT = Date.parse('2026-12-30T10:55:00+09:00');
 function needsEntryLookup(it, now) {
   if (it.isEnded || !DETAIL_SOURCE_RE.test(it.sourceId)) return false;
   const isPriority = it.isHotTechDeal || it.isGifticon || it.sourceId === 'ppomppu-event' || isMultiProductTitle(it.title || '');
-  if (LIMITED_DETAIL_RE.test(it.sourceId) && !isPriority) return false;
   // 확인했지만 링크가 없던 글이 매 주기 조회 한도를 차지하지 않도록 간격을 두고 최대 3번만 재시도
   const tries = Number(it.entryTriedAt || 0) < RESOLVER_FIXED_AT ? 0 : Number(it.entryTries || 0);
   if (it.entryTries && !tries && !it.entryUrl && !(it.subLinks || []).length) return true;
@@ -840,7 +820,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
   return { checked: targets.length, found, multiFound, thumbsFound, endedFound };
 }
 
-const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'coolenjoy-', 'dealbada-', 'ruliweb-hotdeal'];
+const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'dealbada-', 'ruliweb-hotdeal'];
 
 // 이미 등록된 인기 IT 초특가 중 30분 이상 재확인 안 된 상위 딜의 원문·댓글을 주기적으로 재검사해 품절 즉시 제거
 export async function recheckHotDealsLiveness(items, { maxRechecks = 12, intervalMs = 30 * 60 * 1000 } = {}) {
