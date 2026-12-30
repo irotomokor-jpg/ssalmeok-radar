@@ -176,3 +176,11 @@ test('질문 글과 깨진 기호 정리', () => {
     assert.equal(isNoiseItem({ sourceId: 'ppomppu-money', title }), false, title);
   assert.equal(classifyItem({ title: '이벤트', snippet: '&amp;lt;특가&amp;gt; A&amp;amp;B&amp;nbsp;쿠폰 &n...' }, {}).snippet, '<특가> A&B 쿠폰');
 });
+
+test('[에픽] 무료 배포는 게임, 로봇청소기는 게임이 아님', async () => {
+  const { classifyItem } = await import('../src/classifier.mjs');
+  const game = (title) => classifyItem({ title, url: 'https://example.com/1', sourceId: 'clien-jirum', publishedAt: new Date().toISOString() }, { id: 'clien-jirum', type: 'hotdeal' }).isGame;
+  assert.equal(game("[에픽] Another Crab's Treasure 무료"), true);
+  assert.equal(game('[네이버] 에픽 하이 앨범 (15,000원/무료배송)'), false);
+  assert.equal(game('[지마켓] 로보락 S9 (890,000원/무료)'), false);
+});

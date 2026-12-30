@@ -1,6 +1,7 @@
+import { groupSameProducts } from './same_product.mjs';
 import { applyAiEnded } from './ai_ended.mjs';
 import { makeDailyPicks } from './ai_picks.mjs';
-import { applyAiSummaries } from './ai_summary.mjs';
+import { aiDeadline, applyAiSummaries } from './ai_summary.mjs';
 import { applyAiCategories, loadGeminiKey } from './ai_titles.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -353,6 +354,7 @@ export async function runUpdate() {
         sourceType: oldItem.sourceType || src?.type || '',
       };
       const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
+      if (oldItem.aiUntil && (!reclass.deadlineTs || reclass.deadlineTs === oldItem.aiUntil)) Object.assign(reclass, aiDeadline(oldItem.aiUntil));
       if (isItemExpired(reclass, { retentionHours })) {
         const reason = endReasonOf(reclass);
         if (reason) endedMap.set(oldItem.id, markEnded({ ...oldItem, deadline: reclass.deadline, deadlineTs: reclass.deadlineTs }, reason));
@@ -389,6 +391,7 @@ export async function runUpdate() {
   for (const { items } of results) {
     for (const fresh of items) {
       const prev = prevById.get(fresh.id);
+      if (prev?.aiUntil && !fresh.deadlineTs) Object.assign(fresh, aiDeadline(prev.aiUntil), { aiUntil: prev.aiUntil });
       if (isItemExpired(fresh, { retentionHours })) {
         // 보여주던 딜이 품절·종료로 바뀌었으면 목록에서 "종료"로 표시 (처음 봤을 때 이미 끝난 글은 넣지 않음)
         const reason = endReasonOf(fresh);
@@ -435,6 +438,8 @@ export async function runUpdate() {
         winners: prev?.winners || '',
         aiCat: prev?.title === fresh.title ? prev?.aiCat || '' : '',
         announce: prev?.announce || '',
+        sameAs: prev?.sameAs || [],
+        notSame: prev?.notSame || [],
         endSeen: Number(prev?.endSeen || 0),
         endDoubt: Boolean(prev?.endDoubt),
         aiRead: Boolean(prev?.aiRead),
@@ -510,6 +515,7 @@ export async function runUpdate() {
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
   const units = applyUnitPrices(liveItems, previous.units || {});
   applyBargainRank(liveItems);
+  const groupStats = await groupSameProducts(liveItems);
   const pickStats = await makeDailyPicks(liveItems, previous.picks);
   const affStats = await applyAffiliateLinks(liveItems);
 
@@ -521,6 +527,7 @@ export async function runUpdate() {
   if (aiStats.asked || aiStats.applied || aiStats.error) extraLogs.push(`Gemini 분류 ${aiStats.applied}건(새로 ${aiStats.asked}건)${aiStats.error ? ' ' + aiStats.error.slice(0, 80) : ''}`);
   if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
   if (endStats.asked || endStats.error) extraLogs.push(`Gemini 종료 확인 ${endStats.asked}건(종료 ${endStats.ended}건 · 의심 ${endStats.doubt}건)${endStats.error ? ' ' + endStats.error.slice(0, 80) : ''}`);
+  if (groupStats.grouped || groupStats.error) extraLogs.push(`같은 상품 묶음 ${groupStats.grouped}개(새로 ${groupStats.asked}쌍 확인)${groupStats.error ? ' ' + groupStats.error.slice(0, 80) : ''}`);
   if (pickStats.made || pickStats.error) extraLogs.push(`오늘의 추천 ${pickStats.made ? pickStats.picks.items.length + '건 선정' : pickStats.error.slice(0, 80)}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
@@ -571,7 +578,7 @@ function compactItem(item) {
     financeCount,
     gameCount,
     livingCount,
-    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40), endAsked: endStats.asked, endFound: endStats.ended, endDoubt: endStats.doubt, endError: endStats.error.slice(0, 40) },
+    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40), endAsked: endStats.asked, endFound: endStats.ended, endDoubt: endStats.doubt, endError: endStats.error.slice(0, 40), groups: groupStats.grouped, groupError: groupStats.error.slice(0, 40) },
     picks: pickStats.picks,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),

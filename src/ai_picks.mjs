@@ -37,7 +37,7 @@ export function pickCandidates(items, now = Date.now()) {
   const fresh = (i) => now - Date.parse(i.publishedAt) < 24 * HOUR;
   const top = (list, score, n) => [...list].sort((a, b) => score(b) - score(a)).slice(0, n);
   const rank = (i) => i.bargainRank || 0;
-  const deals = items.filter((i) => rank(i) && fresh(i) && !i.aiSoldOut && !i.endDoubt && !i.isNewsArticle && !i.isGame);
+  const deals = items.filter((i) => rank(i) && fresh(i) && !i.groupOf && !i.aiSoldOut && !i.endDoubt && !i.isNewsArticle && !i.isGame);
   const isIt = (i) => i.isHotTechDeal;
   const events = usable.filter((i) => (i.isGifticon || i.isSsalmeok) && i.deadlineTs > now + 6 * HOUR && !i.priceKrw);
   return [

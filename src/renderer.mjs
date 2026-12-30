@@ -1053,6 +1053,10 @@ export function renderHtml(payload) {
       line-height: 1.4;
       color: var(--text-2);
     }
+    .offers-line { display: block; margin-top: 4px; padding: 3px 0; border: 0; background: none; color: var(--blue); font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; }
+    .offer-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; font-size: 13.5px; }
+    .offer-row + .offer-row { border-top: 1px solid var(--divider); }
+    .offer-row b { flex-shrink: 0; }
     .note-line.warn { color: var(--red); font-weight: 600; }
 
     .cond-row {
@@ -3142,6 +3146,14 @@ export function renderHtml(payload) {
         document.querySelector('[data-qsort="discount"]').style.display = isDaily && state.sort !== 'discount' ? 'none' : '';
       }
 
+      function renderOffersHtml(item) {
+        const offers = otherOffers(item);
+        if (!offers.length) return '';
+        return '<div class="detail-meta" style="margin-top:4px;">같은 상품을 파는 다른 글</div><div style="margin-bottom:12px;">' + offers.map((o) =>
+          '<a class="offer-row" href="' + esc(o.entryUrl || o.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(offerPlace(o) + ' · ' + o.sourceShort + ' · ' + postedLabel(o)) + '</span><b>' + esc(o.priceText) + '</b></a>'
+        ).join('') + '</div>';
+      }
+
       const picksSheet = document.getElementById('picksSheet');
       function livePicks() {
         return ((DATA.picks && DATA.picks.items) || [])
@@ -3527,8 +3539,18 @@ export function renderHtml(payload) {
         }
         // 제목에 있는 딜, 입력한 말 그대로인 딜, 최신 글 순서
         hits.sort((a, b) => a.score - b.score || (b.item._ts || 0) - (a.item._ts || 0));
-        return hits.map((h) => h.item);
+        return hideGrouped(hits.map((h) => h.item));
       }
+
+      // 같은 상품은 가장 싼 글만 보여 줌. 대표 글이 같은 목록에 없으면 그대로 둠
+      function hideGrouped(list) {
+        const shown = new Set(list.map((i) => i.id));
+        return list.filter((i) => !i.groupOf || isEndedItem(i) || !shown.has(i.groupOf) || isEndedItem(findItem(i.groupOf)));
+      }
+      const otherOffers = (item) => (DATA.items || [])
+        .filter((i) => i.groupOf === item.id && isLiveItem(i))
+        .sort((a, b) => (a._sortPrice || 0) - (b._sortPrice || 0));
+      const offerPlace = (i) => i.shopName || (i.title.match(/^\\s*\\[([^\\]]{1,12})\\]/) || [])[1] || i.sourceShort;
 
       function renderSearchHead(count) {
         const on = isSearching();
@@ -3659,7 +3681,7 @@ export function renderHtml(payload) {
           return (b._ts || 0) - (a._ts || 0);
         });
 
-        return list;
+        return ['star', 'recent', 'posted', 'new'].includes(state.chip) ? list : hideGrouped(list);
       }
 
       function pickPrimaryReason(item) {
@@ -3917,6 +3939,8 @@ export function renderHtml(payload) {
             : '';
           const doubt = !ended && (item.endDoubt || item.aiSoldOut);
           const noteText = doubt ? '종료 의심 · 댓글을 확인해 주세요' : item.quickAnswer && /정답/.test(item.aiNote || '') ? '' : item.aiNote;
+          const offers = ended || state.chip === 'posted' ? [] : otherOffers(item);
+          const offersHtml = offers.length ? '<button class="offers-line" data-action="peek" data-id="' + esc(item.id) + '">같은 상품 ' + offers.length + '곳 더 · ' + esc(offerPlace(offers[0]) + ' ' + offers[0].priceText) + ' ›</button>' : '';
           const noteHtml = noteText ? '<div class="note-line' + (doubt ? ' warn' : '') + '">' + esc(noteText) + '</div>' : '';
 
           const thumbCountHtml = isMultiRoundup
@@ -3949,6 +3973,7 @@ export function renderHtml(payload) {
                 titleHtml +
                 prizeHtml +
                 noteHtml +
+                offersHtml +
                 (highlightParts.length ? '<div class="row-highlight' + (item.shippingKrw > 0 && item.totalPriceKrw > 0 ? ' has-fee' : '') + '">' + highlightParts.join('') + '</div>' : '') +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
@@ -4313,6 +4338,7 @@ export function renderHtml(payload) {
                 (item.priceNote ? '<span class="price-approx">' + esc(item.priceNote) + '</span>' : '') +
               '</div>'
             : '') +
+          renderOffersHtml(item) +
           renderPriceChartHtml(item) +
           renderCompareBarHtml(item) +
           (item.quickAnswer

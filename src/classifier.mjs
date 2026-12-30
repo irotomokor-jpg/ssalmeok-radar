@@ -77,7 +77,7 @@ const RULES = [
 // 게임 판별 규칙 (별도 후순위 탭 + 🎮 아이콘 통일)
 const GAME_CATEGORY_RE = /(?:게임|game|S\/W|콘솔|패키지)/i;
 const GAME_KEYWORD_RE =
-  /(?:에픽\s*(?:게임즈|스토어)|epic\s*(?:games|store)|gog\.com|프라임\s*게이밍|닌텐도|스위치\s*(?:2(?!\d|\s*(?:구|개|p\b))|게임|타이틀|패키지|oled|라이트|온라인)|nintendo|switch\s*(?:게임|타이틀|패키지|2)|ps5|ps4|플스|플레이스테이션|xbox|게임패스|데이원\s*에디션|슈퍼셀|브롤스타즈|클래시로얄|메이플\s*(?:스토리|랜드|m\b)|로스트아크|던파|배틀그라운드|오버워치|발로란트|리그오브레전드|원신|스타레일|젠레스|몬스터헌터|엘든링|사이버펑크|데스루프|모뉴먼트\s*밸리|ready\s*or\s*not|unbeatable|together\s*after\s*dark|dungeon\s*clawler|dlc|게임\s*할인|인디게임)/i;
+  /^\s*[[(]\s*(?:에픽|epic)\s*[\])].*무료(?!\s*배송)|(?:에픽\s*(?:게임즈|스토어)|epic\s*(?:games|store)|gog\.com|프라임\s*게이밍|닌텐도|스위치\s*(?:2(?!\d|\s*(?:구|개|p\b))|게임|타이틀|패키지|oled|라이트|온라인)|nintendo|switch\s*(?:게임|타이틀|패키지|2)|ps5|ps4|플스|플레이스테이션|xbox|게임패스|데이원\s*에디션|슈퍼셀|브롤스타즈|클래시로얄|메이플\s*(?:스토리|랜드|m\b)|로스트아크|던파|배틀그라운드|오버워치|발로란트|리그오브레전드|원신|스타레일|젠레스|몬스터헌터|엘든링|사이버펑크|데스루프|모뉴먼트\s*밸리|ready\s*or\s*not|unbeatable|together\s*after\s*dark|dungeon\s*clawler|dlc|게임\s*할인|인디게임)/i;
 
 // "스팀"은 청소기·다리미·닭가슴살에도 쓰이므로 상점 이름 자리에 있거나 게임 관련 말이 뒤따를 때만 게임으로 봄
 const STEAM_STORE_RE =
@@ -742,7 +742,7 @@ function readPrice(masked) {
 
   const usdMatch =
     title.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/) ||
-    title.match(/(\d+(?:\.\d{1,2})?)\s*(?:달러|불)/) ||
+    title.match(/(\d+(?:\.\d{1,2})?)\s*(?:달러|불|USD\b)/i) ||
     (/아마존|amazon/i.test(title) ? title.match(/\b(\d{1,4}\.\d{2})\b/) : null);
   if (usdMatch) {
     const val = Number(usdMatch[1].replace(/,/g, ''));
