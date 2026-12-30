@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 23:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 23:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [톡딜] 하빗 클립 버즈 오픈형 블루투스 이어폰 TW980 (28,900원/무료) · 28,900원</title>
+      <link>https://store.kakao.com/mdti/products/430878699</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759800</guid>
+      <pubDate>Wed, 30 Dec 2026 23:53:26 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: 28,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 타이어 압력게이지 테스터($8.44/무료) 남성 버클벨트($1.4/무료) 남성 겨울자켓($11.58/무료) · $8.44</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110370</link>
@@ -15,6 +23,14 @@
       <pubDate>Wed, 30 Dec 2026 23:40:45 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: $8.44 (약 1.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] KB증권 &quot;LG화학, 2차전지·석유화학 업황 회복 기대…지주사 할인 축소 가능성&quot;</title>
+      <link>https://news.google.com/rss/articles/CBMidEFVX3lxTE03WFFSTjUzRjN6ZWYxVnNOVGQtblNzdmhwd0YtMGQ0YlR0N3dpUTBTRncxc2JKTDBPWGtreVVleXBZZGlaR1ZDMUpEbTFhUXdsSms3UTJ5TlV5TDVaSlE4Mkxob2dpeUVCSWFBbU9YZGxQUHZa?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:lE4Mkxob2dpeUVCSWFBbU9YZGxQUHZa?oc=5</guid>
+      <pubDate>Wed, 30 Dec 2026 23:39:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
     <item>
       <title>[핫딜] [itch.io]PC Hotdog Killer+Donut Killer(무료/무료) · 무료</title>
@@ -199,14 +215,6 @@
       <pubDate>Wed, 30 Dec 2026 16:09:55 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 15:00:16 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [1+1] 헤디안 단백질 샴푸 1L (12,333원) 바디워시(12,333원) 바디로션(12,453원/무료) · 12,453원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110362</link>
-      <guid isPermaLink="false">ppomppu-ali:110362</guid>
-      <pubDate>Wed, 30 Dec 2026 15:00:03 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 12,453원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
