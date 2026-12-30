@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 14:46` · 수집 소스 `37/37` 정상 · 라이브 `798건` (IT 초특가 `13` · 기프티콘 `59` · 금융·코인 `18`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 14:56` · 수집 소스 `37/37` 정상 · 라이브 `799건` (IT 초특가 `13` · 기프티콘 `57` · 금융·코인 `18`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -15,10 +15,10 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
-| [SANDISK 512GB microSD Express 99.99...](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
+| [SANDISK 512GB microSD Express 99.99$](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
-| [[보조배터리 특가] 벤션 65W 2만 ($22) CCC인증 22.5W 1만 ($9) 45W 2](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110138) | $22 | 알리뽐뿌 |
-| [벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($15) /...](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110283) | $9 | 알리뽐뿌 |
+| [[보조배터리 특가] 벤션 65W 2만 ($22) CCC인증 22.5W 1만 ($9) 45W 2](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110138) | $22 · 무료배송 | 알리뽐뿌 |
+| [벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110283) | $9 · 무료배송 | 알리뽐뿌 |
 | [Baseus Bowie MC2 AIR 클립형 이어폰 ($23) 무배](https://s.click.aliexpress.com/e/./_c3ZIAPoc?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&aff_fsk=_c43ZTv5&aff_platform=api-new-link-generate&sk=_c43ZTv5&aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&terminal_id=b5d4d337f09b44b8bae43f5c32932b1f) | $23 · 무료배송 | 알리 |
 
 ### 추천 기프티콘 · 경품 TOP 5
@@ -27,9 +27,9 @@
 |---|---|---|
 | [[카카오페이] 선착순 2천원 할인 타겟쿠폰 (12/30)](https://bbs.ruliweb.com/market/board/1020/read/110273) | 웹페이지 응모 | 진행중 |
 | [카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551095) | 웹페이지 응모 | 진행중 |
-| [[배스킨라빈스] 1만원 이상 구입시 50% 할인 해피앱 쿠폰 (12/28...](https://napi.happypointcard.com/page/event/event-view.spc?eventseq=ae6f4ca9a9a8aab6b1e327dd7d9aad85) | 배스킨라빈스 | 진행중 |
 | [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트! (](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | ~12/30 |
 | [[얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~](https://event.danawa.com/ultimakea_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
+| [[디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1](https://event.danawa.com/dndcoma_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
 <!-- LIVE_BOARD_END -->
 
 ---
