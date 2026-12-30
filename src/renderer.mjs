@@ -1120,6 +1120,9 @@ export function renderHtml(payload) {
       color: #fff;
     }
 
+    /* 모바일 목록 전용: 저장 + 상세 */
+    .row-mini { display: none; }
+
     .toss-cta.coupon-mini {
       height: 26px;
       padding: 0 9px;
@@ -1548,6 +1551,25 @@ export function renderHtml(payload) {
     .btn-full:active { transform: scale(0.97); }
     .btn-full.soft { background: var(--blue-soft); color: var(--blue); }
     .btn-full.gray { background: var(--chip-bg); color: var(--text-2); }
+
+    /* 세로로 쌓이는 설정 창에서는 버튼이 눌려 납작해지지 않게 높이 고정 */
+    .sheet-pane > * { flex-shrink: 0; }
+    .sheet-pane > .btn-full { flex: 0 0 auto; width: 100%; }
+
+    .kw-preview { display: flex; flex-direction: column; gap: 5px; }
+    .kw-preview:empty { display: none; }
+    .kw-hit { display: flex; align-items: baseline; gap: 7px; font-size: 12px; color: var(--text-3); min-width: 0; }
+    .kw-hit b { color: var(--text-1); font-weight: 700; flex-shrink: 0; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kw-hit .n { color: var(--blue); font-weight: 800; flex-shrink: 0; }
+    .kw-hit .n.zero { color: var(--text-3); }
+    .kw-hit .ex { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* 검색 중에는 탭 요약·추천·출석을 접고 결과만 보여줌 */
+    .search-head { display: none; margin: 14px 2px 10px; font-size: 15px; font-weight: 700; color: var(--text-1); line-height: 1.45; }
+    .search-head strong { color: var(--blue); }
+    .search-head .also { display: block; font-size: 12px; font-weight: 600; color: var(--text-3); }
+    body.searching .search-head { display: block; }
+    body.searching :is(.hero-card, .carousel-section, .progress-wrap, .daily-card, .filter-row, .util-bar) { display: none !important; }
 
     .bookmarklet-box {
       padding: 14px;
@@ -2007,15 +2029,26 @@ export function renderHtml(payload) {
 
       .filter-row { margin: 8px 0 6px; }
       .util-bar { margin: 0 0 8px; }
-      .row-sub-actions { margin-top: 2px; gap: 2px; }
-      .text-action { padding: 0 5px; }
-      @media (max-width: 345px) { .row-sub-actions { flex-wrap: wrap; } }
+      /* 완료·공유·원문은 상세 창에 있으므로 목록에서는 저장과 상세만 남김 */
+      .row-sub-actions { display: none; }
+      .row-mini { display: flex; align-items: center; justify-content: flex-end; margin: -2px -5px 0 0; }
+      .row-mini .text-action { min-height: 32px; padding: 0 6px; }
+      .row-mini .text-action svg { width: 16px; height: 16px; }
+      .row-right { margin-top: 0; gap: 2px; }
+      .acc-chev { margin-top: 0; height: 32px; }
+      /* 태그는 한 줄에 들어가는 만큼만 보여주고 나머지는 상세에서 확인 */
+      .row-highlight { margin-top: 3px; gap: 4px 6px; height: 22px; overflow: hidden; }
+      .row-highlight.has-fee { height: auto; min-height: 22px; }
+      .row-meta { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; margin-bottom: 1px; }
+      .header { transition: transform 0.2s ease; }
+      body.head-hidden .header { transform: translateY(-101%); }
       .mnav-label { font-size: 10.5px; }
 
       .feed-card { border-radius: 22px; }
 
       .feed-row {
-        padding: 12px 14px 4px;
+        padding: 11px 14px 10px;
+        contain-intrinsic-size: 0 96px;
         column-gap: 11px;
         row-gap: 0;
       }
@@ -2024,7 +2057,7 @@ export function renderHtml(payload) {
       .feed-row:active { background: var(--surface-press); }
 
       .thumb-box { width: 44px; height: 44px; border-radius: 14px; font-size: 20px; }
-      .row-title { font-size: 14.5px; line-height: 1.38; }
+      .row-title { font-size: 14.5px; line-height: 1.36; }
       .price-strong { font-size: 15px; }
 
       .toss-cta {
@@ -2099,7 +2132,7 @@ export function renderHtml(payload) {
 
       <div class="search-drawer" id="searchDrawer">
         <div class="search-wrap">
-          <input class="search-input" type="search" id="searchInput" placeholder="상품명, 브랜드, 기프티콘, 응모 방식 검색" />
+          <input class="search-input" type="search" id="searchInput" placeholder="모든 탭에서 상품명, 브랜드, 이벤트 검색" />
           <button class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">✕</button>
         </div>
       </div>
@@ -2191,6 +2224,7 @@ export function renderHtml(payload) {
     </div>
 
     <section class="pricedb-banner" id="priceDbBanner"></section>
+    <div class="search-head" id="searchHead" aria-live="polite"></div>
     <section class="feed-card" id="feedList"></section>
 
     <footer class="foot">
@@ -2199,8 +2233,6 @@ export function renderHtml(payload) {
       <button id="sourceSheetBtn">수집 상태</button>
       <span>·</span>
       <button id="sourceFilterBtn">사이트 선택</button>
-      <span>·</span>
-      <a href="https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;text-decoration:underline;">특가·이벤트 제보</a>
       <span>·</span>
       <a href="./e/" style="color:var(--text-2);font-weight:600;text-decoration:underline;">이벤트 목록</a>
       <span>·</span>
@@ -2279,11 +2311,13 @@ export function renderHtml(payload) {
           <label class="field-label" for="watchKwInput">관심 키워드 · 목표가 지정 (쉼표로 구분)</label>
           <input class="toss-input" id="watchKwInput" placeholder="예: 에어팟<=150000, SSD<=10만, 모니터, 스타벅스" />
           <div class="field-help"><b>키워드<=가격</b>으로 적으면 목표가 이하로 떨어졌을 때만 초록 <b>목표가 달성</b> 배지와 최우선 알림이 울려요.</div>
+          <div class="kw-preview" id="watchPreview" aria-live="polite"></div>
         </div>
         <div class="field-group">
           <label class="field-label" for="muteKwInput">숨길(제외) 키워드 (쉼표로 구분)</label>
           <input class="toss-input" id="muteKwInput" placeholder="예: 의자, 리필, 키즈폰" />
           <div class="field-help">불필요한 상품군을 피드에서 자동으로 가려줘요.</div>
+          <div class="kw-preview" id="mutePreview" aria-live="polite"></div>
         </div>
         <button class="btn-full" id="saveKeywordsBtn">키워드 저장하기</button>
       </div>
@@ -2425,9 +2459,16 @@ export function renderHtml(payload) {
       const savedDayState = loadJson(ROUTINE_DAY_KEY, { date: todayKst, checked: [] });
       const initialRoutineChecked = savedDayState.date === todayKst ? new Set(savedDayState.checked || []) : new Set();
 
+      // 새로고침해도 보던 탭과 필터를 유지 (창을 닫으면 초기화)
+      const VIEW_KEY = 'ssalmeok_view_v1';
+      const savedView = (() => {
+        try { return JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null') || {}; } catch { return {}; }
+      })();
+      const TAB_KEYS = ['tech', 'living', 'food', 'gifticon', 'ssalmeok', 'all', 'game'];
+
       const state = {
-        tab: 'tech',
-        chip: 'all',
+        tab: TAB_KEYS.includes(savedView.tab) ? savedView.tab : 'tech',
+        chip: typeof savedView.chip === 'string' ? savedView.chip : 'all',
         source: 'all',
         search: '',
         sort: 'latest',
@@ -2911,6 +2952,7 @@ export function renderHtml(payload) {
                 ? ALL_CHIPS
                 : DEFAULT_CHIPS;
         if (!chips.some((c) => c.key === state.chip)) state.chip = 'all';
+        try { sessionStorage.setItem(VIEW_KEY, JSON.stringify({ tab: state.tab, chip: state.chip })); } catch {}
         const el = document.getElementById('quickChips');
         el.innerHTML = chips.map((c) =>
           '<button class="chip ' + (state.chip === c.key ? 'active' : '') + '" data-chip="' + c.key + '">' + c.label + '</button>'
@@ -3189,8 +3231,123 @@ export function renderHtml(payload) {
         showToast(opened < picked.length ? '팝업 차단을 허용하면 한 번에 열려요' : '기프티콘 ' + opened + '개를 새 탭으로 열었어요');
       }
 
+      // 같은 뜻으로 쓰는 말끼리 묶음
+      const SAME_WORDS = [
+        ['휴지', '화장지', '두루마리'],
+        ['티비', 'tv', '텔레비전'],
+        ['노트북', '랩탑', 'laptop'],
+        ['보조배터리', '파워뱅크', 'power bank'],
+        ['이어폰', '이어버드', 'earbuds'],
+        ['헤드폰', '헤드셋', 'headphone'],
+        ['키보드', 'keyboard'],
+        ['마우스', 'mouse'],
+        ['모니터', 'monitor'],
+        ['스피커', 'speaker'],
+        ['핸드폰', '휴대폰', '스마트폰'],
+        ['그래픽카드', '그래픽 카드', 'gpu'],
+        ['아이폰', 'iphone'],
+        ['아이패드', 'ipad'],
+        ['에어팟', 'airpods'],
+        ['갤럭시', 'galaxy'],
+        ['삼성', 'samsung'],
+        ['소니', 'sony'],
+        ['로지텍', 'logitech'],
+        ['앤커', 'anker'],
+        ['샤오미', 'xiaomi'],
+        ['샌디스크', 'sandisk'],
+        ['레노버', 'lenovo'],
+        ['스타벅스', '스벅'],
+        ['올리브영', '올영'],
+        ['배달의민족', '배민'],
+        ['네이버페이', '네페', 'npay'],
+        ['카카오페이', '카페이'],
+        ['지마켓', 'g마켓', 'gmarket'],
+        ['아마존', 'amazon'],
+        ['알리익스프레스', '알리', 'aliexpress'],
+        ['플레이스테이션', '플스', 'ps5'],
+        ['엑스박스', '엑박', 'xbox'],
+        ['에어프라이어', '에어프라이기'],
+        ['선풍기', '써큘레이터', '서큘레이터'],
+        ['기프티콘', '모바일쿠폰', '모바일 쿠폰'],
+      ];
+      // 넓은 말로 찾으면 대표 상품도 함께 (반대 방향은 넓히지 않음)
+      const WIDER_WORDS = {
+        '생수': ['삼다수', '아이시스', '백산수', '에비앙', '먹는샘물'],
+        '커피': ['원두', '아메리카노', '카누', '맥심'],
+        '라면': ['짜파게티', '불닭볶음면', '너구리'],
+        '고기': ['한우', '한돈', '삼겹살', '목살', '갈비'],
+        '이어폰': ['에어팟', 'airpods', '버즈'],
+        '그래픽카드': ['rtx', '라데온', '지포스'],
+        '램': ['ddr4', 'ddr5'],
+      };
+      const WORD_GROUP = new Map();
+      SAME_WORDS.forEach((g) => g.forEach((w) => WORD_GROUP.set(w, g)));
+
+      function hasWord(hay, w) {
+        // 짧은 영문은 다른 단어 속에 섞여 걸리지 않게 앞뒤를 확인
+        if (/^[a-z0-9]{2,3}$/.test(w)) return new RegExp('(?:^|[^a-z])' + w + '(?![a-z])').test(hay);
+        // 두 글자 이하 한글도 다른 낱말의 일부면 제외 (멀티비타민의 티비, 인스타그램의 램)
+        if (/^[가-힣]{1,2}$/.test(w)) return new RegExp('(?:^|[^가-힣])' + w).test(hay);
+        return hay.includes(w);
+      }
+      const STRICT_WORDS = new Set(['티비', '램']);
+
+      // 검색어 한 단어가 맞으면 1, 비슷한 말로 맞으면 2, 없으면 0
+      function matchTerm(hay, term) {
+        if (STRICT_WORDS.has(term) ? hasWord(hay, term) : hay.includes(term)) return 1;
+        return expandTerm(term).some((w) => hasWord(hay, w)) ? 2 : 0;
+      }
+      const expandCache = new Map();
+      function expandTerm(term) {
+        if (expandCache.has(term)) return expandCache.get(term);
+        const out = new Set([...(WORD_GROUP.get(term) || []), ...(WIDER_WORDS[term] || [])]);
+        out.delete(term);
+        const list = [...out];
+        expandCache.set(term, list);
+        return list;
+      }
+
+      const isSearching = () => state.search.trim().length > 0;
+
+      function searchItems() {
+        const terms = state.search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        const joined = terms.join('');
+        const hits = [];
+        for (const item of DATA.items || []) {
+          if (!isLiveItem(item) || matchesMute(item)) continue;
+          const hay = item._hay || item.title.toLowerCase();
+          let rank = 0;
+          for (const t of terms) {
+            const m = matchTerm(hay, t);
+            if (!m) { rank = -1; break; }
+            rank = Math.max(rank, m);
+          }
+          // 띄어쓰기가 달라도 찾기 (예: 보조 배터리, 보조배터리)
+          if (rank < 0 && joined.length >= 3 && hay.replace(/\\s+/g, '').includes(joined)) rank = 1;
+          if (rank < 0) continue;
+          const title = item.title.toLowerCase();
+          const inTitle = terms.every((t) => matchTerm(title, t));
+          hits.push({ item, score: (inTitle ? 0 : 2) + (rank === 2 ? 1 : 0) });
+        }
+        // 제목에 있는 딜, 입력한 말 그대로인 딜, 최신 글 순서
+        hits.sort((a, b) => a.score - b.score || (b.item._ts || 0) - (a.item._ts || 0));
+        return hits.map((h) => h.item);
+      }
+
+      function renderSearchHead(count) {
+        const on = isSearching();
+        document.body.classList.toggle('searching', on);
+        if (!on) return;
+        const terms = state.search.trim().toLowerCase().split(/\\s+/);
+        const pool = count ? searchItems() : [];
+        const also = [...new Set(terms.flatMap((t) => expandTerm(t).filter((w) => pool.some((i) => !i._hay.includes(t) && hasWord(i._hay, w)))))];
+        document.getElementById('searchHead').innerHTML =
+          '전체 탭에서 “' + esc(state.search.trim()) + '” <strong>' + count + '건</strong>' +
+          (also.length ? '<span class="also">비슷한 말도 함께 찾았어요: ' + esc(also.slice(0, 5).join(', ')) + '</span>' : '');
+      }
+
       function getFilteredItems() {
-        const q = state.search.trim().toLowerCase();
+        if (isSearching()) return searchItems();
         let list = (DATA.items || []).filter((item) => {
           if (!isLiveItem(item)) return false;
           if (matchesMute(item)) return false;
@@ -3250,10 +3407,6 @@ export function renderHtml(payload) {
             if (!has) return false;
           }
 
-          if (q) {
-            const hay = item._hay || (item.title + ' ' + (item.snippet || '') + ' ' + (item.prizeSummary || '') + ' ' + item.sourceName + ' ' + (item.quickAnswer || '') + ' ' + (item.entryMethodLabel || '')).toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
           return true;
         });
 
@@ -3336,6 +3489,21 @@ export function renderHtml(payload) {
 
       const expandedSubLinks = new Set();
 
+      // 가격을 따로 크게 보여주는 딜은 제목 끝의 같은 가격 표기를 뺌. 화면에 없는 정보가 섞여 있으면 그대로 둠
+      function listTitle(item, isMulti) {
+        const title = item.displayTitle || item.title;
+        if (isMulti || !item.priceText) return title;
+        const m = title.match(/^(.{4,}?)\\s*[(\\[]\\s*((?:₩|\\$|US\\$|€|¥)?\\s*[\\d,.]+\\s*(?:만\\s*원?|천\\s*원|원|엔|달러|불)?)\\s*(?:[/,·]\\s*([^()\\[\\]/]{1,14}?))?\\s*[)\\]]\\s*$/);
+        if (!m) return title;
+        const digits = (s) => String(s || '').replace(/[^\\d.]/g, '');
+        if (!digits(m[2]) || digits(m[2]) !== digits(item.priceText)) return title;
+        const ship = (m[3] || '').trim();
+        const isFree = /^(?:무료\\s*배송?|무료|무배|무료배송|free)$/i.test(ship);
+        const isFee = item.shippingKrw > 0 && digits(ship) === String(item.shippingKrw);
+        if (ship && !(isFree && item.isFreeShipping) && !isFee) return title;
+        return m[1].trim();
+      }
+
       function roleMeta(r) {
         if (r === 'coupon') return { text: '쿠폰', cls: 'coupon' };
         if (r === 'form') return { text: '응모', cls: 'form' };
@@ -3417,13 +3585,15 @@ export function renderHtml(payload) {
       function renderFeed() {
         const container = document.getElementById('feedList');
         const list = getFilteredItems();
+        const viewTab = isSearching() ? 'all' : state.tab;
+        renderSearchHead(list.length);
 
         if (!list.length) {
           container.innerHTML =
             '<div class="empty-box">' +
               '<div class="em">' + svgIcon('search', 26) + '</div>' +
-              '<div class="t1">조건에 맞는 혜택이 없어요</div>' +
-              '<div class="t2">다른 탭을 눌러보거나 필터를 해제해 보세요.</div>' +
+              '<div class="t1">' + (isSearching() ? '검색 결과가 없어요' : '조건에 맞는 혜택이 없어요') + '</div>' +
+              '<div class="t2">' + (isSearching() ? '더 짧은 단어로 다시 찾아보세요.' : '다른 탭을 눌러보거나 필터를 해제해 보세요.') + '</div>' +
             '</div>';
           return;
         }
@@ -3501,14 +3671,14 @@ export function renderHtml(payload) {
             highlightParts.push('<span class="free-ship-tag">' + esc(item.shippingText) + '</span>');
           }
           if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
-          if (state.tab === 'tech' && item.isHotTechDeal) highlightParts.push('<span class="reason-pill hot">초특가</span>');
-          if (item.techSubLabel && state.tab === 'tech') {
+          if (viewTab === 'tech' && item.isHotTechDeal) highlightParts.push('<span class="reason-pill hot">초특가</span>');
+          if (item.techSubLabel && viewTab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
-          } else if (state.tab === 'living') {
+          } else if (viewTab === 'living') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(LIVING_LABELS[item.livingSub] || '패션·뷰티') + '</span>');
-          } else if (state.tab === 'food') {
+          } else if (viewTab === 'food') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(foodLabel(item)) + '</span>');
-          } else if (item.generalCategoryLabel && state.tab === 'all') {
+          } else if (item.generalCategoryLabel && viewTab === 'all') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.generalCategoryLabel) + '</span>');
           }
           if (reason) highlightParts.push('<span class="reason-pill ' + reason.cls + '">' + esc(reason.text) + '</span>');
@@ -3517,12 +3687,14 @@ export function renderHtml(payload) {
           }
 
           const condList = (item.conditions || []).filter((c) => !reason || c !== reason.text);
-          const condHtml = (item.isGifticon || item.isSsalmeok || item.isFinance) && condList.length
-            ? '<div class="cond-row">' + condList.slice(0, 3).map((c) => {
-                const isWarn = c === '구매 필요' || c === '기사 요약' || c === '본인인증·직접참여';
-                return '<span class="cond-pill ' + (isWarn ? 'warn' : '') + '">' + esc(c) + '</span>';
-              }).join('') + '</div>'
-            : '';
+          // 참여 조건: 주의할 조건은 앞쪽에, 나머지는 태그 끝에 붙임
+          if ((item.isGifticon || item.isSsalmeok || item.isFinance) && condList.length) {
+            const isWarnCond = (c) => c === '구매 필요' || c === '기사 요약' || c === '본인인증·직접참여';
+            const pill = (c) => '<span class="cond-pill ' + (isWarnCond(c) ? 'warn' : '') + '">' + esc(c) + '</span>';
+            const shown = condList.slice(0, 3);
+            highlightParts.splice(dday ? 1 : 0, 0, ...shown.filter(isWarnCond).map(pill));
+            highlightParts.push(...shown.filter((c) => !isWarnCond(c)).map(pill));
+          }
 
           const prizeHtml = item.prizeSummary
             ? '<div class="prize-line">' + svgIcon('free', 13) + '<span>' + esc(item.prizeSummary) + '</span></div>'
@@ -3544,8 +3716,8 @@ export function renderHtml(payload) {
                 : '');
 
           const titleHtml = isMultiRoundup
-            ? '<a class="row-title" href="' + esc(item.url) + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>'
-            : '<a class="row-title" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + esc(item.displayTitle || item.title) + '</a>';
+            ? '<a class="row-title" href="' + esc(item.url) + '" data-action="toggle-sublinks" data-id="' + esc(item.id) + '">' + esc(listTitle(item, true)) + '</a>'
+            : '<a class="row-title" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + esc(listTitle(item, false)) + '</a>';
 
           return (
             '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '"' + (isMultiRoundup ? '' : ' data-href="' + esc(directHref) + '"') + '>' +
@@ -3557,8 +3729,7 @@ export function renderHtml(payload) {
                 '</div>' +
                 titleHtml +
                 prizeHtml +
-                (highlightParts.length ? '<div class="row-highlight">' + highlightParts.join('') + '</div>' : '') +
-                condHtml +
+                (highlightParts.length ? '<div class="row-highlight' + (item.shippingKrw > 0 && item.totalPriceKrw > 0 ? ' has-fee' : '') + '">' + highlightParts.join('') + '</div>' : '') +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
                   : '') +
@@ -3570,7 +3741,12 @@ export function renderHtml(payload) {
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
-              '<div class="row-right">' + rightCtaHtml + '</div>' +
+              '<div class="row-right">' + rightCtaHtml +
+                '<div class="row-mini">' +
+                  '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '" aria-label="' + (star ? '저장 취소' : '저장') + '">' + svgIcon('star', 16, star ? 'currentColor' : 'none') + '</button>' +
+                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 && hasPriceTrend(PRICE_DB[item.productKey]) ? '시세·상세' : '상세') + '</button>' +
+                '</div>' +
+              '</div>' +
               renderSubLinksHtml(item) +
             '</article>'
           );
@@ -3582,13 +3758,28 @@ export function renderHtml(payload) {
         container.innerHTML = rowsHtml + moreHtml;
       }
 
+      function clearSearch(closeDrawer) {
+        clearTimeout(searchTimer);
+        searchInput.value = '';
+        state.search = '';
+        state.pageSize = 40;
+        searchClear.classList.remove('show');
+        if (closeDrawer) searchDrawer.classList.remove('open');
+        syncLayers();
+      }
+
+      function markActiveTab() {
+        document.querySelectorAll('#mainTabs .tab-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+        document.querySelectorAll('#mobileTabs .mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+      }
+
       function switchTab(nextTab) {
+        if (isSearching()) clearSearch(true);
         state.tab = nextTab;
         state.chip = 'all';
         syncHotSort();
         state.pageSize = 40;
-        document.querySelectorAll('#mainTabs .tab-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === nextTab));
-        document.querySelectorAll('#mobileTabs .mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === nextTab));
+        markActiveTab();
         renderChips();
         renderHero();
         renderFeed();
@@ -3624,10 +3815,9 @@ export function renderHtml(payload) {
       document.getElementById('searchToggleBtn').addEventListener('click', () => {
         const open = searchDrawer.classList.toggle('open');
         if (open) searchInput.focus();
-        else if (state.search) {
-          searchInput.value = '';
-          state.search = '';
-          searchClear.classList.remove('show');
+        else if (state.search || searchInput.value) {
+          clearSearch(false);
+          renderPriceDbBanner();
           renderFeed();
         }
       });
@@ -3639,16 +3829,15 @@ export function renderHtml(payload) {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
           state.search = val;
+          state.pageSize = 40;
+          syncLayers();
           renderPriceDbBanner();
           renderFeed();
         }, 120);
       });
 
       searchClear.addEventListener('click', () => {
-        clearTimeout(searchTimer);
-        searchInput.value = '';
-        state.search = '';
-        searchClear.classList.remove('show');
+        clearSearch(false);
         searchInput.focus();
         renderPriceDbBanner();
         renderFeed();
@@ -3664,6 +3853,51 @@ export function renderHtml(payload) {
           document.querySelectorAll('.sheet-backdrop.open').forEach((s) => s.classList.remove('open'));
         }
       });
+
+      // 휴대폰 뒤로 가기: 열린 창, 검색 순서로 하나씩 닫고 그다음에 사이트를 나감
+      const sheetEls = [...document.querySelectorAll('.sheet-backdrop')];
+      const isSheetOpen = () => sheetEls.some((s) => s.classList.contains('open'));
+      const wantedLayers = () => (isSearching() ? 1 : 0) + (isSheetOpen() ? 1 : 0);
+      const currentLayers = () => Number(history.state?.layer || 0);
+      if (currentLayers()) history.replaceState(null, '');
+      let layerTimer;
+      function syncLayers() {
+        clearTimeout(layerTimer);
+        layerTimer = setTimeout(() => {
+          const want = wantedLayers();
+          const now = currentLayers();
+          if (want > now) {
+            for (let n = now + 1; n <= want; n++) history.pushState({ layer: n }, '');
+          } else if (want < now) {
+            history.go(want - now);
+          }
+        }, 0);
+      }
+      const sheetWatcher = new MutationObserver(syncLayers);
+      sheetEls.forEach((s) => sheetWatcher.observe(s, { attributes: true, attributeFilter: ['class'] }));
+      window.addEventListener('popstate', () => {
+        const now = currentLayers();
+        if (now < wantedLayers() && isSheetOpen()) {
+          sheetEls.forEach((s) => s.classList.remove('open'));
+          activeDetailId = '';
+        }
+        if (now < wantedLayers() && isSearching()) {
+          clearSearch(true);
+          renderPriceDbBanner();
+          renderFeed();
+        }
+        if (now > wantedLayers()) syncLayers();
+      });
+
+      // 아래로 내리면 상단을 접고, 위로 올리면 다시 보여줌 (모바일)
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (Math.abs(y - lastScrollY) < 8) return;
+        const typing = document.activeElement === searchInput;
+        document.body.classList.toggle('head-hidden', y > lastScrollY && y > 140 && !typing);
+        lastScrollY = y;
+      }, { passive: true });
 
       // Scroll-to-top FAB
       const topFab = document.getElementById('topFab');
@@ -3835,11 +4069,6 @@ export function renderHtml(payload) {
         const officialSearchBtn = item.isNewsArticle && item.searchQuery
           ? '<a class="btn-full soft" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(item.searchQuery + ' 이벤트') + '" target="_blank" rel="noopener noreferrer">공식 이벤트 페이지 검색</a>'
           : '';
-        const soldOutIssueUrl =
-          'https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=report-soldout.yml' +
-          '&title=' + encodeURIComponent('[품절] ' + (item.displayTitle || item.title).slice(0, 60)) +
-          '&item_id=' + encodeURIComponent(item.id) +
-          '&item_url=' + encodeURIComponent(item.entryUrl || item.url);
 
         detailBody.innerHTML =
           '<div class="detail-meta">' + esc(meta) + '</div>' +
@@ -3880,9 +4109,6 @@ export function renderHtml(payload) {
             '<button class="btn-full gray" data-dact="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 14, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
             '<button class="btn-full gray" data-dact="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 14) + (done ? '완료됨' : '완료') + '</button>' +
             '<button class="btn-full gray" data-dact="hide" data-id="' + esc(item.id) + '">숨기기</button>' +
-          '</div>' +
-          '<div style="text-align:center;margin-top:10px;">' +
-            '<a href="' + esc(soldOutIssueUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--text-3);text-decoration:underline;">이 항목이 품절·종료됐나요? GitHub 전체 품절 제보 ›</a>' +
           '</div>';
         detailSheet.classList.add('open');
       }
@@ -3924,7 +4150,7 @@ export function renderHtml(payload) {
           activeDetailId = '';
           renderHero();
           renderFeed();
-          showToast('품절·종료 항목으로 숨겼어요');
+          showToast('내 목록에서 숨겼어요');
         } else if (act === 'mark-open') {
           state.done.add(id);
           syncBenefitForItem(id, true);
@@ -4147,9 +4373,41 @@ export function renderHtml(payload) {
         bmLink.setAttribute('href', buildBookmarkletHref(p));
       }
 
+      // 키워드마다 지금 목록에서 몇 건이 걸리는지 미리 보여줌
+      function renderKeywordPreview() {
+        const live = (DATA.items || []).filter(isLiveItem);
+        const hayOf = (i) => i._watchHay || i.title.toLowerCase();
+        const split = (v) => [...new Set(v.split(',').map((s) => s.trim()).filter(Boolean))].slice(0, 12);
+        const row = (label, count, unit, sample) =>
+          '<div class="kw-hit"><b>' + esc(label) + '</b><span class="n ' + (count ? '' : 'zero') + '">' + count + unit + '</span>' +
+          '<span class="ex">' + esc(sample) + '</span></div>';
+        const muted = split(muteInput.value).map((k) => k.toLowerCase());
+        const visible = live.filter((i) => !muted.some((k) => hayOf(i).includes(k)));
+        document.getElementById('watchPreview').innerHTML = split(watchInput.value).map((raw) => {
+          const rule = parseWatchRule(raw);
+          if (!rule) return '';
+          const named = visible.filter((i) => hayOf(i).includes(rule.kw));
+          const hits = rule.maxPrice ? named.filter((i) => i.priceKrw > 0 && i.priceKrw <= rule.maxPrice) : named;
+          const sample = hits.length
+            ? hits[0].displayTitle || hits[0].title
+            : named.length ? '이름이 맞는 딜은 ' + named.length + '건, 목표가 이하는 아직 없어요' : '지금은 맞는 딜이 없어요';
+          return row(raw, hits.length, '건', sample);
+        }).join('');
+        document.getElementById('mutePreview').innerHTML = split(muteInput.value).map((raw) => {
+          const hits = live.filter((i) => hayOf(i).includes(raw.toLowerCase()));
+          return row(raw, hits.length, '건 숨김', hits.length ? hits[0].displayTitle || hits[0].title : '');
+        }).join('');
+      }
+      let kwTimer;
+      [watchInput, muteInput].forEach((inp) => inp.addEventListener('input', () => {
+        clearTimeout(kwTimer);
+        kwTimer = setTimeout(renderKeywordPreview, 150);
+      }));
+
       document.getElementById('settingsOpenBtn').addEventListener('click', () => {
         watchInput.value = state.watch.join(', ');
         muteInput.value = state.mute.join(', ');
+        renderKeywordPreview();
         bmName.value = bmProfile.name || '';
         bmPhone.value = bmProfile.phone || '';
         bmEmail.value = bmProfile.email || '';
@@ -4582,6 +4840,8 @@ export function renderHtml(payload) {
         }, 5 * 60 * 1000);
       }
 
+      markActiveTab();
+      syncHotSort();
       renderChips();
       renderHero();
       renderFeed();

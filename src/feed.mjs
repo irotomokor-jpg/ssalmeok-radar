@@ -119,7 +119,7 @@ export function buildReadmeLiveSection(payload) {
   return `<!-- LIVE_BOARD_START -->
 > **실시간 현황** · 마지막 갱신: \`${updatedKst}\` · 수집 소스 \`${okCount}/${totalSrc}\` 정상 · 라이브 \`${payload.totalCount}건\` (IT 초특가 \`${payload.techHotCount}\` · 기프티콘 \`${payload.gifticonCount}\` · 금융·코인 \`${payload.financeCount}\`)
 >
-> 🔗 **[라이브 대시보드 바로가기](${SITE_URL})** · 📡 **[RSS 피드 구독](${SITE_URL}feed.xml)** · 📝 **[특가·이벤트 제보하기](https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml)**
+> 🔗 **[라이브 대시보드 바로가기](${SITE_URL})** · 📡 **[RSS 피드 구독](${SITE_URL}feed.xml)**
 
 ### 지금 뜨는 IT 초특가 TOP 5
 

@@ -1,4 +1,3 @@
-import { parseGithubIssuesJson } from './github_sync.mjs';
 import { decodeEntities, fetchWithRetry, makeStableId, normalizeUrl, parseDateSafe, sanitizeThumbnailUrl, stripHtml } from './utils.mjs';
 
 function extractTag(block, tag) {
@@ -1083,8 +1082,6 @@ function parseByType(text, source) {
       return parseSteamSpecialsJson(text, source);
     case 'steam-free-json':
       return parseSteamFreeJson(text, source);
-    case 'github-issues-json':
-      return parseGithubIssuesJson(text, source);
     case 'ruliweb-rss':
       return parseRuliwebRss(text, source);
     case 'ruliweb-html':

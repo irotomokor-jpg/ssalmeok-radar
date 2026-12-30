@@ -6,7 +6,7 @@ import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod,
 import { writeEventPages } from './event_pages.mjs';
 import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
-import { fetchSoldOutReports, syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
+import { syncSourceHealthIssue, writeGithubStepSummary } from './github_sync.mjs';
 import { applyPriceHistory, loadPriceHistory } from './history.mjs';
 import { applyBargainRank } from './ranking.mjs';
 import { sendNotifications } from './notify.mjs';
@@ -206,8 +206,7 @@ export async function runUpdate() {
 
   console.log(`🌾 쌀먹 레이더 수집 시작 (${config.sources.length}개 소스)...`);
 
-  const [results, soldOutReports] = await Promise.all([
-    Promise.all(
+  const results = await Promise.all(
       config.sources.map(async (source) => {
         const t0 = Date.now();
         try {
@@ -250,9 +249,7 @@ export async function runUpdate() {
           };
         }
       })
-    ),
-    fetchSoldOutReports(),
-  ]);
+  );
 
   const mergedMap = new Map();
   const newlyDiscovered = [];
@@ -370,16 +367,8 @@ export async function runUpdate() {
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
   applyEventInfo(allItems);
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
-  // 본문 확인 + 실시간 품절 재검증 + GitHub 'sold-out' 품절 신고 이슈에 해당하는 항목 즉시 제거
-  let soldOutRemoved = 0;
-  const liveItems = allItems.filter((it) => {
-    if (it.isEnded || it.isExpired) return false;
-    if (soldOutReports.ids.has(it.id) || soldOutReports.urls.has(it.url) || (it.entryUrl && soldOutReports.urls.has(it.entryUrl))) {
-      soldOutRemoved++;
-      return false;
-    }
-    return true;
-  });
+  // 본문 확인과 품절 재검증에서 끝난 것으로 확인된 항목 제거
+  const liveItems = allItems.filter((it) => !it.isEnded && !it.isExpired);
   for (const item of liveItems) {
     const em = detectEntryMethod(item);
     item.entryMethod = em.key;
@@ -474,7 +463,7 @@ function compactItem(item) {
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
   await fs.writeFile(FEED_PATH, buildRssFeed(fullPayload), 'utf-8');
   await updateReadmeLiveBoard(README_PATH, fullPayload);
-  await writeGithubStepSummary(fullPayload, { soldOutRemoved });
+  await writeGithubStepSummary(fullPayload);
   await syncSourceHealthIssue(fullPayload);
 
   if (hadPrevious && newlyDiscovered.length > 0) {

@@ -493,18 +493,6 @@
       "limit": 10
     },
     {
-      "id": "github-community-deals",
-      "name": "커뮤니티 유저 제보 (GitHub)",
-      "shortName": "유저 제보",
-      "type": "github-issues-json",
-      "url": "https://api.github.com/repos/irotomokor-jpg/ssalmeok-radar/issues?state=open&labels=community-deal&per_page=25",
-      "siteUrl": "https://github.com/irotomokor-jpg/ssalmeok-radar/issues/new?template=submit-deal.yml",
-      "color": "#00a86b",
-      "defaultSsalmeok": true,
-      "onlySsalmeok": false,
-      "limit": 25
-    },
-    {
       "id": "epic-free-official",
       "name": "에픽게임즈 공식 무료",
       "shortName": "에픽 공식",
