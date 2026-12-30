@@ -163,3 +163,8 @@ test('스팀이 들어간 가전·식품은 게임이 아님', () => {
     '[네이버] 닌텐도 스위치 2 본체 (648,000원/무료)',
   ]) assert.equal(parse(title).isGame, true, title);
 });
+
+test('마스크는 식품이 아님', () => {
+  assert.equal(parse('[11번가] 국내산 KF94 황사 방역 새부리형 대형 마스크 100매(6,720원/무배)').generalCategory, 'living');
+  assert.equal(parse('[네이버] 로이어 락토 인텐스 베리어 300억 유산균 마스크 3매 (5,900원/무료)').generalCategory, 'fashion');
+});

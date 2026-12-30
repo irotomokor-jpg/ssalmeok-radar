@@ -1,3 +1,4 @@
+import { applyAiCategories } from './ai_titles.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -429,6 +430,7 @@ export async function runUpdate() {
         infoChecked: Boolean(prev?.infoChecked),
         titleChecked: Boolean(prev?.titleChecked) && prev.title === fresh.title,
         winners: prev?.winners || '',
+        aiCat: prev?.title === fresh.title ? prev?.aiCat || '' : '',
         announce: prev?.announce || '',
         lastLivenessAt: Number(prev?.lastLivenessAt || 0),
         thumbnail: sanitizeThumbnailUrl(fresh.thumbnail || prev?.thumbnail || ''),
@@ -489,6 +491,7 @@ export async function runUpdate() {
     item.searchQuery = buildSearchKeyword(item.displayTitle);
     item.thumbnail = sanitizeThumbnailUrl(item.thumbnail || '');
   }
+  const aiStats = await applyAiCategories(liveItems);
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
   const units = applyUnitPrices(liveItems, previous.units || {});
@@ -500,6 +503,7 @@ export async function runUpdate() {
   if (liveCheckStats.rechecked) extraLogs.push(`생존 재검증 ${liveCheckStats.rechecked}건(품절 ${liveCheckStats.soldOutFound}건)`);
   if (totalEndedFound && !liveCheckStats.rechecked) extraLogs.push(`품절 자동제거 ${totalEndedFound}건`);
   extraLogs.push(`종료 추적 ${trackStats.pages}쪽 ${trackStats.checked}건 확인(종료 ${trackStats.endedFound}건) · 종료 표시 ${endedItems.length}건`);
+  if (aiStats.asked || aiStats.applied || aiStats.error) extraLogs.push(`Gemini 분류 ${aiStats.applied}건(새로 ${aiStats.asked}건)${aiStats.error ? ' ' + aiStats.error.slice(0, 80) : ''}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
