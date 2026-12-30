@@ -271,9 +271,12 @@ function extractDiscountAndEffective(title = '', snippet = '', priceKrw = 0) {
   const combined = `${title} ${snippet}`;
   let discountPct = 0;
 
-  const pctMatch =
-    combined.match(/(\d{1,2})\s*%\s*(?:할인|off|세일|↓|인하|특가|쿠폰|적립|할인가)/i) ||
-    combined.match(/최대\s*(\d{1,2})\s*%/i);
+  // "최대 90%", "~51%", "5% 적립", 다른 상품의 할인율은 이 상품의 할인율이 아님. 본문은 정가와 비교한 값만 믿음
+  const firstPct = [...title.matchAll(/(최대|~|부터|\d\s*%\s*[~-]|\d[~-](?=\d)|\d\.)?\s*(?<!\d)(\d{1,2})\s*%\s*(?:쿠폰\s*)?(?:할인|off|세일|↓|인하|특가|할인가)/gi)];
+  const names = title.replace(/\([^)]*\)/g, ' ').replace(/\d{1,3}(?:,\d{3})+\s*원?/g, ' ');
+  const severalItems = /,\s*[가-힣]/.test(names) && /\s외(?:\s|$)/.test(names);
+  const listPct = snippet.match(/정가\s*(?:대비|에서)?\s*(\d{1,2})\s*%/);
+  const pctMatch = firstPct.length === 1 && !firstPct[0][1] && !severalItems ? [0, firstPct[0][2]] : listPct;
   if (pctMatch) {
     const v = Number(pctMatch[1]);
     if (v >= 5 && v <= 95) discountPct = v;
@@ -1000,7 +1003,9 @@ export function classifyItem(item, source) {
     ? { priceText: '', approxKrw: '', priceKrw: 0 }
     : extractPriceInfo(title);
   const { isFreeShipping, shippingKrw, shippingText, totalPriceKrw } = extractShippingInfo(title, snippet, priceKrw);
-  const { discountPct, effectivePriceKrw, effectivePriceText } = extractDiscountAndEffective(title, snippet, priceKrw);
+  const { discountPct, effectivePriceKrw, effectivePriceText } = String(item.sourceId || '').startsWith('gnews-')
+    ? { discountPct: 0, effectivePriceKrw: 0, effectivePriceText: '' }
+    : extractDiscountAndEffective(title, snippet, priceKrw);
   const shopName = detectShopName(title, item.entryUrl || '');
   const displayTitle = cleanDisplayTitle(title, shopName);
   const searchQuery = buildSearchKeyword(displayTitle);

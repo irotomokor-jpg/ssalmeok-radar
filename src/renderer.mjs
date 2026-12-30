@@ -2225,6 +2225,7 @@ export function renderHtml(payload) {
       <button class="util-pill" id="hideNewsBtn" style="display:none;">기사 제외</button>
       <button class="util-pill" id="priceDbOpenBtn" style="display:none;">180일 시세 DB</button>
       <span class="util-div"></span>
+      <button class="util-pill" data-qsort="bargain">추천순</button>
       <button class="util-pill" data-qsort="deadline">마감임박</button>
       <button class="util-pill" data-qsort="discount">할인율순</button>
       <button class="util-pill" data-qsort="price">가격순</button>
@@ -2296,7 +2297,7 @@ export function renderHtml(payload) {
         <button class="sheet-item" data-sort="deadline"><span>마감 임박순 (D-day)</span><span class="check" data-check="deadline"></span></button>
         <button class="sheet-item" data-sort="discount"><span>할인율 높은순</span><span class="check" data-check="discount"></span></button>
         <button class="sheet-item" data-sort="price"><span>낮은 가격순 (배송비 포함)</span><span class="check" data-check="price"></span></button>
-        <button class="sheet-item" data-sort="bargain"><span>초특가·인기순</span><span class="check" data-check="bargain"></span></button>
+        <button class="sheet-item" data-sort="bargain"><span>추천순 (싸고 반응 좋은 순)</span><span class="check" data-check="bargain"></span></button>
         <button class="sheet-item" data-sort="popular"><span>댓글·추천 많은순</span><span class="check" data-check="popular"></span></button>
       </div>
     </div>
@@ -3025,6 +3026,10 @@ export function renderHtml(payload) {
         document.querySelectorAll('[data-qsort]').forEach((b) => {
           b.classList.toggle('on', b.dataset.qsort === state.sort);
         });
+        // 식품·생활용품은 마감일이나 할인율이 적힌 글이 거의 없어 추천순과 가격순만 보여줌
+        const isDaily = state.tab === 'food' || state.tab === 'living';
+        document.querySelector('[data-qsort="deadline"]').style.display = isDaily && state.sort !== 'deadline' ? 'none' : '';
+        document.querySelector('[data-qsort="discount"]').style.display = isDaily && state.sort !== 'discount' ? 'none' : '';
       }
 
       function renderHero() {
@@ -3154,9 +3159,7 @@ export function renderHtml(payload) {
           if (state.tab === 'game') return it.isGame;
           return it.isHotTechDeal || it.isFinance || it.isGifticon;
         });
-        // 생활용품은 IT 점수가 없으므로 추천·댓글이 많은 순으로 고름
-        if (state.tab === 'living' || state.tab === 'food') pickPool.sort((a, b) => ((b.likes || 0) * 3 + (b.comments || 0)) - ((a.likes || 0) * 3 + (a.comments || 0)) || (b._ts || 0) - (a._ts || 0));
-        else if (state.tab === 'tech') pickPool.sort((a, b) => dealRank(b) - dealRank(a) || (b._ts || 0) - (a._ts || 0));
+        if (['tech', 'living', 'food'].includes(state.tab)) pickPool.sort((a, b) => dealRank(b) - dealRank(a) || (b._ts || 0) - (a._ts || 0));
         else pickPool.sort((a, b) => (dealRank(b) + (b.ssalmeokScore || 0)) - (dealRank(a) + (a.ssalmeokScore || 0)));
         const topCards = pickPool.slice(0, 6);
         if (topCards.length >= 2) {
@@ -3164,9 +3167,9 @@ export function renderHtml(payload) {
             state.tab === 'gifticon'
               ? '놓치면 아쉬운 기프티콘 TOP'
               : state.tab === 'living'
-              ? '반응 좋은 생활용품 TOP'
+              ? '추천 생활용품 TOP'
               : state.tab === 'food'
-              ? '반응 좋은 식품 TOP'
+              ? '추천 식품 TOP'
               : state.tab === 'ssalmeok'
                 ? '오늘 인기 쌀먹·금융 TOP'
                 : state.tab === 'game'
@@ -3180,9 +3183,9 @@ export function renderHtml(payload) {
               : it.thumbnail
                 ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="' + fbKey + '" data-fb-size="20" />'
                 : svgIcon(fbKey, 20);
-            const rawBadge = it.priceBadge || (it.isFinance ? '금융·코인' : state.tab === 'living' ? (LIVING_LABELS[it.livingSub] || '패션·뷰티') : state.tab === 'food' ? foodLabel(it) : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
+            const rawBadge = it.priceBadge || (it.unitCheapPct ? '단가 ' + it.unitCheapPct + '%↓' : '') || (it.isFinance ? '금융·코인' : state.tab === 'living' ? (LIVING_LABELS[it.livingSub] || '패션·뷰티') : state.tab === 'food' ? foodLabel(it) : it.entryMethodLabel || ((it.bargainReasons || [])[0] || '인기'));
             const badgeText = rawBadge.replace(/^[^가-힣A-Za-z0-9]+\\s*/, '') || rawBadge;
-            const badgeCls = it.priceBadge ? 'green' : (it.isFinance || it.isGifticon) ? 'blue' : '';
+            const badgeCls = it.priceBadge || it.unitCheapPct ? 'green' : (it.isFinance || it.isGifticon) ? 'blue' : '';
             const shownTitle = it.displayTitle || it.title;
             return (
               '<button class="trend-card" data-peek-id="' + esc(it.id) + '">' +
@@ -3475,8 +3478,8 @@ export function renderHtml(payload) {
             const pb = b._sortPrice || itemEffectiveSortPrice(b) || 9e12;
             if (pa !== pb) return pa - pb;
           } else if (state.sort === 'bargain') {
-            const sb = dealRank(b) + (b.isSsalmeok ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
-            const sa = dealRank(a) + (a.isSsalmeok ? Math.round((a.ssalmeokScore || 0) * 0.4) : 0);
+            const sb = dealRank(b) + (b.isSsalmeok && !b.bargainRank ? Math.round((b.ssalmeokScore || 0) * 0.4) : 0);
+            const sa = dealRank(a) + (a.isSsalmeok && !a.bargainRank ? Math.round((a.ssalmeokScore || 0) * 0.4) : 0);
             if (sb !== sa) return sb - sa;
           } else if (state.sort === 'popular') {
             const pb = (b.likes || 0) * 3 + (b.comments || 0);

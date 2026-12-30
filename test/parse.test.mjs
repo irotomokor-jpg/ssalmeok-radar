@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { classifyItem } from '../src/classifier.mjs';
 import { applyUnitPrices, computeUnitPrice } from '../src/unit.mjs';
 import { deduplicateAndBoost } from '../src/update.mjs';
+import { scoreValueRank } from '../src/ranking.mjs';
 import { isCutTitle, isFullTitleOf } from '../src/enricher.mjs';
 
 const source = { id: 'ppomppu-main', name: '뽐뿌', shortName: '뽐뿌', type: 'ppomppu' };
@@ -114,10 +115,34 @@ test('같은 딜과 같은 소식을 하나로 묶음', () => {
     ['meeco-price', '[카카오] 뷰카 클래식 점보칫솔 10개입 + 시린이 치약 (9,600원/무료배송)', 9600],
     ['dealbada-domestic', '[카카오] 뷰카 점보칫솔 10개입+시린이치약 증정 (9,600원/무배)', 9600],
   ]), 1);
+  assert.equal(list([
+    ['ppomppu-hotdeal', '[롯데온] 제주 노지 감귤 9kg 대과 (7,920원/무료)', 7920],
+    ['ppomppu-hotdeal', '[롯데온] 제주 노지 감귤 대과 3kg (4,600원/무료)', 4600],
+  ]), 2);
   // 가격이 다르면 다른 상품, 날마다 나오는 퀴즈는 다른 글
   assert.equal(list([
     ['meeco-price', '[네이버] 머니트리상품권 5만원권 (47,770원/무료배송)', 47770],
     ['meeco-price', '[네이버] 도서문화상품권 5만원권 (46,250원/무료배송)', 46250],
   ]), 2);
   assert.equal(list([['gnews-pay-point', '토스 행운퀴즈 정답 12월 29일 공개'], ['gnews-pay-point', '토스 행운퀴즈 로지텍 정답 12월 30일']]), 2);
+});
+
+test('이 상품의 할인율만 표시', () => {
+  assert.equal(parse('[스팀] It Takes Two (8,800원, 80% 할인)').discountPct, 80);
+  for (const title of ['[네이버] 운동화 30%할인, 39,900원, 무료', '갤럭시 버즈3 - 30% 할인 (99,000원)', '[무신사] 에어포스 30% 쿠폰 할인 (79,000원/무료)']) assert.equal(parse(title).discountPct, 30, title);
+  for (const title of [
+    '[29CM] 구스 다운 자켓, 팬츠 등 ~51% 할인 (다양/무료)',
+    '[29CM] 럭키 쿠폰 최대 90% 할인',
+    '삼성카드 해외 결제액 3.5% 할인',
+    '[유에스베드] 아울렛 행사(70~50% 할인)',
+  ]) assert.equal(parse(title).discountPct, 0, title);
+});
+
+test('식품·생활용품 추천 순위', () => {
+  const now = Date.now();
+  const deal = (extra) => scoreValueRank({ priceKrw: 10000, sourceId: 'ppomppu-hotdeal', publishedAt: new Date(now).toISOString(), ...extra }, now);
+  assert.ok(deal({ unitCheapPct: 40 }) > deal({}));
+  assert.ok(deal({ likes: 5, comments: 10 }) > deal({ comments: 1 }));
+  assert.ok(deal({ sourceId: 'ppomppu-pmarket', comments: 273 }) < deal({}));
+  assert.equal(deal({ priceKrw: 0 }), 0);
 });

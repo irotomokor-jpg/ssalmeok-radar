@@ -47,9 +47,37 @@ export function scoreBargainRank(item, now = Date.now()) {
   return Math.max(1, Math.min(100, score));
 }
 
+// 식품·생활용품 추천 순위: 같은 종류보다 싼 단가 → 커뮤니티 반응 → 여러 곳 동시 등록 → 최근 글
+export function scoreValueRank(item, now = Date.now()) {
+  const price = item.totalPriceKrw || item.priceKrw || 0;
+  if (!price) return 0;
+  let score = 30;
+  if (item.unitCheapPct) score += Math.min(28, Math.round(item.unitCheapPct * 0.7));
+  if (item.discountPct >= 10) score += Math.min(10, Math.round(item.discountPct * 0.15));
+  // 뽐뿌마켓은 판매자가 올린 홍보글이고 댓글 이벤트가 많아 반응을 쳐주지 않음
+  if (!/pmarket/.test(item.sourceId || '')) {
+    const reaction = (item.likes || 0) * 3 + (item.comments || 0);
+    score += Math.min(30, Math.round(Math.log2(1 + reaction) * 5));
+  } else score -= 12;
+  score += Math.min(16, (item.alsoOn || []).length * 8);
+  if (item.isFreeShipping) score += 3;
+  else if (item.shippingKrw >= price * 0.2) score -= 6; // 배송비가 총액의 큰 몫을 차지
+  if (item.syntheticDate) score -= 6;
+  const ageHours = Math.max(0, (now - new Date(item.publishedAt || now).getTime()) / 3600000);
+  score -= Math.min(20, Math.floor(ageHours / 4));
+  return Math.max(1, Math.min(100, score));
+}
+
+const isValueDeal = (item) => (['food', 'living', 'fashion'].includes(item.generalCategory) || item.livingSub) && !item.isGame && !item.isGifticon && !item.isNewsArticle;
+
 export function applyBargainRank(items, now = Date.now()) {
   for (const item of items) {
     delete item.bargainRank;
+    if (!item.isHotTechDeal && isValueDeal(item)) {
+      const rank = scoreValueRank(item, now);
+      if (rank) item.bargainRank = rank;
+      continue;
+    }
     if (!item.isHotTechDeal) continue;
     const price = item.priceKrw || 0;
     const unverified = !price && item.priceText !== '무료';

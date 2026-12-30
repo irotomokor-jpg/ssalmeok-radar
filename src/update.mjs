@@ -171,6 +171,9 @@ export function deduplicateAndBoost(items) {
       const sameUrl =
         (urlKey && urlKey === productUrlKey(target.entryUrl)) ||
         (item.entryUrl && item.entryUrl === target.entryUrl && sim >= 0.2);
+      // 제목이 비슷해도 가격이 5% 넘게 다르면 용량·모델이 다른 상품 (예: 감귤 3kg와 9kg)
+      const priceGap = item.priceKrw && target.priceKrw ? Math.abs(item.priceKrw - target.priceKrw) / Math.max(item.priceKrw, target.priceKrw) : 0;
+      if (!sameUrl && !bothNews && priceGap > 0.05) continue;
       if (sameUrl || similar || sim >= (bothNews ? 0.35 : 0.62)) {
         dupIdx = i;
         break;
