@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [우체국쇼핑] 국내산 돼지고기 앞다리살 1등급 500g (수육용) (4,920원/2개이상무료) · 4,920원</title>
+      <link>https://mall.epost.go.kr/mo/goods/goodsDetailView.do?goodsCd=EA2009964&amp;pavlnDivCd=02&amp;goodsDispTypeCd=&amp;goodsDispTypeDtlCd=10025515&amp;ctgryCd=103202304</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759740</guid>
+      <pubDate>Wed, 30 Dec 2026 09:17:47 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 4,920원 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] UGREEN 마그네틱 차량용 휴대폰 홀더 에어 벤트($7.44/무료) · $7.44</title>
+      <link>https://s.click.aliexpress.com/e/_c436EsrW</link>
+      <guid isPermaLink="false">ppomppu-ali:110320</guid>
+      <pubDate>Wed, 30 Dec 2026 09:17:02 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $7.44 (약 1.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 부산 꼬치어묵 32g x 20개입 (5,980원/네멤무배) · 5,980원</title>
       <link>https://smartstore.naver.com/themodesty/products/13937109056</link>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 07:10:54 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 7,890원 | 배송비 +3,500원 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [창문로봇러닝스피커] HOMEFISH 창문 청소 로봇(171,800원) 361 메가 3 러닝화(127,800원) 에디파이어 ES20 스피커(48,804원) · 171,800원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110304</link>
-      <guid isPermaLink="false">ppomppu-ali:110304</guid>
-      <pubDate>Wed, 30 Dec 2026 07:09:58 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 171,800원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 카프 휴대용 무선 핸디 롤링 스포츠 마사지건 KF-RL01, 화이트, 1개(16900/무료) · 16,900원</title>
-      <link>https://toss.shopping/t/2669837561</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759706</guid>
-      <pubDate>Wed, 30 Dec 2026 07:01:13 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 16,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
