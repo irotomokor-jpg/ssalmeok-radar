@@ -1,3 +1,4 @@
+import { applyAiEnded } from './ai_ended.mjs';
 import { makeDailyPicks } from './ai_picks.mjs';
 import { applyAiSummaries } from './ai_summary.mjs';
 import { applyAiCategories, loadGeminiKey } from './ai_titles.mjs';
@@ -434,6 +435,8 @@ export async function runUpdate() {
         winners: prev?.winners || '',
         aiCat: prev?.title === fresh.title ? prev?.aiCat || '' : '',
         announce: prev?.announce || '',
+        endSeen: Number(prev?.endSeen || 0),
+        endDoubt: Boolean(prev?.endDoubt),
         aiRead: Boolean(prev?.aiRead),
         sumTries: Number(prev?.sumTries || 0),
         aiNote: prev?.aiNote || '',
@@ -460,7 +463,8 @@ export async function runUpdate() {
   const allItems = deduplicateAndBoost(sortedRaw);
   const mergedCount = sortedRaw.length - allItems.length;
 
-  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45, wantSummary: Boolean(await loadGeminiKey()) });
+  const hasAi = Boolean(await loadGeminiKey());
+  const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45, wantSummary: hasAi });
   // 제목을 원문대로 바꾼 글은 가격·분류를 바로 다시 읽음
   for (const item of allItems) {
     if (!item.titleRestored) continue;
@@ -470,7 +474,8 @@ export async function runUpdate() {
     Object.assign(item, classifyItem({ ...item }, sourceLookup.get(item.sourceId)), kept);
   }
   applyEventInfo(allItems);
-  const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
+  const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12, readComments: hasAi });
+  const endStats = await applyAiEnded(allItems, pageTexts);
   // 뽐뿌 조회가 이번 주기에 막혔으면 목록 추적도 쉼
   const ppomppuBlocked = liveCheckStats.limited || enrichStats.blockedHosts.has('www.ppomppu.co.kr');
   const trackStats = ppomppuBlocked
@@ -515,6 +520,7 @@ export async function runUpdate() {
   extraLogs.push(`종료 추적 ${trackStats.pages}쪽 ${trackStats.checked}건 확인(종료 ${trackStats.endedFound}건) · 종료 표시 ${endedItems.length}건`);
   if (aiStats.asked || aiStats.applied || aiStats.error) extraLogs.push(`Gemini 분류 ${aiStats.applied}건(새로 ${aiStats.asked}건)${aiStats.error ? ' ' + aiStats.error.slice(0, 80) : ''}`);
   if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
+  if (endStats.asked || endStats.error) extraLogs.push(`Gemini 종료 확인 ${endStats.asked}건(종료 ${endStats.ended}건 · 의심 ${endStats.doubt}건)${endStats.error ? ' ' + endStats.error.slice(0, 80) : ''}`);
   if (pickStats.made || pickStats.error) extraLogs.push(`오늘의 추천 ${pickStats.made ? pickStats.picks.items.length + '건 선정' : pickStats.error.slice(0, 80)}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
@@ -565,7 +571,7 @@ function compactItem(item) {
     financeCount,
     gameCount,
     livingCount,
-    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40) },
+    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40), endAsked: endStats.asked, endFound: endStats.ended, endDoubt: endStats.doubt, endError: endStats.error.slice(0, 40) },
     picks: pickStats.picks,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),

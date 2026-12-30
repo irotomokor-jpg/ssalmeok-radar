@@ -38,14 +38,15 @@ export async function loadGeminiKey() {
   return text.replace(/^\uFEFF/, '').trim();
 }
 
-/** Gemini에 한 번 묻고 JSON 배열을 받음. 구글 서버가 붐비면(503) 잠시 뒤 한 번 더 물어봄 */
+/** Gemini에 한 번 묻고 JSON 배열을 받음. 구글 서버가 붐비면(503) 간격을 늘려 두 번까지 더 물어봄 */
 export async function askGemini(request, key, { fetchImpl = fetch, retryMs = 8000 } = {}) {
-  try {
-    return await askOnce(request, key, fetchImpl);
-  } catch (err) {
-    if (err.status !== 503) throw err;
-    await new Promise((r) => setTimeout(r, retryMs));
-    return askOnce(request, key, fetchImpl);
+  for (let tries = 0; ; tries++) {
+    try {
+      return await askOnce(request, key, fetchImpl);
+    } catch (err) {
+      if (err.status !== 503 || tries >= 2) throw err;
+      await new Promise((r) => setTimeout(r, retryMs * (tries * 2 + 1)));
+    }
   }
 }
 

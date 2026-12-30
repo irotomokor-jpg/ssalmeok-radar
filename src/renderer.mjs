@@ -3915,8 +3915,9 @@ export function renderHtml(payload) {
           const prizeHtml = item.prizeSummary
             ? '<div class="prize-line">' + svgIcon('free', 13) + '<span>' + esc(item.prizeSummary) + '</span></div>'
             : '';
-          const noteText = item.aiSoldOut && !ended ? '품절됐다는 댓글이 있어요' : item.quickAnswer && /정답/.test(item.aiNote || '') ? '' : item.aiNote;
-          const noteHtml = noteText ? '<div class="note-line' + (item.aiSoldOut && !ended ? ' warn' : '') + '">' + esc(noteText) + '</div>' : '';
+          const doubt = !ended && (item.endDoubt || item.aiSoldOut);
+          const noteText = doubt ? '종료 의심 · 댓글을 확인해 주세요' : item.quickAnswer && /정답/.test(item.aiNote || '') ? '' : item.aiNote;
+          const noteHtml = noteText ? '<div class="note-line' + (doubt ? ' warn' : '') + '">' + esc(noteText) + '</div>' : '';
 
           const thumbCountHtml = isMultiRoundup
             ? '<span class="thumb-count">' + (shopSubCount >= 2 ? shopSubCount + '종' : '+' + subs.length) + '</span>'
@@ -4295,7 +4296,7 @@ export function renderHtml(payload) {
           '<div class="detail-title">' + esc(item.title) + '</div>' +
           (item.prizeSummary ? '<div class="prize-line" style="margin:0 0 10px;">' + svgIcon('free', 14) + '<span>' + esc(item.prizeSummary) + '</span></div>' : '') +
           (item.aiNote ? '<div class="note-line" style="margin:0 0 10px;font-size:13.5px;">' + esc(item.aiNote) + '</div>' : '') +
-          (item.aiSoldOut ? '<div class="note-line warn" style="margin:0 0 10px;">품절됐다는 댓글이 있어요. 원문에서 확인해 주세요.</div>' : '') +
+          (!isEndedItem(item) && (item.endDoubt || item.aiSoldOut) ? '<div class="note-line warn" style="margin:0 0 10px;">종료 의심: 끝났거나 가격이 올랐다는 댓글이 있어요. 원문에서 확인해 주세요.</div>' : '') +
           (item.announce ? '<div class="detail-meta">당첨 발표 ' + esc(item.announce) + '</div>' : '') +
           (badges.length ? '<div class="row-highlight" style="margin-bottom:12px;">' + badges.join('') + '</div>' : '') +
           (item.priceText

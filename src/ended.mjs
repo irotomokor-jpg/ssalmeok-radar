@@ -77,6 +77,7 @@ export async function trackPpomppuEnded(items, track = {}, { maxPages = 6 } = {}
             const item = posts.get(no);
             if (!item || item.isEnded) continue;
             checked++;
+            item.comments = Math.max(item.comments || 0, row.comments || 0); // 새 댓글이 달린 글을 다시 열어 보는 기준
             if (row.isEnded) {
               item.isEnded = true;
               item.endReason = 'track';

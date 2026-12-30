@@ -5,6 +5,7 @@ import { decodeEntities, stripHtml } from './utils.mjs';
 
 const BODY_LIMIT = 1200;
 const COMMENT_LIMIT = 500;
+const RECENT_LIMIT = 900; // 끝났는지 볼 때는 최근 댓글을 씀
 const NEEDS = ['앱 설치', '회원가입', '구매', '특정 카드', '멤버십', '팔로우', '댓글', '글쓰기', '친구 초대', '방문', '첫 구매'];
 
 const toText = (html = '') => decodeEntities(stripHtml(
@@ -31,7 +32,7 @@ export function readPageText(html = '', sourceId = '') {
     const raw = (html.match(/var initialCommentData = (\{[\s\S]*?\});?\s*\n/) || [])[1];
     if (raw) {
       try {
-        comments = (JSON.parse(raw).comments || []).map((c) => c.memo || '');
+        comments = (JSON.parse(raw).comments || []).map((c) => c.memo || '').reverse(); // 최신 댓글부터 오므로 뒤집음
       } catch { /* 댓글 없이 진행 */ }
     }
   } else if (sourceId === 'ruliweb-hotdeal') {
@@ -44,10 +45,10 @@ export function readPageText(html = '', sourceId = '') {
     const top = html.split(/<footer\b/i)[0];
     const text = toText((top.match(/<main[\s\S]*?<\/main>/i) || [top])[0]);
     const at = text.search(/경품 정보|이벤트 소개/);
-    return { body: scrub(text.slice(Math.max(0, at))).slice(0, BODY_LIMIT), comments: '' };
+    return { body: scrub(text.slice(Math.max(0, at))).slice(0, BODY_LIMIT), comments: '', recent: '' };
   }
   const talk = [...new Set(comments.map((c) => scrub(toText(c))))].filter((c) => c.length >= 4 && !/^(?:항상\s*)?(?:감사|고맙|잘\s*(?:받|샀|삿))/.test(c));
-  return { body: scrub(toText(body)).slice(0, BODY_LIMIT), comments: talk.join(' / ').slice(0, COMMENT_LIMIT) };
+  return { body: scrub(toText(body)).slice(0, BODY_LIMIT), comments: talk.join(' / ').slice(0, COMMENT_LIMIT), recent: talk.join(' / ').slice(-RECENT_LIMIT) };
 }
 
 const SCHEMA = {

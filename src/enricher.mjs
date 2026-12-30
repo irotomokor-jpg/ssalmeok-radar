@@ -857,12 +857,13 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15
   return { checked: targets.length, found, multiFound, thumbsFound, endedFound, blockedHosts };
 }
 
+const MAX_TALKED = 6;
 const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'dealbada-', 'ruliweb-hotdeal'];
 
 // 이미 등록된 인기 IT 초특가 중 30분 이상 재확인 안 된 상위 딜의 원문·댓글을 주기적으로 재검사해 품절 즉시 제거
-export async function recheckHotDealsLiveness(items, { maxRechecks = 12, intervalMs = 30 * 60 * 1000 } = {}) {
+export async function recheckHotDealsLiveness(items, { maxRechecks = 12, intervalMs = 30 * 60 * 1000, readComments = false } = {}) {
   const now = Date.now();
-  const candidates = items
+  const hot = items
     .filter((it) => {
       if (it.isEnded || it.isExpired || !it.isHotTechDeal || !it.entryChecked) return false;
       if (!LIVENESS_SOURCES.some((p) => it.sourceId === p || it.sourceId.startsWith(p))) return false;
@@ -871,6 +872,14 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
     })
     .sort((a, b) => (Number(a.lastLivenessAt || 0) - Number(b.lastLivenessAt || 0)) || ((b.bargainScore || 0) - (a.bargainScore || 0)))
     .slice(0, maxRechecks);
+  // 남는 자리로 댓글이 새로 달린 다른 딜도 다시 열어 봄. 한 주기 상한과 요청 간격은 그대로
+  const talked = !readComments ? [] : items
+    .filter((it) => !it.isEnded && !it.isHotTechDeal && !it.isNewsArticle && it.entryChecked && !pageTexts.has(it.id)
+      && LIVENESS_SOURCES.some((p) => it.sourceId.startsWith(p))
+      && (it.comments || 0) >= Number(it.endSeen || 0) + 2 && now - Number(it.lastLivenessAt || 0) >= intervalMs)
+    .sort((a, b) => (b.comments - Number(b.endSeen || 0)) - (a.comments - Number(a.endSeen || 0)))
+    .slice(0, Math.min(MAX_TALKED, maxRechecks - hot.length));
+  const candidates = [...hot, ...talked];
 
   if (!candidates.length) return { rechecked: 0, soldOutFound: 0, limited: false };
 

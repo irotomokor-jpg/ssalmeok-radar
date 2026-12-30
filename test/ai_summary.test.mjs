@@ -7,7 +7,7 @@ const page = { body: '삼성카드로 결제하면 무료배송이고 2개 담�
 
 test('본문과 댓글에서 닉네임·연락처·주소를 빼고 꺼냄', () => {
   const html = '<div class="post_article">문의 010-1234-5678 a@b.co.kr https://x.kr/1 쿠폰 받고 구매</div></div><div class="comment_view">@홍길동 님 품절됐네요</div><div class="comment_view">감사합니다</div>';
-  assert.deepEqual(readPageText(html, 'clien-jirum'), { body: '문의 쿠폰 받고 구매', comments: '품절됐네요' });
+  assert.deepEqual(readPageText(html, 'clien-jirum'), { body: '문의 쿠폰 받고 구매', comments: '품절됐네요', recent: '품절됐네요' });
 });
 
 test('원문에 없는 숫자, 제목 반복, 날짜가 지나면 틀리는 말은 버림', () => {
