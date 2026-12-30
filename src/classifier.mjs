@@ -96,13 +96,13 @@ const TECH_SUBCATEGORIES = [
   },
   {
     key: 'pc',
-    label: 'PC·모니터·노트북',
+    label: 'PC·모니터·공유기',
     emoji: '🖥️',
-    re: /(?:노트북|베이직북|랩탑|맥북|macbook|아이맥|맥미니|갤럭시북|lg\s*그램|올데이\s*그램|그램\s*(?:프로|스타일|360|\d{2})|씽크패드|미니\s*pc|데스크탑|컴퓨터\s*본체|모니터(?!링|요원)|oled|qhd|\b4k(?![a-z가-힣])|uhd|144hz|165hz|240hz|그래픽카드|\bgpu\b|rtx\s*\d|rx\s*\d{3,4}|라데온|\bcpu\b|라이젠|ryzen|인텔\s*코어|메인보드|\bssd\b|nvme|m\.2|\bhdd\b|하드디스크|외장하드|외장ssd|microsd|sd카드|ddr4|ddr5|\bram\b|메모리\s*\d+gb|파워\s*서플라이|시소닉|80\s*plus|풀\s*모듈러|\bamd\s*\d{4}|rog\s*20주년|포터블\s*(?:스크린|모니터)|수랭|공랭|cpu\s*쿨러|pc케이스|windows\s*1[01]|윈도우\s*1[01]|스팀덱|rog\s*ally|umpc|벤큐|benq|zsus|마이크론|크루셜|하이닉스|시게이트|\bwd\b|프린터|3d\s*프린터|스캐너)/i,
+    re: /(?:공유기|라우터|와이파이\s*7|노트북|베이직북|랩탑|맥북|macbook|아이맥|맥미니|갤럭시북|lg\s*그램|올데이\s*그램|그램\s*(?:프로|스타일|360|\d{2})|씽크패드|미니\s*pc|데스크탑|컴퓨터\s*본체|모니터(?!링|요원)|oled|qhd|\b4k(?![a-z가-힣])|uhd|144hz|165hz|240hz|그래픽카드|\bgpu\b|rtx\s*\d|rx\s*\d{3,4}|라데온|\bcpu\b|라이젠|ryzen|인텔\s*코어|메인보드|\bssd\b|nvme|m\.2|\bhdd\b|하드디스크|외장하드|외장ssd|microsd|sd카드|ddr4|ddr5|\bram\b|메모리\s*\d+gb|파워\s*서플라이|시소닉|80\s*plus|풀\s*모듈러|\bamd\s*\d{4}|rog\s*20주년|포터블\s*(?:스크린|모니터)|수랭|공랭|cpu\s*쿨러|pc케이스|windows\s*1[01]|윈도우\s*1[01]|스팀덱|rog\s*ally|umpc|벤큐|benq|zsus|마이크론|크루셜|하이닉스|시게이트|\bwd\b|프린터|3d\s*프린터|스캐너)/i,
   },
   {
     key: 'mobile',
-    label: '모바일·충전·네트워크',
+    label: '모바일·충전',
     emoji: '📱',
     re: /(?:아이폰|iphone|갤럭시(?!북)|galaxy|아이패드|ipad|갤럭시탭|태블릿|애플워치|스마트워치|갤럭시워치|가민|전자책|이북리더|크레마|킨들|오닉스|충전기|보조\s*배터리|파워뱅크|vention|gan\s*\d|맥세이프|magsafe|c타입\s*케이블|pd\s*충전|usb\s*허브|도킹스테이션|멀티탭|누전차단기|공유기|와이파이|wi-?fi|be\d{4}|ax\d{4}|\bnas\b|앤커|anker|유그린|ugreen|벨킨|베이스어스|baseus|벤션|샤오미\s*(?:공유기|보조배터리|패드|워치))/i,
   },
@@ -164,7 +164,7 @@ const LOGIN_COND_RE = /(?:로그인|회원\s*가입|회원\s*전용|신규\s*가
 const NO_PROXY_RE = /(?:본인\s*인증|PASS\s*인증|실명\s*인증|휴대폰\s*인증|신분증|계좌\s*개설|대리\s*(?:응모|참여)\s*불가|매크로\s*금지|자동화\s*금지|AI\s*(?:대행|참여|응모)\s*금지|부정\s*(?:응모|참여))/i;
 
 const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁금합니다|질문|문의\s*해|추천\s*부탁|고민|어디가\s*좋을까요)/i;
-const BAD_NEWS_RE = /(?:해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진|영업\s*종료|폐점|임대차|계약\s*만료)/i;
+const BAD_NEWS_RE = /(?:공정위|결합\s*(?:금지|불허)|항소|과세|난감|해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진|영업\s*종료|폐점|임대차|계약\s*만료)/i;
 const COMMERCE_PRICE_RE = /\(\s*\d{1,3}(?:,\d{3})+\s*원\s*\/|\d{1,3},\d{3}원\s*(?:무배|무료)/;
 
 // 판매처(쇼핑몰) 자동 추출
@@ -701,7 +701,8 @@ const NOT_PRICE_RE = new RegExp(
   'g'
 );
 
-function extractPriceInfo(rawTitle) {
+function extractPriceInfo(text) {
+  const rawTitle = text.replace(/[₩￦]\s*(\d[\d,]*)(?!\s*원)/g, '$1원');
   const found = readPrice(rawTitle.replace(NOT_PRICE_RE, ' '));
   if (found.priceText && found.priceText !== '무료') return found;
   // "(12,900원 카드할인/무료)", "199,000원 쿠폰할인 무배"는 할인 뒤의 판매가
@@ -994,7 +995,10 @@ export function classifyItem(item, source) {
     : spoken?.deadline || extractDeadline(targetText);
   const deadlineTs = offerEndsTs || spoken?.deadlineTs || parseDeadlineTs(deadline, item.publishedAt);
   const quickAnswer = extractQuickAnswer(title, snippet);
-  const { priceText, approxKrw, priceKrw } = extractPriceInfo(title);
+  // 기사 제목의 금액은 할인 한도나 경품값이라 판매가로 쓰지 않음
+  const { priceText, approxKrw, priceKrw } = String(item.sourceId || '').startsWith('gnews-')
+    ? { priceText: '', approxKrw: '', priceKrw: 0 }
+    : extractPriceInfo(title);
   const { isFreeShipping, shippingKrw, shippingText, totalPriceKrw } = extractShippingInfo(title, snippet, priceKrw);
   const { discountPct, effectivePriceKrw, effectivePriceText } = extractDiscountAndEffective(title, snippet, priceKrw);
   const shopName = detectShopName(title, item.entryUrl || '');

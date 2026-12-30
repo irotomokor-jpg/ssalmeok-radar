@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyItem } from '../src/classifier.mjs';
 import { applyUnitPrices, computeUnitPrice } from '../src/unit.mjs';
+import { deduplicateAndBoost } from '../src/update.mjs';
 import { isCutTitle, isFullTitleOf } from '../src/enricher.mjs';
 
 const source = { id: 'ppomppu-main', name: '뽐뿌', shortName: '뽐뿌', type: 'ppomppu' };
@@ -13,6 +14,7 @@ test('판매가를 읽음', () => {
   for (const [title, krw] of [
     ['[지마켓] 신라면 5입 (12,900원/무료)', 12900],
     ['[토스] 스트랩 1개(4800/무료)', 4800],
+    ['다이렉트게임즈) 용과 같이 세트 (₩3,800)', 3800],
     ['[옥션] 윈터부츠 기획전 44910원/무배', 44910],
     ['[네이버] 닭가슴살 유통기한 임박 (590원/유배)', 590],
   ]) assert.equal(parse(title).priceKrw, krw, title);
@@ -99,4 +101,23 @@ test('검수에서 찾은 단가 사례', () => {
   near('[카카오톡] 새우까스1kg(20개입) (13,950원/무료)', 13950, 1395);
   assert.equal(unit('국내산 삼겹살 총 1kg x 3세트 (45,000원)', 45000), null);
   assert.notEqual(unit('마스크 대란 KF94 100매 (9,900원)', 9900, 'living')?.unit, '구');
+});
+
+test('같은 딜과 같은 소식을 하나로 묶음', () => {
+  const now = new Date().toISOString();
+  const list = (rows) => deduplicateAndBoost(rows.map(([sourceId, title, priceKrw = 0], i) => ({ id: `d${i}`, sourceId, sourceShort: sourceId, title, priceKrw, publishedAt: now, url: `https://a.b/${i}` }))).length;
+  assert.equal(list([
+    ['gnews-brand-it', '기업은행, LG전자 가전 구독료 월 최대 4만원 할인'],
+    ['gnews-brand-it', 'IBK기업은행, LG전자 구독 할인 특화 카드 출시…구독료 월 최대 4만 원 청구할인'],
+  ]), 1);
+  assert.equal(list([
+    ['meeco-price', '[카카오] 뷰카 클래식 점보칫솔 10개입 + 시린이 치약 (9,600원/무료배송)', 9600],
+    ['dealbada-domestic', '[카카오] 뷰카 점보칫솔 10개입+시린이치약 증정 (9,600원/무배)', 9600],
+  ]), 1);
+  // 가격이 다르면 다른 상품, 날마다 나오는 퀴즈는 다른 글
+  assert.equal(list([
+    ['meeco-price', '[네이버] 머니트리상품권 5만원권 (47,770원/무료배송)', 47770],
+    ['meeco-price', '[네이버] 도서문화상품권 5만원권 (46,250원/무료배송)', 46250],
+  ]), 2);
+  assert.equal(list([['gnews-pay-point', '토스 행운퀴즈 정답 12월 29일 공개'], ['gnews-pay-point', '토스 행운퀴즈 로지텍 정답 12월 30일']]), 2);
 });

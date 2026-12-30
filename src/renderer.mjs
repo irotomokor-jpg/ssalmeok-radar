@@ -4873,7 +4873,7 @@ export function renderHtml(payload) {
       if (location.protocol.startsWith('http')) {
         setInterval(async () => {
           try {
-            const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+            const res = await fetch('./data.json', { cache: 'no-cache' });
             if (!res.ok) return;
             const latest = await res.json();
             if (latest.updatedAt && latest.updatedAt !== DATA.updatedAt) {
@@ -4921,7 +4921,7 @@ export function renderHtml(payload) {
         if (document.visibilityState !== 'visible' || !location.protocol.startsWith('http')) return;
         if (Date.now() - Date.parse(DATA.updatedAt) < 12 * 60 * 1000) return;
         try {
-          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch('./data.json', { cache: 'no-cache' });
           if (!res.ok) return;
           const latest = await res.json();
           if (!latest.updatedAt || latest.updatedAt <= DATA.updatedAt) return;
@@ -4938,12 +4938,13 @@ export function renderHtml(payload) {
       document.addEventListener('visibilitychange', refreshIfStale);
       window.addEventListener('pageshow', refreshIfStale);
 
+      // 'no-cache': 서버에 바뀌었는지만 묻고, 그대로면 다시 받지 않음 (배포되면 서버 캐시는 바로 비워짐)
       // Hybrid v3.5 loader: HTML ships fast, full data.json & price_history.json hydrate silently
       if (location.protocol.startsWith('http')) {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
         }
-        fetch('./price_history.json?t=' + Date.now(), { cache: 'no-store' })
+        fetch('./price_history.json', { cache: 'no-cache' })
           .then((r) => (r.ok ? r.json() : null))
           .then((hist) => {
             if (!hist || typeof hist.products !== 'object') return;
@@ -4956,7 +4957,7 @@ export function renderHtml(payload) {
           })
           .catch(() => {});
         if (DATA.isPartial) {
-          fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+          fetch('./data.json', { cache: 'no-cache' })
             .then((r) => (r.ok ? r.json() : null))
             .then((full) => {
               if (!full || !Array.isArray(full.items)) return;

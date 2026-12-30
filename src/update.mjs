@@ -114,31 +114,64 @@ function productUrlKey(url = '') {
   return url.replace(/(store\.epicgames\.com)\/[a-z]{2}(?:-[A-Z]{2})?\/p\//, '$1/p/');
 }
 
+// 두 글자씩 잘라 비교: 띄어쓰기와 조사가 달라도 같은 제목인지 알 수 있음
+function titleGrams(title = '') {
+  const t = title.toLowerCase().replace(/삼세페/g, '세일페스타').replace(/[^\p{L}\p{N}]/gu, '');
+  const grams = new Set();
+  for (let i = 0; i < t.length - 1; i++) grams.add(t.slice(i, i + 2));
+  return grams;
+}
+
+function gramSimilarity(a, b) {
+  if (!a.size || !b.size) return 0;
+  let same = 0;
+  for (const g of a) if (b.has(g)) same++;
+  return (2 * same) / (a.size + b.size);
+}
+
+const NEWS_SAME_STORY = 0.4;
+// 날짜마다 새로 나오는 퀴즈 정답 글은 제목이 비슷해도 다른 글
+const DAILY_RE = /퀴즈|정답|출석/;
+const dateIn = (title) => (title.match(/\d{1,2}\s*[월/.]\s*\d{1,2}/) || [''])[0].replace(/\D+/g, '-');
+
+// 가격과 쇼핑몰이 같고 제목까지 비슷하면 같은 딜
+function isSameDeal(a, b, similarity) {
+  if (!a.priceKrw || a.priceKrw !== b.priceKrw || (a.shopName || '') !== (b.shopName || '')) return false;
+  return similarity >= (a.sourceId === b.sourceId ? 0.85 : 0.62);
+}
+
 // 여러 커뮤니티에 동시에 뜬 동일 딜을 하나로 묶고 '🔥 N곳 동시 포착' 보너스 부여
 export function deduplicateAndBoost(items) {
   const kept = [];
   const tokenCache = [];
+  const gramCache = []; // 묶인 글들의 제목까지 모아 비교
 
   for (const item of items) {
     const tokens = titleTokens(item.title);
+    const grams = titleGrams(item.title);
+    const daily = DAILY_RE.test(item.title);
     let dupIdx = -1;
 
     for (let i = 0; i < kept.length; i++) {
       const target = kept[i];
       // 48시간 이내 올라온 유사 제목만 묶기
       const timeDiffHrs = Math.abs(new Date(item.publishedAt) - new Date(target.publishedAt)) / 3600000;
-      if (timeDiffHrs > 48) continue;
-
-      const sim = jaccard(tokens, tokenCache[i]);
       // 같은 소식을 여러 언론사가 쓴 기사는 제목 표현이 달라 기준을 낮춰 묶음
       const bothNews = item.sourceId?.startsWith('gnews-') && target.sourceId?.startsWith('gnews-');
+      if (timeDiffHrs > (bothNews ? 96 : 48)) continue;
+
+      if (daily && dateIn(item.title) !== dateIn(target.title)) continue;
+
+      const sim = jaccard(tokens, tokenCache[i]);
+      const close = Math.max(...gramCache[i].map((g) => gramSimilarity(grams, g)));
+      const similar = !daily && (bothNews ? close >= NEWS_SAME_STORY : isSameDeal(item, target, close));
       // 기획전·쿠폰 페이지처럼 주소만 같은 다른 상품이 합쳐지지 않도록 제목도 일부 겹칠 때만 병합
       // 단, 개별 상품 페이지 주소가 같으면 제목 언어·표기가 달라도 같은 딜
       const urlKey = productUrlKey(item.entryUrl);
       const sameUrl =
         (urlKey && urlKey === productUrlKey(target.entryUrl)) ||
         (item.entryUrl && item.entryUrl === target.entryUrl && sim >= 0.2);
-      if (sameUrl || sim >= (bothNews ? 0.35 : 0.62)) {
+      if (sameUrl || similar || sim >= (bothNews ? 0.35 : 0.62)) {
         dupIdx = i;
         break;
       }
@@ -150,11 +183,14 @@ export function deduplicateAndBoost(items) {
         alsoOn: item.alsoOn || [],
       });
       tokenCache.push(tokens);
+      gramCache.push([grams]);
     } else {
       const primary = kept[dupIdx];
+      gramCache[dupIdx].push(grams);
       // 다른 소스에서 또 올라왔다면 '다중 포착' 보너스 & 추가 출처 기록
       const existingNames = new Set([primary.sourceShort, ...(primary.alsoOn || []).map((a) => a.sourceShort)]);
-      if (!existingNames.has(item.sourceShort)) {
+      const bothNews = item.sourceId?.startsWith('gnews-') && primary.sourceId?.startsWith('gnews-');
+      if (!bothNews && !existingNames.has(item.sourceShort)) {
         primary.alsoOn = [...(primary.alsoOn || []), { sourceShort: item.sourceShort, url: item.url }];
         const totalSites = 1 + primary.alsoOn.length;
         if (primary.isTech) {
