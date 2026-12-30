@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 04:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 04:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 04:16:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 04:26:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [코인딜] 구스다운 이불($67), 국내산 한일 카본 전기요(46,159원), 26년형 일월 ... · 46,159원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110297</link>
+      <guid isPermaLink="false">ppomppu-ali:110297</guid>
+      <pubDate>Wed, 30 Dec 2026 04:26:01 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 46,159원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 청송 부사사과 대과 2kg 5~7과 (17,940원/무료) · 17,940원</title>
+      <link>http://www.11st.co.kr/products/9485852273/share</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759683</guid>
+      <pubDate>Wed, 30 Dec 2026 04:20:16 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 아디다스 키즈 슈퍼스타 퀵온 (43,460원/무료) · 43,460원</title>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:04:59 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 13,520원 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [롯데홈쇼핑] 카파 밴드 컬러 라인 로고 드로즈 7종 세트 (24,350원/무배) · 24,350원</title>
-      <link>https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=5006234405301</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759659</guid>
-      <pubDate>Wed, 30 Dec 2026 02:04:55 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 24,350원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [산지직송] 2026년 해풍건조 반건조오징어 피데기 오징어 5미 (5,520원/4,000원) · 5,520원</title>
-      <link>https://m.smartstore.naver.com/samjungmarket/products/13969493960</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759658</guid>
-      <pubDate>Wed, 30 Dec 2026 02:04:23 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 5,520원 | 배송비 +4,000원 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
