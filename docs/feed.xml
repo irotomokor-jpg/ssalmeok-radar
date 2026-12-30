@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 05:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 05:16:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 05:26:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] (타겟쿠폰) 롯데 칸쵸 초코호빵 4입 x 2봉 (5,750원/무료) · 5,750원</title>
+      <link>https://toss.shopping/t/2815169829</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759695</guid>
+      <pubDate>Wed, 30 Dec 2026 05:24:30 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>가격: 5,750원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 탑텐키즈 코튼 조거팬츠 (11,390원/3,000원) · 11,390원</title>
@@ -382,7 +390,7 @@
       <guid isPermaLink="false">ppomppu-pmarket:304953</guid>
       <pubDate>Wed, 30 Dec 2026 03:05:40 GMT</pubDate>
       <category>쿠폰·혜택</category>
-      <description>가격: 4,020원 | 무료배송 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+      <description>가격: 4,020원 | 무료배송 | 마감: ~12/30 17시 | 출처: 뽐뿌 쇼핑뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 특가) 모란카노 휴대용 충전식 손난로 6000mAh 1+1(24,331원) 1개 (13,685원) ... · 24,331원</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:36:07 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 38,367원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 참삼겹살 500g X 6팩 총 3kg (27,120원/무료) · 27,120원</title>
-      <link>https://item.gmarket.co.kr/Item?goodsCode=4920726046</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759668</guid>
-      <pubDate>Wed, 30 Dec 2026 02:32:01 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 27,120원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
