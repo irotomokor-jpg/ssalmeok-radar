@@ -6,23 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
+      <title>[기프티콘] [댓글이벤트] 내가 쓰는 칼은 몇살인가요? (도자기그릇 증정 / 3명 당첨)</title>
+      <link>https://www.instagram.com/share/GCg2RRTxB</link>
+      <guid isPermaLink="false">ppomppu-event:108726</guid>
+      <pubDate>Wed, 30 Dec 2026 06:19:46 GMT</pubDate>
+      <category>기프티콘·응모</category>
+      <description>경품: 3명 추첨 | 방식: 인스타 공유·댓글 | 출처: 뽐뿌 이벤트</description>
+    </item>
+    <item>
       <title>[핫딜] [떠리몰] 비피 페스토 알라 제노비스(바질페스토) 140g x 6개 (소비기한 2027.01.11 임박) (6,990원/무료) · 6,990원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759701</link>
+      <link>https://thirtymall.com/detail?id=122241651</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759701</guid>
       <pubDate>Wed, 30 Dec 2026 06:15:30 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 6,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [코인딜]더모아 무타공 욕실용 PTC전기히터(3.5만),무선스텐리스전기 포트주전자(9,1... · 3.5만원</title>
+      <title>[핫딜] [코인딜]더모아 무타공 욕실용 PTC전기히터(3.5만),무선스텐리스전기 포트주전자(9,157원)/무료 · 9,157원</title>
       <link>https://s.click.aliexpress.com/e/./_c42NinIZ</link>
       <guid isPermaLink="false">ppomppu-ali:110302</guid>
       <pubDate>Wed, 30 Dec 2026 06:15:05 GMT</pubDate>
       <category>생활용품</category>
-      <description>가격: 3.5만원 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: 9,157원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 코카콜라 제로 무라벨, 370ml (17,750/무료) · 17,750원</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 03:06:31 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 6,340원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 기모양말세트/머플러/장갑/귀마개/ 4,020원~(무배) / 초특가 오늘 17시까지 · 4,020원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4932378380</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304953</guid>
-      <pubDate>Wed, 30 Dec 2026 03:05:40 GMT</pubDate>
-      <category>쿠폰·혜택</category>
-      <description>가격: 4,020원 | 무료배송 | 마감: ~12/30 17시 | 출처: 뽐뿌 쇼핑뽐뿌</description>
     </item>
   </channel>
 </rss>
