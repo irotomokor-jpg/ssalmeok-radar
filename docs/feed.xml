@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [공홈] 최대 80%할인 지누스 연말결산 할인 (다양/무료배송)</title>
+      <link>https://zinus.co.kr/goods/goods_view.php?goodsNo=1000001384</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759766</guid>
+      <pubDate>Wed, 30 Dec 2026 11:12:58 GMT</pubDate>
+      <category>핫딜</category>
+      <description>무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 폴햄 겨울 기모 트레이닝팬츠(16,290원/3만무배) · 16,290원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4627846467</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759765</guid>
+      <pubDate>Wed, 30 Dec 2026 11:11:16 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 16,290원 | 3만원 이상 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 프로스펙스 인기 경량 패딩 구스다운 및 아우터 모음 (19,440원~/무료) · 19,440원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=3433743200</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759764</guid>
+      <pubDate>Wed, 30 Dec 2026 11:08:32 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 19,440원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [옥션] 국내산 초벌 자포니카 민물장어 1kg (18,900원/무료) · 18,900원</title>
       <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F760837173</link>
@@ -45,7 +69,7 @@
       <link>https://www.jinrotonic.com/product-detail?productNo=124197120</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759759</guid>
       <pubDate>Wed, 30 Dec 2026 10:52:39 GMT</pubDate>
-      <category>핫딜</category>
+      <category>식품·음료</category>
       <description>가격: 47,180원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -463,30 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 08:46:00 GMT</pubDate>
       <category>포인트·지급</category>
       <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 다자연 마스크팩 26매 + 앰플 역대가</title>
-      <link>https://m.brand.naver.com/allnatural/store-content/detail/10000027915shoppinglive&amp;sn=share</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110285</guid>
-      <pubDate>Wed, 30 Dec 2026 08:44:00 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 20입+20입 하늘보리 /옥수수수염 외 9종 500ml 골라담기 (21,600원/무료) · 21,600원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=2328211743</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759725</guid>
-      <pubDate>Wed, 30 Dec 2026 08:27:58 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 21,600원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] KUULAA 5000mAh 미니 보조배터리 PD QC ($7.23/무료) · $7.23</title>
-      <link>https://s.click.aliexpress.com/e/_c3iUXWPq</link>
-      <guid isPermaLink="false">ppomppu-ali:110316</guid>
-      <pubDate>Wed, 30 Dec 2026 08:23:02 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $7.23 (약 1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
