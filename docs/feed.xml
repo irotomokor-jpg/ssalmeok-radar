@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 01:29:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:39:59 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 01:29:59 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 01:39:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[IT 초특가] 가상 7.1채널 무선 게이밍 헤드셋이 3만원?! 제닉스 TITAN WH6 역대급 특가! · 3만원</title>
+      <link>https://coolenjoy.net/bbs/jirum/3610862</link>
+      <guid isPermaLink="false">coolenjoy-jirum:3610862</guid>
+      <pubDate>Wed, 30 Dec 2026 01:30:00 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: 3만원 | 출처: 쿨엔조이 지름·알뜰</description>
     </item>
     <item>
       <title>[핫딜] 구룡포 황제 햇과메기 10마리 야채 풀세트 (19,900원/무료) · 19,900원</title>
@@ -479,14 +487,6 @@
       <pubDate>Tue, 29 Dec 2026 22:46:28 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 보도자료·기사 | 출처: 인스타·폼 응모 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 펩시제로 30캔 +사이다제로 210ml 30캔 (23,900원... · 23,900원</title>
-      <link>https://link.gmarket.co.kr/lUcaQsLT4</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110274</guid>
-      <pubDate>Tue, 29 Dec 2026 22:24:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 23,900원 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
