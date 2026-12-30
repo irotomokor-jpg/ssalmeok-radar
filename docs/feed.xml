@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:36:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:46:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] DENOKIN 휴대용 에스프레소 커피 머신($23), 고양이 도넛 숨숨집($7.54), 유아바닥매트($13) · $23</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110332</link>
+      <guid isPermaLink="false">ppomppu-ali:110332</guid>
+      <pubDate>Wed, 30 Dec 2026 11:42:38 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 커피 원두 모음) 코케허니 1kg (29,381원) 아바야 게이샤 1kg(31,960원) 시다모 G2(13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g(13,112원) 브라질 세하도 500g(12,460원) 과테말라 SHB(14,418원) · 29,381원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110331</link>
+      <guid isPermaLink="false">ppomppu-ali:110331</guid>
+      <pubDate>Wed, 30 Dec 2026 11:42:18 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 국내산 KF94 황사 방역 새부리형 대형 마스크 100매(6,720원/무배) · 6,720원</title>
       <link>http://www.11st.co.kr/products/2802217419/share</link>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 08:58:23 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 10,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 특가) 8898 납땜 스테이션($20), 디지털 현미경($24), 히트건($17)/무료 · $20</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110319</link>
-      <guid isPermaLink="false">ppomppu-ali:110319</guid>
-      <pubDate>Wed, 30 Dec 2026 08:56:19 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $20 (약 2.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] RAPOO M300G 멀티 모드 무선 마우스($7.44/무료) · $7.44</title>
-      <link>https://s.click.aliexpress.com/e/_c38ykZbE</link>
-      <guid isPermaLink="false">ppomppu-ali:110318</guid>
-      <pubDate>Wed, 30 Dec 2026 08:56:10 GMT</pubDate>
-      <category>키보드·마우스</category>
-      <description>가격: $7.44 (약 1.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
