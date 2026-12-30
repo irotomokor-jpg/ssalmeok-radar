@@ -6,15 +6,55 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 03:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 03:06:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 03:16:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 모나리자 소프트리 순수 천연펄프 3겹 화장지 30m 60롤 (23,900원/무배) · 23,900원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4147348242</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759674</guid>
+      <pubDate>Wed, 30 Dec 2026 03:12:40 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 23,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 발스낵 그랜드 감자칩 4개 (9,900원/무료) · 9,900원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4913591221</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759673</guid>
+      <pubDate>Wed, 30 Dec 2026 03:08:23 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[IT 초특가] 공구특가, 에이픽스 듀얼모터 모션데스크 MD303D 최대 200,000원 할인! 오늘… · 200,000원</title>
+      <link>https://coolenjoy.net/bbs/jirum/3610867</link>
+      <guid isPermaLink="false">coolenjoy-jirum:3610867</guid>
+      <pubDate>Wed, 30 Dec 2026 03:07:00 GMT</pubDate>
+      <category>스마트가전·카메라</category>
+      <description>가격: 200,000원 | 출처: 쿨엔조이 지름·알뜰</description>
+    </item>
+    <item>
+      <title>[핫딜] 동전육수 20입 X 2개 (6,340원/무료) · 6,340원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4789960752</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759672</guid>
+      <pubDate>Wed, 30 Dec 2026 03:06:31 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 6,340원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 기모양말세트/머플러/장갑/귀마개 겨울잡화/ 4,020원~(무배) / 초특가 오늘 12시~17시까지 · 4,020원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4932378380</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304953</guid>
+      <pubDate>Wed, 30 Dec 2026 03:05:40 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>가격: 4,020원 | 무료배송 | 출처: 뽐뿌 쇼핑뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 특가) 모란카노 휴대용 충전식 손난로 6000mAh 1+1(24,331원) 1개 (13,685원) ... · 24,331원</title>
@@ -447,46 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 01:16:13 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 4만원 | 방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] TSA 금고형 여행용 캐리어 (36,910원/무료) · 36,910원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4421835733</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759647</guid>
-      <pubDate>Wed, 30 Dec 2026 01:15:29 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 36,910원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] IPTIME 500만 화소 홈캠 (34,900원/네멤무배), 복수 구매 시 개당 3천원 할인 · 34,900원</title>
-      <link>https://naver.me/5DDeeqx7</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759646</guid>
-      <pubDate>Wed, 30 Dec 2026 01:12:57 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 34,900원 | 무료배송 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 3in1 맥세이프 무선 고속충전기 (16900/무료)</title>
-      <link>https://m.smartstore.naver.com/nucle/products/12605561324</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759645</guid>
-      <pubDate>Wed, 30 Dec 2026 01:11:57 GMT</pubDate>
-      <category>모바일·충전·네트워크</category>
-      <description>무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내산 무농약 가정용 참송이 버섯 500g (9,520원/무료) · 9,520원</title>
-      <link>http://www.11st.co.kr/products/9836911016/share</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759644</guid>
-      <pubDate>Wed, 30 Dec 2026 01:11:53 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,520원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [공식몰] 달지앙 키즈음료 100ml, 20개입 (12,000원/2,500원) · 12,000원</title>
-      <link>https://reliland.co.kr/</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759643</guid>
-      <pubDate>Wed, 30 Dec 2026 01:11:12 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,000원 | 배송비 +2,500원 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
