@@ -74,7 +74,13 @@ export async function applyAiCategories(items, { key, fetchImpl } = {}) {
   let error = '';
   if (todo.length && apiKey) {
     try {
-      const got = await readTitles(todo.map((i) => i.title), apiKey, fetchImpl);
+      const titles = todo.map((i) => i.title);
+      // 구글 서버가 붐비면(503) 잠시 뒤 한 번 더 물어봄
+      const got = await readTitles(titles, apiKey, fetchImpl).catch(async (err) => {
+        if (err.status !== 503) throw err;
+        await new Promise((r) => setTimeout(r, 8000));
+        return readTitles(titles, apiKey, fetchImpl);
+      });
       todo.forEach((item, n) => { item.aiCat = got[n]; });
     } catch (err) {
       error = err.message;

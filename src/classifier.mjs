@@ -1,3 +1,4 @@
+import { decodeEntities } from './utils.mjs';
 // 쌀먹(기프티콘·응모/무료/포인트/앱테크/퀴즈/쿠폰) + IT·전자기기 5대 세부 카테고리 + 판매처·원화환산 + 자동 만료 엔진
 
 const USD_TO_KRW = 1450;
@@ -148,7 +149,7 @@ const FASHION_RE = /(?:후리스|집업|데님|부츠|방한화|슬립온|블로
 // 화장품 이름에 '버터'·'꿀' 같은 식재료가 들어가도 식품으로 가지 않도록 먼저 확인
 const BEAUTY_RE = /세럼|에센스|마스크\s*(?:팩|\d+\s*매)|앰플|토너|바디\s*로션|바디\s*워시|샴푸|트리트먼트|클렌징|향수|퍼퓸/;
 // 카드·재테크 게시판의 질문·잡담 글 (혜택 정보가 아님)
-const CHAT_NOISE_RE = /추천\s*해\s*주세요|문의(?:$|\s|드)|될까요|되나요|인가요|있나요|있을까요|오나요|구할\s*수\s*있|똥\s*됐|겠죠|발급\s*후\s*해지|정리해서\s*볼/;
+const CHAT_NOISE_RE = /추천\s*해\s*주세요|문의(?:$|\s|드)|될까요|되나요|인가요|있나요|있을까요|오나요|구할\s*수\s*있|똥\s*됐|겠죠|발급\s*후\s*해지|정리해서\s*볼|(?:한|은|는|인|던)가요|까요(?:[?!. ]|$)|안\s*(?:되|돼|됩)(?:네|요|니)|혹시\s.*분/;
 // 구매 딜이 아닌 홍보 글
 const PROMO_SPAM_RE = /핫딜\s*공유|휴대폰\s*성지|마이너스\s*시세표/;
 export function isNoiseItem(item = {}) {
@@ -894,9 +895,20 @@ function evaluateTechBargain(item, source, title, snippet, isEnded, isGame) {
   };
 }
 
+// 두 번 인코딩된 기호(&amp;lt; 등)와 잘린 기호를 정리
+function cleanSnippet(raw = '') {
+  if (!raw.includes('&')) return raw;
+  return decodeEntities(decodeEntities(raw))
+    .replace(/<\/?[a-z][^>]*>/gi, ' ')
+    .replace(/&[#\w]*(?:\.{3}|…)?$/, '')
+    .replace(/[\u200B-\u200D\u2800\uFEFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function classifyItem(item, source) {
   const title = item.title || '';
-  const snippet = item.snippet || '';
+  const snippet = cleanSnippet(item.snippet);
   const targetText = `${title} ${snippet}`;
 
   const matchedTags = [];
@@ -1037,6 +1049,7 @@ export function classifyItem(item, source) {
 
   const classified = {
     ...item,
+    snippet,
     sourceType: source?.type || item.sourceType || '',
     displayTitle,
     isFreeShipping,

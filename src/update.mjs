@@ -553,6 +553,7 @@ function compactItem(item) {
     financeCount,
     gameCount,
     livingCount,
+    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40) },
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
     items: liveItems,

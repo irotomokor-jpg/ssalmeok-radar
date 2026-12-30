@@ -1,7 +1,7 @@
 // 실제로 올라왔던 제목으로 가격·배송비·단가·제목 복원 규칙을 확인 (node --test)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyItem } from '../src/classifier.mjs';
+import { classifyItem, isNoiseItem } from '../src/classifier.mjs';
 import { applyUnitPrices, computeUnitPrice } from '../src/unit.mjs';
 import { deduplicateAndBoost } from '../src/update.mjs';
 import { scoreValueRank } from '../src/ranking.mjs';
@@ -167,4 +167,12 @@ test('스팀이 들어간 가전·식품은 게임이 아님', () => {
 test('마스크는 식품이 아님', () => {
   assert.equal(parse('[11번가] 국내산 KF94 황사 방역 새부리형 대형 마스크 100매(6,720원/무배)').generalCategory, 'living');
   assert.equal(parse('[네이버] 로이어 락토 인텐스 베리어 300억 유산균 마스크 3매 (5,900원/무료)').generalCategory, 'fashion');
+});
+
+test('질문 글과 깨진 기호 정리', () => {
+  for (const title of ['토스 쿠폰으로 혹시 식용유 사신분 멀쩡한가요', '토스 50% 쿠폰이 계속 들어와요. 뭐 살까요? 정보 공유 해요', '하나mg+ 카드 100만원 썼는데도 6만원 할인이 안되네요'])
+    assert.equal(isNoiseItem({ sourceId: 'ppomppu-money', title }), true, title);
+  for (const title of ['BC 그린카드 7회구입 1만포인트 이벤트', '카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능'])
+    assert.equal(isNoiseItem({ sourceId: 'ppomppu-money', title }), false, title);
+  assert.equal(classifyItem({ title: '이벤트', snippet: '&amp;lt;특가&amp;gt; A&amp;amp;B&amp;nbsp;쿠폰 &n...' }, {}).snippet, '<특가> A&B 쿠폰');
 });

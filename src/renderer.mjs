@@ -76,7 +76,7 @@ export function renderHtml(payload) {
       --border: rgba(0, 27, 55, 0.07);
       --text-1: #191f28;
       --text-2: #4e5968;
-      --text-3: #8b95a1;
+      --text-3: #667080;
       --blue: #3182f6;
       --blue-hover: #1b64da;
       --blue-soft: #e8f3ff;
@@ -106,7 +106,7 @@ export function renderHtml(payload) {
       --border: rgba(255, 255, 255, 0.07);
       --text-1: #f2f4f6;
       --text-2: #b0b8c1;
-      --text-3: #78828e;
+      --text-3: #8f99a5;
       --blue: #4593fc;
       --blue-hover: #3182f6;
       --blue-soft: rgba(69, 147, 252, 0.16);
@@ -1985,6 +1985,34 @@ export function renderHtml(payload) {
       transform: translateX(-50%) translateY(0);
     }
 
+    /* PC: 위쪽 배너와 추천을 한 줄로 줄이고 딜 목록을 두 줄로 배치 */
+    @media (min-width: 641px) {
+      .hero-card { margin-top: 10px; padding: 12px 18px; border-radius: 18px; }
+      .hero-eyebrow { display: none; }
+      .hero-headline { font-size: 18px; }
+      .hero-cta { height: 38px; }
+      .carousel-section { margin-top: 10px; }
+      .carousel-head { display: none; }
+      .trend-card { flex-basis: 250px; padding: 10px 12px; border-radius: 16px; display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; row-gap: 1px; }
+      .trend-top { display: contents; }
+      .trend-thumb { width: 38px; height: 38px; border-radius: 11px; grid-row: 1 / span 2; }
+      .trend-meta { display: none; }
+      .trend-title { -webkit-line-clamp: 1; min-height: 0; font-size: 13px; }
+      .trend-price-row { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+      .trend-price { font-size: 14px; }
+      .filter-row { margin: 10px 0 6px; }
+      .util-bar { margin: 0 0 8px; }
+      .row-sub-actions { display: none; }
+      .row-mini { display: flex; align-items: center; justify-content: flex-end; }
+      .feed-row { padding-top: 12px; padding-bottom: 10px; }
+    }
+    @media (min-width: 1100px) {
+      .wrap { max-width: 1120px; }
+      .feed-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; }
+      .feed-card > :not(.feed-row) { grid-column: 1 / -1; }
+      .feed-row.is-open { grid-column: 1 / -1; }
+    }
+
     /* ============================================================
        MOBILE AUTOMATIC NATIVE APP LAYOUT (<= 640px)
        ============================================================ */
@@ -2441,6 +2469,7 @@ export function renderHtml(payload) {
         return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
       }
 
+      const STAR_ITEMS_KEY = 'ssalmeok_star_items_v1';
       const loadSet = (k) => {
         try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); }
         catch { return new Set(); }
@@ -2915,7 +2944,7 @@ export function renderHtml(payload) {
         { key: 'cat:food', label: '식품·음료' },
         { key: 'cat:fashion', label: '패션·뷰티' },
         { key: 'cat:living', label: '생활용품' },
-        { key: 'cat:hotdeal', label: '여행·티켓·기타' },
+        { key: 'cat:hotdeal', label: '여행·티켓·상품권' },
         { key: 'finance', label: '금융·코인' },
         { key: 'shop:쿠팡', label: '쿠팡' },
         { key: 'shop:알리', label: '알리' },
@@ -2950,6 +2979,8 @@ export function renderHtml(payload) {
         { key: 'em:blog', label: '블로그' },
         { key: 'em:kakao', label: '카톡·리뷰' },
         { key: 'em:app', label: '퀴즈·가입' },
+        { key: 'recent', label: '최근 본' },
+        { key: 'star', label: '저장함' },
       ];
 
       function renderChips() {
@@ -2976,11 +3007,36 @@ export function renderHtml(payload) {
       }
 
       function findItem(id) {
-        return (DATA.items || []).find((i) => i.id === id) || (DATA.endedItems || []).find((i) => i.id === id);
+        return (DATA.items || []).find((i) => i.id === id) || (DATA.endedItems || []).find((i) => i.id === id) || goneStars().find((i) => i.id === id);
+      }
+
+      // 저장한 딜은 목록에서 내려간 뒤에도 볼 수 있게 이 기기에 내용을 함께 보관
+      const STAR_FIELDS = ['id', 'sourceId', 'sourceShort', 'sourceName', 'title', 'displayTitle', 'url', 'entryUrl', 'priceText', 'priceKrw', 'approxKrw', 'shopName', 'thumbnail', 'publishedAt', 'deadline', 'deadlineTs', 'isFreeShipping', 'generalCategory', 'techSub', 'livingSub', 'isGifticon', 'isSsalmeok', 'isGame', 'prizeSummary', 'entryMethodLabel', 'endReason', 'endedAt'];
+      let starItems = loadJson(STAR_ITEMS_KEY, {});
+      function rememberStars() {
+        const next = {};
+        const listed = new Map([...(DATA.endedItems || []), ...(DATA.items || [])].map((i) => [i.id, i]));
+        for (const id of state.stars) {
+          const it = listed.get(id);
+          if (it) next[id] = Object.fromEntries(STAR_FIELDS.filter((k) => it[k]).map((k) => [k, it[k]]));
+          else if (starItems[id]) next[id] = starItems[id];
+        }
+        if (JSON.stringify(next) === JSON.stringify(starItems)) return;
+        starItems = next;
+        saveJson(STAR_ITEMS_KEY, starItems);
+      }
+      function goneStars() {
+        if (DATA.isPartial) return [];
+        const listed = new Set([...(DATA.items || []), ...(DATA.endedItems || [])].map((i) => i.id));
+        const gone = Object.values(starItems)
+          .filter((i) => state.stars.has(i.id) && !listed.has(i.id))
+          .map((i) => ({ ...i, isEnded: true, endReason: i.endReason || (i.deadlineTs && i.deadlineTs < Date.now() ? 'period' : 'gone') }));
+        indexItems(gone, DATA.sources);
+        return gone;
       }
 
       // 끝난 글은 하루 동안 "종료"로 보여 줌. 화면을 켜 둔 사이 기한이 지난 글도 포함
-      const END_LABELS = { period: '기간 종료', deleted: '원문 삭제' };
+      const END_LABELS = { period: '기간 종료', deleted: '원문 삭제', gone: '지난 딜' };
       const isPastDeadline = (item) => item.deadlineTs > 0 && Date.now() > item.deadlineTs;
       const isEndedItem = (item) => Boolean(item.isEnded) || isPastDeadline(item);
       const endLabel = (item) => END_LABELS[item.endReason] || (!item.endReason && isPastDeadline(item) ? '기간 종료' : '종료');
@@ -3341,14 +3397,28 @@ export function renderHtml(payload) {
         return list;
       }
 
+      // "1만원 이하", "3만원대", "5천원 미만"은 가격 조건으로 읽음
+      function readPriceLimit(text) {
+        const m = text.match(/(\\d+(?:[.,]\\d+)*)\\s*(만|천)?\\s*원?\\s*(이하|미만|아래|안쪽|까지|대)(?=\\s|$)/);
+        if (!m || (!m[2] && !/원/.test(m[0]))) return { text, min: 0, max: 0 };
+        const unit = m[2] === '만' ? 10000 : m[2] === '천' ? 1000 : 1;
+        const base = Number(m[1].replace(/,/g, '')) * unit;
+        return { text: text.replace(m[0], ' '), min: m[3] === '대' ? base : 0, max: m[3] === '대' ? base + unit * (unit === 10000 && base >= 100000 ? 10 : 1) - 1 : m[3] === '미만' ? base - 1 : base };
+      }
+
       const isSearching = () => state.search.trim().length > 0;
 
+      let searchPartial = false;
       function searchItems() {
-        const terms = state.search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        const limit = readPriceLimit(state.search.trim().toLowerCase());
+        const terms = limit.text.split(/\\s+/).filter(Boolean);
         const joined = terms.join('');
         const hits = [];
+        const near = []; // 낱말 일부만 맞는 딜. 다 맞는 딜이 없을 때만 보여줌
+        searchPartial = false;
         for (const item of DATA.items || []) {
           if (!isLiveItem(item) || matchesMute(item)) continue;
+          if (limit.max && !(item._sortPrice >= Math.max(1, limit.min) && item._sortPrice <= limit.max)) continue;
           const hay = item._hay || item.title.toLowerCase();
           let rank = 0;
           for (const t of terms) {
@@ -3356,12 +3426,20 @@ export function renderHtml(payload) {
             if (!m) { rank = -1; break; }
             rank = Math.max(rank, m);
           }
+          if (rank < 0 && terms.length > 1) {
+            const got = terms.filter((t) => t.length > 1 && matchTerm(item.title.toLowerCase(), t)).length;
+            if (got) near.push({ item, score: -got });
+          }
           // 띄어쓰기가 달라도 찾기 (예: 보조 배터리, 보조배터리)
           if (rank < 0 && joined.length >= 3 && hay.replace(/\\s+/g, '').includes(joined)) rank = 1;
           if (rank < 0) continue;
           const title = item.title.toLowerCase();
           const inTitle = terms.every((t) => matchTerm(title, t));
           hits.push({ item, score: (inTitle ? 0 : 2) + (rank === 2 ? 1 : 0) });
+        }
+        if (!hits.length && near.length) {
+          searchPartial = true;
+          hits.push(...near);
         }
         // 제목에 있는 딜, 입력한 말 그대로인 딜, 최신 글 순서
         hits.sort((a, b) => a.score - b.score || (b.item._ts || 0) - (a.item._ts || 0));
@@ -3372,20 +3450,22 @@ export function renderHtml(payload) {
         const on = isSearching();
         document.body.classList.toggle('searching', on);
         if (!on) return;
-        const terms = state.search.trim().toLowerCase().split(/\\s+/);
+        const terms = readPriceLimit(state.search.trim().toLowerCase()).text.split(/\\s+/).filter(Boolean);
         const pool = count ? searchItems() : [];
         const also = [...new Set(terms.flatMap((t) => expandTerm(t).filter((w) => pool.some((i) => !i._hay.includes(t) && hasWord(i._hay, w)))))];
         document.getElementById('searchHead').innerHTML =
           '전체 탭에서 “' + esc(state.search.trim()) + '” <strong>' + count + '건</strong>' +
-          (also.length ? '<span class="also">비슷한 말도 함께 찾았어요: ' + esc(also.slice(0, 5).join(', ')) + '</span>' : '');
+          (count && searchPartial ? '<span class="also">모두 맞는 딜은 없어서 일부만 맞는 딜을 보여드려요</span>' : '') +
+          (also.length && !searchPartial ? '<span class="also">비슷한 말도 함께 찾았어요: ' + esc(also.slice(0, 5).join(', ')) + '</span>' : '');
       }
 
       function getFilteredItems() {
         if (isSearching()) return searchItems();
         // 저장·최근 본 목록에서는 숨김 설정과 상관없이 종료 여부를 알려 줌
         const withEnded = ['star', 'recent'].includes(state.chip) || (!state.hideEnded && !['posted', 'new', 'today'].includes(state.chip));
-        let list = [...(DATA.items || []), ...(withEnded ? DATA.endedItems || [] : [])].filter((item) => {
-          if (!isLiveItem(item) && !(withEnded && isShownEnded(item))) return false;
+        const inStars = state.chip === 'star';
+        let list = [...(DATA.items || []), ...(withEnded ? DATA.endedItems || [] : []), ...(inStars ? goneStars() : [])].filter((item) => {
+          if (!isLiveItem(item) && !(withEnded && (isShownEnded(item) || (inStars && isEndedItem(item))))) return false;
           if (matchesMute(item)) return false;
           if (state.tab === 'tech' && !isItDeal(item)) return false;
           if (state.chip === 'hot' && !item.isHotTechDeal) return false;
@@ -3398,7 +3478,7 @@ export function renderHtml(payload) {
 
           if (state.onlyUnseen && !isUnseenItem(item)) return false;
           if (state.hideDone && state.done.has(item.id) && !['star', 'recent', 'posted'].includes(state.chip)) return false;
-          if (state.hideNews && item.isNewsArticle && state.chip !== 'posted') return false;
+          if (state.hideNews && item.isNewsArticle && !['posted', 'star'].includes(state.chip)) return false;
 
           // 탭 숫자와 목록 갯수가 같도록 완료한 글과 기사도 함께 보여줌
           if (state.chip === 'posted' && !isPostedToday(item)) return false;
@@ -4180,6 +4260,7 @@ export function renderHtml(payload) {
         } else if (act === 'star') {
           if (state.stars.has(id)) state.stars.delete(id); else state.stars.add(id);
           saveSet(STAR_KEY, state.stars);
+          rememberStars();
           renderFeed();
           openDetailSheet(id);
         } else if (act === 'done') {
@@ -4317,6 +4398,7 @@ export function renderHtml(payload) {
         } else if (action === 'star') {
           if (state.stars.has(id)) state.stars.delete(id); else state.stars.add(id);
           saveSet(STAR_KEY, state.stars);
+          rememberStars();
           showToast(state.stars.has(id) ? '저장함에 담았어요' : '저장을 취소했어요');
           renderFeed();
         } else if (action === 'mark-open') {
@@ -4967,6 +5049,7 @@ export function renderHtml(payload) {
               indexItems(full.items, full.sources);
               indexItems(full.endedItems || [], full.sources);
               DATA = full;
+              rememberStars();
               full.items.forEach((i) => seenIds.add(i.id));
               renderChips();
               renderHero();
