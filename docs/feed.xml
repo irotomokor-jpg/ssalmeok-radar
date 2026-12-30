@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[핫딜] [하나원큐] 슬기로운 금융생활 OX퀴즈 정답</title>
@@ -39,6 +39,14 @@
       <pubDate>Wed, 30 Dec 2026 16:00:06 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 13:20:51 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 17,600원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) 숨 각티슈 280매 12각(12,773원)/무료 · 16,998원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110349</link>
-      <guid isPermaLink="false">ppomppu-ali:110349</guid>
-      <pubDate>Wed, 30 Dec 2026 13:19:17 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
