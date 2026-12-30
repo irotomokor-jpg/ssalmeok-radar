@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [하나원큐] 슬기로운 금융생활 OX퀴즈 정답</title>
+      <link>https://mbp.hanabank.com/oneqplus.jsp?MENUM/mbp/resource/html/BCUS/BCUS13/BCUS1392078.html</link>
+      <guid isPermaLink="false">ppomppu-coupon:122531</guid>
+      <pubDate>Wed, 30 Dec 2026 16:12:18 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
+      <link>https://oqf.hanabank.com/oqf/oneqfirst.jsp?screenId=LFNL0401001501</link>
+      <guid isPermaLink="false">ppomppu-coupon:122530</guid>
+      <pubDate>Wed, 30 Dec 2026 16:11:12 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] [KB스타뱅킹] 한국사 퀴즈 정답</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122529</link>
+      <guid isPermaLink="false">ppomppu-coupon:122529</guid>
+      <pubDate>Wed, 30 Dec 2026 16:09:55 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] [에픽게임즈] Another Crab&apos;s Treasure (무료/무료) · 무료</title>
       <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
@@ -15,14 +39,6 @@
       <pubDate>Wed, 30 Dec 2026 16:00:06 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 13:19:17 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110348</link>
-      <guid isPermaLink="false">ppomppu-ali:110348</guid>
-      <pubDate>Wed, 30 Dec 2026 13:19:02 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 아이폰 3 in 1무선 충전 스탠드 $12.65 · $12.65</title>
-      <link>https://s.click.aliexpress.com/e/./_c3dHmTqY</link>
-      <guid isPermaLink="false">ppomppu-ali:110347</guid>
-      <pubDate>Wed, 30 Dec 2026 13:14:53 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $12.65 (약 1.8만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
