@@ -722,7 +722,7 @@ const PPOMPPU_GAP_MS = 20000;
 const isPpomppu = (it) => it.sourceId.startsWith('ppomppu-');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18, maxMeeco = 1 } = {}) {
+export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 15, maxMeeco = 1 } = {}) {
   const now = Date.now();
   let ppomppuLeft = maxPpomppu; // 한 주기에 뽐뿌 상세를 너무 많이 열면 429가 발생하므로 상한을 두고 여러 주기에 나눠 처리
   let meecoLeft = maxMeeco; // meeco robots.txt의 Crawl-delay(20초)를 지키기 위해 주기당 1건
@@ -738,7 +738,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
   const startedAt = Date.now();
   const blockedHosts = new Set();
 
-  if (!targets.length) return { checked: 0, found: 0, multiFound: 0, thumbsFound: 0, endedFound: 0 };
+  if (!targets.length) return { checked: 0, found: 0, multiFound: 0, thumbsFound: 0, endedFound: 0, blockedHosts };
 
   let found = 0;
   let multiFound = 0;
@@ -803,6 +803,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
         } catch (err) {
           // 원문이 지워진 글은 내림 (남겨 두면 매 주기 조회 한도를 차지함)
           if (/HTTP (?:404|410)/.test(err?.message || '')) {
+            item.endReason = 'deleted';
             item.isEnded = true;
             item.isExpired = true;
             endedFound++;
@@ -817,7 +818,7 @@ export async function enrichEntryLinks(items, { maxLookups = 45, maxPpomppu = 18
     );
   }
 
-  return { checked: targets.length, found, multiFound, thumbsFound, endedFound };
+  return { checked: targets.length, found, multiFound, thumbsFound, endedFound, blockedHosts };
 }
 
 const LIVENESS_SOURCES = ['ppomppu-', 'clien-jirum', 'dealbada-', 'ruliweb-hotdeal'];
@@ -835,7 +836,7 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
     .sort((a, b) => (Number(a.lastLivenessAt || 0) - Number(b.lastLivenessAt || 0)) || ((b.bargainScore || 0) - (a.bargainScore || 0)))
     .slice(0, maxRechecks);
 
-  if (!candidates.length) return { rechecked: 0, soldOutFound: 0 };
+  if (!candidates.length) return { rechecked: 0, soldOutFound: 0, limited: false };
 
   let soldOutFound = 0;
   const chunkSize = 3;
@@ -856,6 +857,7 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
         } catch (err) {
           if (/HTTP (?:429|403)/.test(err?.message || '')) limited = true;
           if (/HTTP (?:404|410)/.test(err?.message || '')) {
+            item.endReason = 'deleted';
             item.isEnded = true;
             item.isExpired = true;
             soldOutFound++;
@@ -865,5 +867,5 @@ export async function recheckHotDealsLiveness(items, { maxRechecks = 12, interva
     );
   }
 
-  return { rechecked: candidates.length, soldOutFound };
+  return { rechecked: candidates.length, soldOutFound, limited };
 }

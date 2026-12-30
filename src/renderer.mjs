@@ -30,6 +30,8 @@ function pickInitialPayload(payload) {
   return {
     ...payload,
     isPartial: picked.length < all.length,
+    endedItems: [],
+    endedTrack: undefined,
     items: picked,
   };
 }
@@ -789,7 +791,10 @@ export function renderHtml(payload) {
     .feed-row:hover { background: var(--surface-sub); }
     .feed-row.is-multi { cursor: pointer; }
     .feed-row.is-done { opacity: 0.42; }
-    .feed-row.is-ended { opacity: 0.45; }
+    .feed-row.is-ended .thumb-box, .feed-row.is-ended .row-content { opacity: 0.5; }
+    .feed-row.is-ended .row-title { text-decoration: line-through; text-decoration-thickness: 1px; }
+    .ended-tag { font-weight: 800; color: var(--text-1); }
+    .toss-cta.ended { background: var(--bg); color: var(--text-3); }
 
     /* Pastel Category Icon / Thumbnail Box */
     .thumb-box {
@@ -2215,6 +2220,7 @@ export function renderHtml(payload) {
       <button class="util-pill" id="onlyUnseenBtn">새 항목만 <span id="unseenCnt">0</span></button>
       <button class="util-pill ghost" id="markSeenBtn" style="display:none;">읽음 처리</button>
       <button class="util-pill" id="hideDoneBtn">완료 숨김</button>
+      <button class="util-pill" id="hideEndedBtn">종료 숨김</button>
       <button class="util-pill" id="hideNewsBtn" style="display:none;">기사 제외</button>
       <button class="util-pill" id="priceDbOpenBtn" style="display:none;">180일 시세 DB</button>
       <span class="util-div"></span>
@@ -2450,7 +2456,7 @@ export function renderHtml(payload) {
 
       const prefs = loadJson(PREF_KEY, { watch: [], mute: [] });
       const bmProfile = loadJson(BM_KEY, { name: '', phone: '', email: '' });
-      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: true, dailyCollapsed: true });
+      const uiFlags = loadJson(UI_FLAGS_KEY, { hideDone: true, hideNews: true, hideEnded: false, dailyCollapsed: true });
       const storedVisit = Number(localStorage.getItem(LAST_VISIT_KEY) || 0);
       const initialSinceTs = storedVisit > 0 ? storedVisit : (Date.now() - 6 * 3600 * 1000);
       try { localStorage.setItem(LAST_VISIT_KEY, String(Date.now())); } catch {}
@@ -2477,6 +2483,7 @@ export function renderHtml(payload) {
         sinceTs: initialSinceTs,
         hideDone: uiFlags.hideDone !== false,
         hideNews: uiFlags.hideNews !== false,
+        hideEnded: uiFlags.hideEnded === true,
         dailyCollapsed: uiFlags.dailyCollapsed !== false,
         routines: loadJson(ROUTINES_KEY, DEFAULT_ROUTINES),
         routineChecked: initialRoutineChecked,
@@ -2491,7 +2498,7 @@ export function renderHtml(payload) {
       };
 
       function saveUiFlags() {
-        saveJson(UI_FLAGS_KEY, { hideDone: state.hideDone, hideNews: state.hideNews, dailyCollapsed: state.dailyCollapsed });
+        saveJson(UI_FLAGS_KEY, { hideDone: state.hideDone, hideNews: state.hideNews, hideEnded: state.hideEnded, dailyCollapsed: state.dailyCollapsed });
       }
 
       function saveRoutineDay() {
@@ -2524,6 +2531,7 @@ export function renderHtml(payload) {
         }
       }
       indexItems(DATA.items, DATA.sources);
+      indexItems(DATA.endedItems || [], DATA.sources);
 
       function isUnseenItem(item) {
         const ts = item._seenTs || new Date(item.firstSeenAt || item.publishedAt || 0).getTime();
@@ -2625,7 +2633,7 @@ export function renderHtml(payload) {
       function syncBenefitForItem(id, isDone) {
         if (!id) return;
         if (isDone) {
-          const item = (DATA.items || []).find((i) => i.id === id);
+          const item = findItem(id);
           if (item && item.benefitKrw > 0) {
             state.benefitLog[id] = item.benefitKrw;
             saveJson(BENEFIT_KEY, state.benefitLog);
@@ -2965,6 +2973,21 @@ export function renderHtml(payload) {
         ).join('');
       }
 
+      function findItem(id) {
+        return (DATA.items || []).find((i) => i.id === id) || (DATA.endedItems || []).find((i) => i.id === id);
+      }
+
+      // 끝난 글은 하루 동안 "종료"로 보여 줌. 화면을 켜 둔 사이 기한이 지난 글도 포함
+      const END_LABELS = { period: '기간 종료', deleted: '원문 삭제' };
+      const isPastDeadline = (item) => item.deadlineTs > 0 && Date.now() > item.deadlineTs;
+      const isEndedItem = (item) => Boolean(item.isEnded) || isPastDeadline(item);
+      const endLabel = (item) => END_LABELS[item.endReason] || (!item.endReason && isPastDeadline(item) ? '기간 종료' : '종료');
+      function isShownEnded(item) {
+        if (!isEndedItem(item) || state.hidden.has(item.id)) return false;
+        const endedTs = item.endedAt ? Date.parse(item.endedAt) : item.deadlineTs;
+        return Date.now() - endedTs < 24 * 3600 * 1000;
+      }
+
       function isLiveItem(item) {
         if (item.isEnded || item.isExpired) return false;
         if (state.hidden.has(item.id)) return false;
@@ -2993,6 +3016,7 @@ export function renderHtml(payload) {
         markSeenBtn.style.display = unseenNum > 0 ? 'inline-flex' : 'none';
         hideDoneBtn.classList.toggle('on', state.hideDone);
         const showNewsToggle = state.tab === 'gifticon' || state.tab === 'ssalmeok' || state.tab === 'all';
+        document.getElementById('hideEndedBtn').classList.toggle('on', state.hideEnded);
         hideNewsBtn.style.display = showNewsToggle ? 'inline-flex' : 'none';
         hideNewsBtn.classList.toggle('on', state.hideNews);
         const priceDbBtn = document.getElementById('priceDbOpenBtn');
@@ -3217,7 +3241,7 @@ export function renderHtml(payload) {
       }
 
       function openBatchGifticons(limit) {
-        const candidates = getFilteredItems().filter((it) => it.isGifticon && !it.isEnded && !state.done.has(it.id));
+        const candidates = getFilteredItems().filter((it) => it.isGifticon && !isEndedItem(it) && !state.done.has(it.id));
         candidates.sort((a, b) => (b.entryUrl ? 1 : 0) - (a.entryUrl ? 1 : 0));
         const picked = candidates.slice(0, limit);
         if (!picked.length) {
@@ -3354,8 +3378,10 @@ export function renderHtml(payload) {
 
       function getFilteredItems() {
         if (isSearching()) return searchItems();
-        let list = (DATA.items || []).filter((item) => {
-          if (!isLiveItem(item)) return false;
+        // 저장·최근 본 목록에서는 숨김 설정과 상관없이 종료 여부를 알려 줌
+        const withEnded = ['star', 'recent'].includes(state.chip) || (!state.hideEnded && !['posted', 'new', 'today'].includes(state.chip));
+        let list = [...(DATA.items || []), ...(withEnded ? DATA.endedItems || [] : [])].filter((item) => {
+          if (!isLiveItem(item) && !(withEnded && isShownEnded(item))) return false;
           if (matchesMute(item)) return false;
           if (state.tab === 'tech' && !isItDeal(item)) return false;
           if (state.chip === 'hot' && !item.isHotTechDeal) return false;
@@ -3420,6 +3446,8 @@ export function renderHtml(payload) {
         });
 
         list.sort((a, b) => {
+          // 최신순에서는 제자리에, 가격순·인기순 등에서는 끝난 글을 맨 뒤에 둠
+          if (state.sort !== 'latest' && isEndedItem(a) !== isEndedItem(b)) return isEndedItem(a) ? 1 : -1;
           // '방금 뜬 글' 필터일 때는 무조건 최신 게시순으로 칼정렬
           if (state.chip === 'new') {
             return (b._ts || 0) - (a._ts || 0);
@@ -3611,7 +3639,8 @@ export function renderHtml(payload) {
         const rowsHtml = visibleList.map((item) => {
           const done = state.done.has(item.id);
           const star = state.stars.has(item.id);
-          const isNew = isNewItem(item);
+          const ended = isEndedItem(item);
+          const isNew = !ended && isNewItem(item);
           const dday = calcDday(item.deadlineTs);
           const watchInfo = evalWatch(item);
           const reason = pickPrimaryReason(item);
@@ -3620,7 +3649,9 @@ export function renderHtml(payload) {
           const isSubOpen = expandedSubLinks.has(item.id);
           const shopSubCount = subs.filter((s) => s.r === 'shop').length;
           const directHref = item.entryUrl || item.url;
-          const ctaLabel = item.isNewsArticle
+          const ctaLabel = ended && !isMultiRoundup
+            ? '종료'
+            : item.isNewsArticle
             ? '기사 보기'
             : isMultiRoundup
               ? (shopSubCount >= 2 ? shopSubCount + '종' : subs.length + '개')
@@ -3629,13 +3660,14 @@ export function renderHtml(payload) {
                 : item.entryUrl
                   ? (item.formType === 'shop' || (item.priceKrw > 0 && !item.isGifticon) ? '사러가기' : '응모하기')
                   : (item.isGifticon ? '보러가기' : '보기');
-          const ctaIsPrimary = !item.isNewsArticle && (isMultiRoundup || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
+          const ctaIsPrimary = !ended && !item.isNewsArticle && (isMultiRoundup || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
 
           const sourcesText = (item.alsoOn || []).length
             ? item.sourceShort + ' 외 ' + item.alsoOn.length + '곳'
             : item.sourceShort;
 
           const metaParts = [];
+          if (ended) metaParts.push('<span class="ended-tag">' + endLabel(item) + '</span>');
           if (item.shopName) metaParts.push('<span class="shop-dot">' + esc(item.shopName) + '</span>');
           metaParts.push(esc(sourcesText));
           metaParts.push(esc(postedLabel(item)));
@@ -3650,7 +3682,7 @@ export function renderHtml(payload) {
               : svgIcon(fbKey, 22);
 
           const highlightParts = [];
-          if (dday) {
+          if (dday && !ended) {
             highlightParts.push('<span class="dday-pill ' + (dday.urgent ? 'urgent' : '') + '">' + esc(dday.label) + '</span>');
           }
           if (watchInfo.targetHit) {
@@ -3719,7 +3751,7 @@ export function renderHtml(payload) {
 
           const rightCtaHtml = isMultiRoundup
             ? '<span class="acc-chev" aria-hidden="true">' + CHEV_DOWN_SVG + '</span>'
-            : '<a class="toss-cta ' + (ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
+            : '<a class="toss-cta ' + (ended ? 'ended' : ctaIsPrimary ? 'primary' : '') + '" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + ctaLabel + '</a>' +
               (item.entryUrl && item.couponUrl
                 ? '<a class="toss-cta coupon-mini" href="' + esc(item.couponUrl) + '" target="_blank" rel="noopener noreferrer">쿠폰 받기</a>'
                 : '');
@@ -3729,7 +3761,7 @@ export function renderHtml(payload) {
             : '<a class="row-title" href="' + esc(directHref) + '" target="_blank" rel="noopener noreferrer" data-action="mark-open" data-id="' + esc(item.id) + '">' + esc(listTitle(item, false)) + '</a>';
 
           return (
-            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (item.isEnded ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '"' + (isMultiRoundup ? '' : ' data-href="' + esc(directHref) + '"') + '>' +
+            '<article class="feed-row ' + (isMultiRoundup ? 'is-multi ' : '') + (isMultiRoundup && isSubOpen ? 'is-open ' : '') + (done ? 'is-done ' : '') + (ended ? 'is-ended' : '') + '" data-row-id="' + esc(item.id) + '"' + (isMultiRoundup ? '' : ' data-href="' + esc(directHref) + '"') + '>' +
               '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
@@ -4045,7 +4077,7 @@ export function renderHtml(payload) {
       const detailBody = document.getElementById('detailBody');
 
       function openDetailSheet(id) {
-        const item = (DATA.items || []).find((i) => i.id === id);
+        const item = findItem(id);
         if (!item) return;
         activeDetailId = id;
         recordRecent(id);
@@ -4065,7 +4097,8 @@ export function renderHtml(payload) {
           .join(' · ');
 
         const badges = [];
-        if (dday) badges.push('<span class="dday-pill ' + (dday.urgent ? 'urgent' : '') + '">' + esc(dday.label) + '</span>');
+        if (isEndedItem(item)) badges.push('<span class="reason-pill amber">' + endLabel(item) + '</span>');
+        else if (dday) badges.push('<span class="dday-pill ' + (dday.urgent ? 'urgent' : '') + '">' + esc(dday.label) + '</span>');
         if (watchInfo.targetHit) badges.push('<span class="reason-pill target">목표가 달성 (' + esc(formatShortKrw(watchInfo.targetPrice)) + '↓)</span>');
         if (item.discountPct >= 10) badges.push('<span class="discount-pill">' + item.discountPct + '%↓</span>');
         if (item.techSubLabel) badges.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
@@ -4171,7 +4204,7 @@ export function renderHtml(payload) {
       });
 
       function shareItemById(id) {
-        const item = (DATA.items || []).find((i) => i.id === id);
+        const item = findItem(id);
         if (!item) return;
         const tag = item.isHotTechDeal ? '[IT 초특가]' : item.isGifticon ? '[기프티콘]' : item.isFinance ? '[금융·코인]' : '[쌀먹]';
         const priceBit = item.priceText ? ' (' + item.priceText + (item.approxKrw ? ' / ' + item.approxKrw : '') + ')' : '';
@@ -4344,6 +4377,14 @@ export function renderHtml(payload) {
         renderUtilBar();
         renderFeed();
         showToast(state.hideDone ? '완료한 항목을 목록에서 숨겨요' : '완료한 항목도 함께 표시해요');
+      });
+
+      document.getElementById('hideEndedBtn').addEventListener('click', () => {
+        state.hideEnded = !state.hideEnded;
+        saveUiFlags();
+        renderUtilBar();
+        renderFeed();
+        showToast(state.hideEnded ? '끝난 딜과 이벤트를 숨겨요' : '끝난 딜과 이벤트도 종료로 표시해요');
       });
 
       document.getElementById('hideNewsBtn').addEventListener('click', () => {
@@ -4912,6 +4953,7 @@ export function renderHtml(payload) {
             .then((full) => {
               if (!full || !Array.isArray(full.items)) return;
               indexItems(full.items, full.sources);
+              indexItems(full.endedItems || [], full.sources);
               DATA = full;
               full.items.forEach((i) => seenIds.add(i.id));
               renderChips();

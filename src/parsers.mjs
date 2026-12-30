@@ -819,6 +819,7 @@ function parseSteamSpecialsJson(rawJson, source) {
       title,
       url,
       entryUrl: url,
+      offerEndsTs: Number(el.discount_expiration || 0) * 1000,
       entryCta: '스팀 바로가기',
       formType: 'shop',
       entryChecked: true,

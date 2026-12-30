@@ -510,10 +510,60 @@ export function detectEntryMethod({ title = '', snippet = '', url = '', entryUrl
   return { key: '', group: '', label: '' };
 }
 
+const DAY_MS = 24 * 3600 * 1000;
+
+// 게시일에 가장 가까운 해의 날짜로 해석 (12월 글의 "~2/15"는 내년, 1월 글의 "12/31"은 작년)
+function kstDateTs(m, d, baseTs, hour = 24) {
+  if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31 && hour >= 0 && hour <= 24)) return 0;
+  const baseYear = new Date(baseTs + 9 * 3600 * 1000).getUTCFullYear();
+  const at = (y) => Date.UTC(y, m - 1, d) + (hour - 9) * 3600 * 1000 - (hour === 24 ? 1000 : 0);
+  return [baseYear - 1, baseYear, baseYear + 1].map(at).sort((a, b) => Math.abs(a - baseTs) - Math.abs(b - baseTs))[0];
+}
+
+const HOUR_RE = '(?:\\s*(새벽|아침|오전|오후|낮|저녁|밤)?\\s*(\\d{1,2})\\s*시)?';
+const UNTIL_RE = new RegExp(`(?<!최대\\s*)(?:(\\d{1,2})\\s*월\\s*)?(?<!\\d|최대\\s*)(\\d{1,2})\\s*일${HOUR_RE}\\s*까지`);
+const DAY_UNTIL_RE = new RegExp(`(오늘|금일|내일)${HOUR_RE}\\s*(?:까지|마감)`);
+
+// 제목에 말로 적힌 기한: "31일까지", "1월 4일까지", "오늘 17시까지", "31일 새벽 1시까지"
+function titleDeadline(title, publishedAt) {
+  const pubTs = Date.parse(publishedAt) || Date.now();
+  const base = new Date(pubTs + 9 * 3600 * 1000);
+  const toHour = (word, h) => {
+    if (h === undefined) return 24;
+    const n = Number(h);
+    if (/오후|저녁|밤/.test(word || '') && n < 12) return n + 12;
+    if (word === '낮' && n < 6) return n + 12;
+    return n;
+  };
+  const result = (m, d, hour) => {
+    const ts = kstDateTs(m, d, pubTs, hour);
+    return ts ? { deadline: `~${m}/${d}${hour === 24 ? '' : ` ${hour}시`}`, deadlineTs: ts } : null;
+  };
+
+  const day = title.match(DAY_UNTIL_RE);
+  if (day) {
+    const target = new Date(base.getTime() + (day[1] === '내일' ? DAY_MS : 0));
+    return result(target.getUTCMonth() + 1, target.getUTCDate(), toHour(day[2], day[3]));
+  }
+  const until = title.match(UNTIL_RE);
+  if (until) {
+    const d = Number(until[2]);
+    let m = Number(until[1] || base.getUTCMonth() + 1);
+    // 월이 없고 게시일보다 앞선 날이면 다음 달
+    if (!until[1] && d < base.getUTCDate()) m = (m % 12) + 1;
+    return result(m, d, toHour(until[3], until[4]));
+  }
+  const korRange = title.match(/~\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  return korRange ? result(Number(korRange[1]), Number(korRange[2]), 24) : null;
+}
+
+// 상품 무게·용량·가격 범위("1.5~2kg", "2~3만원")는 날짜가 아님
+const NOT_DATE = '(?![\\d.,]*\\s*(?:kg|g|l|ml|m|cm|mm|t|인치|만|천|원|%|배|개|병|팩|인|명|회|년|세|세대|달러)(?![a-z]))';
+
 function extractDeadline(text) {
   const patterns = [
-    /(\d{1,2}[./]\d{1,2}\s*~\s*\d{1,2}(?:[./]\d{1,2})?)/,
-    /(~\s*\d{1,2}[./]\d{1,2}(?:\s*까지)?)/,
+    new RegExp(`(?<![\\d.,$])(\\d{1,2}[./]\\d{1,2}\\s*~\\s*\\d{1,2}(?:[./]\\d{1,2})?)(?!\\d)${NOT_DATE}`, 'i'),
+    new RegExp(`(~\\s*\\d{1,2}[./]\\d{1,2}(?:\\s*까지)?)(?!\\d)${NOT_DATE}`, 'i'),
     /(\d{1,2}[./]\d{1,2}\s*(?:새벽\s*\d{1,2}시까지|마감|까지))/,
     /(오늘\s*마감|선착순\s*마감|소진\s*시\s*종료)/,
   ];
@@ -538,29 +588,20 @@ function parseDeadlineTs(deadline, publishedAt) {
     const dt = new Date(`${baseYear}-${String(baseMonth).padStart(2, '0')}-${String(baseDay).padStart(2, '0')}T23:59:59+09:00`);
     return Number.isNaN(dt.getTime()) ? 0 : dt.getTime();
   }
-  if (/선착순\s*마감|소진\s*시/i.test(deadline)) {
-    return baseTs + 24 * 3600 * 1000;
-  }
 
   const dawnMatch = deadline.match(/(\d{1,2})[./](\d{1,2})\s*새벽\s*(\d{1,2})시/);
   if (dawnMatch) {
     const m = Number(dawnMatch[1]);
     const d = Number(dawnMatch[2]);
     const hr = Number(dawnMatch[3]);
-    let y = baseYear;
-    if (m === 1 && baseMonth === 12) y = baseYear + 1;
-    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T${String(hr).padStart(2, '0')}:00:00+09:00`);
-    if (!Number.isNaN(dt.getTime())) return dt.getTime();
+    return kstDateTs(m, d, baseTs, hr);
   }
 
   const rangeSameMonth = deadline.match(/(\d{1,2})[./]\d{1,2}\s*~\s*(\d{1,2})(?![\d./])/);
   if (rangeSameMonth) {
     const m = Number(rangeSameMonth[1]);
     const d = Number(rangeSameMonth[2]);
-    let y = baseYear;
-    if (m === 1 && baseMonth === 12) y = baseYear + 1;
-    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:59+09:00`);
-    if (!Number.isNaN(dt.getTime())) return dt.getTime();
+    return kstDateTs(m, d, baseTs);
   }
 
   const allMd = [...deadline.matchAll(/(\d{1,2})[./](\d{1,2})/g)];
@@ -568,10 +609,7 @@ function parseDeadlineTs(deadline, publishedAt) {
     const last = allMd[allMd.length - 1];
     const m = Number(last[1]);
     const d = Number(last[2]);
-    let y = baseYear;
-    if (m === 1 && baseMonth === 12) y = baseYear + 1;
-    const dt = new Date(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T23:59:59+09:00`);
-    if (!Number.isNaN(dt.getTime())) return dt.getTime();
+    return kstDateTs(m, d, baseTs);
   }
   return 0;
 }
@@ -593,6 +631,13 @@ function isPastDailyEvent(title, primaryCategory, publishedAt) {
     if (m < curM && !(curM === 12 && m === 1)) return true;
   }
   return false;
+}
+
+// 화면에 "종료"로 남길 수 있는 확실한 근거가 있을 때만 이유를 돌려줌 (오래돼서 내리는 글은 빈 값)
+export function endReasonOf(item) {
+  if (item.isEnded) return 'list';
+  if (item.deadlineTs > 0 && Date.now() > item.deadlineTs) return 'period';
+  return '';
 }
 
 export function isItemExpired(item, { retentionHours = 72 } = {}) {
@@ -618,6 +663,8 @@ export function isItemExpired(item, { retentionHours = 72 } = {}) {
   }
 
   const pubTs = new Date(item.publishedAt || now).getTime();
+  // "선착순 마감"처럼 날짜가 없는 기한은 하루만 보여줌
+  if (!item.deadlineTs && /선착순\s*마감|소진\s*시/.test(item.deadline || '') && now - pubTs > DAY_MS) return true;
   if (!Number.isNaN(pubTs)) {
     const hasFutureDeadline = item.deadlineTs && item.deadlineTs > now;
     // 공식 목록이 종료일을 알려 준 이벤트는 오래전에 시작했어도 종료일까지 유지
@@ -888,10 +935,11 @@ export function classifyItem(item, source) {
 
   // 공식 API가 종료 시각을 준 항목(에픽 무료 배포 등)은 제목 추정보다 우선
   const offerEndsTs = Number(item.offerEndsTs || 0);
+  const spoken = offerEndsTs ? null : titleDeadline(title, item.publishedAt);
   const deadline = offerEndsTs
     ? `~${new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric' }).format(offerEndsTs)}`
-    : extractDeadline(targetText);
-  const deadlineTs = offerEndsTs || parseDeadlineTs(deadline, item.publishedAt);
+    : spoken?.deadline || extractDeadline(targetText);
+  const deadlineTs = offerEndsTs || spoken?.deadlineTs || parseDeadlineTs(deadline, item.publishedAt);
   const quickAnswer = extractQuickAnswer(title, snippet);
   const { priceText, approxKrw, priceKrw } = extractPriceInfo(title);
   const { isFreeShipping, shippingKrw, shippingText, totalPriceKrw } = extractShippingInfo(title, snippet, priceKrw);

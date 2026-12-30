@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyAffiliateLinks } from './affiliate.mjs';
-import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
+import { buildSearchKeyword, classifyItem, cleanDisplayTitle, detectEntryMethod, detectShopName, endReasonOf, extractEventConditions, isItemExpired, isNoiseItem } from './classifier.mjs';
+import { markEnded, shouldKeepEnded, trackPpomppuEnded } from './ended.mjs';
 import { writeEventPages } from './event_pages.mjs';
 import { applyEventInfo, cleanAnchorLabel, enrichEntryLinks, isMultiProductTitle, isValidEntryUrlForItem, recheckHotDealsLiveness, SUB_PRICE_VERSION } from './enricher.mjs';
 import { buildRssFeed, updateReadmeLiveBoard } from './feed.mjs';
@@ -212,7 +213,7 @@ export async function runUpdate() {
   const hadPrevious = (previous.items || []).length > 0;
 
   const prevById = new Map();
-  for (const item of previous.items || []) {
+  for (const item of [...(previous.endedItems || []), ...(previous.items || [])]) {
     prevById.set(item.id, item);
   }
 
@@ -264,6 +265,7 @@ export async function runUpdate() {
   );
 
   const mergedMap = new Map();
+  const endedMap = new Map(); // 끝난 글: 목록에 "종료"로 표시
   const newlyDiscovered = [];
   const retentionHours = config.retentionHours || 72;
 
@@ -275,12 +277,21 @@ export async function runUpdate() {
       .filter((r) => r.status.ok && sourceLookup.get(r.status.id)?.snapshot && (r.items.length || !sourceLookup.get(r.status.id).neverEmpty))
       .map((r) => [r.status.id, new Set(r.items.map((it) => it.id))])
   );
+  const keepHoursOf = (item) => sourceLookup.get(item.sourceId)?.retentionHours || retentionHours;
+  for (const old of previous.endedItems || []) {
+    if (sourceLookup.has(old.sourceId) && shouldKeepEnded(old, keepHoursOf(old))) endedMap.set(old.id, old);
+  }
   for (const rawOld of previous.items || []) {
     // 수집 목록에서 뺀 소스의 기존 글은 바로 내림
     if (!sourceLookup.has(rawOld.sourceId)) continue;
-    if (snapshotIds.has(rawOld.sourceId) && !snapshotIds.get(rawOld.sourceId).has(rawOld.id)) continue;
+    if (snapshotIds.has(rawOld.sourceId) && !snapshotIds.get(rawOld.sourceId).has(rawOld.id)) {
+      endedMap.set(rawOld.id, markEnded(rawOld, endReasonOf(rawOld) || 'list'));
+      continue;
+    }
     const oldItem = { ...rawOld, publishedAt: clampPublishedAt(rawOld.publishedAt, rawOld.firstSeenAt, nowIso) };
-    if (!isItemExpired(oldItem, { retentionHours })) {
+    if (isItemExpired(oldItem, { retentionHours })) {
+      if (endReasonOf(oldItem)) endedMap.set(oldItem.id, markEnded(oldItem, endReasonOf(oldItem)));
+    } else {
       const src = sourceLookup.get(oldItem.sourceId);
       const hydrated = {
         ...oldItem,
@@ -289,7 +300,11 @@ export async function runUpdate() {
         sourceType: oldItem.sourceType || src?.type || '',
       };
       const reclass = classifyItem(hydrated, src || { id: hydrated.sourceId, type: hydrated.sourceType });
-      if (isItemExpired(reclass, { retentionHours })) continue;
+      if (isItemExpired(reclass, { retentionHours })) {
+        const reason = endReasonOf(reclass);
+        if (reason) endedMap.set(oldItem.id, markEnded({ ...oldItem, deadline: reclass.deadline, deadlineTs: reclass.deadlineTs }, reason));
+        continue;
+      }
       const keepEntry = oldItem.entryUrl && (oldItem.entryUrl === oldItem.url || isValidEntryUrlForItem(reclass, oldItem.entryUrl));
       const allowSubs = isMultiProductTitle(reclass.title || '') || Boolean(keepEntry);
       const cleanSubLinks = allowSubs && Array.isArray(oldItem.subLinks)
@@ -320,12 +335,21 @@ export async function runUpdate() {
 
   for (const { items } of results) {
     for (const fresh of items) {
+      const prev = prevById.get(fresh.id);
       if (isItemExpired(fresh, { retentionHours })) {
-        // 기존에 살아있던 딜이 품절/종료/만료로 바뀌었으면 즉시 제거
+        // 보여주던 딜이 품절·종료로 바뀌었으면 목록에서 "종료"로 표시 (처음 봤을 때 이미 끝난 글은 넣지 않음)
+        const reason = endReasonOf(fresh);
+        if (reason && mergedMap.has(fresh.id)) {
+          endedMap.set(fresh.id, markEnded({ ...prev, deadline: fresh.deadline, deadlineTs: fresh.deadlineTs }, reason));
+        }
         mergedMap.delete(fresh.id);
         continue;
       }
-      const prev = prevById.get(fresh.id);
+      if (endedMap.has(fresh.id)) {
+        // 목록 표시가 풀렸거나 기간이 늘어난 글만 다시 살림. 원문을 열어 확인한 종료는 유지
+        if (!['list', 'period'].includes(endedMap.get(fresh.id).endReason)) continue;
+        endedMap.delete(fresh.id);
+      }
       // 게시 시각이 없는 소스(events.kr, 다나와 공식 등)는 매 실행마다 '방금 전'으로 리셋하지 않고 최초 발견 시각 유지
       const stablePublishedAt = stablePublishedTime(fresh, prev);
       const keepPrevEntry = prev?.entryUrl && (prev.entryUrl === fresh.url || isValidEntryUrlForItem(fresh, prev.entryUrl));
@@ -379,8 +403,17 @@ export async function runUpdate() {
   const enrichStats = await enrichEntryLinks(allItems, { maxLookups: 45 });
   applyEventInfo(allItems);
   const liveCheckStats = await recheckHotDealsLiveness(allItems, { maxRechecks: 12 });
-  // 본문 확인과 품절 재검증에서 끝난 것으로 확인된 항목 제거
+  // 뽐뿌 조회가 이번 주기에 막혔으면 목록 추적도 쉼
+  const ppomppuBlocked = liveCheckStats.limited || enrichStats.blockedHosts.has('www.ppomppu.co.kr');
+  const trackStats = ppomppuBlocked
+    ? { pages: 0, checked: 0, endedFound: 0, track: previous.endedTrack || {} }
+    : await trackPpomppuEnded(allItems, previous.endedTrack || {});
+  // 본문 확인과 품절 재검증에서 끝난 것으로 확인된 항목은 "종료"로 옮김
+  for (const it of allItems) {
+    if (it.isEnded || it.isExpired) endedMap.set(it.id, markEnded(it, it.endReason || 'detail'));
+  }
   const liveItems = allItems.filter((it) => !it.isEnded && !it.isExpired);
+  const endedItems = [...endedMap.values()].sort((a, b) => Date.parse(b.endedAt) - Date.parse(a.endedAt)).slice(0, 400);
   for (const item of liveItems) {
     const em = detectEntryMethod(item);
     item.entryMethod = em.key;
@@ -407,6 +440,7 @@ export async function runUpdate() {
   const totalEndedFound = (enrichStats.endedFound || 0) + (liveCheckStats.soldOutFound || 0);
   if (liveCheckStats.rechecked) extraLogs.push(`생존 재검증 ${liveCheckStats.rechecked}건(품절 ${liveCheckStats.soldOutFound}건)`);
   if (totalEndedFound && !liveCheckStats.rechecked) extraLogs.push(`품절 자동제거 ${totalEndedFound}건`);
+  extraLogs.push(`종료 추적 ${trackStats.pages}쪽 ${trackStats.checked}건 확인(종료 ${trackStats.endedFound}건) · 종료 표시 ${endedItems.length}건`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
   console.log(
@@ -467,6 +501,8 @@ function compactItem(item) {
   const payload = {
     ...fullPayload,
     items: liveItems.map(compactItem),
+    endedItems: endedItems.map(compactItem),
+    endedTrack: trackStats.track,
   };
 
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
