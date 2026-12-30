@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 국내산 허브훈제오리 200g x 6팩 (19,900원/무료) · 19,900원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=1743160660</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759773</guid>
+      <pubDate>Wed, 30 Dec 2026 11:58:32 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 19,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [원두 11종] 코케허니 G1 1kg (29,381원) 아바야 게이샤 1kg (31,960원) 시다모 G2 500g (13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g (13,112원) 브라질 세하도 500g (12,460원) 과테말라 SHB (14,418원) · 29,381원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110334</link>
@@ -47,6 +55,14 @@
       <pubDate>Wed, 30 Dec 2026 11:42:38 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 커피 원두 모음) 코케허니 1kg (29,381원) 아바야 게이샤 1kg(31,960원) 시다모 G2(13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g(13,112원) 브라질 세하도 500g(12,460원) 과테말라 SHB(14,418원) · 29,381원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110331</link>
+      <guid isPermaLink="false">ppomppu-ali:110331</guid>
+      <pubDate>Wed, 30 Dec 2026 11:42:18 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 국내산 KF94 황사 방역 새부리형 대형 마스크 100매(6,720원/무배) · 6,720원</title>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 09:00:44 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 6,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [전남광주 구례군] 고향사랑기부 시 네이버페이 1만 원 추가 증정!</title>
-      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE15YUl4YlBGZHpwSUZsVG42WkpJLW5hSGQ4bFZ3Yks3b0VSOF9ZeDZNall4RWNQTUhNUVVqb2Fra2w0MThjbHZEZmVDY2ZZaDhvX0drY2Zkd2lZZw?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:jbHZEZmVDY2ZZaDhvX0drY2Zkd2lZZw?oc=5</guid>
-      <pubDate>Wed, 30 Dec 2026 09:00:13 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>경품: 네이버페이 1만 원 | 방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 쿼드락 MAG 케이스 시리즈 모음 (39,000원 / 무료) · 39,000원</title>
-      <link>https://smartstore.naver.com/quadlock_kr/products/13968313089</link>
-      <guid isPermaLink="false">dealbada-domestic:573640</guid>
-      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 39,000원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
