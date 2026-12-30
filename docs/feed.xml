@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [톡딜] BBQ 오븐구이 닭다리살 자메이카 300g x 2팩 (9,800원/무배) · 9,800원</title>
+      <link>https://store.kakao.com/15889282/products/773100656</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759768</guid>
+      <pubDate>Wed, 30 Dec 2026 11:25:20 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 폴라 플리스 베리어블 라운지 스웨트 팬츠 블랙 (19,890원/무료) · 19,890원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759767</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759767</guid>
+      <pubDate>Wed, 30 Dec 2026 11:22:21 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 19,890원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [공홈] 최대 80%할인 지누스 연말결산 할인 (다양/무료배송)</title>
       <link>https://zinus.co.kr/goods/goods_view.php?goodsNo=1000001384</link>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 08:54:00 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 56,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [우체국쇼핑] 국내산 제주 레드향 2kg 중과 (12,720원/무료) · 12,720원</title>
-      <link>https://mall.epost.go.kr/fo/goods/goodsDetailView.do?goodsCd=G2203791&amp;pavlnDivCd=05</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759726</guid>
-      <pubDate>Wed, 30 Dec 2026 08:51:15 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,720원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 쇼핑라이브 저녁 &amp; 지난 라이브 11원 (18시 1개, 19시 3개, 20시 1개)</title>
-      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
-      <guid isPermaLink="false">ppomppu-coupon:122508</guid>
-      <pubDate>Wed, 30 Dec 2026 08:46:00 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
