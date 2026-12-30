@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 10:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 스탠리 궨쳐 H2.0 플로우스테이트 20Oz ($17.50) · $17.50</title>
+      <link>https://www.amazon.com/gp/product/B0DQY93KTY/ref=ewc_pr_img_1?smid=ATVPDKIKX0DER&amp;th=1&amp;linkCode=ll1&amp;tag=ruliweb05-20</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110286</guid>
+      <pubDate>Wed, 30 Dec 2026 10:29:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $17.50 (약 2.5만원) | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 오리온 다이제씬 84g 8개(티멤7,930원/무료) · 7,930원</title>
+      <link>http://www.11st.co.kr/products/8950462770/share</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759757</guid>
+      <pubDate>Wed, 30 Dec 2026 10:28:16 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 7,930원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 여성 골지 브이넥 루즈핏 긴팔 니트 1+1 (15,900원/무료) · 15,900원</title>
       <link>https://link.coupang.com/a/jTVmVonaXk</link>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 08:07:23 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 6,300원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 코카콜라제로 190ml 30캔 + 스프라이트제로 190ml 30캔 (티멤21,880원/무료) · 21,880원</title>
-      <link>http://www.11st.co.kr/products/8131887174</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759717</guid>
-      <pubDate>Wed, 30 Dec 2026 08:07:21 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 21,880원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 에어프라이어 옛날 통닭 4마리(17,064원), 칼집 돼지 왕구이 2kg(16,441원) /무배 · 17,064원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110315</link>
-      <guid isPermaLink="false">ppomppu-ali:110315</guid>
-      <pubDate>Wed, 30 Dec 2026 08:06:35 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 17,064원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
