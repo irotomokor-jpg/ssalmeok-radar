@@ -6,15 +6,63 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 03:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 03:46:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 03:56:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 골드앤 14K 컷팅엠보 플라워 목걸이 대 (165,500원/무배) · 165,500원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4599180263</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759677</guid>
+      <pubDate>Wed, 30 Dec 2026 03:54:08 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 165,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 더자리 다운필 외풍차단 방한커튼(16,927원), 프리미엄 암막커튼 1+1(17,515원) · 16,927원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110296</link>
+      <guid isPermaLink="false">ppomppu-ali:110296</guid>
+      <pubDate>Wed, 30 Dec 2026 03:53:35 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 16,927원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나... · 10,763원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110295</link>
+      <guid isPermaLink="false">ppomppu-ali:110295</guid>
+      <pubDate>Wed, 30 Dec 2026 03:49:18 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,763원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) ... · 16,998원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110294</link>
+      <guid isPermaLink="false">ppomppu-ali:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 03:48:08 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 16,998원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [원두 11종] 코케허니 G1 1kg (29,381원) 아바야 게이샤 1kg (31,960원) 시... · 29,381원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110293</link>
+      <guid isPermaLink="false">ppomppu-ali:110293</guid>
+      <pubDate>Wed, 30 Dec 2026 03:47:50 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 1+1 메르헨트 바세린바디로션1000ml(1.1만),1+1바디워시(1.1만)1+1핸드크... · 1.1만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110292</link>
+      <guid isPermaLink="false">ppomppu-ali:110292</guid>
+      <pubDate>Wed, 30 Dec 2026 03:47:43 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 1.1만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 퓨어스트 라이트 물티슈 100매 10팩 캡형(6,141원)/무료 · 6,141원</title>
@@ -47,14 +95,6 @@
       <pubDate>Wed, 30 Dec 2026 03:38:38 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 18,470원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 더자리 다운필 외풍차단 방한커튼(16,927원) 프리미엄 암막커튼 1+1(17,515원)/무료 · 16,927원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110288</link>
-      <guid isPermaLink="false">ppomppu-ali:110288</guid>
-      <pubDate>Wed, 30 Dec 2026 03:37:02 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 16,927원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [마이클] 엔진오일 교체 2.3만원, 타이어 교체 5.3만원 쿠폰 · 2.3만원</title>
@@ -447,46 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:01:02 GMT</pubDate>
       <category>식품·음료</category>
       <description>출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [인사혁신처] 우리가 쓰는 국민추천제 첫 문장</title>
-      <link>https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&amp;mode=view&amp;cntId=1931</link>
-      <guid isPermaLink="false">koreakr-event:www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&amp;mode=view&amp;cntId=1931</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
-    </item>
-    <item>
-      <title>[핫딜] [기획예산처 복권위원회] 복권기금 아이디어 공모전</title>
-      <link>http://www.bokgwon.go.kr/civil/contestInfo.jsp</link>
-      <guid isPermaLink="false">koreakr-event:www.bokgwon.go.kr/civil/contestInfo.jsp</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
-    </item>
-    <item>
-      <title>[핫딜] [교육부] AI 온이음 DREAM 챌린지 AI 경진대회</title>
-      <link>https://dream-challenge.baze.cloud</link>
-      <guid isPermaLink="false">koreakr-event:dream-challenge.baze.cloud</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
-    </item>
-    <item>
-      <title>[핫딜] [과학기술정보통신부] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)</title>
-      <link>https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=311&amp;mPid=121&amp;bbsSeqNo=100&amp;nttSeqNo=3186922</link>
-      <guid isPermaLink="false">koreakr-event:www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=311&amp;mPid=121&amp;bbsSeqNo=100&amp;nttSeqNo=3186922</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:59 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>마감: ~1/7 | 출처: 정책브리핑 정부 이벤트·공모</description>
-    </item>
-    <item>
-      <title>[핫딜] 본죽 부산식 돼지국밥 9팩 + 다대기 9개 증정 (27,890원/무료) · 27,890원</title>
-      <link>https://www.lotteon.com/m/product/LO2773808099</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759654</guid>
-      <pubDate>Wed, 30 Dec 2026 01:59:19 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 27,890원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
