@@ -6,15 +6,47 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 02:16:10 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:26:10 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
-      <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 02:16:10 GMT</pubDate>
+      <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1/4)</title>
+      <link>https://event.danawa.com/dndcoma_261229</link>
+      <guid isPermaLink="false">danawa-official:51191</guid>
+      <pubDate>Wed, 30 Dec 2026 02:26:10 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <link>https://event.danawa.com/dpg1_261223</link>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 02:26:10 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 리솜리조트 스파&amp;워터파크 이용권 덕산/제천/안면도 38% (24,700원~/무료) · 24,700원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759666</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759666</guid>
+      <pubDate>Wed, 30 Dec 2026 02:22:10 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 24,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 네파 투부스 다운 자켓 (57,800원/무료) · 57,800원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759665</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759665</guid>
+      <pubDate>Wed, 30 Dec 2026 02:20:37 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 57,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 기업은행, LG전자 가전 구독료 월 최대 4만원 할인 · 4만원</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vUG1kakhVOExQdlZDNnp5aWc4cHVERVQ4R3B2WG1xZUNlcnpNaXFlMTRGQ2ZidERYMkxaeDhYa3ZWR0N4VDhOakVwWG9xNTlzUUlFRFQwOEQ2OXRYMS1Tag?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:wWG9xNTlzUUlFRFQwOEQ2OXRYMS1Tag?oc=5</guid>
+      <pubDate>Wed, 30 Dec 2026 02:16:37 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 4만원 | 방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
     <item>
       <title>[핫딜] [하이마트몰] 로보락 S10 MAXV ULTRA STEAM 신모델 배송비무료 일반형151/직배수형166</title>
@@ -105,12 +137,12 @@
       <description>가격: 5,520원 | 배송비 +4,000원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [옥션] HEAD 헤드 남녀 방수/발수 방한화 쿠셔닝 운동화 (44,820원/무료) · 44,820원</title>
+      <title>[핫딜] HEAD 헤드 남녀 방수/발수 방한화 쿠셔닝 운동화 (45,900원/무료) · 45,900원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759657</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759657</guid>
       <pubDate>Wed, 30 Dec 2026 02:04:05 GMT</pubDate>
       <category>패션·뷰티</category>
-      <description>가격: 44,820원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <description>가격: 45,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [하프클럽] ANDZ 블루종 립스탑 덕다운 하이넥 (60,600원/무료) · 60,600원</title>
@@ -455,38 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 00:39:59 GMT</pubDate>
       <category>포인트·지급</category>
       <description>경품: 네이버페이 포인트 1만원권 | 방식: 웹페이지 응모 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] 미니프로젝터 ($26.12/무료) QCY Crossky C50i 이어폰($24.08/무료) X8... · $26.12</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110278</link>
-      <guid isPermaLink="false">ppomppu-ali:110278</guid>
-      <pubDate>Wed, 30 Dec 2026 00:31:59 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $26.12 (약 3.8만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 몽키핸즈 알카라인 고성능 건전지 AA AAA 48개입(13,010/무료배송) · 13,010원</title>
-      <link>https://www.11st.co.kr/products/9639556484</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759634</guid>
-      <pubDate>Wed, 30 Dec 2026 00:31:48 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 13,010원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[기프티콘] [브라보텍] DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트! (~1/5)</title>
-      <link>https://event.danawa.com/bravotec1_261230</link>
-      <guid isPermaLink="false">danawa-official:51197</guid>
-      <pubDate>Wed, 30 Dec 2026 00:29:59 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>경품: 네이버페이 포인트 1만원권 | 방식: 웹페이지 응모 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [필립스] 필립스 에브니아 27M4N5500PT QHD 트리플 모드 540 지싱크 Ai HDR 멀티 게이밍 무결점 룰렛! (~1/5)</title>
-      <link>https://event.danawa.com/philipsa_261230</link>
-      <guid isPermaLink="false">danawa-official:51196</guid>
-      <pubDate>Wed, 30 Dec 2026 00:29:59 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
