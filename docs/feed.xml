@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 05:36:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:46:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-event:6091312</guid>
-      <pubDate>Wed, 30 Dec 2026 05:36:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Wed, 30 Dec 2026 05:46:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료)</title>
+      <link>https://toss.shopping/t/2817285317</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759696</guid>
+      <pubDate>Wed, 30 Dec 2026 05:42:19 GMT</pubDate>
+      <category>모바일·충전·네트워크</category>
+      <description>무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[기프티콘] 설문조사 참여해 기프티콘 받는 AI비서…‘쌀먹 앱테크’에 난감한 정부와 업체들</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:44:13 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 17,195원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[기프티콘] [얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~1/4)</title>
-      <link>https://event.danawa.com/ultimakea_261229</link>
-      <guid isPermaLink="false">danawa-official:51192</guid>
-      <pubDate>Wed, 30 Dec 2026 02:36:10 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
