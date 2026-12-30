@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 04:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 04:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Wed, 30 Dec 2026 04:46:15 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Wed, 30 Dec 2026 04:56:15 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 오리온 초코파이 망고라씨맛 408g x 4개 (14,900원/무배) · 14,900원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4756673113</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759686</guid>
+      <pubDate>Wed, 30 Dec 2026 04:55:15 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 14,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 옵티프리 에이오셉 플러스 렌즈세척액 360ml 3개 (37,900원/무료) · 37,900원</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 02:11:15 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 445,983원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [체험딜] 몽베스트 유기농 100% 레몬즙 20g 14포, 1개 (2,000원/무료) · 2,000원</title>
-      <link>https://brand.naver.com/montbest/products/11962835703</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759662</guid>
-      <pubDate>Wed, 30 Dec 2026 02:11:10 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 2,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
