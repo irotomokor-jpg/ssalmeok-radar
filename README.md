@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 30. 23:56` · 수집 소스 `37/37` 정상 · 라이브 `860건` (IT 초특가 `15` · 기프티콘 `56` · 금융·코인 `13`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 00:06` · 수집 소스 `37/37` 정상 · 라이브 `862건` (IT 초특가 `15` · 기프티콘 `52` · 금융·코인 `13`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -19,7 +19,7 @@
 | [SANDISK 512GB microSD Express 99.99$](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [벤션 CCC인증 45W 2만mAh ($18) 22.5W 1만 ($9) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110232) | $18 · 무료배송 | 해외뽐뿌 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
-| [[코인특가] 1+1 국산 원스탑 4000W 고용량 멀티탭 누전차단기(2.2만),무료](https://s.click.aliexpress.com/e/./_c3V4oXel) | 2.2만원 | 알리 |
+| [벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110363) | $9 · 무료배송 | 알리뽐뿌 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
@@ -27,7 +27,7 @@
 |---|---|---|
 | [[카카오페이] 선착순 2천원 할인 타겟쿠폰 (12/30)](https://bbs.ruliweb.com/market/board/1020/read/110273) | 웹페이지 응모 | 진행중 |
 | [카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551095) | 웹페이지 응모 | 진행중 |
-| [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트! (](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | ~12/30 |
+| [[샌디스크] Sandisk Optimus GX 7100 M.2 NVMe OX 퀴즈 이벤트!](https://event.danawa.com/sandisk1_261224) | 문화상품권 1만원권 | 진행중 |
 | [[얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~](https://event.danawa.com/ultimakea_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
 | [[디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1](https://event.danawa.com/dndcoma_261229) | 네이버페이 포인트 2만원권 | ~1/4 |
 <!-- LIVE_BOARD_END -->
