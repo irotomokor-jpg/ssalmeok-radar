@@ -1054,6 +1054,24 @@ export function renderHtml(payload) {
       color: var(--text-2);
     }
     .offers-line { display: block; margin-top: 4px; padding: 3px 0; border: 0; background: none; color: var(--blue); font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; }
+    .offers-line.past { color: var(--text-2); }
+    .offers-line.past.good { color: var(--green); }
+    .past-say { margin: 2px 0 8px; font-size: 14.5px; font-weight: 700; color: var(--text-1); }
+    .past-say span { font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+    .past-row { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; color: var(--text-2); text-decoration: none; }
+    .past-row b { color: var(--text-1); font-weight: 600; }
+    .past-row .past-shop { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    .past-graph { display: block; width: 100%; max-width: 440px; height: auto; margin: 4px auto 8px; }
+    .past-graph text { font-size: 11px; font-weight: 600; fill: var(--text-2); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    .past-graph .axis { font-weight: 500; fill: var(--text-3); }
+    .past-graph .base { stroke: var(--divider); }
+    .past-graph .link { fill: none; stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .7; }
+    .past-graph .floor { stroke: var(--green); stroke-width: 1; opacity: .55; }
+    .past-graph circle { fill: var(--text-3); stroke: var(--bg); stroke-width: 2; }
+    .past-graph .low { fill: var(--green); }
+    .past-graph .now { fill: var(--blue); }
+    .past-row.low b { color: var(--green); }
+    .past-row.now b { color: var(--blue); }
     .offer-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; font-size: 13.5px; }
     .offer-row + .offer-row { border-top: 1px solid var(--divider); }
     .offer-row b { flex-shrink: 0; }
@@ -3550,6 +3568,75 @@ export function renderHtml(payload) {
       const otherOffers = (item) => (DATA.items || [])
         .filter((i) => i.groupOf === item.id && isLiveItem(i))
         .sort((a, b) => (a._sortPrice || 0) - (b._sortPrice || 0));
+      const won = (n) => Number(n).toLocaleString() + '원';
+      const shortDay = (t) => Number(t.slice(5, 7)) + '/' + Number(t.slice(8, 10));
+      const dealCost = (i) => i.totalPriceKrw || i.priceKrw;
+      const pastLow = (i) => i.past.reduce((a, b) => (b.p <= a.p ? b : a));
+      // 목록에서는 비교할 지난 글이 있는 딜만 한 줄로 알려 줌
+      function pastLineHtml(item) {
+        if (!(item.past || []).length || !item.priceKrw) return '';
+        const low = pastLow(item);
+        const now = dealCost(item);
+        const text = item.pastEnough
+          ? '지난 핫딜 ' + item.past.length + '번 중 최저 ' + won(low.p) + '(' + shortDay(low.t) + ')' +
+            (now < low.p ? ' · 지금이 더 싸요' : now === low.p ? ' · 지금과 같아요' : ' · 지금 ' + won(now - low.p) + ' 비싸요')
+          : '지난 핫딜가 ' + won(low.p) + '(' + shortDay(low.t) + ') · 기록 ' + item.past.length + '번뿐';
+        return '<button class="offers-line past' + (item.pastEnough && now <= low.p ? ' good' : '') + '" data-action="peek" data-id="' + esc(item.id) + '">' + esc(text) + ' ›</button>';
+      }
+
+      // 점은 글이 올라온 날의 가격. 글이 없던 날의 가격은 모르므로 점 사이는 점선으로만 이음
+      function pastGraph(list, low, now) {
+        const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+        const from = Date.parse(list[0].t);
+        const span = Math.max(86400000, Date.parse(today) - from);
+        const prices = [...list.map((d) => d.p), now];
+        const min = Math.min(...prices);
+        const max = Math.max(...prices);
+        const x = (t) => 14 + ((Date.parse(t) - from) / span) * 292;
+        const y = (p) => (max === min ? 62 : 100 - ((p - min) / (max - min)) * 72);
+        const dots = [...list.map((d) => ({ x: x(d.t), y: y(d.p), p: d.p, d })), { x: 306, y: y(now), p: now, now: true }];
+        const me = dots[dots.length - 1];
+        const label = (o, text, below, cls) => '<text class="' + cls + '" x="' + (o.x < 60 ? 6 : o.x > 260 ? 314 : o.x).toFixed(1) + '" y="' + (o.y + (below ? 17 : -9)).toFixed(1) +
+          '" text-anchor="' + (o.x < 60 ? 'start' : o.x > 260 ? 'end' : 'middle') + '">' + text + '</text>';
+        const lowDot = dots.find((o) => o.d === low);
+        const high = dots.find((o) => o.p === max);
+        const apart = (o) => Math.abs(o.x - me.x) > 150 || Math.abs(o.y - me.y) > 16;
+        return '<svg class="past-graph" viewBox="0 0 320 140" role="img" aria-label="지난 핫딜가 그래프, 최저 ' + won(low.p) + ', 지금 ' + won(now) + '">' +
+          '<line class="base" x1="6" x2="314" y1="122" y2="122"/>' +
+          '<line class="floor" x1="6" x2="314" y1="' + lowDot.y.toFixed(1) + '" y2="' + lowDot.y.toFixed(1) + '"/>' +
+          '<polyline class="link" points="' + dots.map((o) => o.x.toFixed(1) + ',' + o.y.toFixed(1)).join(' ') + '"/>' +
+          dots.map((o) => '<circle class="' + (o.now ? 'now' : o.d === low ? 'low' : '') + '" cx="' + o.x.toFixed(1) + '" cy="' + o.y.toFixed(1) + '" r="' + (o.now || o.d === low ? 5.5 : 4.5) + '"/>').join('') +
+          (now > low.p ? label(lowDot, '최저 ' + won(low.p), true, 'low') : '') +
+          (max > now && max > low.p && apart(high) ? label(high, won(max), false, '') : '') +
+          label(me, '지금 ' + won(now), now < low.p, 'now') +
+          '<text class="axis" x="6" y="136">' + shortDay(list[0].t) + '</text><text class="axis" x="314" y="136" text-anchor="end">오늘</text></svg>';
+      }
+
+      // 상세 창의 가격 기록: 무엇과 비교했는지, 기록이 충분한지까지 보여 줌
+      function renderPastHtml(item) {
+        if (!item.priceKrw || item.isNewsArticle || item.isGame || item.isGifticon || (item.subLinks || []).length) return '';
+        const since = DATA.pastSince ? DATA.pastSince.slice(0, 4) + '년 ' + Number(DATA.pastSince.slice(5, 7)) + '월 ' + Number(DATA.pastSince.slice(8, 10)) + '일' : '';
+        const basis = '<div class="chart-baseline">뽐뿌·루리웹 등에 ' + (since ? since + ' 이후 ' : '') + '핫딜로 올라온 글의 가격이에요. 매일의 판매가나 쇼핑몰 전체 최저가는 아니고, 카드·멤버십 할인가가 섞여 있을 수 있어요.</div>';
+        const list = item.past || [];
+        const head = (right) => '<div class="chart-head"><span class="chart-title">' + svgIcon('chart', 14) + '지난 핫딜가</span><span class="chart-stats">' + right + '</span></div>';
+        if (!list.length) {
+          return '<div class="chart-card">' + head(item.pastChecked ? '기록 부족' : '확인 전') +
+            '<div class="past-say">' + (item.pastChecked ? '같은 상품의 지난 글을 찾지 못해 비교할 수 없어요.' : '지난 글과 아직 비교하지 않았어요.') + '</div>' + basis + '</div>';
+        }
+        const low = pastLow(item);
+        const now = dealCost(item);
+        const say = now < low.p ? '지난 최저가보다 ' + won(low.p - now) + ' 싸요' : now === low.p ? '지난 최저가와 같아요' : '지난 최저가보다 ' + won(now - low.p) + ' 비싸요';
+        const points = [...list, { t: '지금', p: now }];
+        return '<div class="chart-card">' + head(item.pastEnough ? '글 ' + list.length + '개와 비교' : '기록 부족 · 글 ' + list.length + '개') +
+          '<div class="past-say">' + esc(say) + (item.pastEnough ? '' : ' <span>기록이 적어 참고만 해 주세요</span>') + '</div>' + pastGraph(list, low, now) +
+          points.slice().reverse().map((d) => {
+            const isNow = d.t === '지금';
+            const inner = '<span class="past-day">' + esc(isNow ? '지금' : d.t.slice(2).replace(/-/g, '.')) + '</span>' +
+              '<span class="past-shop">' + esc(isNow ? item.shopName || '' : d.s) + '</span><b>' + won(d.p) + '</b>';
+            const cls = 'past-row' + (isNow ? ' now' : '') + (!isNow && d === low ? ' low' : '');
+            return d.u ? '<a class="' + cls + '" href="' + esc(d.u) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
+          }).join('') + basis + '</div>';
+      }
       const offerPlace = (i) => i.shopName || (i.title.match(/^\\s*\\[([^\\]]{1,12})\\]/) || [])[1] || i.sourceShort;
 
       function renderSearchHead(count) {
@@ -3908,7 +3995,6 @@ export function renderHtml(payload) {
           } else if (item.shippingText) {
             highlightParts.push('<span class="free-ship-tag">' + esc(item.shippingText) + '</span>');
           }
-          if (item.priceNote) highlightParts.push('<span class="price-approx">· ' + esc(item.priceNote) + '</span>');
           if (viewTab === 'tech' && item.isHotTechDeal) highlightParts.push('<span class="reason-pill hot">초특가</span>');
           if (item.techSubLabel && viewTab === 'tech') {
             highlightParts.push('<span class="reason-pill neutral">' + esc(item.techSubLabel) + '</span>');
@@ -3974,6 +4060,7 @@ export function renderHtml(payload) {
                 prizeHtml +
                 noteHtml +
                 offersHtml +
+                (ended ? '' : pastLineHtml(item)) +
                 (highlightParts.length ? '<div class="row-highlight' + (item.shippingKrw > 0 && item.totalPriceKrw > 0 ? ' has-fee' : '') + '">' + highlightParts.join('') + '</div>' : '') +
                 (item.quickAnswer
                   ? '<button class="answer-chip" data-action="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 복사</button>'
@@ -3982,14 +4069,14 @@ export function renderHtml(payload) {
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
-                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 && hasPriceTrend(PRICE_DB[item.productKey]) ? '시세·상세' : '상세') + '</button>' +
+                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? '시세·상세' : '상세') + '</button>' +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
               '<div class="row-right">' + rightCtaHtml +
                 '<div class="row-mini">' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '" aria-label="' + (star ? '저장 취소' : '저장') + '">' + svgIcon('star', 16, star ? 'currentColor' : 'none') + '</button>' +
-                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + (item.priceKrw >= 3000 && hasPriceTrend(PRICE_DB[item.productKey]) ? '시세·상세' : '상세') + '</button>' +
+                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? '시세·상세' : '상세') + '</button>' +
                 '</div>' +
               '</div>' +
               renderSubLinksHtml(item) +
@@ -4335,11 +4422,10 @@ export function renderHtml(payload) {
                     ? ' <span class="free-ship-tag">무료배송</span>'
                     : item.shippingText ? ' <span class="free-ship-tag">' + esc(item.shippingText) + '</span>' : '') + '</div>' +
                 (item.unitText ? '<div class="price-approx">' + esc(item.unitText + (item.unitNote ? ' · ' + item.unitNote : '')) + '</div>' : '') +
-                (item.priceNote ? '<span class="price-approx">' + esc(item.priceNote) + '</span>' : '') +
               '</div>'
             : '') +
+          renderPastHtml(item) +
           renderOffersHtml(item) +
-          renderPriceChartHtml(item) +
           renderCompareBarHtml(item) +
           (item.quickAnswer
             ? '<button class="answer-chip" style="margin:0 0 12px;" data-dact="copy-ans" data-ans="' + esc(item.quickAnswer) + '">정답: ' + esc(item.quickAnswer) + ' · 탭해서 복사</button>'

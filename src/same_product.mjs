@@ -38,28 +38,29 @@ const models = (text) => new Set(text.match(/\b(?=[a-z-]*\d)(?=[\d-]*[a-z])[a-z\
 const clash = (a, b) => a.size > 0 && b.size > 0 && ![...a].some((x) => b.has(x));
 const differ = (a, b) => a.size > 0 && b.size > 0 && (a.size !== b.size || [...a].some((x) => !b.has(x)));
 
-function prepare(item) {
+export function prepare(item) {
   const text = name(item.title);
   return { item, grams: grams(text), amounts: amounts(text), models: models(text), quantity: parseQuantity(item.title) };
 }
 
-/** 규칙으로 걸러 낸 뒤에도 같은 상품일 수 있는 두 글인지 */
-function mayBeSame(a, b) {
-  if (a.item.generalCategory !== b.item.generalCategory) return false;
+/** 규칙으로 걸러 낸 뒤에도 같은 상품일 수 있으면 제목이 겹치는 정도, 아니면 0 */
+export function likeness(a, b, { least = 0.52, anyCategory = false } = {}) {
+  if (!anyCategory && a.item.generalCategory !== b.item.generalCategory) return 0;
   const small = Math.min(a.grams.size, b.grams.size);
-  if (small < 5) return false;
+  if (small < 5) return 0;
   let same = 0;
   for (const g of a.grams) if (b.grams.has(g)) same++;
-  if (same / small < 0.52) return false;
-  if (differ(a.amounts, b.amounts) || clash(a.models, b.models)) return false;
+  if (same / small < least) return 0;
+  if (differ(a.amounts, b.amounts) || clash(a.models, b.models)) return 0;
   const [qa, qb] = [a.quantity, b.quantity];
-  if (qa && qb && (qa.unit !== qb.unit || Math.abs(qa.amount - qb.amount) > qa.amount * 0.03)) return false;
+  if (qa && qb && (qa.unit !== qb.unit || Math.abs(qa.amount - qb.amount) > qa.amount * 0.03)) return 0;
   const [pa, pb] = [cost(a.item), cost(b.item)];
-  return Math.max(pa, pb) <= Math.min(pa, pb) * 2; // 두 배 넘게 차이 나면 구성이 다른 상품
+  // 두 배 넘게 차이 나면 구성이 다른 상품
+  return Math.max(pa, pb) <= Math.min(pa, pb) * 2 ? same / small + same / Math.max(a.grams.size, b.grams.size) : 0;
 }
 
-const cost = (i) => i.totalPriceKrw || i.priceKrw;
-const usable = (i) => i.priceKrw > 0 && !i.isNewsArticle && !i.isGame && !i.isGifticon && !i.isFinance && !(i.subLinks || []).length;
+export const cost = (i) => i.totalPriceKrw || i.priceKrw;
+export const usable = (i) => i.priceKrw > 0 && !i.isNewsArticle && !i.isGame && !i.isGifticon && !i.isFinance && !(i.subLinks || []).length;
 
 export async function groupSameProducts(items, { key, fetchImpl, retryMs } = {}) {
   for (const item of items) delete item.groupOf;
@@ -69,7 +70,7 @@ export async function groupSameProducts(items, { key, fetchImpl, retryMs } = {})
   for (let i = 0; i < pool.length; i++) {
     for (let j = i + 1; j < pool.length; j++) {
       const [a, b] = [pool[i], pool[j]];
-      if (!mayBeSame(a, b)) continue;
+      if (!likeness(a, b)) continue;
       if ((a.item.sameAs || []).includes(b.item.id)) pairs.push([a.item, b.item]);
       else if (!(a.item.notSame || []).includes(b.item.id)) todo.push([a.item, b.item]);
     }

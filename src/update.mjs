@@ -1,3 +1,4 @@
+import { addPastDeals, applyPastPrices, loadPastDeals } from './past_prices.mjs';
 import { groupSameProducts } from './same_product.mjs';
 import { applyAiEnded } from './ai_ended.mjs';
 import { makeDailyPicks } from './ai_picks.mjs';
@@ -31,6 +32,7 @@ const FEED_PATH = path.join(DOCS_DIR, 'feed.xml');
 const README_PATH = path.join(ROOT_DIR, 'README.md');
 const MANIFEST_PATH = path.join(DOCS_DIR, 'manifest.json');
 const HISTORY_PATH = path.join(DOCS_DIR, 'price_history.json');
+const PAST_PATH = path.join(DOCS_DIR, 'past_deals.json');
 
 const PWA_MANIFEST = {
   name: '쌀먹 레이더 — IT 초특가·기프티콘',
@@ -438,6 +440,8 @@ export async function runUpdate() {
         winners: prev?.winners || '',
         aiCat: prev?.title === fresh.title ? prev?.aiCat || '' : '',
         announce: prev?.announce || '',
+        past: prev?.title === fresh.title ? prev?.past || [] : [],
+        pastChecked: prev?.title === fresh.title ? Number(prev?.pastChecked || 0) : 0,
         sameAs: prev?.sameAs || [],
         notSame: prev?.notSame || [],
         endSeen: Number(prev?.endSeen || 0),
@@ -513,6 +517,8 @@ export async function runUpdate() {
   const sumStats = await applyAiSummaries(liveItems, pageTexts);
   const prevHistory = await loadPriceHistory(HISTORY_PATH);
   const { history: nextHistory, stats: histStats } = applyPriceHistory(liveItems, prevHistory, nowIso);
+  const pastDeals = await loadPastDeals(PAST_PATH);
+  const pastStats = await applyPastPrices(liveItems, pastDeals);
   const units = applyUnitPrices(liveItems, previous.units || {});
   applyBargainRank(liveItems);
   const groupStats = await groupSameProducts(liveItems);
@@ -528,6 +534,7 @@ export async function runUpdate() {
   if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
   if (endStats.asked || endStats.error) extraLogs.push(`Gemini 종료 확인 ${endStats.asked}건(종료 ${endStats.ended}건 · 의심 ${endStats.doubt}건)${endStats.error ? ' ' + endStats.error.slice(0, 80) : ''}`);
   if (groupStats.grouped || groupStats.error) extraLogs.push(`같은 상품 묶음 ${groupStats.grouped}개(새로 ${groupStats.asked}쌍 확인)${groupStats.error ? ' ' + groupStats.error.slice(0, 80) : ''}`);
+  if (pastStats.asked || pastStats.error) extraLogs.push(`지난 핫딜가 새로 ${pastStats.asked}건 확인(기록 있는 딜 ${pastStats.found}건)${pastStats.error ? ' ' + pastStats.error.slice(0, 80) : ''}`);
   if (pickStats.made || pickStats.error) extraLogs.push(`오늘의 추천 ${pickStats.made ? pickStats.picks.items.length + '건 선정' : pickStats.error.slice(0, 80)}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
 
@@ -578,7 +585,9 @@ function compactItem(item) {
     financeCount,
     gameCount,
     livingCount,
-    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40), endAsked: endStats.asked, endFound: endStats.ended, endDoubt: endStats.doubt, endError: endStats.error.slice(0, 40), groups: groupStats.grouped, groupError: groupStats.error.slice(0, 40) },
+    ai: { asked: aiStats.asked, applied: aiStats.applied, error: aiStats.error.slice(0, 40), read: sumStats.asked, noted: sumStats.noted, readError: sumStats.error.slice(0, 40), endAsked: endStats.asked, endFound: endStats.ended, endDoubt: endStats.doubt, endError: endStats.error.slice(0, 40), groups: groupStats.grouped, groupError: groupStats.error.slice(0, 40), pastAsked: pastStats.asked, pastFound: pastStats.found, pastError: pastStats.error.slice(0, 40) },
+    pastSince: pastDeals.deals[0]?.t || '',
+    pastTotal: pastDeals.deals.length,
     picks: pickStats.picks,
     trackedPrices: histStats.totalTrackedDb,
     sources: results.map((r) => r.status),
@@ -598,6 +607,9 @@ function compactItem(item) {
 
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(PWA_MANIFEST), 'utf-8');
   await fs.writeFile(HISTORY_PATH, JSON.stringify(nextHistory), 'utf-8');
+  // GitHub 서버는 이 파일을 커밋하지 않으므로 PC에서만 저장
+  const nextPast = process.env.GITHUB_ACTIONS ? null : addPastDeals(pastDeals, liveItems);
+  if (nextPast) await fs.writeFile(PAST_PATH, `{"savedAt":${JSON.stringify(nextPast.savedAt)},"version":${nextPast.version},"deals":[\n${nextPast.deals.map((d) => JSON.stringify(d)).join(',\n')}\n]}\n`, 'utf-8');
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
   await fs.writeFile(FEED_PATH, buildRssFeed(fullPayload), 'utf-8');

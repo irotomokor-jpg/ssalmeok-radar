@@ -19,7 +19,7 @@ export function scoreBargainRank(item, now = Date.now()) {
   let score = 34;
 
   // 1) 싸다는 근거
-  if (/관측 최저가|시세대비/.test(item.priceBadge || '')) score += 34;
+  if (/지난 핫딜보다 저렴|시세대비/.test(item.priceBadge || '')) score += 34;
   else if (item.priceBadge) score += 16;
   else if (/^지난 최저/.test(item.priceNote || '')) score -= 18; // 예전에 더 싸게 팔린 상품
   const pct = verifiedDiscount(item);
