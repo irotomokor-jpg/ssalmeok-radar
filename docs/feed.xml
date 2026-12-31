@@ -6,15 +6,63 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 07:56:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 08:06:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6091312</link>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Thu, 31 Dec 2026 08:06:15 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 밀카 초코 무 200g 1개+그레인 168g 1개+슈프림 180g 1개 (11,020원/무료) · 11,020원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4425786400</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759852</guid>
+      <pubDate>Thu, 31 Dec 2026 08:04:51 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 11,020원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 로씨로씨, 가먼트레이블 외 남녀 FW~SS 100종 (9,000원~/무배) · 9,000원</title>
+      <link>https://store.kakao.com/fashionplus/products/792076586</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759851</guid>
+      <pubDate>Thu, 31 Dec 2026 08:01:29 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 9,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료) · 419,000원</title>
+      <link>https://jigooinshop.com/product/wiz020bt/145</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110311</guid>
+      <pubDate>Thu, 31 Dec 2026 08:01:00 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: 419,000원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 초임계 식물성 알티지 오메가3 2+1 (29,900원/무료) · 29,900원</title>
+      <link>https://m.brand.naver.com/morenature/products/10748344288</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759850</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:06 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 29,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [60분러시] 오엘라 에어스트레이트 헤어스타일러 고데기 (99,940원/무배) · 99,940원</title>
+      <link>http://www.11st.co.kr/products/9668128840</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759849</guid>
+      <pubDate>Thu, 31 Dec 2026 07:59:02 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 99,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 240W GaN 충전기($5.62/0.99) Baseus Bowie MC2 AIR 클립온($23.81/무료) X8 미니터보에어건($6.08/0.99) · $5.62</title>
@@ -103,6 +151,14 @@
       <pubDate>Thu, 31 Dec 2026 07:06:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 31,930원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 로지텍 G, 전국 이마트 매장서 ‘PRO X SUPERLIGHT 2 SE 럭키박스 프로모션’ 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FOFVYSWdjcDdhcWdWbFRwUG1uUHAtbnNGQ2w5RjVZMDQwNGNlMWFqU2pBQUIwWTR1MFJkcnJFbHFNWkRva3Axc2Y4LXhkaUlQUnU0S3ljUWxSeU0?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:a3Axc2Y4LXhkaUlQUnU0S3ljUWxSeU0?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:45 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 네이처하이크 기모장갑($8), 구즈넥 전기포트 900ml ($31), X8 터보팬($8), 신형 GT3 드론 스크린($17), 17 LED 자전거라이트($25) · $8</title>
@@ -431,62 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 04:36:15 GMT</pubDate>
       <category>기프티콘·응모</category>
       <description>경품: 40명 추첨 · 투썸플레이스 떠먹는 화이트 스초생 (40명) | 방식: 유튜브 댓글·구독 | 마감: ~01/10 | 출처: 이벤트코리아 경품·기프티콘</description>
-    </item>
-    <item>
-      <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1/4)</title>
-      <link>https://event.danawa.com/dndcoma_261229</link>
-      <guid isPermaLink="false">danawa-official:51191</guid>
-      <pubDate>Thu, 31 Dec 2026 04:36:15 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] [G9인샵] 아이리버 IP68 골전도 블루투스 이어폰 IBC-AW8 (47,900원/무료) · 47,900원</title>
-      <link>https://jigooinshop.com/product/wiz020bt/6466</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759831</guid>
-      <pubDate>Thu, 31 Dec 2026 04:25:38 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: 47,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] TC-7 프로페셔널 케라틴 단백질 샴푸 500ml (5,990원/무배) · 5,990원</title>
-      <link>https://m.brand.naver.com/thinkco/products/5705239607</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759830</guid>
-      <pubDate>Thu, 31 Dec 2026 04:17:28 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 5,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [교육부] AI 온이음 DREAM 챌린지 AI 경진대회</title>
-      <link>https://dream-challenge.baze.cloud</link>
-      <guid isPermaLink="false">koreakr-event:dream-challenge.baze.cloud</guid>
-      <pubDate>Thu, 31 Dec 2026 04:16:15 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
-    </item>
-    <item>
-      <title>[핫딜] [공식홈] 지오다노 기모 와이드 트레이닝 팬츠 (14,800원/무료) · 14,800원</title>
-      <link>https://www.giordano.co.kr/shop/detail.php?pno=AC827D3D8E496AD844F2FEF2F663090D&amp;ctype=1</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759829</guid>
-      <pubDate>Thu, 31 Dec 2026 04:16:04 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 14,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] NH 캐시백 4만원 입금됫습니다. · 4만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551152</link>
-      <guid isPermaLink="false">ppomppu-money:551152</guid>
-      <pubDate>Thu, 31 Dec 2026 04:15:23 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>가격: 4만원 | 방식: 구매 후 응모 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] [풍년살림] 연말 감사제 쌀통,주방칼,프라이팬 외 (5,800원~/3만이상 무료) · 5,800원</title>
-      <link>https://pnshop.co.kr/pmgo/405</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759828</guid>
-      <pubDate>Thu, 31 Dec 2026 04:06:22 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 5,800원 | 3만원 이상 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
