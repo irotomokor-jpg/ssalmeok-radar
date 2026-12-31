@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 10:26:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 10:36:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [솔티스] 눈프로텍션 프로 S4 20캡슐 (13,900원/3,000원) · 13,900원</title>
+      <link>https://soltice.kr/surl/P/133</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759884</guid>
+      <pubDate>Thu, 31 Dec 2026 10:33:45 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 13,900원 | 배송비 +3,000원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 27년형 신일 욕실 온풍기 (109,000원/무료) · 109,000원</title>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 07:32:51 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 9,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 멕시카나 양념치킨+콜라 1.25L (롯데18,050원~/무료) · 18,050원</title>
-      <link>https://www.lotteon.com/p/product/bundle/LO2765408015</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759846</guid>
-      <pubDate>Thu, 31 Dec 2026 07:32:18 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 18,050원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
