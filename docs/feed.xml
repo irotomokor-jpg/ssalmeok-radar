@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:56:16 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 10:46:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 10:56:16 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [지그재그] 허그 앙고라 3종 손모아 핑거홀 숏 장갑 (3,290원/유배) · 3,290원</title>
+      <link>https://zigzag.kr/catalog/products/174010670</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759887</guid>
+      <pubDate>Thu, 31 Dec 2026 10:52:48 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 3,290원 | 배송비 별도 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 지리산마천농협 생력침향환 22% 100환 (42,900원/무료) · 42,900원</title>
+      <link>https://www.lotteon.com/p/product/LO2537040295</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759886</guid>
+      <pubDate>Thu, 31 Dec 2026 10:47:46 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 42,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 레고 아이콘 11377 반지의 제왕: 미나스 티리스 (811,420원/무료), 레고 원피스 75646 가프의 해군군함 (192,340원/무료), 펩시 엑스트라 피즈 1.25L 12펫 (14,880원/무료) · 811,420원</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 07:59:02 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 99,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 240W GaN 충전기($5.62/0.99) Baseus Bowie MC2 AIR 클립온($23.81/무료) X8 미니터보에어건($6.08/0.99) · $5.62</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110394</link>
-      <guid isPermaLink="false">ppomppu-ali:110394</guid>
-      <pubDate>Thu, 31 Dec 2026 07:54:09 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $5.62 (약 8,000원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[금융·코인] [D-DAY] 새해 &apos;모두의카드&apos; 교통비 반값만큼 쏠쏠한 연말정산! 오늘 23:30 놓치면 손해 보는 고향사랑기부제 위기브 13만 원 혜택</title>
-      <link>https://news.google.com/rss/articles/CBMiVkFVX3lxTE5GdVB6NlI2SnRiV2Nob0FlbDQ4akhadDBNaF9qU0k4Uk1pTWpIUG9kejJzbVloS0Q0bkhBVFd3R2JRVnBhQlFvVGVVcE1FQ0cySGIxN2tB?oc=5</link>
-      <guid isPermaLink="false">gnews-gifticon:2JRVnBhQlFvVGVVcE1FQ0cySGIxN2tB?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 07:47:35 GMT</pubDate>
-      <category>금융·코인</category>
-      <description>방식: 보도자료·기사 | 출처: 전국 기프티콘·설문 뉴스</description>
     </item>
   </channel>
 </rss>
