@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-31T19:48:20.989Z",
+  "updatedAt": "2026-12-31T19:58:20.990Z",
   "counts": {
-    "total": 868,
+    "total": 866,
     "ended": 99,
-    "noThumb": 115,
-    "withEntryUrl": 650,
-    "withSubLinks": 136,
-    "withAiNote": 203,
+    "noThumb": 114,
+    "withEntryUrl": 649,
+    "withSubLinks": 135,
+    "withAiNote": 202,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 4,
-    "pastMatched": 83,
+    "groupOf": 3,
+    "pastMatched": 84,
     "priceBadge": 9,
-    "unitText": 197,
+    "unitText": 198,
     "unitCheap": 8,
     "picksLive": 7
   },
@@ -39,15 +39,15 @@
       "count": 9
     },
     {
-      "sourceId": "eventskr-main",
-      "count": 9
-    },
-    {
       "sourceId": "gnews-it-sale",
       "count": 8
     },
     {
       "sourceId": "ruliweb-hotdeal",
+      "count": 8
+    },
+    {
+      "sourceId": "eventskr-main",
       "count": 8
     },
     {

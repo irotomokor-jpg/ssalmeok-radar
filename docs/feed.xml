@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 19:48:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:58:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 밥알이 살아있는 백미밥 200g 24개 (25,800원/무료) · 25,800원</title>
+      <link>https://m.11st.co.kr/products/ma/9300352355</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759938</guid>
+      <pubDate>Thu, 31 Dec 2026 19:57:21 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 25,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크 (~1/2)</title>
       <link>https://event.danawa.com/dpg1_261218</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:12:00 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 유그린 마그네틱 무선 충전 스탠드 2-in-1 ($22.85/무료) · $22.85</title>
-      <link>https://s.click.aliexpress.com/e/_c4Mtkomo</link>
-      <guid isPermaLink="false">ppomppu-ali:110441</guid>
-      <pubDate>Thu, 31 Dec 2026 15:11:58 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $22.85 (약 3.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
