@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 09:46` · 수집 소스 `37/37` 정상 · 라이브 `885건` (IT 초특가 `16` · 기프티콘 `54` · 금융·코인 `15`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 09:56` · 수집 소스 `37/37` 정상 · 라이브 `883건` (IT 초특가 `16` · 기프티콘 `56` · 금융·코인 `15`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -25,11 +25,11 @@
 
 | 이벤트명 | 경품 · 방식 | 마감 |
 |---|---|---|
-| [[brainnovation] Seagate Expansion Desktop USB-C 댓글 이](https://event.danawa.com/seagate1_261231) | 네이버페이 포인트 1만원권 | ~1/6 |
+| [[Seagate] Seagate Expansion Desktop USB-C 댓글 이벤트! (~](https://event.danawa.com/seagate1_261231) | 네이버페이 포인트 1만원권 | ~1/6 |
 | [[카카오페이] 선착순 2천원 할인 타겟쿠폰 (12/30)](https://bbs.ruliweb.com/market/board/1020/read/110273) | 웹페이지 응모 | 진행중 |
 | [카카오페이 결제 탭 편의점 2천원 쿠폰 99%(선착순 3만명) 쿠폰 2개 있네요 타겟 가능](https://www.ppomppu.co.kr/zboard/view.php?id=money&no=551095) | 웹페이지 응모 | 진행중 |
-| [[잘만테크] 잘만 CUBIX-G kr (블랙) 룰렛! (~1/6)](https://event.danawa.com/zalmana_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
-| [[피씨디렉트] GIGABYTE B850M GAMING X WIFI6E 피씨디렉트 룰렛! (~1](https://event.danawa.com/pcdirecta_261231) | 네이버페이 포인트 1만원권 | ~1/6 |
+| [[잘만테크] 잘만 ALPHA3 SE A36 (블랙) 룰렛! (~1/6)](https://event.danawa.com/zalmanc_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
+| [[잘만테크] 잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛! (~1/6](https://event.danawa.com/zalmanb_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
 <!-- LIVE_BOARD_END -->
 
 ---
