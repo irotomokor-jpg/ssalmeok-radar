@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 18:58:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:08:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 삼성전자 새해 파격 할인…최대 700만원 혜택, 갤럭시 S26까지 포함된 2027 삼세페 총정리</title>
+      <link>https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdEhZa2sxcFRvSXFMcmZXeEdHLWdfZXNrejB3OHRrRnR0dDZBNmVHaEVoU21jUUtGZUtmTEtCSUhwaXJmTkFZalZ6X21uNUhNU1BNbkNSbFVGejBHNVFhd0VQN3BDbDhDV244OHg3SEFoMW90ak5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</link>
+      <guid isPermaLink="false">gnews-it-sale:k5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 19:02:32 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>방식: 보도자료·기사 | 출처: IT·전자 특가 뉴스</description>
+    </item>
     <item>
       <title>[핫딜] 네이버페이 배달의민족 쿠폰</title>
       <link>https://baemin.go.link/gateway/webview?webview_url=https%3A%2F%2Fevent-view.baemin.com%2Fapps%2Fb847d78&amp;adj_t=1uh7wnwy&amp;adj_campaign=aff-naverpay&amp;adj_adgroup=2608-naverpay-mass&amp;adj_label=%EC%A0%9C%ED%9C%B4%EC%82%AC%EC%97%85%ED%8C%80_%EA%B6%8C%EC%88%9C%EC%B2%A0&amp;adj_deep_link=baemin%3A%2F%2Fgateway%2Fwebview%3Fwebview_url%3Dhttps%253A%252F%252Fevent-view.baemin.com%252Fapps%252Fb847d78&amp;adj_deeplink_js=1</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:11:53 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: 933,660원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 푸마 블랙 에디션 롱 드로즈 7종세트 (39,960원/무료) · 39,960원</title>
-      <link>https://brand.naver.com/pumabodywear/products/11256378235</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759917</guid>
-      <pubDate>Thu, 31 Dec 2026 15:11:07 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 39,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>

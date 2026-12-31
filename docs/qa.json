@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-31T18:58:20.988Z",
+  "updatedAt": "2026-12-31T19:08:20.970Z",
   "counts": {
-    "total": 866,
+    "total": 868,
     "ended": 99,
-    "noThumb": 116,
-    "withEntryUrl": 649,
-    "withSubLinks": 135,
+    "noThumb": 115,
+    "withEntryUrl": 650,
+    "withSubLinks": 136,
     "withAiNote": 202,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 3,
+    "groupOf": 4,
     "pastMatched": 83,
     "priceBadge": 9,
     "unitText": 197,
     "unitCheap": 8,
-    "picksLive": 7
+    "picksLive": 6
   },
   "topNoThumbSources": [
     {
@@ -24,11 +24,11 @@
     },
     {
       "sourceId": "gnews-brand-it",
-      "count": 13
+      "count": 12
     },
     {
       "sourceId": "ppomppu-money",
-      "count": 11
+      "count": 10
     },
     {
       "sourceId": "gnews-finance-event",
@@ -43,15 +43,15 @@
       "count": 9
     },
     {
+      "sourceId": "gnews-it-sale",
+      "count": 8
+    },
+    {
       "sourceId": "ruliweb-hotdeal",
       "count": 8
     },
     {
       "sourceId": "gnews-gifticon",
-      "count": 7
-    },
-    {
-      "sourceId": "gnews-it-sale",
       "count": 7
     },
     {
