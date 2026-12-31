@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 14:33:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 14:43:20 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 14:33:20 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 14:43:20 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 이클립스 스트롱 믹스팩(페퍼민트4 + 인텐스 민트4) (11,960원/무료) · 11,960원</title>
+      <link>https://m.gmarket.co.kr/vi/product/4684792226</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759908</guid>
+      <pubDate>Thu, 31 Dec 2026 14:40:06 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 11,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 킹덤 컴: 딜리버런스 2 역대 최저가 70% 할인 (18,240원/무료) · 18,240원</title>
@@ -135,6 +143,14 @@
       <pubDate>Thu, 31 Dec 2026 14:00:17 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 원두 11종) 아바야 게이샤(31,960원) 코케허니 G1 1kg (29,381원) 시다모 500g (13,706원) 콜롬비아 수프리모 500g(13,112원) 브라질 세하도 500g(12,460원) · 31,960원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110421</link>
+      <guid isPermaLink="false">ppomppu-ali:110421</guid>
+      <pubDate>Thu, 31 Dec 2026 13:58:48 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 31,960원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[기프티콘] [플러스메이커스] 기부도 구독하세요</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 11:14:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 35,600원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [최저가] 청밀당 자연꿀100% 야생화꿀 500g(7,049원) 2kg(1.4만), 꿀 스틱 30포(5,562원) 50포(7,674원) · 7,049원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110405</link>
-      <guid isPermaLink="false">ppomppu-ali:110405</guid>
-      <pubDate>Thu, 31 Dec 2026 11:13:26 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 7,049원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 국희 고소한 땅콩샌드 279g x 4 (10,740원/무료) · 10,740원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4076351551</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759888</guid>
-      <pubDate>Thu, 31 Dec 2026 11:09:06 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,740원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
