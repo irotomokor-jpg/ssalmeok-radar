@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 07:16:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 07:26:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 더벤티, 네이버페이 QR 결제 고객 대상 경품 프로모션 진행</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE5xdHh1c2c3aUd6Y3FKQmNYMjBRVW1TYlRrOVBzMlMyb21sUko2dXhpX1R5NUw3b2FGNnRSZmVvODJTVGJhREE2Y01Qd3F0Z09xcWpwM193UDlXeWN3ZHRTUk5UZ2kzS3JRTWVB?oc=5</link>
+      <guid isPermaLink="false">gnews-pay-point:193UDlXeWN3ZHRTUk5UZ2kzS3JRTWVB?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 07:21:02 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 벤츠 C 클래스 파워 윈도우 스위치 오렌지 라이트 ($11/무료) · $11</title>
@@ -34,7 +42,7 @@
     </item>
     <item>
       <title>[핫딜] [전자책모니터캐리어] 빅미 B6 전자책 리더(189,093원) ZSUS 13인치 4K 모니터(97,206원) Mixi 캐리어 20인치(92,140원) · 189,093원</title>
-      <link>https://s.click.aliexpress.com/e/./_c4dRvEXW</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110392</link>
       <guid isPermaLink="false">ppomppu-ali:110392</guid>
       <pubDate>Thu, 31 Dec 2026 07:09:10 GMT</pubDate>
       <category>PC·모니터·공유기</category>
@@ -97,7 +105,7 @@
       <description>가격: 9,157원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] [퓨쳐테리어] 벤큐 스크린바 헤일로 2 모니터 라이트바 (239,000원/무료배송) · 239,000원</title>
+      <title>[IT 초특가] [퓨쳐테리어] 벤큐 스크린바 헤일로 2 모니터 라이트바 (239,000원/무료배송) · 239,000원</title>
       <link>https://futureterior.com/product/detail.html?product_no=2339</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759842</guid>
       <pubDate>Thu, 31 Dec 2026 06:41:53 GMT</pubDate>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 03:25:16 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 이벤트</description>
-    </item>
-    <item>
-      <title>[핫딜] 한입 갈비 양념 삼겹살 1kg (13,780원/무료) · 13,780원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4932227921</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759825</guid>
-      <pubDate>Thu, 31 Dec 2026 03:21:20 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 13,780원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
