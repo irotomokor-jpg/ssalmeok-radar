@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [제이씨현시스템(주) 메인보드사업팀] GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트! (~1/6)</title>
+      <link>https://event.danawa.com/jch1_261231</link>
+      <guid isPermaLink="false">danawa-official:51202</guid>
+      <pubDate>Thu, 31 Dec 2026 00:26:15 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 네이버페이 포인트 1만원권 | 방식: 웹페이지 응모 | 마감: ~1/6 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 끌레도르 프리미엄 아이스크림바 36개 (37,800원)(무료) · 37,800원</title>
+      <link>https://www.lotteon.com/p/product/LO2833831252</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110300</guid>
+      <pubDate>Thu, 31 Dec 2026 00:22:00 GMT</pubDate>
+      <category>0원·무료</category>
+      <description>가격: 37,800원 | 무료배송 | 방식: 구매 후 응모 | 출처: 루리웹 핫딜</description>
+    </item>
     <item>
       <title>[기프티콘] [피씨디렉트] GIGABYTE B850M GAMING X WIFI6E 피씨디렉트 룰렛! (~1/6)</title>
       <link>https://event.danawa.com/pcdirecta_261231</link>
@@ -273,6 +289,14 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
+      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
+      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
       <link>https://store.ohou.se/goods/2958313</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759796</guid>
@@ -463,30 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 15:03:04 GMT</pubDate>
       <category>포인트·지급</category>
       <description>출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 마이카 아이나비 랜덤포</title>
-      <link>https://mycar.naver.com/?from=infoPush</link>
-      <guid isPermaLink="false">ppomppu-coupon:122518</guid>
-      <pubDate>Wed, 30 Dec 2026 15:02:55 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [맘맘] 소노벨 천안 1박+오션어드벤처 3인+눈썰매장 3인 (184,000원~/무료) · 184,000원</title>
-      <link>https://mom-mom.net/shop/showcases/6b124bca4edf73ba45011174</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759789</guid>
-      <pubDate>Wed, 30 Dec 2026 15:02:36 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 184,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [신한쏠] 야구상식 쏠퀴즈 12/31일자 정답</title>
-      <link>https://nsol.shinhan.com/link.html?pr_id=CO0101S0010F01</link>
-      <guid isPermaLink="false">ppomppu-coupon:122516</guid>
-      <pubDate>Wed, 30 Dec 2026 15:02:07 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
