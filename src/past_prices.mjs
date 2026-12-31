@@ -89,7 +89,7 @@ export function addPastDeals(past, items, nowMs = Date.now()) {
     if (!isKeepable(item)) continue;
     const deal = toPastDeal(item);
     const at = last.get(item.id);
-    if (at === undefined) all.push(deal);
+    if (at === undefined) last.set(item.id, all.push(deal) - 1);
     // 글쓴이가 제목의 가격을 고치면 예전 가격을 남기고 고친 가격을 오늘 날짜로 더함
     else if (all[at].p !== deal.p && all[at].n !== deal.n) all.push({ ...deal, t: day(new Date(nowMs).toISOString()) });
     else all[at] = { ...deal, t: all[at].t };
