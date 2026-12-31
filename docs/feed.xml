@@ -6,15 +6,55 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 09:56:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 10:06:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [H몰] LG 스탠바이미2 TV + 액세서리 3종 세트 (1,048,594원/무배) · 1,048,594원</title>
+      <link>https://www.hmall.com/md/dpa/goCountDown?bfmtNo=202612316002</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759880</guid>
+      <pubDate>Thu, 31 Dec 2026 10:04:09 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 1,048,594원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 지오다노 기모 추리닝바지 (13,680원/무료) · 13,680원</title>
+      <link>https://brand.naver.com/giordano/products/12549300410</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759881</guid>
+      <pubDate>Thu, 31 Dec 2026 10:04:04 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 13,680원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 초코에몽 190ml 24팩 (16,790원/무료배송) · 16,790원</title>
+      <link>https://toss.shopping/t/17535685</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759879</guid>
+      <pubDate>Thu, 31 Dec 2026 10:01:19 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 16,790원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 아리울떡 굳지않는 저당 앙금절편 2종세트 (11,900원/무료) · 11,900원</title>
+      <link>https://store.kakao.com/ariul/products/803050002</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759878</guid>
+      <pubDate>Thu, 31 Dec 2026 10:01:10 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 11,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 1/2개입 C10 블루투스 헬멧 인터콤 헤드셋 ($14)무배 · $14</title>
+      <link>https://s.click.aliexpress.com/e/./_c3hlhgkY?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;aff_fsk=_c43ZTv5&amp;aff_platform=api-new-link-generate&amp;sk=_c43ZTv5&amp;aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;terminal_id=b5d4d337f09b44b8bae43f5c32932b1f</link>
+      <guid isPermaLink="false">ppomppu-ali:110401</guid>
+      <pubDate>Thu, 31 Dec 2026 09:58:52 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $14 (약 2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 순수식품 종합비타민 미네랄 23종 12개월분 4박스 (25,010원/무료) · 25,010원</title>
@@ -447,46 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 07:09:13 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 13,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [전자책모니터캐리어] 빅미 B6 전자책 리더(189,093원) ZSUS 13인치 4K 모니터(97,206원) Mixi 캐리어 20인치(92,140원) · 189,093원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110392</link>
-      <guid isPermaLink="false">ppomppu-ali:110392</guid>
-      <pubDate>Thu, 31 Dec 2026 07:09:10 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: 189,093원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 칠레 고당도 생체리 11row 2.5kg (31,930원/무료) · 31,930원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4947725117</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759843</guid>
-      <pubDate>Thu, 31 Dec 2026 07:06:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 31,930원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 로지텍 G, 전국 이마트 매장서 ‘PRO X SUPERLIGHT 2 SE 럭키박스 프로모션’ 진행</title>
-      <link>https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FOFVYSWdjcDdhcWdWbFRwUG1uUHAtbnNGQ2w5RjVZMDQwNGNlMWFqU2pBQUIwWTR1MFJkcnJFbHFNWkRva3Axc2Y4LXhkaUlQUnU0S3ljUWxSeU0?oc=5</link>
-      <guid isPermaLink="false">gnews-brand-it:a3Axc2Y4LXhkaUlQUnU0S3ljUWxSeU0?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 07:00:45 GMT</pubDate>
-      <category>핫딜</category>
-      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 네이처하이크 기모장갑($8), 구즈넥 전기포트 900ml ($31), X8 터보팬($8), 신형 GT3 드론 스크린($17), 17 LED 자전거라이트($25) · $8</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110391</link>
-      <guid isPermaLink="false">ppomppu-ali:110391</guid>
-      <pubDate>Thu, 31 Dec 2026 06:59:04 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: $8 (약 1.2만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 전문 전자 행잉 다트 보드 [LCD점수판, 다트 6개세트] ($15)무배 · $15</title>
-      <link>https://s.click.aliexpress.com/e/./_c30Yk25E?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;aff_fsk=_c43ZTv5&amp;aff_platform=api-new-link-generate&amp;sk=_c43ZTv5&amp;aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;terminal_id=b5d4d337f09b44b8bae43f5c32932b1f</link>
-      <guid isPermaLink="false">ppomppu-ali:110390</guid>
-      <pubDate>Thu, 31 Dec 2026 06:57:30 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $15 (약 2.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
