@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:56:16 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 10:56:16 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 11:06:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 미쏘 외 티셔츠, 슬랙스, 가디건, 원피스, 블라우스 (9,400원~/무배) · 9,400원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4037203095</link>
+      <guid isPermaLink="false">dealbada-domestic:573650</guid>
+      <pubDate>Thu, 31 Dec 2026 10:57:00 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 9,400원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
     <item>
       <title>[핫딜] [지그재그] 허그 앙고라 3종 손모아 핑거홀 숏 장갑 (3,290원/유배) · 3,290원</title>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 08:00:06 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 29,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [60분러시] 오엘라 에어스트레이트 헤어스타일러 고데기 (99,940원/무배) · 99,940원</title>
-      <link>http://www.11st.co.kr/products/9668128840</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759849</guid>
-      <pubDate>Thu, 31 Dec 2026 07:59:02 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 99,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
