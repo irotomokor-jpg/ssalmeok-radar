@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 18:48:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:58:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 네이버페이 배달의민족 쿠폰</title>
+      <link>https://baemin.go.link/gateway/webview?webview_url=https%3A%2F%2Fevent-view.baemin.com%2Fapps%2Fb847d78&amp;adj_t=1uh7wnwy&amp;adj_campaign=aff-naverpay&amp;adj_adgroup=2608-naverpay-mass&amp;adj_label=%EC%A0%9C%ED%9C%B4%EC%82%AC%EC%97%85%ED%8C%80_%EA%B6%8C%EC%88%9C%EC%B2%A0&amp;adj_deep_link=baemin%3A%2F%2Fgateway%2Fwebview%3Fwebview_url%3Dhttps%253A%252F%252Fevent-view.baemin.com%252Fapps%252Fb847d78&amp;adj_deeplink_js=1</link>
+      <guid isPermaLink="false">ppomppu-money:551214</guid>
+      <pubDate>Thu, 31 Dec 2026 18:50:32 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 배달의민족 쿠폰 | 방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
     <item>
       <title>[금융·코인] 삼성카드 신규 캐시백 22년 4/1로 바뀌었네요.</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551213</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:11:07 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 39,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
-      <link>https://oqf.hanabank.com/oqf/oneqfirst.jsp?screenId=LFNL0401001501</link>
-      <guid isPermaLink="false">ppomppu-coupon:122563</guid>
-      <pubDate>Thu, 31 Dec 2026 15:10:53 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
