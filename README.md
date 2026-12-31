@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 19:36` · 수집 소스 `36/37` 정상 · 라이브 `852건` (IT 초특가 `15` · 기프티콘 `59` · 금융·코인 `24`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 19:46` · 수집 소스 `37/37` 정상 · 라이브 `855건` (IT 초특가 `14` · 기프티콘 `59` · 금융·코인 `25`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -19,7 +19,7 @@
 | [프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료)](https://toss.shopping/t/2817285317) | 4,900원 · 무료배송 | 토스 |
 | [벤션 CCC인증 22.5W 1만($9) 45W 2만mAh($17) 3만($15)/무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110389) | $9 · 무료배송 | 알리뽐뿌 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
-| [[퓨쳐테리어] 벤큐 스크린바 헤일로 2 모니터 라이트바 (239,000원/무료배송)](https://futureterior.com/product/detail.html?product_no=2339) | 239,000원 · 무료배송 | 뽐뿌 |
+| [[지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료)](https://jigooinshop.com/product/wiz020bt/145) | 419,000원 · 무료배송 | 루리웹 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
