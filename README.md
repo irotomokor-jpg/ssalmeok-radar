@@ -15,9 +15,9 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
+| [벤션 CCC인증 22.5W 1만($9) 45W 2만mAh($17) 3만($15)/무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110389) | $9 · 무료배송 | 알리뽐뿌 |
 | [잠자리 VXE R1 N 무선 게이밍 마우스 520mah(21,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4875080451) | 21,900원 · 무료배송 | 지마켓 |
 | [프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료)](https://toss.shopping/t/2817285317) | 4,900원 · 무료배송 | 토스 |
-| [벤션 CCC인증 22.5W 1만($9) 45W 2만mAh($17) 3만($15)/무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110389) | $9 · 무료배송 | 알리뽐뿌 |
 | [[지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료)](https://jigooinshop.com/product/wiz020bt/145) | 419,000원 · 무료배송 | 루리웹 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
 
