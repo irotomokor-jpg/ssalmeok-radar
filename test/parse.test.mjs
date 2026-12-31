@@ -104,6 +104,46 @@ test('검수에서 찾은 단가 사례', () => {
   assert.notEqual(unit('마스크 대란 KF94 100매 (9,900원)', 9900, 'living')?.unit, '구');
 });
 
+test('단가 보정: 총수량 중복·괄호·치수·모델명·등급·범위', () => {
+  const near = (title, krw, want, cat, groupKey) => {
+    const got = unit(title, krw, cat);
+    assert.ok(got && Math.abs(got.price - want) < 1, `${title} → ${got?.price}`);
+    if (groupKey) assert.equal(got.group?.key, groupKey, title);
+  };
+  near('[11번가] 3겹 롤 화장지 30m 30롤 2팩 총60롤 (13,900원/무료)', 13900, 77.2, 'living', 'tissue');
+  near('[카카오] HACCP인증 맥반석 구운계란 대란 30+30 총 60구 (15,624원/무료)', 15624, 260.4, 'food', 'egg');
+  near('[지마켓] 카누 네스프레소 호환캡슐 10캡슐x4팩 총40캡슐 (17,840원/무료)', 17840, 446, 'food', 'coffeecapsule');
+  near('[옥션] 삼양 짜짜로니 20입 (5입 x 4개) (14,700원/무료)', 14700, 735);
+  near('[G마켓] 삼양 짜르르 우지 짜장라면 140g 4입 4개 (16봉) (14,250원/무료)', 14250, 636.2, 'food', 'ramen');
+  near('[ns몰] 하루야채 데일리 3박스(총 30포) (16,900원/무배)', 16900, 563.3);
+  near('[롯데온] 매일두유 99.9 190ml 24+24팩 (23,930원/무료)', 23930, 262.4, 'food', 'milk');
+  near('[네이버] 달곰이 아기물티슈 150*200mm 80매 10팩 (9,900원/무료)', 9900, 123.8, 'living', 'wipes');
+  near('[롯데온] 지리산 물하나 무라벨 500ml 80페트 (13,700원/무료)', 13700, 34.3, 'food', 'water');
+  near('[남도장터] 진도 곱창김 100매 450g (16,080원/무료)', 16080, 3573.3, 'food', 'laver');
+  near('[우체국쇼핑] 국내산 손질오징어 1kg(8~12마리) (12,530원/무배)', 12530, 1253);
+  near('[G마켓] 어묵만 꼬치어묵 350g x 3봉 총 30개 (9,900원/무배)', 9900, 942.9);
+  near('[롯데온] 1++한우 육회 300g 3팩 (47,420원/무료)', 47420, 5268.9, 'food', 'hanwoo');
+  near('[11번가] 송병장 핫팩 150G 30개 (11,900원/무료)', 11900, 396.7, 'living', 'hotpack');
+  near('[지마켓] 필립스 소닉케어 칫솔모 4개입 HX6014/14 x 2개 (29,900원/무료)', 29900, 3737.5, 'living');
+  near('[톡딜] BBQ 오븐구이 닭다리살 300g x 2팩 (9,800원/무배)', 9800, 1633.3);
+  // 묶음 수량 누락, 선택형, 가전/용기, 멀티탭은 단가를 내지 않음
+  for (const [title, krw, cat] of [
+    ['[쿠팡] 코카콜라 제로 무라벨, 370ml (17,750/무료)', 17750, 'food'],
+    ['[SK스토아] 무항생제 유정란 60구/40구 (17,992원/무료)', 17992, 'food'],
+    ['[토스] 잘풀리는집 키친타월 150매 x2롤(24롤) (11,790원/무료)', 11790, 'living'],
+    ['[지그재그] 매직캔 휴지통 21L (53,900원/무료)', 53900, 'living'],
+    ['[11번가] 쿠쿠 3L 음식물처리기 (425,690원/무료)', 425690, 'food'],
+    ['[11번가] 온플러그 멀티탭 4구 개별스위치 (12,910원/무료)', 12910, 'living'],
+  ]) assert.equal(unit(title, krw, cat), null, title);
+  // 오분류 방지
+  assert.equal(unit('[지마켓] 몽쉘 애플 군위사과 408g 3개 (12,260원/무료)', 12260)?.group?.key, 'snack');
+  assert.equal(unit('[토스] 한우물 햄야채 볶음밥 210g 10개 (10,160원/무료)', 10160)?.group, null);
+  assert.equal(unit('[네이버] ANF 고양이 간식캔 참치연어 95g 12개 (11,400원/무료)', 11400)?.group, null);
+  // 기존에 쌓인 비정상 단가 표본은 자동 정리
+  const cleaned = applyUnitPrices([], { tissue: [{ p: 1.3, t: '2026-12-30', i: 'bad' }, { p: 110, t: '2026-12-30', i: 'ok' }] });
+  assert.deepEqual(cleaned.tissue.map((s) => s.i), ['ok']);
+});
+
 test('같은 딜과 같은 소식을 하나로 묶음', () => {
   const now = new Date().toISOString();
   const list = (rows) => deduplicateAndBoost(rows.map(([sourceId, title, priceKrw = 0], i) => ({ id: `d${i}`, sourceId, sourceShort: sourceId, title, priceKrw, publishedAt: now, url: `https://a.b/${i}` }))).length;
