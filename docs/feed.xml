@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:33:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:37:24 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 16:33:20 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 16:37:24 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] ASUS라우터($94.46/무료) · $94.46</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110451</link>
+      <guid isPermaLink="false">ppomppu-ali:110451</guid>
+      <pubDate>Thu, 31 Dec 2026 16:36:06 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $94.46 (약 13.7만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[기프티콘] 1월 출석체크</title>
+      <link>https://m.rodemfoodshop.com/event/attend_stamp.php?sno=25</link>
+      <guid isPermaLink="false">ppomppu-event:108734</guid>
+      <pubDate>Thu, 31 Dec 2026 16:31:27 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 이벤트</description>
     </item>
     <item>
       <title>[핫딜] 제주도 타이벡 감귤 고당도 조생귤 5kg,10kg (9,820원/무배) · 9,820원</title>
@@ -313,7 +329,7 @@
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] [Edifier+모니터] Edifier MR3 46.88, M60 $73.35/ZEUSLAP 18.5인치 $71.88/샤오신 2025 정품 $127.69 · $73.35</title>
+      <title>[핫딜] Edifier MR3 46.8,M60 $73.35/ZEUSLAP 18.5인치 $71.88/경동나비엔 EMS550S 27.8만 · $73.35</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110443</link>
       <guid isPermaLink="false">ppomppu-ali:110443</guid>
       <pubDate>Thu, 31 Dec 2026 15:19:35 GMT</pubDate>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:09:33 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 8,880원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 고당도 제주 구좌당근 흙당근 10kg 중사이즈 (18,400원/무배) · 18,400원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4954031527</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759914</guid>
-      <pubDate>Thu, 31 Dec 2026 15:08:39 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 18,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 특가) 아이닉 자동먼지비움 BLDC 무선청소기 아이타워i50(18만), 홈리아 BLDC 무선청소기(8만), 클린스테이션(12만) 등 · 18만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110440</link>
-      <guid isPermaLink="false">ppomppu-ali:110440</guid>
-      <pubDate>Thu, 31 Dec 2026 15:08:38 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 18만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
