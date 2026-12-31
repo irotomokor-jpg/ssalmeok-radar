@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 01:06:16 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 티멤버십 출석체크 오류나네요</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551140</link>
+      <guid isPermaLink="false">ppomppu-money:551140</guid>
+      <pubDate>Thu, 31 Dec 2026 01:08:05 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] RAVER 기모 방한 넥워머 바라클라바 / 특가 5,900원~ · 5,900원</title>
+      <link>https://brand.naver.com/raver/products/5942195653</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304961</guid>
+      <pubDate>Thu, 31 Dec 2026 01:07:32 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 5,900원 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 2027 큰별쌤 최태성 한국사능력검정시험 심화(123급) 상 15,390원 무료배송 · 15,390원</title>
       <link>http://item.gmarket.co.kr/Item?goodscode=4919680149</link>
@@ -105,7 +121,7 @@
       <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[기프티콘] [잘만테크] 잘만 CUBIX-G kr (블랙) 룰렛! (~1/6)</title>
+      <title>[기프티콘] [잘만테크] 잘만 CHRONIX V3 (블랙) 룰렛! (~1/6)</title>
       <link>https://event.danawa.com/zalmana_261231</link>
       <guid isPermaLink="false">danawa-official:51204</guid>
       <pubDate>Thu, 31 Dec 2026 00:46:15 GMT</pubDate>
@@ -449,14 +465,6 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
       <link>https://store.ohou.se/goods/2958313</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759796</guid>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 15:33:16 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 9,984원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 우리체크카드, 주택화재보험, 머니카드Y 등 8원 받으세요</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1231</link>
-      <guid isPermaLink="false">ppomppu-coupon:122527</guid>
-      <pubDate>Wed, 30 Dec 2026 15:31:35 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
