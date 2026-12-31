@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 08:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 08:46:15 GMT</pubDate>
+      <title>[기프티콘] [말해보카] 회피뉴이어 | 뉴욕 왕복 항공권 추첨 이벤트 (~12/31)</title>
+      <link>https://hoeppy-new-year.games/</link>
+      <guid isPermaLink="false">eventskr:406</guid>
+      <pubDate>Thu, 31 Dec 2026 08:56:15 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>경품: 1명 추첨 · 뉴욕 왕복 항공권 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 이벤트코리아 경품·기프티콘</description>
+    </item>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 08:56:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [화이니카] 치탄플러스 구강 클렌징 파우더 (34,200원) · 34,200원</title>
+      <link>https://whinica.com/surl/P/49</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759866</guid>
+      <pubDate>Thu, 31 Dec 2026 08:53:46 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 34,200원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 삼양 짜짜로니 20입 (5입 x 4개) (14,700원/무료) · 14,700원</title>
@@ -385,6 +401,14 @@
       <description>가격: $9 (약 1.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
+      <title>[기프티콘] 농협은행, 청약저축 신규 가입자 4000명 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1MWlB4d2dYRjE1TzlWNElVRzNiYmZpc2RNRHFzWjI3RXlydXJvcEU3UVI0TDc1RzJKSFZoQVZmbHR6MVJlYV9LQzB3dm9jMzBhenhpVERjdTZ2ZnRDZjg3SXFaTGwxM2JVME5xY05CREVmdw?oc=5</link>
+      <guid isPermaLink="false">gnews-finance-event:DZjg3SXFaTGwxM2JVME5xY05CREVmdw?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 06:55:57 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>경품: 4000명 추첨 | 방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
+    </item>
+    <item>
       <title>[핫딜] [원두 11종] 코케허니 G1 1kg (29,381원) 아바야 게이샤 1kg (31,960원) 시다모 G2 500g (13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g (13,112원) 브라질 세하도 500g (12,460원) 과테말라 SHB (14,418원) · 29,381원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110388</link>
       <guid isPermaLink="false">ppomppu-ali:110388</guid>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 06:17:37 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 12,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 삼립호빵 개별포장 호빵25입+말랑이 증정 [19,720원/무배] · 19,720원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=3267983596</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759839</guid>
-      <pubDate>Thu, 31 Dec 2026 06:14:44 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 19,720원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 냄새 제거에 탁월한 프리미엄 야자 활성탄 탈취제(9,900원) · 9,900원</title>
-      <link>https://smartstore.naver.com/sooteum/products/13977911456</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304966</guid>
-      <pubDate>Thu, 31 Dec 2026 06:12:20 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 9,900원 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [롯데온] 끌레도르 프리미엄 아이스크림바 36개 (카카오페이 37,800원/무배) · 37,800원</title>
-      <link>https://www.lotteon.com/p/product/LO2833831252</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759838</guid>
-      <pubDate>Thu, 31 Dec 2026 06:05:48 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 37,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
