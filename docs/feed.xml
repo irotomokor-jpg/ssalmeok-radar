@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 07:26:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 07:36:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 휠라 쿠션 중목 양말 5켤레 (9,850원/무배) · 9,850원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=2768766961</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759847</guid>
+      <pubDate>Thu, 31 Dec 2026 07:32:51 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 9,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 멕시카나 양념치킨+콜라 1.25L (롯데18,050원~/무료) · 18,050원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2765408015</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759846</guid>
+      <pubDate>Thu, 31 Dec 2026 07:32:18 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,050원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 더벤티, 네이버페이 QR 결제 고객 대상 경품 프로모션 진행</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 03:51:28 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 차량용 고속 충전기, 시가잭, USB-C타입, PD 30W, 1개(6490/무료) · 6,490원</title>
-      <link>https://toss.shopping/t/2804832507</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759826</guid>
-      <pubDate>Thu, 31 Dec 2026 03:47:43 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: 6,490원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[기프티콘] 12/31 무퀴즈 정답</title>
-      <link>https://www.musinsa.com/onboarding/event/quiz/1381?keyCode=57952f9d7eb44c2a9b</link>
-      <guid isPermaLink="false">ppomppu-event:108729</guid>
-      <pubDate>Thu, 31 Dec 2026 03:25:16 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 이벤트</description>
     </item>
   </channel>
 </rss>
