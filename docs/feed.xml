@@ -6,15 +6,47 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:13:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:23:20 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 16:13:20 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 16:23:20 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 베이스어스 보조배터리 10000mAh 45W ($18.14/무배) · $18.14</title>
+      <link>https://ko.aliexpress.com/item/1005010724501614.html</link>
+      <guid isPermaLink="false">ppomppu-ali:110450</guid>
+      <pubDate>Thu, 31 Dec 2026 16:17:54 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [에픽게임즈] PAYDAY 3 (0원 / 무료) · 무료</title>
+      <link>https://store.epicgames.com/p/payday-3</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759933</guid>
+      <pubDate>Thu, 31 Dec 2026 16:15:49 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[IT 초특가] [역대급] 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만 ($9) 3만 ($15) /무료 · $13</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110449</link>
+      <guid isPermaLink="false">ppomppu-ali:110449</guid>
+      <pubDate>Thu, 31 Dec 2026 16:14:13 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $13 (약 1.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[금융·코인] [정보공유] 1월판 카드 캐시백 정리 (1/1 기준, 카드사 자체 신청 칸 포함)</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551208</link>
+      <guid isPermaLink="false">ppomppu-money:551208</guid>
+      <pubDate>Thu, 31 Dec 2026 16:11:04 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
     </item>
     <item>
       <title>[핫딜] [카카오뱅크] 매일 출석하고 현금 받기</title>
@@ -41,14 +73,6 @@
       <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] PAYDAY 3 (무료 배포)</title>
-      <link>https://store.epicgames.com/ko/p/payday-3</link>
-      <guid isPermaLink="false">epic-free:bc46e442de0b4d2aaf317a947e1c0ce1</guid>
-      <pubDate>Thu, 31 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>마감: ~1/8 | 출처: 에픽게임즈 공식 무료</description>
-    </item>
-    <item>
       <title>[핫딜] [이마트24,세븐일레븐] 1월 주요 할인 행사 정리 (1/1~31)</title>
       <link>https://bbs.ruliweb.com/market/board/1020/read/110323</link>
       <guid isPermaLink="false">ruliweb-hotdeal:110323</guid>
@@ -71,14 +95,6 @@
       <pubDate>Thu, 31 Dec 2026 15:56:25 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 월 27,000원 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 하남쭈꾸미 500g 5팩 (44,500원/무료) · 44,500원</title>
-      <link>https://link.gmarket.co.kr/WR9oEmmUv</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759930</guid>
-      <pubDate>Thu, 31 Dec 2026 15:55:04 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 44,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 벤션 보조배터리 10000mAh 20000mAh 45W ($12.42~/무배) · $12.42</title>
@@ -465,28 +481,12 @@
       <description>가격: 18만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] [신한플레이] 퀴즈팡팡 1/1일자 정답</title>
-      <link>https://pay.shinhancard.com/pay/PAYFM005N/PAYFM005J01.shc?screenId=NATIVE%7CRBFNA8021X01</link>
-      <guid isPermaLink="false">ppomppu-coupon:122559</guid>
-      <pubDate>Thu, 31 Dec 2026 15:08:19 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
       <title>[핫딜] 나도, 친구도 고향사랑기부하고 네이버페이 1,000P 받자</title>
       <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE84dU4tY1pJTnIwbEtsR1JCX1pTVjBHMEtfVF8yQmkzZG1HS3JYTk1ralBkcFZ5LVRGWjNhYTFrTDk3Slk0clNGb2x2NDBka3cwNXFDUXh4LWswUQ?oc=5</link>
       <guid isPermaLink="false">gnews-pay-point:0clNGb2x2NDBka3cwNXFDUXh4LWswUQ?oc=5</guid>
       <pubDate>Thu, 31 Dec 2026 15:08:02 GMT</pubDate>
       <category>포인트·지급</category>
       <description>경품: 네이버페이 1,000P | 방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 마이카 아이나비 랜덤포</title>
-      <link>https://mycar.naver.com/?from=infoPush</link>
-      <guid isPermaLink="false">ppomppu-coupon:122558</guid>
-      <pubDate>Thu, 31 Dec 2026 15:07:46 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
