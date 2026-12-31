@@ -6,15 +6,55 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 15:23:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:31:29 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 15:23:20 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 15:31:29 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 목우촌 국내산 허브갈릭 훈제오리 슬라이스 210g x 10팩 +떡갈비 증정 (27,370원/무료) · 27,370원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759925</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759925</guid>
+      <pubDate>Thu, 31 Dec 2026 15:29:14 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 27,370원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[금융·코인] [카드테크] 2027년 1월 카드캐시백 이벤트 공유(주요 4개 채널 비교, 추천상품/연회비 표기)</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551201</link>
+      <guid isPermaLink="false">ppomppu-money:551201</guid>
+      <pubDate>Thu, 31 Dec 2026 15:29:07 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] 도브 대용량 바디워시 1L x 2개 (11,952원/무배) · 11,952원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759924</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759924</guid>
+      <pubDate>Thu, 31 Dec 2026 15:28:22 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 11,952원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 270101 토스 두근두근 1등 찍기 팀플전</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122566</link>
+      <guid isPermaLink="false">ppomppu-coupon:122566</guid>
+      <pubDate>Thu, 31 Dec 2026 15:25:08 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] 타미힐피거(병행수입) 맨투맨 (17,500원/무배) · 17,500원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759923</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759923</guid>
+      <pubDate>Thu, 31 Dec 2026 15:23:35 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 17,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 무신사스탠다드 속기모 와이드 데님 팬츠 (27,860원/무료) · 27,860원</title>
@@ -25,7 +65,7 @@
       <description>가격: 27,860원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] 삼성 비스포크 AI 냉장고 4도어 1등급 에센셜 베이지 RM70F90M1GD (1,899,000원/무료) · 1,899,000원</title>
+      <title>[핫딜] 삼성 비스포크 AI 냉장고 4도어 1등급 RM70F90M1GD (1,899,000원/무료) · 1,899,000원</title>
       <link>https://m.smartstore.naver.com/anstjd1509/products/12731405784</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759921</guid>
       <pubDate>Thu, 31 Dec 2026 15:21:31 GMT</pubDate>
@@ -57,7 +97,7 @@
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] [신규코드] Edifier MR4 $46.88,MR4 $51.38,M60 $71.85/샤오신 2025 정품 $127.69 · $46.88</title>
+      <title>[IT 초특가] [Edifier+모니터] Edifier MR4 $46.88/ZEUSLAP 18.5인치 $71.88/샤오신 2025 정품 $127.69 · $46.88</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110443</link>
       <guid isPermaLink="false">ppomppu-ali:110443</guid>
       <pubDate>Thu, 31 Dec 2026 15:19:35 GMT</pubDate>
@@ -145,19 +185,19 @@
       <description>가격: $22.85 (약 3.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 삼성전자 오디세이 게이밍 모니터 OLED G8 G81SF (933,660원/무배) · 933,660원</title>
+      <title>[IT 초특가] 삼성전자 오디세이 게이밍 모니터 OLED G8 G81SF (933,660원/무배) · 933,660원</title>
       <link>https://smartstore.naver.com/monikhan/products/11514467001</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759918</guid>
       <pubDate>Thu, 31 Dec 2026 15:11:53 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: 933,660원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <category>금융·코인</category>
+      <description>경품: 26,520원 적립 | 가격: 933,660원 | 체감 907,140원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 푸마 블랙 에디션 롱 드로즈 7종세트 (39,960원/무료) · 39,960원</title>
       <link>https://brand.naver.com/pumabodywear/products/11256378235</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759917</guid>
       <pubDate>Thu, 31 Dec 2026 15:11:07 GMT</pubDate>
-      <category>패션·뷰티</category>
+      <category>핫딜</category>
       <description>가격: 39,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -305,7 +345,7 @@
       <description>가격: $13 (약 1.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 1/1일자 네이버페이 + 랜덤포인트 모음 (수정중)</title>
+      <title>[핫딜] 1/1일자 네이버페이 67원 + 랜덤포인트 모음</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551191</link>
       <guid isPermaLink="false">ppomppu-money:551191</guid>
       <pubDate>Thu, 31 Dec 2026 15:05:21 GMT</pubDate>
@@ -333,7 +373,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759912</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759912</guid>
       <pubDate>Thu, 31 Dec 2026 15:05:06 GMT</pubDate>
-      <category>패션·뷰티</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 9,730원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -437,7 +477,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110437</link>
       <guid isPermaLink="false">ppomppu-ali:110437</guid>
       <pubDate>Thu, 31 Dec 2026 14:59:57 GMT</pubDate>
-      <category>생활용품</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 4.6만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -447,46 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 14:58:53 GMT</pubDate>
       <category>포인트·지급</category>
       <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 커널스 시네마 믹스팝콘 30g 15개입 (11,152원) 카라멜맛 75g x 8개입 (11,534원) / 무료 · 11,152원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110436</link>
-      <guid isPermaLink="false">ppomppu-ali:110436</guid>
-      <pubDate>Thu, 31 Dec 2026 14:58:43 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 11,152원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 홈스타 파워액션 곰팡이 제거용 510ml 5개(11,177원), 피지 모락셀라 냄세제거 액체세제 2.1L(14,771원) · 11,177원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110435</link>
-      <guid isPermaLink="false">ppomppu-ali:110435</guid>
-      <pubDate>Thu, 31 Dec 2026 14:58:10 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 11,177원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 더마올로지 고보습 바디로션 1L 2개(1.2만), 등드름 바디워시 1L 2개(1.2만), 저자극 폼클렌징 500ml 2개(1.3만), 8종 히알루론산 수분크림 1L(1.3만) · 1.2만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110434</link>
-      <guid isPermaLink="false">ppomppu-ali:110434</guid>
-      <pubDate>Thu, 31 Dec 2026 14:57:50 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 1.2만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] DENOKIN 휴대용 에스프레소 커피 머신($23), 고양이 도넛 숨숨집($7.54), 유아바닥매트($13) · $23</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110433</link>
-      <guid isPermaLink="false">ppomppu-ali:110433</guid>
-      <pubDate>Thu, 31 Dec 2026 14:57:22 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110432</link>
-      <guid isPermaLink="false">ppomppu-ali:110432</guid>
-      <pubDate>Thu, 31 Dec 2026 14:55:26 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
