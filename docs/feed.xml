@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 03:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 03:26:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 03:36:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 쇼핑라이브 12시 1개 방송 중 (글은 잠시 후 폭파)</title>
+      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
+      <guid isPermaLink="false">ppomppu-coupon:122541</guid>
+      <pubDate>Thu, 31 Dec 2026 03:27:50 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[기프티콘] 12/31 무퀴즈 정답</title>
+      <link>https://www.musinsa.com/onboarding/event/quiz/1381?keyCode=57952f9d7eb44c2a9b</link>
+      <guid isPermaLink="false">ppomppu-event:108729</guid>
+      <pubDate>Thu, 31 Dec 2026 03:25:16 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 이벤트</description>
     </item>
     <item>
       <title>[핫딜] 한입 갈비 양념 삼겹살 1kg (13,780원/무료) · 13,780원</title>
@@ -449,7 +465,7 @@
       <description>가격: 33,160원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [KB Pay] 오늘의 퀴즈 12/31일자 정답 (&amp; 쇼핑라이브 11시 4개, 19시 1개)</title>
+      <title>[핫딜] [KB Pay] 오늘의 퀴즈 12/31일자 정답 (&amp; 쇼핑라이브 11시 3개, 12시 1개, 19시 1개)</title>
       <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
       <guid isPermaLink="false">ppomppu-coupon:122537</guid>
       <pubDate>Thu, 31 Dec 2026 01:00:40 GMT</pubDate>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 00:56:15 GMT</pubDate>
       <category>기프티콘·응모</category>
       <description>경품: CU 모바일 상품권 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/6 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] [29CM] 테팔 토스터 굽기조절 토스트기 아스트르 (19,650원/무료) · 19,650원</title>
-      <link>https://www.29cm.co.kr/products/4311630</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759803</guid>
-      <pubDate>Thu, 31 Dec 2026 00:49:50 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 19,650원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [스토브] PC 기가배시 (GigaBash)(무료/무료) · 무료</title>
-      <link>https://store.onstove.com/ko/games/3515</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110302</guid>
-      <pubDate>Thu, 31 Dec 2026 00:47:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
