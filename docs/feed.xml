@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 06:16:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 06:26:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 필립스 3000시리즈 에어프라이어 7.2L NA342/00 (157,170원/무료) · 157,170원</title>
+      <link>https://brand.naver.com/philipsdomesticappliances/products/11255636949</link>
+      <guid isPermaLink="false">dealbada-domestic:573649</guid>
+      <pubDate>Thu, 31 Dec 2026 06:19:00 GMT</pubDate>
+      <category>스마트가전·카메라</category>
+      <description>가격: 157,170원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 오리온 초코파이 48P 1872g(12,900/무배) · 12,900원</title>
+      <link>https://link.gmarket.co.kr/ipjngCCFCB</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759840</guid>
+      <pubDate>Thu, 31 Dec 2026 06:17:37 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 삼립호빵 개별포장 호빵25입+말랑이 증정 [19,720원/무배] · 19,720원</title>
@@ -39,6 +55,14 @@
       <pubDate>Thu, 31 Dec 2026 06:05:48 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 37,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[금융·코인] NH농협은행, 새해 맞이 &apos;주택청약종합저축&apos; 가입 이벤트 실시</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE8wV0QwSm00alFUd0thYjE0NjJINktEcXl1WFp6SFBpQ0JDb253U2FvaVZUUzZ2c29qZ05lM1RLOGVsTnJjR19DN2NYNUtqQnhnX0h1Smt5WThhcy1JUWo0YW9SRzA5MDNxRC1V?oc=5</link>
+      <guid isPermaLink="false">gnews-finance-event:mt5WThhcy1JUWo0YW9SRzA5MDNxRC1V?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 05:59:05 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 고향사랑기부 네페 3만 떳네요</title>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 02:30:31 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 19,540원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 하이원리조트, ‘M650’ 페이백 이벤트 진행…지역관광·상권 활성화 도모</title>
-      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE1mUjdKX2hQWmVUT0R2OTVKVlpWb1BDWFJtQjJnNWl2ZnN0MWxsc0J5WC1UVVYxUy10NUdLR3pLbkhfVTJhUFdMUUlzVnA3bWRpbjJFdHBoeUxvc1RiTzFrOFpFS0J1bTcwYTF30gFrQVVfeXFMTWZSN0pfaFBaZVRPRHY5NUpWWlZvUENYUm1CMmc1aXZmc3QxbGxzQnlYLVRVVjFTLXQ1R0tHektuSF9VMmFQV0xRSXNWcDdtZGluMkV0cGh5TG9zVGJPMWs4WkVLQnVtNzBhMXc?oc=5</link>
-      <guid isPermaLink="false">gnews-gifticon:cGh5TG9zVGJPMWs4WkVLQnVtNzBhMXc?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 02:24:22 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 전국 기프티콘·설문 뉴스</description>
-    </item>
-    <item>
-      <title>[금융·코인] NH농협은행, 주택청약종합저축 신규 가입자에 상품권 쏜다</title>
-      <link>https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mOVFPSGxoSDFZaVg1YkJXWkJDWTdYcjZKTmZjZzNxOUJCbVhXNHRURVZLTnliNFNKYld4QTdVVnhWVnhBbF90WWVVMWlDczI0OWlBUzZ1bmJ6Q3pj?oc=5</link>
-      <guid isPermaLink="false">gnews-gifticon:F90WWVVMWlDczI0OWlBUzZ1bmJ6Q3pj?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 02:20:00 GMT</pubDate>
-      <category>금융·코인</category>
-      <description>방식: 보도자료·기사 | 출처: 전국 기프티콘·설문 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] [지플리시] 남성의류 신상 및 이월 모음전 (가격다양/3만이상무료)</title>
-      <link>https://zplish.com/product/list.html?cate_no=130</link>
-      <guid isPermaLink="false">dealbada-domestic:573647</guid>
-      <pubDate>Thu, 31 Dec 2026 02:20:00 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>3만원 이상 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
