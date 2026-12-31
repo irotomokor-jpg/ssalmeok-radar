@@ -6,15 +6,47 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:56:12 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:06:12 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 12:56:12 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 13:06:12 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[금융·코인] 실적 10만원이 모자른데 · 10만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551178</link>
+      <guid isPermaLink="false">ppomppu-money:551178</guid>
+      <pubDate>Thu, 31 Dec 2026 13:04:55 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>가격: 10만원 | 방식: 구매 후 응모 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] [아이즈모바일] [L]5G 아이즈180GB+ 7개월 (7,500원/무료) · 7,500원</title>
+      <link>https://eyes.co.kr/payplan/plan_info/10683/C01</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110314</guid>
+      <pubDate>Thu, 31 Dec 2026 13:02:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 7,500원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 크롬 도금 메카 워리어 방풍 등유 라이터 ($16.48/무료) · $16.48</title>
+      <link>https://s.click.aliexpress.com/e/_c4LG0732</link>
+      <guid isPermaLink="false">ppomppu-ali:110417</guid>
+      <pubDate>Thu, 31 Dec 2026 13:01:01 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $16.48 (약 2.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 트라이 기모 내복세트 (8,790원/무료) · 8,790원</title>
+      <link>https://www.lotteon.com/p/product/LO2379995469</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759902</guid>
+      <pubDate>Thu, 31 Dec 2026 12:56:40 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 8,790원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 베이직엘르 남성 스탠다드 장목 양말 5팩 (8,910원/무료) · 8,910원</title>
@@ -455,38 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 09:01:35 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 12,710원 | 출처: 클리앙 알뜰구매</description>
-    </item>
-    <item>
-      <title>[핫딜] 1++ 한우 불고기 400g (16,500원/무료) · 16,500원</title>
-      <link>https://naver.me/5Qsmmhld</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759869</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:45 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 16,500원 | 무료배송 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 간장양념 돼지불고기 1kg (11,130원/무배) · 11,130원</title>
-      <link>https://toss.shopping/t/2748245949</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759868</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:27 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 11,130원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [올리브영] 다슈 데일리 볼륨픽 기획+볼륨픽 파우치 (13,410원/2만원이상무료) · 13,410원</title>
-      <link>https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000216438</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759867</guid>
-      <pubDate>Thu, 31 Dec 2026 08:58:43 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 13,410원 | 2만원 이상 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[기프티콘] [말해보카] 회피뉴이어 | 뉴욕 왕복 항공권 추첨 이벤트 (~12/31)</title>
-      <link>https://hoeppy-new-year.games/</link>
-      <guid isPermaLink="false">eventskr:406</guid>
-      <pubDate>Thu, 31 Dec 2026 08:56:15 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>경품: 1명 추첨 · 뉴욕 왕복 항공권 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 이벤트코리아 경품·기프티콘</description>
     </item>
   </channel>
 </rss>
