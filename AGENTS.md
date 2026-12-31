@@ -82,8 +82,9 @@ Claude와 Antigravity가 이 폴더를 번갈아 개발합니다. 두 도구 모
 | `src/past_prices.mjs` | 지난 핫딜가 누적과 비교 (`docs/past_deals.json`) |
 | `src/history.mjs` | IT 가격 기록 (`docs/price_history.json`) |
 | `src/unit.mjs`, `src/ranking.mjs`, `src/same_product.mjs` | 단가, 추천순, 같은 상품 묶기 |
-| `src/renderer.mjs` | 화면 전체. 한 템플릿 문자열 안에 스크립트가 있어 정규식의 `\`는 `\\`로 씁니다 |
-| `src/auto_sync.mjs` | PC 자동 수집과 푸시 |
+| `src/renderer.mjs`, `src/ui/app.css`, `src/ui/app.js` | 화면 HTML 골격과 정적 CSS·JS (`docs/app.css`, `docs/app.js`로 출력) |
+| `src/qa.mjs` | 링크·종료·배지·사진 품질 자동 점검 (`docs/qa.json`) |
+| `src/auto_sync.mjs` | PC 자동 수집과 푸시 (실질 변화 시 즉시, 무변화 시 60분 하트비트) |
 | `extension/` | 크롬 응모 도우미 |
 
 제휴 키 등록 방법은 [API_SETUP.md](API_SETUP.md)에 있습니다.

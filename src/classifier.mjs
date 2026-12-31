@@ -172,31 +172,41 @@ const QUESTION_NOISE_RE = /(\?$|괜찮나요|어떨까요|끝났으려나요|궁
 const BAD_NEWS_RE = /(?:공정위|결합\s*(?:금지|불허)|항소|과세|난감|해킹|해커|오디트|돈잔치|논란|피해|사기|구속|기소|소송|제재|과징금|폭락|급락|압수수색|비판|의혹|실적\s*부진|영업\s*종료|폐점|임대차|계약\s*만료)/i;
 const COMMERCE_PRICE_RE = /\(\s*\d{1,3}(?:,\d{3})+\s*원\s*\/|\d{1,3},\d{3}원\s*(?:무배|무료)/;
 
-// 판매처(쇼핑몰) 자동 추출
-const SHOP_PATTERNS = [
-  { name: '쿠팡', re: /\[?\s*쿠팡\s*\]?|coupang\.com/i },
-  { name: '알리', re: /\[?\s*알리(?:익스프레스|단독|특가)?\s*\]?|aliexpress\.com/i },
-  { name: '아마존', re: /\[?\s*(?:미|일)?아마존\s*\]?|\[?\s*amazon(?:\.jp)?\s*\]?|amazon\.(?:com|co\.jp)/i },
-  { name: '네이버', re: /\[?\s*네이버(?:쇼핑|스토어)?\s*\]?|smartstore\.naver|brand\.naver/i },
-  { name: '지마켓', re: /\[?\s*(?:지마켓|G마켓)\s*\]?|gmarket\.co\.kr/i },
-  { name: '11번가', re: /\[?\s*11번가\s*\]?|11st\.co\.kr/i },
-  { name: '카카오', re: /\[?\s*카카오(?:톡딜|쇼핑|메이커스)?\s*\]?/i },
-  { name: '토스', re: /\[?\s*토스(?:쇼핑)?\s*\]?/i },
-  { name: '롯데온', re: /\[?\s*롯데온\s*\]?|lotteon\.com/i },
-  { name: 'SSG', re: /\[?\s*(?:SSG|신세계쇼핑)\s*\]?|ssg\.com/i },
-  { name: '오늘의집', re: /\[?\s*오늘의집\s*\]?/i },
-  { name: '29CM', re: /\[?\s*29cm\s*\]?|29cm\.co\.kr/i },
-  { name: '무신사', re: /\[?\s*무신사\s*\]?|musinsa\.com/i },
-  { name: '아이허브', re: /\[?\s*아이허브\s*\]?|iherb\.com/i },
-  { name: '에픽', re: /에픽\s*(?:게임즈|스토어)|epicgames\.com/i },
-  { name: '스팀', re: /\[?\s*스팀\s*\]?|steampowered\.com/i },
+// 판매처(쇼핑몰) 자동 추출 — 제목 앞 [말머리] → 링크 도메인 → 본문/제목(오인식 제외) 순으로 판정
+const SHOP_RULES = [
+  { name: '쿠팡', tag: /^쿠팡/i, host: /(?:^|\.)(?:coupang\.com|coupa\.ng)$/i, text: /쿠팡/i },
+  { name: '알리', tag: /^알리(?:익스프레스|단독|특가)?$/i, host: /(?:^|\.)aliexpress\.(?:com|us)$/i, text: /알리익스프레스|알리단독|알리특가/i },
+  { name: '아마존', tag: /^(?:미|일)?아마존$|^amazon(?:\.jp)?$/i, host: /(?:^|\.)amazon\.(?:com|co\.jp)$/i, text: /(?:미|일)?아마존|\bamazon(?:\.jp)?\b/i },
+  { name: '네이버', tag: /^네이버(?:쇼핑|스토어)?$/i, host: /(?:^|\.)(?:smartstore|brand|shopping)\.naver\.com$/i, text: /네이버(?:쇼핑|스토어)/i },
+  { name: '지마켓', tag: /^(?:지마켓|G마켓|gmarket)$/i, host: /(?:^|\.)gmarket\.co\.kr$/i, text: /지마켓|G마켓/i },
+  { name: '옥션', tag: /^(?:옥션|auction)$/i, host: /(?:^|\.)auction\.co\.kr$/i, text: /옥션/i },
+  { name: '11번가', tag: /^(?:11번가|11st)$/i, host: /(?:^|\.)11st\.co\.kr$/i, text: /11번가/i },
+  { name: '롯데온', tag: /^(?:롯데온|lotteon)$/i, host: /(?:^|\.)lotteon\.com$/i, text: /롯데온/i },
+  { name: 'SSG', tag: /^(?:SSG|신세계(?:쇼핑)?|이마트몰)$/i, host: /(?:^|\.)(?:ssg\.com|shinsegaetvshopping\.com)$/i, text: /\bSSG\b|신세계쇼핑/i },
+  { name: '카카오', tag: /^(?:카카오(?:톡(?:딜)?|쇼핑|메이커스|선물하기)?|톡딜)$/i, host: /(?:^|\.)(?:talkstore|store|gift)\.kakao\.com$/i, text: /카카오(?:톡(?:딜)?|쇼핑|메이커스|선물하기)|톡딜/i },
+  { name: '토스', tag: /^토스(?:쇼핑)?$/i, host: /(?:^|\.)(?:shopping\.)?toss\.im$/i, text: /토스쇼핑|(?<![가-힣])토스(?![가-힣]*페이|터|트)/i },
+  { name: '오늘의집', tag: /^오늘의집$/i, host: /(?:^|\.)ohou\.se$/i, text: /오늘의집/i },
+  { name: '29CM', tag: /^29cm$/i, host: /(?:^|\.)29cm\.co\.kr$/i, text: /\b29cm\b/i },
+  { name: '무신사', tag: /^무신사$/i, host: /(?:^|\.)musinsa\.com$/i, text: /무신사/i },
+  { name: 'GS샵', tag: /^(?:gs샵|gsshop)$/i, host: /(?:^|\.)gsshop\.com$/i, text: /GS샵|\bgsshop\b/i },
+  { name: '아이허브', tag: /^아이허브$/i, host: /(?:^|\.)iherb\.com$/i, text: /아이허브/i },
+  { name: '에픽', tag: /^에픽(?:게임즈|스토어|모바일)?$/i, host: /(?:^|\.)epicgames\.com$/i, text: /에픽\s*(?:게임즈|스토어|모바일)/i },
+  { name: '스팀', tag: /^스팀$/i, host: /(?:^|\.)steampowered\.com$/i, text: /\bsteam\b|(?<![가-힣])스팀(?=\s*(?:키|할인|무료|게임))/i },
 ];
 
 export function detectShopName(title = '', entryUrl = '') {
-  const hay = `${title} ${entryUrl}`;
-  for (const s of SHOP_PATTERNS) {
-    if (s.re.test(hay)) return s.name;
+  const lead = String(title).match(/^\s*(?:\[(?:끌올|재업|타겟|품절임박|특가|역대급?|최저가|단독|행사|정보공유|EVENT|기타)\]\s*)*\[([^\]]{1,20})\]/i);
+  if (lead) {
+    const tag = lead[1].trim();
+    for (const s of SHOP_RULES) if (s.tag.test(tag)) return s.name;
   }
+  if (entryUrl) {
+    try {
+      const host = new URL(entryUrl).hostname.toLowerCase();
+      for (const s of SHOP_RULES) if (s.host.test(host)) return s.name;
+    } catch {}
+  }
+  for (const s of SHOP_RULES) if (s.text.test(title)) return s.name;
   return '';
 }
 
@@ -702,11 +712,13 @@ function extractQuickAnswer(title, snippet) {
   return '';
 }
 
-// 할인액·적립액·상품권 액면처럼 판매가가 아닌 금액
+// 할인액·적립액·지급액·상품권 액면처럼 판매가가 아닌 금액
 const AMOUNT = '(?:\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?\\s*만|\\d+(?:\\.\\d+)?\\s*천|\\d{3,7})\\s*원?';
 const NOT_PRICE_RE = new RegExp(
-  `(?<![\\d.,])${AMOUNT}\\s*(?:상당|어치|권(?![가-힣])|이상|넘게|썼|결제\\s*시|(?:즉시\\s*|추가\\s*|카드\\s*)?(?:할인(?!가)|적립|페이백|캐시백|환급|쿠폰(?!\\s*(?:적용|가)))|까지\\s*할인)`,
-  'g'
+  `(?:네이버\\s*페이|네페|N페이|Npay|토스\\s*포인트|카카오\\s*페이\\s*포인트|캐시백|페이백|적립금|지원금)\\s*(?:최대\\s*)?${AMOUNT}(?:\\s*~\\s*${AMOUNT})?|` +
+  `최대\\s*${AMOUNT}(?!\\s*(?:할인\\s*가|혜택\\s*가|최종\\s*가|체감\\s*가))|` +
+  `(?<![\\d.,])${AMOUNT}\\s*(?:상당|어치|권(?![가-힣])|이상|넘게|썼|결제\\s*시|지급|증정|입금|까지(?:\\s*\\d+\\s*%)?\\s*(?:할인|페이백|캐시백|적립|환급|지급)|(?:즉시\\s*|추가\\s*|카드\\s*)?(?:할인(?!가)|적립|페이백|캐시백|환급|쿠폰(?!\\s*(?:적용|가))))`,
+  'gi'
 );
 
 function extractPriceInfo(text) {

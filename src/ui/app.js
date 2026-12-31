@@ -670,7 +670,13 @@
         hideNewsBtn.style.display = showNewsToggle ? 'inline-flex' : 'none';
         hideNewsBtn.classList.toggle('on', state.hideNews);
         const priceDbBtn = document.getElementById('priceDbOpenBtn');
-        if (priceDbBtn) priceDbBtn.style.display = (state.tab === 'tech' || state.tab === 'all') && Object.values(PRICE_DB).some(hasPriceTrend) ? 'inline-flex' : 'none';
+        const trackedList = Object.values(PRICE_DB).filter(hasPriceTrend);
+        if (priceDbBtn) {
+          const showDb = (state.tab === 'tech' || state.tab === 'all') && trackedList.length > 0;
+          priceDbBtn.style.display = showDb ? 'inline-flex' : 'none';
+          priceDbBtn.classList.add('price-db');
+          if (showDb) priceDbBtn.innerHTML = svgIcon('chart', 13) + '<span>시세 DB ' + trackedList.length + '</span>';
+        }
         document.querySelectorAll('[data-qsort]').forEach((b) => {
           b.classList.toggle('on', b.dataset.qsort === state.sort);
         });
@@ -1149,7 +1155,7 @@
       const shortDay = (t) => Number(t.slice(5, 7)) + '/' + Number(t.slice(8, 10));
       const dealCost = (i) => i.totalPriceKrw || i.priceKrw;
       const pastLow = (i) => i.past.reduce((a, b) => (b.p <= a.p ? b : a));
-      // 목록에서는 비교할 지난 글이 있는 딜만 한 줄로 알려 줌
+      // 목록에서는 비교할 지난 글이 있는 딜만 한 줄 시세 칩으로 알려 줌
       function pastLineHtml(item) {
         if (!(item.past || []).length || !item.priceKrw) return '';
         const low = pastLow(item);
@@ -1157,8 +1163,8 @@
         const text = item.pastEnough
           ? '지난 핫딜 ' + item.past.length + '번 중 최저 ' + won(low.p) + '(' + shortDay(low.t) + ')' +
             (now < low.p ? ' · 지금이 더 싸요' : now === low.p ? ' · 지금과 같아요' : ' · 지금 ' + won(now - low.p) + ' 비싸요')
-          : '지난 핫딜가 ' + won(low.p) + '(' + shortDay(low.t) + ') · 기록 ' + item.past.length + '번뿐';
-        return '<button class="offers-line past' + (item.pastEnough && now <= low.p ? ' good' : '') + '" data-action="peek" data-id="' + esc(item.id) + '">' + esc(text) + ' ›</button>';
+          : '지난 핫딜가 ' + won(low.p) + '(' + shortDay(low.t) + ') · 기록 ' + item.past.length + '번';
+        return '<button class="offers-line past' + (item.pastEnough && now <= low.p ? ' good' : '') + '" data-action="peek" data-id="' + esc(item.id) + '">' + svgIcon('chart', 13) + '<span>' + esc(text) + ' · 시세 ›</span></button>';
       }
 
       // 점은 글이 올라온 날의 가격. 글이 없던 날의 가격은 모르므로 점 사이는 점선으로만 이음
@@ -1504,18 +1510,21 @@
           const isSubOpen = expandedSubLinks.has(item.id);
           const shopSubCount = subs.filter((s) => s.r === 'shop').length;
           const directHref = item.entryUrl || item.url;
+          const isFreeGiveaway = !item.priceKrw && (item.isGame || item.primaryCategory === 'free') && /(?:무료|0원|100%)/.test(item.title || '');
           const ctaLabel = ended && !isMultiRoundup
             ? '종료'
             : item.isNewsArticle
             ? '기사 보기'
             : isMultiRoundup
               ? (shopSubCount >= 2 ? shopSubCount + '종' : subs.length + '개')
-              : item.requiresPurchase && !item.isHotTechDeal
-                ? '상품 보기'
-                : item.entryUrl
-                  ? (item.formType === 'shop' || (item.priceKrw > 0 && !item.isGifticon) ? '사러가기' : '응모하기')
-                  : (item.isGifticon ? '보러가기' : '보기');
-          const ctaIsPrimary = !ended && !item.isNewsArticle && (isMultiRoundup || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
+              : isFreeGiveaway
+                ? '무료 받기'
+                : !item.entryUrl
+                  ? '원문 보기'
+                  : item.requiresPurchase && !item.isHotTechDeal
+                    ? '상품 보기'
+                    : (item.formType === 'shop' || (item.priceKrw > 0 && !item.isGifticon) ? '사러가기' : '응모하기');
+          const ctaIsPrimary = !ended && !item.isNewsArticle && (isMultiRoundup || isFreeGiveaway || Boolean(item.entryUrl) || item.isGifticon || item.bargainScore >= 48 || watchInfo.targetHit);
 
           const sourcesText = (item.alsoOn || []).length
             ? item.sourceShort + ' 외 ' + item.alsoOn.length + '곳'
@@ -1527,7 +1536,7 @@
           metaParts.push(esc(sourcesText));
           metaParts.push(esc(postedLabel(item)));
           if (item.comments > 0) metaParts.push('댓글 ' + item.comments);
-          if (item.likes > 0) metaParts.push('추천 ' + item.likes);
+          const metaLikeHtml = item.likes > 0 ? '<span class="meta-like"><span class="meta-sep">·</span>추천 ' + item.likes + '</span>' : '';
 
           const fbKey = pickIconKey(item);
           const fbTag = fallbackTagOf(item);
@@ -1631,8 +1640,9 @@
               '<a class="thumb-box ' + pickToneClass(item) + '" ' + thumbLinkAttrs + '>' + thumbInner + thumbCountHtml + '</a>' +
               '<div class="row-content">' +
                 '<div class="row-meta">' +
-                  (isNew ? '<span class="new-dot">NEW</span><span>·</span>' : '') +
-                  metaParts.join('<span>·</span>') +
+                  (isNew ? '<span class="new-dot">NEW</span><span class="meta-sep">·</span>' : '') +
+                  metaParts.join('<span class="meta-sep">·</span>') +
+                  metaLikeHtml +
                 '</div>' +
                 titleHtml +
                 prizeHtml +
@@ -1647,14 +1657,14 @@
                   '<button class="text-action ' + (done ? 'active' : '') + '" data-action="done" data-id="' + esc(item.id) + '">' + svgIcon('check', 13) + (done ? '완료함' : '완료') + '</button>' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '">' + svgIcon('star', 13, star ? 'currentColor' : 'none') + (star ? '저장됨' : '저장') + '</button>' +
                   '<button class="text-action" data-action="share" data-id="' + esc(item.id) + '">' + svgIcon('share', 13) + '공유</button>' +
-                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? '시세·상세' : '상세') + '</button>' +
+                  '<button class="text-action' + ((item.past || []).length ? ' price-peek' + (item.pastEnough && dealCost(item) <= pastLow(item).p ? ' good' : '') : '') + '" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? svgIcon('chart', 12) + '시세 보기' : '상세') + '</button>' +
                   (item.entryUrl ? '<a class="text-action" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('ext', 12) + '원문</a>' : '') +
                 '</div>' +
               '</div>' +
               '<div class="row-right">' + rightCtaHtml +
                 '<div class="row-mini">' +
                   '<button class="text-action ' + (star ? 'active' : '') + '" data-action="star" data-id="' + esc(item.id) + '" aria-label="' + (star ? '저장 취소' : '저장') + '">' + svgIcon('star', 16, star ? 'currentColor' : 'none') + '</button>' +
-                  '<button class="text-action" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? '시세·상세' : '상세') + '</button>' +
+                  '<button class="text-action' + ((item.past || []).length ? ' price-peek' + (item.pastEnough && dealCost(item) <= pastLow(item).p ? ' good' : '') : '') + '" data-action="peek" data-id="' + esc(item.id) + '">' + ((item.past || []).length ? svgIcon('chart', 12) + '시세' : '상세') + '</button>' +
                 '</div>' +
               '</div>' +
               renderSubLinksHtml(item) +

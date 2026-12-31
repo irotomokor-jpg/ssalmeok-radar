@@ -224,3 +224,32 @@ test('[에픽] 무료 배포는 게임, 로봇청소기는 게임이 아님', as
   assert.equal(game('[네이버] 에픽 하이 앨범 (15,000원/무료배송)'), false);
   assert.equal(game('[지마켓] 로보락 S9 (890,000원/무료)'), false);
 });
+
+test('판매처 오인식(토스터·카카오페이)과 이벤트 지급액 오파싱 방지', async () => {
+  const { detectShopName } = await import('../src/classifier.mjs');
+  assert.equal(detectShopName('[29CM] 테팔 토스터 굽기조절 토스트기 아스트르 (19,650원/무료)', 'https://www.29cm.co.kr/item/1'), '29CM');
+  assert.equal(detectShopName('[롯데온] 끌레도르 아이스크림바 36개 (카카오페이 37,800원/무배)', 'https://www.lotteon.com/p/1'), '롯데온');
+  assert.equal(detectShopName('테팔 토스터 2구 토스트기 (19,650원/무료)', ''), '');
+  assert.equal(detectShopName('[옥션] 신라면 20봉 (12,900원/무료)', ''), '옥션');
+
+  for (const title of [
+    '[커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원',
+    'NH 캐시백 4만원 입금됫습니다.',
+    '[SKT] 단골 등록하면 네이버페이 5천원~1만원 지급',
+    '[넷마블] 하나 나라사랑카드 결제 시 2만원까지 100% 페이백',
+  ]) assert.equal(parse(title).priceKrw, 0, title);
+  assert.equal(parse('[지마켓] 겨울 니트 최대 30% 할인 12,900원 무배').priceKrw, 12900);
+});
+
+test('자동 커밋 판단: 실질 변화 시 즉시, 무변화 시 60분 하트비트만 커밋', async () => {
+  const { buildContentDigest, shouldCommitSync } = await import('../src/auto_sync.mjs');
+  const d1 = buildContentDigest({ updatedAt: '2027-01-01T00:00:00Z', items: [{ id: 'a', priceKrw: 1000, entryTriedAt: 1 }] });
+  const d2 = buildContentDigest({ updatedAt: '2027-01-01T00:10:00Z', items: [{ id: 'a', priceKrw: 1000, entryTriedAt: 999 }] });
+  const d3 = buildContentDigest({ updatedAt: '2027-01-01T00:10:00Z', items: [{ id: 'a', priceKrw: 900, entryTriedAt: 999 }] });
+  assert.equal(d1, d2);
+  assert.notEqual(d1, d3);
+  const t0 = 1_700_000_000_000;
+  assert.equal(shouldCommitSync({ digest: d2, lastDigest: d1, lastCommitMs: t0, nowMs: t0 + 10 * 60000 }).commit, false);
+  assert.equal(shouldCommitSync({ digest: d2, lastDigest: d1, lastCommitMs: t0, nowMs: t0 + 60 * 60000 }).reason, 'heartbeat');
+  assert.equal(shouldCommitSync({ digest: d3, lastDigest: d1, lastCommitMs: t0, nowMs: t0 + 5 * 60000 }).reason, 'changed');
+});
