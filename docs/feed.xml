@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 22:28:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:38:21 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
@@ -146,19 +146,11 @@
     </item>
     <item>
       <title>[핫딜] 제주도 타이벡 감귤 고당도 조생귤 5kg,10kg (9,820원/무배) · 9,820원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759934</link>
+      <link>https://m.gmarket.co.kr/vi/product/4922528124</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759934</guid>
       <pubDate>Thu, 31 Dec 2026 16:27:01 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 9,820원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 베이스어스 보조배터리 10000mAh 45W ($18.14/무배) · $18.14</title>
-      <link>https://ko.aliexpress.com/item/1005010724501614.html</link>
-      <guid isPermaLink="false">ppomppu-ali:110450</guid>
-      <pubDate>Thu, 31 Dec 2026 16:17:54 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [에픽게임즈] PAYDAY 3 (0원 / 무료) · 무료</title>
@@ -485,6 +477,14 @@
       <link>https://mbp.hanabank.com/oneqplus.jsp?MENUM/mbp/resource/html/BCUS/BCUS13/BCUS1392078.html</link>
       <guid isPermaLink="false">ppomppu-coupon:122565</guid>
       <pubDate>Thu, 31 Dec 2026 15:12:11 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
+    <item>
+      <title>[핫딜] [케이뱅크] AI퀴즈 챌린지</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122564</link>
+      <guid isPermaLink="false">ppomppu-coupon:122564</guid>
+      <pubDate>Thu, 31 Dec 2026 15:12:00 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
