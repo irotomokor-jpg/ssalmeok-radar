@@ -6,15 +6,47 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:06:12 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:16:12 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 13:06:12 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 13:16:12 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] Train Simulator Classic (무료 배포)</title>
+      <link>https://store.steampowered.com/app/24010/</link>
+      <guid isPermaLink="false">steam-free:24010</guid>
+      <pubDate>Thu, 31 Dec 2026 13:16:12 GMT</pubDate>
+      <category>게임</category>
+      <description>출처: 스팀 기간한정 100% 무료</description>
+    </item>
+    <item>
+      <title>[핫딜] Train Sim World® 7: Metrolink Holiday Train Pack (무료 배포)</title>
+      <link>https://store.steampowered.com/app/4680240/</link>
+      <guid isPermaLink="false">steam-free:4680240</guid>
+      <pubDate>Thu, 31 Dec 2026 13:16:12 GMT</pubDate>
+      <category>게임</category>
+      <description>출처: 스팀 기간한정 100% 무료</description>
+    </item>
+    <item>
+      <title>[핫딜] The Holiday Express (무료 배포)</title>
+      <link>https://store.steampowered.com/app/222621/</link>
+      <guid isPermaLink="false">steam-free:222621</guid>
+      <pubDate>Thu, 31 Dec 2026 13:16:12 GMT</pubDate>
+      <category>게임</category>
+      <description>출처: 스팀 기간한정 100% 무료</description>
+    </item>
+    <item>
+      <title>[핫딜] 크라운 쿠크다스 쵸코케이크 202g 3개 (10,030원/무료) · 10,030원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4826550426</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759903</guid>
+      <pubDate>Thu, 31 Dec 2026 13:11:31 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,030원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[금융·코인] 실적 10만원이 모자른데 · 10만원</title>
@@ -455,38 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 09:13:02 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 14,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [옥션] 크라운제과 콘� 김장김치맛 60g 8개 (10,050원/무료) · 10,050원</title>
-      <link>https://itempage3.auction.co.kr/detailview.aspx?ItemNo=F716971281</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759871</guid>
-      <pubDate>Thu, 31 Dec 2026 09:10:16 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,050원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 오리온 와우스낵 16입 1개 (9,900원/무료) · 9,900원</title>
-      <link>http://www.11st.co.kr/products/8795122910/share</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759870</guid>
-      <pubDate>Thu, 31 Dec 2026 09:03:52 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] Citizen Men&apos;s Classic Addysen Eco-Drive Watch, 3-Hand Date, Sapphire Crystal (171$)</title>
-      <link>https://www.amazon.com/dp/B00PXVTU5C?lv=shuf&amp;linkCode=ur2&amp;ascsubtag=f4cb86aa04f711f2ae0d32d7ff013c500INT&amp;th=1&amp;tag=sdcoupcode-20&amp;ie=UTF8&amp;creative=9325&amp;camp=1789&amp;channelId=1&amp;plpRedirect=mhFallback</link>
-      <guid isPermaLink="false">ppomppu-overseas:127017</guid>
-      <pubDate>Thu, 31 Dec 2026 09:01:38 GMT</pubDate>
-      <category>핫딜</category>
-      <description>출처: 뽐뿌 해외뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 12,710원/모노카라 원터치 새치염색 5개입 2박스 (총10회분) · 12,710원</title>
-      <link>https://click.linkprice.com/click.php?m=gmarket&amp;a=A100210325&amp;l=9999&amp;l_cd1=3&amp;l_cd2=q&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4845005797</link>
-      <guid isPermaLink="false">clien-jirum:19318042</guid>
-      <pubDate>Thu, 31 Dec 2026 09:01:35 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 12,710원 | 출처: 클리앙 알뜰구매</description>
     </item>
   </channel>
 </rss>
