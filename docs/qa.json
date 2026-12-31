@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T21:38:21.005Z",
+  "updatedAt": "2026-12-31T21:48:21.007Z",
   "counts": {
-    "total": 865,
+    "total": 868,
     "ended": 98,
-    "noThumb": 111,
-    "withEntryUrl": 648,
-    "withSubLinks": 135,
+    "noThumb": 110,
+    "withEntryUrl": 650,
+    "withSubLinks": 136,
     "withAiNote": 202,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 8,
-    "groupOf": 3,
+    "groupOf": 4,
     "pastMatched": 84,
     "priceBadge": 9,
     "unitText": 198,
@@ -35,15 +35,15 @@
       "count": 9
     },
     {
-      "sourceId": "ppomppu-money",
-      "count": 9
-    },
-    {
       "sourceId": "gnews-it-sale",
       "count": 8
     },
     {
       "sourceId": "ruliweb-hotdeal",
+      "count": 8
+    },
+    {
+      "sourceId": "ppomppu-money",
       "count": 8
     },
     {
