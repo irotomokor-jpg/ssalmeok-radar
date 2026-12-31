@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T20:08:20.975Z",
+  "updatedAt": "2026-12-31T20:18:20.992Z",
   "counts": {
-    "total": 869,
+    "total": 866,
     "ended": 99,
-    "noThumb": 114,
-    "withEntryUrl": 651,
-    "withSubLinks": 136,
-    "withAiNote": 203,
+    "noThumb": 113,
+    "withEntryUrl": 649,
+    "withSubLinks": 135,
+    "withAiNote": 202,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 4,
+    "groupOf": 3,
     "pastMatched": 84,
     "priceBadge": 9,
     "unitText": 198,
@@ -48,7 +48,7 @@
     },
     {
       "sourceId": "eventskr-main",
-      "count": 8
+      "count": 7
     },
     {
       "sourceId": "gnews-gifticon",
