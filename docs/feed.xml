@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 05:56:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:06:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 05:56:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 06:06:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [롯데온] 끌레도르 프리미엄 아이스크림바 36개 (카카오페이 37,800원/무배) · 37,800원</title>
+      <link>https://www.lotteon.com/p/product/LO2833831252</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759838</guid>
+      <pubDate>Thu, 31 Dec 2026 06:05:48 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 37,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 고향사랑기부 네페 3만 떳네요</title>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 02:18:43 GMT</pubDate>
       <category>0원·무료</category>
       <description>출처: 클리앙 알뜰구매</description>
-    </item>
-    <item>
-      <title>[핫딜] [캠핑침구테슬라] WESTTUNE 감독 의자(49,578원) 미지아 진드기 청소기 2(49,047원) 테슬라 모델YL 도어 실 가드(48,000원) · 49,578원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110374</link>
-      <guid isPermaLink="false">ppomppu-ali:110374</guid>
-      <pubDate>Thu, 31 Dec 2026 02:08:55 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 49,578원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
