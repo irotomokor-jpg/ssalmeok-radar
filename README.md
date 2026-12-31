@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 11:56` · 수집 소스 `37/37` 정상 · 라이브 `910건` (IT 초특가 `16` · 기프티콘 `56` · 금융·코인 `20`)
+> **실시간 현황** · 마지막 갱신: `2026. 12. 31. 12:06` · 수집 소스 `37/37` 정상 · 라이브 `886건` (IT 초특가 `14` · 기프티콘 `57` · 금융·코인 `20`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [잠자리 VXE R1 N 무선 게이밍 마우스 520mah(21,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4875080451) | 21,900원 · 무료배송 | 지마켓 |
 | [프리디 30W USB PD 고속 충전기, EA1710, C타입, 블랙, 1개(4900/무료)](https://toss.shopping/t/2817285317) | 4,900원 · 무료배송 | 토스 |
-| [SANDISK 512GB microSD Express 99.99$](https://www.amazon.com/gp/product/B0DTQ35NH6/ref=sw_img_1?smid=&th=1&linkCode=ll1&tag=ruliweb05-20) | $99.99 | 아마존 |
 | [로지텍 MX Keys S 무선 저소음 키보드(84,900원/무료)](https://item.gmarket.co.kr/Item?goodscode=4863698269) | 84,900원 · 무료배송 | 지마켓 |
 | [벤션 CCC인증 45W 2만mAh ($18) 22.5W 1만 ($9) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110232) | $18 · 무료배송 | 해외뽐뿌 |
+| [벤션 CCC인증 22.5W 1만 ($9) 45W 2만mAh ($18) 3만 ($15) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110363) | $9 · 무료배송 | 알리뽐뿌 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
