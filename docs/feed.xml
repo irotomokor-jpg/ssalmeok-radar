@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 18:28:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:38:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[금융·코인] 삼성카드 신규 캐시백 22년 4/1로 바뀌었네요.</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551213</link>
+      <guid isPermaLink="false">ppomppu-money:551213</guid>
+      <pubDate>Thu, 31 Dec 2026 18:34:48 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
+    </item>
     <item>
       <title>[핫딜] [신한슈퍼SOL] 출석 퀴즈 정답 1/1</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122569</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:10:53 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 미래에셋증권, 한국투자증권 4원 받으세요</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1016</link>
-      <guid isPermaLink="false">ppomppu-coupon:122562</guid>
-      <pubDate>Thu, 31 Dec 2026 15:10:48 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
