@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 06:06:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 06:16:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 삼립호빵 개별포장 호빵25입+말랑이 증정 [19,720원/무배] · 19,720원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=3267983596</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759839</guid>
+      <pubDate>Thu, 31 Dec 2026 06:14:44 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 19,720원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 냄새 제거에 탁월한 프리미엄 야자 활성탄 탈취제(9,900원) · 9,900원</title>
+      <link>https://smartstore.naver.com/sooteum/products/13977911456</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304966</guid>
+      <pubDate>Thu, 31 Dec 2026 06:12:20 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 9,900원 | 출처: 뽐뿌 쇼핑뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [롯데온] 끌레도르 프리미엄 아이스크림바 36개 (카카오페이 37,800원/무배) · 37,800원</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 02:20:00 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>3만원 이상 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [Bhc앱] BHC 치킨 삼카한정 8000원 할인 (포장)</title>
-      <link>https://front.app-bhc.co.kr/gate?redirectType=app&amp;redirectUrl=event¶meter=%7B%22type%22%3A%22admin%22%2C%22eventId%22%3A123%7D</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110306</guid>
-      <pubDate>Thu, 31 Dec 2026 02:19:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 중국,일본,베트남 데이터 무제한 esim 4일 공짜</title>
-      <link>https://www.clien.net/service/board/jirum/19317817</link>
-      <guid isPermaLink="false">clien-jirum:19317817</guid>
-      <pubDate>Thu, 31 Dec 2026 02:18:43 GMT</pubDate>
-      <category>0원·무료</category>
-      <description>출처: 클리앙 알뜰구매</description>
     </item>
   </channel>
 </rss>
