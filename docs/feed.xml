@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 19:08:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:18:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크 (~1/2)</title>
+      <link>https://event.danawa.com/dpg1_261218</link>
+      <guid isPermaLink="false">danawa-official:51154</guid>
+      <pubDate>Thu, 31 Dec 2026 19:18:21 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 마감: ~1/2 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
     <item>
       <title>[핫딜] 삼성전자 새해 파격 할인…최대 700만원 혜택, 갤럭시 S26까지 포함된 2027 삼세페 총정리</title>
       <link>https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdEhZa2sxcFRvSXFMcmZXeEdHLWdfZXNrejB3OHRrRnR0dDZBNmVHaEVoU21jUUtGZUtmTEtCSUhwaXJmTkFZalZ6X21uNUhNU1BNbkNSbFVGejBHNVFhd0VQN3BDbDhDV244OHg3SEFoMW90ak5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:11:58 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $22.85 (약 3.3만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 삼성전자 오디세이 게이밍 모니터 OLED G8 G81SF (933,660원/무배) · 933,660원</title>
-      <link>https://smartstore.naver.com/monikhan/products/11514467001</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759918</guid>
-      <pubDate>Thu, 31 Dec 2026 15:11:53 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: 933,660원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
