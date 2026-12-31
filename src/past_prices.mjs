@@ -5,7 +5,6 @@ import { askGemini, loadGeminiKey } from './ai_titles.mjs';
 import { isMultiProductTitle } from './enricher.mjs';
 import { cost, likeness, prepare, usable } from './same_product.mjs';
 
-const KEEP_DAYS = 365;
 const SAVE_EVERY_MS = 24 * 3600 * 1000; // 파일이 커서 하루 한 번만 저장 (글은 3일 동안 목록에 있어 빠지지 않음)
 const MAX_CHOICES = 10;
 const BATCH_SIZE = 12;
@@ -36,20 +35,32 @@ const sameSale = (deal, item, today) => deal.p === cost(item) && Date.parse(toda
 export async function loadPastDeals(file) {
   try {
     const parsed = JSON.parse(await fs.readFile(file, 'utf-8'));
-    return Array.isArray(parsed?.deals) ? parsed : { savedAt: '', deals: [] };
-  } catch {
-    return { savedAt: '', deals: [] };
-  }
+    if (Array.isArray(parsed?.deals) && parsed.deals.length) return parsed;
+  } catch {}
+  // 못 읽었을 때 새로 저장하면 그동안 쌓은 기록을 덮어쓰므로 저장하지 않게 표시
+  return { savedAt: '', deals: [], broken: true };
+}
+
+/** 쓰다가 꺼져도 기존 파일이 남도록 다른 이름으로 다 쓴 뒤 바꿈 */
+export async function savePastDeals(file, past) {
+  const text = `{"savedAt":${JSON.stringify(past.savedAt)},"version":${past.version},"deals":[\n${past.deals.map((d) => JSON.stringify(d)).join(',\n')}\n]}\n`;
+  await fs.writeFile(`${file}.tmp`, text, 'utf-8');
+  await fs.rename(`${file}.tmp`, file);
 }
 
 // 배송비를 뺀 가격이 둘 이상 적힌 제목
 const manyPrices = (title) => (title.replace(/\/\s*(?:배송비?\s*)?[\d,.]+\s*만?\s*원?\s*(?:이상)?\s*(?:무료|무배)?/g, ' ').match(/\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*만\s*원/g) || []).length > 1;
 
-/** 한 상품의 값이 분명한 글만 기록으로 씀 */
-export function isPriceRecord(item) {
+// 달러 가격은 환율·해외 배송비 때문에 원화 가격과 견줄 수 없어, 쌓아 두기만 하고 비교에는 쓰지 않음
+const isForeign = (title) => /\$|USD|달러|€|유로\b|£|¥/i.test(title);
+
+/** 한 상품의 값이 분명해 비교에 쓸 수 있는 글 */
+export const isPriceRecord = (item) => isKeepable(item) && !isForeign(item.title);
+
+/** 기록으로 쌓아 둘 글 */
+export function isKeepable(item) {
   const title = item.title || '';
-  // 달러 가격은 환율·해외 배송비 때문에 원화 가격과 견줄 수 없음
-  return usable(item) && !isMultiProductTitle(title) && !manyPrices(title) && !/\$|USD|달러|€|유로\b|£|¥/i.test(title) &&
+  return usable(item) && !isMultiProductTitle(title) && !manyPrices(title) &&
     !/원\s*~|~\s*\)|부터|골라|모음|\d+\s*%\s*할인|\s외\s*[~(]|\.\.\.$|…$/.test(title);
 }
 
@@ -69,13 +80,21 @@ export function pastUrl(deal) {
   return '';
 }
 
-/** 새 글을 기록에 더함. 하루가 지났을 때만 저장할 내용을 돌려줌 */
+/** 새 글을 기록에 더함. 예전 기록은 지우지 않음. 하루가 지났을 때만 저장할 내용을 돌려줌 */
 export function addPastDeals(past, items, nowMs = Date.now()) {
-  if (nowMs - (Date.parse(past.savedAt) || 0) < SAVE_EVERY_MS) return null;
-  const cutoff = new Date(nowMs - KEEP_DAYS * 86400000).toISOString().slice(0, 10);
-  const byId = new Map(past.deals.map((d) => [d.i, d]));
-  for (const item of items) if (isPriceRecord(item)) byId.set(item.id, toPastDeal(item));
-  const deals = [...byId.values()].filter((d) => d.t >= cutoff).sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+  if (past.broken || nowMs - (Date.parse(past.savedAt) || 0) < SAVE_EVERY_MS) return null;
+  const last = new Map(past.deals.map((d, n) => [d.i, n]));
+  const all = [...past.deals];
+  for (const item of items) {
+    if (!isKeepable(item)) continue;
+    const deal = toPastDeal(item);
+    const at = last.get(item.id);
+    if (at === undefined) all.push(deal);
+    // 글쓴이가 제목의 가격을 고치면 예전 가격을 남기고 고친 가격을 오늘 날짜로 더함
+    else if (all[at].p !== deal.p && all[at].n !== deal.n) all.push({ ...deal, t: day(new Date(nowMs).toISOString()) });
+    else all[at] = { ...deal, t: all[at].t };
+  }
+  const deals = all.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
   return { savedAt: new Date(nowMs).toISOString(), version: past.version || 1, deals };
 }
 
@@ -87,8 +106,8 @@ export async function applyPastPrices(items, past, { key, fetchImpl, retryMs } =
   const targets = items.filter((i) => isPriceRecord(i) && i.pastChecked !== version);
   if (targets.length && past.deals.length) {
     const live = items.filter(isPriceRecord).map(toPastDeal);
-    const known = new Map([...past.deals, ...live].map((d) => [d.i, d]));
-    const pool = [...known.values()].map((d) => ({ deal: d, ...prepare({ title: d.n, priceKrw: d.p, generalCategory: d.c }) }));
+    const known = new Map([...past.deals, ...live].map((d) => [`${d.i} ${d.p}`, d]));
+    const pool = [...known.values()].filter((d) => !isForeign(d.n)).map((d) => ({ deal: d, ...prepare({ title: d.n, priceKrw: d.p, generalCategory: d.c }) }));
     const todo = [];
     for (const item of targets.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))) {
       const me = prepare(item);

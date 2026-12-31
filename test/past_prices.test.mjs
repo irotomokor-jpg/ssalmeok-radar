@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addPastDeals, applyPastPrices, isPriceRecord } from '../src/past_prices.mjs';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { addPastDeals, applyPastPrices, isPriceRecord, loadPastDeals, savePastDeals } from '../src/past_prices.mjs';
 
 const make = (id, title, priceKrw, date = '2026-12-31') => ({ id, title, priceKrw, url: `https://example.com/${id}`, generalCategory: 'food', publishedAt: `${date}T03:00:00Z` });
 const past = (...items) => addPastDeals({ savedAt: '', deals: [] }, items, Date.parse('2026-12-31T00:00:00Z'));
@@ -39,4 +42,21 @@ test('값이 여러 개이거나 정해지지 않은 제목은 기록하지 않�
   assert.equal(isPriceRecord(make('a', '[롯데온] 샐러드 1kg (5,840원~/무료)', 5840)), false);
   assert.equal(isPriceRecord(make('a', '[지마켓] 만두 1kg (15,180원/3만무배)', 15180)), true);
   assert.equal(isPriceRecord(make('a', '[네이버] 생수 2L 24개 (5,990/배송비 3,000원)', 5990)), true);
+});
+
+test('오래된 기록도, 고치기 전 가격도 지우지 않고 쌓음', () => {
+  const first = past(make('a:1', `${NAME} (13,900원/무료)`, 13900, '2024-01-01'), make('a:2', `${NAME} (13,500원/무료)`, 13500, '2026-12-30'));
+  const next = addPastDeals(first, [make('a:2', `${NAME} (12,900원/무료)`, 12900, '2026-12-30'), make('a:3', '[알리] 케이블 1m ($3.50)', 4900)], Date.parse('2027-01-02T00:00:00Z'));
+  assert.deepEqual(next.deals.map((d) => [d.i, d.t, d.p]), [['a:1', '2024-01-01', 13900], ['a:2', '2026-12-30', 13500], ['a:3', '2026-12-31', 4900], ['a:2', '2027-01-02', 12900]]);
+  const again = addPastDeals(next, [make('a:2', `${NAME} (12,900원/무료)`, 12900, '2026-12-30')], Date.parse('2027-01-04T00:00:00Z'));
+  assert.deepEqual(again.deals, next.deals);
+});
+
+test('기록 파일이 깨졌으면 덮어쓰지 않음', async () => {
+  const file = path.join(await fs.mkdtemp(path.join(os.tmpdir(), 'past-')), 'past.json');
+  const saved = past(make('a:1', `${NAME} (13,900원/무료)`, 13900));
+  await savePastDeals(file, saved);
+  assert.deepEqual((await loadPastDeals(file)).deals, saved.deals);
+  await fs.writeFile(file, '{"savedAt":"","deals":[');
+  assert.equal(addPastDeals(await loadPastDeals(file), [make('a:2', `${NAME} (13,500원/무료)`, 13500)]), null);
 });

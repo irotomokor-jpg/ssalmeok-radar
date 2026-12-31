@@ -1,4 +1,4 @@
-import { addPastDeals, applyPastPrices, loadPastDeals } from './past_prices.mjs';
+import { addPastDeals, applyPastPrices, loadPastDeals, savePastDeals } from './past_prices.mjs';
 import { groupSameProducts } from './same_product.mjs';
 import { applyAiEnded } from './ai_ended.mjs';
 import { makeDailyPicks } from './ai_picks.mjs';
@@ -534,6 +534,7 @@ export async function runUpdate() {
   if (sumStats.asked || sumStats.error) extraLogs.push(`Gemini 요약 새로 ${sumStats.asked}건(표시 ${sumStats.noted}건)${sumStats.error ? ' ' + sumStats.error.slice(0, 80) : ''}`);
   if (endStats.asked || endStats.error) extraLogs.push(`Gemini 종료 확인 ${endStats.asked}건(종료 ${endStats.ended}건 · 의심 ${endStats.doubt}건)${endStats.error ? ' ' + endStats.error.slice(0, 80) : ''}`);
   if (groupStats.grouped || groupStats.error) extraLogs.push(`같은 상품 묶음 ${groupStats.grouped}개(새로 ${groupStats.asked}쌍 확인)${groupStats.error ? ' ' + groupStats.error.slice(0, 80) : ''}`);
+  if (pastDeals.broken) extraLogs.push('⚠️ past_deals.json을 읽지 못해 가격 기록을 저장하지 않음. git에서 되살려야 함');
   if (pastStats.asked || pastStats.error) extraLogs.push(`지난 핫딜가 새로 ${pastStats.asked}건 확인(기록 있는 딜 ${pastStats.found}건)${pastStats.error ? ' ' + pastStats.error.slice(0, 80) : ''}`);
   if (pickStats.made || pickStats.error) extraLogs.push(`오늘의 추천 ${pickStats.made ? pickStats.picks.items.length + '건 선정' : pickStats.error.slice(0, 80)}`);
   if (affStats.active) extraLogs.push(`제휴 변환 ${affStats.convertedCount}건(${affStats.providers.join(',')})`);
@@ -609,7 +610,7 @@ function compactItem(item) {
   await fs.writeFile(HISTORY_PATH, JSON.stringify(nextHistory), 'utf-8');
   // GitHub 서버는 이 파일을 커밋하지 않으므로 PC에서만 저장
   const nextPast = process.env.GITHUB_ACTIONS ? null : addPastDeals(pastDeals, liveItems);
-  if (nextPast) await fs.writeFile(PAST_PATH, `{"savedAt":${JSON.stringify(nextPast.savedAt)},"version":${nextPast.version},"deals":[\n${nextPast.deals.map((d) => JSON.stringify(d)).join(',\n')}\n]}\n`, 'utf-8');
+  if (nextPast) await savePastDeals(PAST_PATH, nextPast);
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
   await fs.writeFile(FEED_PATH, buildRssFeed(fullPayload), 'utf-8');
