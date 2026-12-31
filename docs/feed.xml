@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 08:36:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:46:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 08:36:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 08:46:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [옥션] 삼양 짜짜로니 20입 (5입 x 4개) (14,700원/무료) · 14,700원</title>
+      <link>https://mobile.auction.co.kr/ego.aspx?t=vp&amp;p=B670629823</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759865</guid>
+      <pubDate>Thu, 31 Dec 2026 08:44:07 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 14,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 새해부터 시작하는 한솥 매일할인!</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=event2&amp;no=108731</link>
+      <guid isPermaLink="false">ppomppu-event:108731</guid>
+      <pubDate>Thu, 31 Dec 2026 08:41:41 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>출처: 뽐뿌 이벤트</description>
     </item>
     <item>
       <title>[핫딜] [쇼핑몰] 상품명과 구성품 (가격/배송비)</title>
@@ -42,7 +58,7 @@
     </item>
     <item>
       <title>[핫딜] [코인] 전기구이 몸통 오징어 200g(10,274원) 몸통 오징어 맥반석 구이 150g+소스(7,921원) 미국산 호두 500g(8,201원) /무료 · 10,274원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3r7IKGY</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110400</link>
       <guid isPermaLink="false">ppomppu-ali:110400</guid>
       <pubDate>Thu, 31 Dec 2026 08:28:53 GMT</pubDate>
       <category>식품·음료</category>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 06:05:48 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 37,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[금융·코인] NH농협은행, 새해 맞이 &apos;주택청약종합저축&apos; 가입 이벤트 실시</title>
-      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE8wV0QwSm00alFUd0thYjE0NjJINktEcXl1WFp6SFBpQ0JDb253U2FvaVZUUzZ2c29qZ05lM1RLOGVsTnJjR19DN2NYNUtqQnhnX0h1Smt5WThhcy1JUWo0YW9SRzA5MDNxRC1V?oc=5</link>
-      <guid isPermaLink="false">gnews-finance-event:mt5WThhcy1JUWo0YW9SRzA5MDNxRC1V?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 05:59:05 GMT</pubDate>
-      <category>금융·코인</category>
-      <description>방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 고향사랑기부 네페 3만 떳네요</title>
-      <link>https://ilovegohyang.go.kr/featured/eventDetail.html?pages=6395</link>
-      <guid isPermaLink="false">ppomppu-money:551159</guid>
-      <pubDate>Thu, 31 Dec 2026 05:54:35 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>경품: 네페 3만 | 출처: 뽐뿌 재테크(선별)</description>
     </item>
   </channel>
 </rss>
