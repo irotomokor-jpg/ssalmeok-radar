@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 05:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 05:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 05:26:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 05:36:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[금융·코인] 빗썸, 테더(USDT) 마켓 오픈…거래 수수료 무료 이벤트·주문 리워드 프로그램 진행</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE1zNmhaVHZYWVJuNkVGa1h4QV9LNk9RMFlkdXdveGNiS09xVkVFb0tNZ1VBc3ZnZDJyaXUyQ3VoWE5zM0RoQ2hPZHNkaDItSFBwdlF5cTFFX2diR3JzNlVLTEJBbWlQVXRLNUg0RWc2aTdrdUE?oc=5</link>
+      <guid isPermaLink="false">gnews-crypto-event:NlVLTEJBbWlQVXRLNUg0RWc2aTdrdUE?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 05:29:01 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>방식: 보도자료·기사 | 출처: 거래소 에어드랍·코인 이벤트</description>
+    </item>
+    <item>
+      <title>[금융·코인] [더밸류 브리핑] 오늘의 NH농협은행 소식...대통령 표창·주택청약 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiVEFVX3lxTE5CQ0RiUWNCeWE2Z0l2bjdMQnJsc1lpUHJpR1BqRDFfNlpDMFRrRFZBOFFuU0hWOHVZOGpIa2FhaFZxZEpQdUp4dmJDdno5TTNRTWRSNg?oc=5</link>
+      <guid isPermaLink="false">gnews-finance-event:haFZxZEpQdUp4dmJDdno5TTNRTWRSNg?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 05:24:49 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 라만트 베트남 커피 퓨어블랙 100개입 2팩(20,666원), 맥널티 스테비아 당제로 커피믹스 130개(2.2만) · 20,666원</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 02:02:04 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [직방공홈] Soma Care P1 도어락 설치 포함 풀패키지 (294,500원/무료) · 294,500원</title>
-      <link>https://smarthome.zigbang.com/174</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759818</guid>
-      <pubDate>Thu, 31 Dec 2026 02:01:29 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 294,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 리복키즈 겨울 맨투맨, 조거팬츠 외 (13,520원~/무료) · 13,520원</title>
-      <link>https://www.11st.co.kr/products/9595279372</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759817</guid>
-      <pubDate>Thu, 31 Dec 2026 02:01:14 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 13,520원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
