@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-31T17:38:20.982Z",
+  "updatedAt": "2026-12-31T17:48:20.989Z",
   "counts": {
-    "total": 866,
+    "total": 870,
     "ended": 97,
-    "noThumb": 116,
-    "withEntryUrl": 649,
-    "withSubLinks": 135,
+    "noThumb": 117,
+    "withEntryUrl": 652,
+    "withSubLinks": 136,
     "withAiNote": 203,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 3,
-    "pastMatched": 83,
+    "groupOf": 4,
+    "pastMatched": 84,
     "priceBadge": 10,
     "unitText": 197,
     "unitCheap": 8,
@@ -35,6 +35,10 @@
       "count": 10
     },
     {
+      "sourceId": "gnews-pay-point",
+      "count": 9
+    },
+    {
       "sourceId": "eventskr-main",
       "count": 9
     },
@@ -43,12 +47,8 @@
       "count": 8
     },
     {
-      "sourceId": "gnews-pay-point",
-      "count": 8
-    },
-    {
       "sourceId": "gnews-gifticon",
-      "count": 8
+      "count": 7
     },
     {
       "sourceId": "gnews-it-sale",
@@ -56,7 +56,7 @@
     },
     {
       "sourceId": "meeco-price",
-      "count": 5
+      "count": 6
     }
   ],
   "issues": {
