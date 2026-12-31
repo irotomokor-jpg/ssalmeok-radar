@@ -6,15 +6,39 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 15:43:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:53:20 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 15:43:20 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 15:53:20 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [경동나비엔 총정리] 카본매트 EME650D(405,550원) EME550S(293,100원) 온수매트 EQM555(284,100원) 카본매트 EME521(248,100원) · 405,550원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110446</link>
+      <guid isPermaLink="false">ppomppu-ali:110446</guid>
+      <pubDate>Thu, 31 Dec 2026 15:45:39 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 405,550원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[기프티콘] [CU편의점] 1월 슈퍼세일 &amp; 주요 할인 행사 (1/1~31)</title>
+      <link>https://bbs.ruliweb.com/market/board/1020/read/110322</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110322</guid>
+      <pubDate>Thu, 31 Dec 2026 15:44:00 GMT</pubDate>
+      <category>기프티콘·응모</category>
+      <description>방식: 웹페이지 응모 | 마감: 1/1~31 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[금융·코인] [카드테크/삼성카드 좋네요] 27년 1월 신용카드 캐시백 이벤트 비교</title>
+      <link>https://fest.kakaopay.com/card-brokerage/card/list/current?t_src=social&amp;t_obj=service&amp;t_ch=cardportal_event_tab_share_link&amp;f_recommenderCode=RC3501571242003662373</link>
+      <guid isPermaLink="false">ppomppu-money:551205</guid>
+      <pubDate>Thu, 31 Dec 2026 15:43:35 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
     </item>
     <item>
       <title>[IT 초특가] UGREEN 100W GaN 충전기($28), UGREEN 150W 차량용 충전기($25),160W 초고속 충전기($29), 200W GaN($40)/무료 · $28</title>
@@ -31,6 +55,14 @@
       <pubDate>Thu, 31 Dec 2026 15:41:51 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 17,610원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 혜택, 삼성페이, 코카콜라, CJ웰케어 4원 받으세요</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_spay_270101</link>
+      <guid isPermaLink="false">ppomppu-coupon:122567</guid>
+      <pubDate>Thu, 31 Dec 2026 15:40:37 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
       <title>[핫딜] [옥션] 오레오 씬즈 말차크림 84g 12개 (11,560원/무료) · 11,560원</title>
@@ -297,12 +329,12 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [네이버페이] 네페 4원 받으세요</title>
+      <title>[핫딜] [네이버페이] 미래에셋증권, 한국투자증권 4원 받으세요</title>
       <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1016</link>
       <guid isPermaLink="false">ppomppu-coupon:122562</guid>
       <pubDate>Thu, 31 Dec 2026 15:10:48 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
       <title>[핫딜] [카카오뱅크] OX 퀴즈 1/1 정답</title>
@@ -455,38 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:05:16 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 까스텔바작 자켓/맨투맨/바람막이/팬츠/모자/가방 외 (9,730원~/무배) · 9,730원</title>
-      <link>http://www.11st.co.kr/products/9714734444</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759912</guid>
-      <pubDate>Thu, 31 Dec 2026 15:05:06 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 9,730원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 마운틴벨리 반집업 긴팔 워크웨어 티셔츠 1+1 (6,900원/무료) · 6,900원</title>
-      <link>https://www.lotteon.com/p/product/bundle/LO2056669538</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759911</guid>
-      <pubDate>Thu, 31 Dec 2026 15:04:13 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 6,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 급냉 홍찰옥수수 대 12~14cm 10개입 (7,900원/무배) · 7,900원</title>
-      <link>https://www.11st.co.kr/products/9869767427</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759910</guid>
-      <pubDate>Thu, 31 Dec 2026 15:04:03 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 7,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 빠삭구운 먹태 손질 구이 40g 3개 (8,890원/유배) · 8,890원</title>
-      <link>https://m.brand.naver.com/hunhunsusan/products/10709125966</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759909</guid>
-      <pubDate>Thu, 31 Dec 2026 15:03:14 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 8,890원 | 배송비 별도 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
