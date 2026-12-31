@@ -6,15 +6,39 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 04:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 04:16:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 04:06:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 04:16:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [교육부] AI 온이음 DREAM 챌린지 AI 경진대회</title>
+      <link>https://dream-challenge.baze.cloud</link>
+      <guid isPermaLink="false">koreakr-event:dream-challenge.baze.cloud</guid>
+      <pubDate>Thu, 31 Dec 2026 04:16:15 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 마감: ~12/31 | 출처: 정책브리핑 정부 이벤트·공모</description>
+    </item>
+    <item>
+      <title>[핫딜] [공식홈] 지오다노 기모 와이드 트레이닝 팬츠 (14,800원/무료) · 14,800원</title>
+      <link>https://www.giordano.co.kr/shop/detail.php?pno=AC827D3D8E496AD844F2FEF2F663090D&amp;ctype=1</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759829</guid>
+      <pubDate>Thu, 31 Dec 2026 04:16:04 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 14,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [풍년살림] 연말 감사제 쌀통,주방칼,프라이팬 외 (5,800원~/3만이상 무료) · 5,800원</title>
+      <link>https://pnshop.co.kr/pmgo/405</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759828</guid>
+      <pubDate>Thu, 31 Dec 2026 04:06:22 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 5,800원 | 3만원 이상 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [우체국쇼핑] 가족사랑 솥뚜껑 누룽지 1kg (6,500원/무배) · 6,500원</title>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 01:05:55 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 15,390원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 라방 랜덤 5원</title>
-      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110303</guid>
-      <pubDate>Thu, 31 Dec 2026 01:05:00 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내 생산 플래티넘 실리콘 지퍼백 3개 세트 (22,900원/무료) · 22,900원</title>
-      <link>https://store.ohou.se/goods/3837561</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759807</guid>
-      <pubDate>Thu, 31 Dec 2026 01:02:36 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 22,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [더삭스] 뉴발란스 에센셜 베이직 로고 삭스 4팩 외 (9,900원~/2세트이상무료) · 9,900원</title>
-      <link>https://thesox.kr/shop_view?idx=248</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759806</guid>
-      <pubDate>Thu, 31 Dec 2026 01:01:09 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 9,900원 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
