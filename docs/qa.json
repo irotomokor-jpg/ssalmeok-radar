@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T21:18:21.000Z",
+  "updatedAt": "2026-12-31T21:28:21.000Z",
   "counts": {
-    "total": 866,
+    "total": 869,
     "ended": 98,
-    "noThumb": 112,
-    "withEntryUrl": 649,
-    "withSubLinks": 135,
-    "withAiNote": 202,
+    "noThumb": 111,
+    "withEntryUrl": 651,
+    "withSubLinks": 136,
+    "withAiNote": 203,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 7,
-    "groupOf": 3,
+    "groupOf": 4,
     "pastMatched": 84,
     "priceBadge": 9,
     "unitText": 198,
@@ -27,15 +27,15 @@
       "count": 12
     },
     {
-      "sourceId": "ppomppu-money",
-      "count": 10
-    },
-    {
       "sourceId": "gnews-finance-event",
       "count": 10
     },
     {
       "sourceId": "gnews-pay-point",
+      "count": 9
+    },
+    {
+      "sourceId": "ppomppu-money",
       "count": 9
     },
     {
