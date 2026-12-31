@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 23:28:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 23:38:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 中 선전, 6000위안 넘는 스마트폰만 지원…삼성 갤럭시 할인 셈법 바뀐다</title>
+      <link>https://news.google.com/rss/articles/CBMiggFBVV95cUxQRGRad1I3aUlaSlVJVTBWMzRscXRBZWZlV0YyRGVLcDFyR2RHUThLcVloV01ZZ01KWGhiUGNmdkpZSzcyNFZXN0tSQ1g3Q19hc1dEWElHSE55N0hsV0U1NjJNRGRrM2stbVZPRUNRSnE3RUZvZWl6MXF3eTRpRmt0dV9R?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:UNRSnE3RUZvZWl6MXF3eTRpRmt0dV9R?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 23:30:15 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
+    </item>
     <item>
       <title>[핫딜] 컬쳐랜드5만 (46,550원/무료) · 46,550원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=759940</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:20:00 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] Edifier MR3 46.8,M60 $73.35/ZEUSLAP 18.5인치 $71.88/경동나비엔 EMS550S 27.8만 · $73.35</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110443</link>
-      <guid isPermaLink="false">ppomppu-ali:110443</guid>
-      <pubDate>Thu, 31 Dec 2026 15:19:35 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $73.35 (약 10.6만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>

@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T23:28:20.994Z",
+  "updatedAt": "2026-12-31T23:38:21.018Z",
   "counts": {
-    "total": 873,
+    "total": 871,
     "ended": 99,
-    "noThumb": 110,
-    "withEntryUrl": 655,
-    "withSubLinks": 137,
+    "noThumb": 111,
+    "withEntryUrl": 653,
+    "withSubLinks": 136,
     "withAiNote": 205,
     "aiUntil": 2,
     "aiEnded": 4,
     "endDoubt": 9,
-    "groupOf": 4,
+    "groupOf": 3,
     "pastMatched": 84,
     "priceBadge": 9,
     "unitText": 198,
@@ -24,7 +24,7 @@
     },
     {
       "sourceId": "gnews-brand-it",
-      "count": 12
+      "count": 13
     },
     {
       "sourceId": "gnews-finance-event",
