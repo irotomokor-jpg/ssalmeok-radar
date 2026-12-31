@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 02:46:16 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 02:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 02:56:15 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] ++1등급 마장동 한우육회 묶음팩 400g (16,910원/무료) · 16,910원</title>
+      <link>https://naver.me/5If8GOm5</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759822</guid>
+      <pubDate>Thu, 31 Dec 2026 02:51:50 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 16,910원 | 무료배송 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[기프티콘] [필립스] 필립스 에브니아 27M4N5500PT QHD 트리플 모드 540 지싱크 Ai HDR 멀티 게이밍 무결점 룰렛! (~1/5)</title>
       <link>https://event.danawa.com/philipsa_261230</link>
@@ -18,7 +34,7 @@
     </item>
     <item>
       <title>[핫딜] 현대모비스 에어컨 필터 방향 탈취제(8,699원), 전차종 에어컨필터 3개(12,776원)/무료 · 8,699원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3VfcWQh</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110375</link>
       <guid isPermaLink="false">ppomppu-ali:110375</guid>
       <pubDate>Thu, 31 Dec 2026 02:45:36 GMT</pubDate>
       <category>생활용품</category>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 00:10:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 18,960원 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [삼성공식파트너 DMAC/네이버LIVE] 갤럭시 워치9 학생쿠폰 적용 최대혜택가 41만원대! / 워치8 32만원대! / 워치8 클래식 45만원대! / 울트라2 81만원대! + 라이브 추가 사은품 혜택 · 41만원대</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=pmarket&amp;no=304960</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304960</guid>
-      <pubDate>Thu, 31 Dec 2026 00:02:44 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: 41만원대 | 방식: 구매 후 응모 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 간편결제 브랜드평판, 네이버페이 선두…삼성·토스페이 추격</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE1nX3BCTlkwMF94Wld2c1N4LTZBSzN2U3BuY1NISWlObUdFRUg2ZzdiUUtpcm1LM0d1Rm9xZmR5QnlNNWxKdUVQcVFKUGRwMXdNTGwtVjN0UzdtMC1qekdhemlwS1JBT3FXZ1ZQbE9fc2PSAXRBVV95cUxNUzlaMm5zTDR3OHUwWVVEelR6WThMVnBKakVKbm9ITS1HSU1mLWRHMVBqRkJZZ0pYMmpWYy14MDN1Y2Q5bGc5YlpUcnpqS3RxX2VJR2lXb05Bdnc1ZlZ1cDB3TXNyTlNIUGNRZHg2T1J3a3ZNdA?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:1cDB3TXNyTlNIUGNRZHg2T1J3a3ZNdA?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 00:02:15 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
     </item>
   </channel>
 </rss>
