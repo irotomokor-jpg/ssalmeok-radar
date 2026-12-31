@@ -6,15 +6,15 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 09:46:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 09:56:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
     <item>
       <title>[핫딜] 순수식품 종합비타민 미네랄 23종 12개월분 4박스 (25,010원/무료) · 25,010원</title>
@@ -79,6 +79,14 @@
       <pubDate>Thu, 31 Dec 2026 09:10:16 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 10,050원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 삼성전자 새해 파격 할인…최대 700만원 혜택, 갤럭시 S26까지 포함된 2027 삼세페 총정리</title>
+      <link>https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdEhZa2sxcFRvSXFMcmZXeEdHLWdfZXNrejB3OHRrRnR0dDZBNmVHaEVoU21jUUtGZUtmTEtCSUhwaXJmTkFZalZ6X21uNUhNU1BNbkNSbFVGejBHNVFhd0VQN3BDbDhDV244OHg3SEFoMW90ak5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:k5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 09:07:57 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 오리온 와우스낵 16입 1개 (9,900원/무료) · 9,900원</title>
@@ -159,14 +167,6 @@
       <pubDate>Thu, 31 Dec 2026 08:41:41 GMT</pubDate>
       <category>이벤트·혜택</category>
       <description>출처: 뽐뿌 이벤트</description>
-    </item>
-    <item>
-      <title>[핫딜] [쇼핑몰] 상품명과 구성품 (가격/배송비)</title>
-      <link>https://www.coupang.com/vp/products/9765853454</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759864</guid>
-      <pubDate>Thu, 31 Dec 2026 08:35:51 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 춘천직배송 통닭갈비 500g+500g (7,800원/무료) · 7,800원</title>
@@ -255,14 +255,6 @@
       <pubDate>Thu, 31 Dec 2026 08:16:39 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] 삼성전자 새해 파격 할인…최대 700만원 혜택, 갤럭시 S26까지 포함된 2027 삼세페 총정리</title>
-      <link>https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdEhZa2sxcFRvSXFMcmZXeEdHLWdfZXNrejB3OHRrRnR0dDZBNmVHaEVoU21jUUtGZUtmTEtCSUhwaXJmTkFZalZ6X21uNUhNU1BNbkNSbFVGejBHNVFhd0VQN3BDbDhDV244OHg3SEFoMW90ak5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</link>
-      <guid isPermaLink="false">gnews-it-sale:k5tOGlBSWJVWUx5Yk0tdmxsNXFwVFZr?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 08:16:06 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>방식: 보도자료·기사 | 출처: IT·전자 특가 뉴스</description>
     </item>
     <item>
       <title>[핫딜] Essager 30000mAh 22.5W 충전 보조배터리($14.63/무료) · $14.63</title>
@@ -487,6 +479,14 @@
       <pubDate>Thu, 31 Dec 2026 06:59:04 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: $8 (약 1.2만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 전문 전자 행잉 다트 보드 [LCD점수판, 다트 6개세트] ($15)무배 · $15</title>
+      <link>https://s.click.aliexpress.com/e/./_c30Yk25E?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;aff_fsk=_c43ZTv5&amp;aff_platform=api-new-link-generate&amp;sk=_c43ZTv5&amp;aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;terminal_id=b5d4d337f09b44b8bae43f5c32932b1f</link>
+      <guid isPermaLink="false">ppomppu-ali:110390</guid>
+      <pubDate>Thu, 31 Dec 2026 06:57:30 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $15 (약 2.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
