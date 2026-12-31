@@ -352,15 +352,34 @@ function extractCandidatesFromHtml(chunk, { fromHeader = false, decodePpomppu = 
   return out;
 }
 
-function extractFirstProductImage(chunk) {
-  if (!chunk) return '';
-  for (const m of chunk.matchAll(/<img[^>]+(?:data-src|data-original|src)=["']([^"']+)["']/gi)) {
-    const raw = sanitizeThumbnailUrl(m[1]);
-    if (!raw) continue;
-    if (BAD_THUMB_RE.test(raw)) continue;
-    return raw;
+const OG_SITE_LOGO_RE = /(?:ppomppu\.co\.kr|ruliweb\.com|clien\.net|meeco\.kr|dealbada\.com|gigglehd\.com|events\.kr|danawa\.com)[^"']*(?:logo|default|og_image|og-image|share|common|icon|favicon|symbol)/i;
+
+function extractMetaImage(html) {
+  if (!html) return '';
+  const patterns = [
+    /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/gi,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/gi,
+  ];
+  for (const re of patterns) {
+    for (const m of html.matchAll(re)) {
+      const raw = sanitizeThumbnailUrl(m[1]);
+      if (!raw || BAD_THUMB_RE.test(raw) || OG_SITE_LOGO_RE.test(raw)) continue;
+      return raw;
+    }
   }
   return '';
+}
+
+function extractFirstProductImage(chunk, fullHtml = '') {
+  if (chunk) {
+    for (const m of chunk.matchAll(/<img[^>]+(?:data-lazy-src|data-src|data-original|src)=["']([^"']+)["']/gi)) {
+      const raw = sanitizeThumbnailUrl(m[1]);
+      if (!raw) continue;
+      if (BAD_THUMB_RE.test(raw)) continue;
+      return raw;
+    }
+  }
+  return extractMetaImage(fullHtml);
 }
 
 function parsePpomppuDetail(html) {
@@ -381,7 +400,7 @@ function parsePpomppuDetail(html) {
     }
   }
 
-  const thumb = extractFirstProductImage(body);
+  const thumb = extractFirstProductImage(body, html);
   return { candidates: [...headerCands, ...bodyCands], thumb, ended };
 }
 
@@ -400,7 +419,7 @@ function parseMeecoDetail(html) {
     }
     if (isUsableEntryUrl(raw)) candidates.push({ url: normalizeUrl(raw), label: '', contextText: '', priceHint: '', fromHeader: true, hasHumanLabel: false });
   }
-  return { candidates, thumb: extractFirstProductImage((html.split(/rhymix_content xe_content">/i)[1] || '').slice(0, 6000)), ended: detectEndedInHtml(row) };
+  return { candidates, thumb: extractFirstProductImage((html.split(/rhymix_content xe_content">/i)[1] || '').slice(0, 6000), html), ended: detectEndedInHtml(row) };
 }
 
 function parseClienDetail(html) {
@@ -411,14 +430,14 @@ function parseClienDetail(html) {
     ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
     ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk, html), ended };
 }
 
 function parseGigglehdDetail(html) {
   const bodyChunk = html.match(/<!--BeforeDocument[\s\S]*?<!--AfterDocument/i)?.[0] || '';
   return {
     candidates: extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
-    thumb: extractFirstProductImage(bodyChunk),
+    thumb: extractFirstProductImage(bodyChunk, html),
     ended: detectEndedInHtml(html),
   };
 }
@@ -431,7 +450,7 @@ function parseRuliwebDetail(html) {
     ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
     ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk, html), ended };
 }
 
 function parseDealbadaDetail(html) {
@@ -442,7 +461,7 @@ function parseDealbadaDetail(html) {
     ...extractCandidatesFromHtml(headerChunk, { fromHeader: true }),
     ...extractCandidatesFromHtml(bodyChunk, { fromHeader: false }),
   ];
-  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk), ended };
+  return { candidates, thumb: extractFirstProductImage(bodyChunk || headerChunk, html), ended };
 }
 
 function parseEventsKrDetail(html) {
@@ -452,7 +471,7 @@ function parseEventsKrDetail(html) {
   const chunk = mainMatch ? mainMatch[0] : beforeFooter;
   return {
     candidates: extractCandidatesFromHtml(chunk, { fromHeader: false }),
-    thumb: extractFirstProductImage(chunk),
+    thumb: extractFirstProductImage(chunk, html),
     ended,
     info: {
       winners: decodeEntities((html.match(/총\s*당첨자\s*[:：]\s*<strong>([^<]{1,20})<\/strong>/) || [])[1] || '').trim(),

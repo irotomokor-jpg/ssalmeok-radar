@@ -1,0 +1,92 @@
+{
+  "updatedAt": "2026-12-31T16:23:20.557Z",
+  "counts": {
+    "total": 869,
+    "ended": 94,
+    "noThumb": 120,
+    "withEntryUrl": 657,
+    "withSubLinks": 131,
+    "withAiNote": 203,
+    "aiUntil": 2,
+    "aiEnded": 3,
+    "endDoubt": 6,
+    "groupOf": 3,
+    "pastMatched": 83,
+    "priceBadge": 11,
+    "unitText": 197,
+    "unitCheap": 8,
+    "picksLive": 7
+  },
+  "topNoThumbSources": [
+    {
+      "sourceId": "ppomppu-coupon",
+      "count": 22
+    },
+    {
+      "sourceId": "ppomppu-money",
+      "count": 12
+    },
+    {
+      "sourceId": "gnews-brand-it",
+      "count": 12
+    },
+    {
+      "sourceId": "eventskr-main",
+      "count": 9
+    },
+    {
+      "sourceId": "gnews-finance-event",
+      "count": 9
+    },
+    {
+      "sourceId": "ruliweb-hotdeal",
+      "count": 8
+    },
+    {
+      "sourceId": "gnews-pay-point",
+      "count": 8
+    },
+    {
+      "sourceId": "gnews-gifticon",
+      "count": 8
+    },
+    {
+      "sourceId": "gnews-it-sale",
+      "count": 6
+    },
+    {
+      "sourceId": "meeco-price",
+      "count": 5
+    }
+  ],
+  "issues": {
+    "ellipsisUrls": {
+      "count": 0,
+      "samples": []
+    },
+    "badCoupangAd": {
+      "count": 0,
+      "samples": []
+    },
+    "badFooterLink": {
+      "count": 0,
+      "samples": []
+    },
+    "badAnchorText": {
+      "count": 0,
+      "samples": []
+    },
+    "domainMismatches": {
+      "count": 0,
+      "samples": []
+    },
+    "pastDeadlineAlive": {
+      "count": 0,
+      "samples": []
+    },
+    "zeroPriceBadged": {
+      "count": 0,
+      "samples": []
+    }
+  }
+}

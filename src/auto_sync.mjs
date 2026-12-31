@@ -36,7 +36,7 @@ const SELF_PATH = fileURLToPath(import.meta.url);
 const RESTART_EXIT_CODE = 75; // auto_sync_github.bat이 이 코드를 받으면 새 코드로 다시 실행
 const ALREADY_RUNNING_EXIT_CODE = 76; // 이미 켜져 있으면 bat 창도 바로 닫힘
 const ALERT_AFTER_FAILURES = 3;
-const GENERATED = ['docs/data.json', 'docs/index.html', 'docs/feed.xml', 'docs/manifest.json', 'docs/price_history.json', 'docs/past_deals.json', 'docs/sw.js', 'docs/icon.svg', 'docs/sitemap.xml', 'docs/e', 'README.md'];
+const GENERATED = ['docs/data.json', 'docs/version.json', 'docs/qa.json', 'docs/index.html', 'docs/app.css', 'docs/app.js', 'docs/feed.xml', 'docs/manifest.json', 'docs/price_history.json', 'docs/past_deals.json', 'docs/sw.js', 'docs/icon.svg', 'docs/sitemap.xml', 'docs/e', 'README.md'];
 const selfMtime = (await fs.stat(SELF_PATH)).mtimeMs;
 
 let running = false;

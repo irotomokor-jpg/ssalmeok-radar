@@ -3,7 +3,7 @@
 // - 그 외 파일: Stale-While-Revalidate
 // - data.json: Network-First (항상 최신 딜 우선, 오프라인 시 캐시 폴백)
 
-const CACHE_NAME = 'ssalmeok-radar-v8';
+const CACHE_NAME = 'ssalmeok-radar-v9';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (event) => {
 
   // ?t=시각 이 붙은 요청이 매번 새 캐시로 쌓이지 않도록 주소에서 쿼리를 뗀 키 하나로만 저장
   const dataKey = url.origin + url.pathname;
-  if (url.pathname.endsWith('data.json') || url.pathname.endsWith('price_history.json')) {
+  if (url.pathname.endsWith('data.json') || url.pathname.endsWith('version.json') || url.pathname.endsWith('qa.json') || url.pathname.endsWith('price_history.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
