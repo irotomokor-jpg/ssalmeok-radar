@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:36:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [brainnovation] Seagate Expansion Desktop USB-C 댓글 이벤트! (~1/6)</title>
+      <link>https://event.danawa.com/seagate1_261231</link>
+      <guid isPermaLink="false">danawa-official:51203</guid>
+      <pubDate>Thu, 31 Dec 2026 00:36:15 GMT</pubDate>
+      <category>기프티콘·응모</category>
+      <description>경품: 네이버페이 포인트 1만원권 | 방식: 댓글·공유 응모 | 마감: ~1/6 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 알리특가) 2026년 신제품 한정판 RC 드리프트 GT3 RS 911 mi SU7($10.96) · $10.96</title>
+      <link>https://s.click.aliexpress.com/e/./_c34q4ZHq</link>
+      <guid isPermaLink="false">ppomppu-ali:110371</guid>
+      <pubDate>Thu, 31 Dec 2026 00:35:23 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $10.96 (약 1.6만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 오뚜기 토마토 케챂 300g 2개 (2,480원/무료) · 2,480원</title>
+      <link>https://www.coupang.com/vp/products/35267?itemId=19483501&amp;vendorItemId=91087694122</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110301</guid>
+      <pubDate>Thu, 31 Dec 2026 00:33:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 2,480원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
     <item>
       <title>[기프티콘] [제이씨현시스템(주) 메인보드사업팀] GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트! (~1/6)</title>
       <link>https://event.danawa.com/jch1_261231</link>
@@ -289,14 +313,6 @@
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] 어나더 크랩스 트레저 (무료) · 무료</title>
-      <link>https://store.epicgames.com/p/another-crabs-treasure-643c46</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110294</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
       <title>[핫딜] 헤드앤숄더 샴푸/트리트먼트 850ml/800ml 3개 + 미니샴푸 2개 증정 (22,174원/무배) · 22,174원</title>
       <link>https://store.ohou.se/goods/2958313</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759796</guid>
@@ -471,22 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 15:07:59 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 삐약삐약 맛 병아리콩 25g 20봉 (9,900원/무배) · 9,900원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4907257083</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759790</guid>
-      <pubDate>Wed, 30 Dec 2026 15:03:40 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 12/31일자 네이버페이 61원(41원) + 랜덤포인트 모음</title>
-      <link>https://mycar.naver.com/?from=push1</link>
-      <guid isPermaLink="false">ppomppu-money:551131</guid>
-      <pubDate>Wed, 30 Dec 2026 15:03:04 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 재테크(선별)</description>
     </item>
   </channel>
 </rss>
