@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:06:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:16:20 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 10:06:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 10:16:20 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] Zippo 1941 빈티지 황동 라이터 ($17.1/$5.24) · $17.1</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110403</link>
+      <guid isPermaLink="false">ppomppu-ali:110403</guid>
+      <pubDate>Thu, 31 Dec 2026 10:13:38 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $17.1 (약 2.5만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [프로젝터공구면도기] 위미우스 G1 4K 프로젝터(249,239원) TOOLTOP T7 열화상 카메라(181,040원) 미지아 전기면도기 프로(70,715원) · 249,239원</title>
+      <link>https://s.click.aliexpress.com/e/./_c3tenIjO</link>
+      <guid isPermaLink="false">ppomppu-ali:110402</guid>
+      <pubDate>Thu, 31 Dec 2026 10:09:37 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: 249,239원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [H몰] LG 스탠바이미2 TV + 액세서리 3종 세트 (1,048,594원/무배) · 1,048,594원</title>
@@ -393,7 +409,7 @@
       <description>가격: 9,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료) · 419,000원</title>
+      <title>[IT 초특가] [지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료) · 419,000원</title>
       <link>https://jigooinshop.com/product/wiz020bt/145</link>
       <guid isPermaLink="false">ruliweb-hotdeal:110311</guid>
       <pubDate>Thu, 31 Dec 2026 08:01:00 GMT</pubDate>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 07:21:02 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 벤츠 C 클래스 파워 윈도우 스위치 오렌지 라이트 ($11/무료) · $11</title>
-      <link>https://s.click.aliexpress.com/e/_c4mdG6hi</link>
-      <guid isPermaLink="false">ppomppu-ali:110393</guid>
-      <pubDate>Thu, 31 Dec 2026 07:12:59 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $11 (약 1.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 지리산 물하나 무라벨 500ml 80페트 (13,700원/무료) · 13,700원</title>
-      <link>https://www.lotteon.com/p/product/LO2665368189</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759845</guid>
-      <pubDate>Thu, 31 Dec 2026 07:09:13 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 13,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
