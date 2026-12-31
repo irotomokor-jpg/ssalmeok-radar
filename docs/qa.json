@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T16:37:24.729Z",
+  "updatedAt": "2026-12-31T16:51:07.072Z",
   "counts": {
-    "total": 872,
+    "total": 877,
     "ended": 95,
     "noThumb": 120,
-    "withEntryUrl": 657,
-    "withSubLinks": 133,
-    "withAiNote": 205,
+    "withEntryUrl": 660,
+    "withSubLinks": 135,
+    "withAiNote": 207,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 3,
+    "groupOf": 4,
     "pastMatched": 83,
     "priceBadge": 11,
     "unitText": 196,
@@ -52,7 +52,7 @@
     },
     {
       "sourceId": "gnews-it-sale",
-      "count": 6
+      "count": 7
     },
     {
       "sourceId": "meeco-price",

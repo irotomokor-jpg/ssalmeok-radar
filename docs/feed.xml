@@ -6,23 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:37:24 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:51:07 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 16:37:24 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 16:51:07 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
     <item>
-      <title>[핫딜] ASUS라우터($94.46/무료) · $94.46</title>
+      <title>[핫딜] 유정란,생굴,애플망고,시래기,라리,신고배,돌문어,과메기,회오리감자,김치,삼겹살,갈매기살,뒷고기,붕어빵,목우촌,고래사,하림,까스류,고메,과자,음료,두유 (다양/무료)</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4305513605</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759935</guid>
+      <pubDate>Thu, 31 Dec 2026 16:41:45 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[기프티콘] ASUS라우터($104.46/무료)Magcubic 프로젝터 M800($83.36/무료)이튼울프 S3 ($34.77/무료) · $104.46</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110451</link>
       <guid isPermaLink="false">ppomppu-ali:110451</guid>
       <pubDate>Thu, 31 Dec 2026 16:36:06 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $94.46 (약 13.7만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <category>기프티콘·응모</category>
+      <description>가격: $104.46 (약 15.1만원) | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[기프티콘] 1월 출석체크</title>
@@ -317,7 +325,7 @@
       <link>https://bbs.ruliweb.com/market/board/1020/read/110317</link>
       <guid isPermaLink="false">ruliweb-hotdeal:110317</guid>
       <pubDate>Thu, 31 Dec 2026 15:20:00 GMT</pubDate>
-      <category>게임</category>
+      <category>음향·이어폰</category>
       <description>출처: 루리웹 핫딜</description>
     </item>
     <item>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:09:34 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [옥션] 스파오/후아유 니트/맨투맨/셔츠/바지 외 (8,880원/무료) · 8,880원</title>
-      <link>https://mitem.auction.co.kr/vip?itemNo=D885407665</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759915</guid>
-      <pubDate>Thu, 31 Dec 2026 15:09:33 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 8,880원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
