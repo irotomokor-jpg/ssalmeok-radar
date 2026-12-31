@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:26:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_270101</link>
-      <guid isPermaLink="false">danawa-official:51178</guid>
-      <pubDate>Thu, 31 Dec 2026 09:16:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa-official:51114</guid>
+      <pubDate>Thu, 31 Dec 2026 09:26:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 콤비타 해피콜 치약 100g 13개 (63,180원/무료) · 63,180원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2841893616</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759875</guid>
+      <pubDate>Thu, 31 Dec 2026 09:24:09 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 63,180원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 수제 쌍화차 100ml 10포 전통차 한방차 선물 세트 (9,900원/무료) · 9,900원</title>
+      <link>https://smartstore.naver.com/ecooks/products/12702394339</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759874</guid>
+      <pubDate>Thu, 31 Dec 2026 09:24:02 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [데일리샷] 리스트레토 750ml 25% (14,900원/무료) · 14,900원</title>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 06:55:57 GMT</pubDate>
       <category>금융·코인</category>
       <description>경품: 4000명 추첨 | 방식: 보도자료·기사 | 출처: 증권·은행·카드 캐시백 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] [원두 11종] 코케허니 G1 1kg (29,381원) 아바야 게이샤 1kg (31,960원) 시다모 G2 500g (13,706원) 베트남 로부스타 1kg (17,125원) 콜롬비아 수프리모 500g (13,112원) 브라질 세하도 500g (12,460원) 과테말라 SHB (14,418원) · 29,381원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110388</link>
-      <guid isPermaLink="false">ppomppu-ali:110388</guid>
-      <pubDate>Thu, 31 Dec 2026 06:55:13 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 29,381원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110387</link>
-      <guid isPermaLink="false">ppomppu-ali:110387</guid>
-      <pubDate>Thu, 31 Dec 2026 06:54:43 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
