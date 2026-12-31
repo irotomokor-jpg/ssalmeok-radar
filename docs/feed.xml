@@ -6,15 +6,39 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 03:46:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:56:15 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~12/31) · 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa-official:51114</guid>
-      <pubDate>Thu, 31 Dec 2026 03:46:15 GMT</pubDate>
+      <title>[기프티콘] [커넥트웨이브] 새해, 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원 (~1/31) · 52만원</title>
+      <link>https://event.danawa.com/danawa1_270101</link>
+      <guid isPermaLink="false">danawa-official:51178</guid>
+      <pubDate>Thu, 31 Dec 2026 03:56:15 GMT</pubDate>
       <category>포인트·지급</category>
-      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[금융·코인] 11월 신한카드 카카오페이 가입자 캐시백 입금되엇네요</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551149</link>
+      <guid isPermaLink="false">ppomppu-money:551149</guid>
+      <pubDate>Thu, 31 Dec 2026 03:54:11 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] 레노버 씽크패드 카본 X1</title>
+      <link>https://smartstore.naver.com/2kicompany/products/13942311042</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304964</guid>
+      <pubDate>Thu, 31 Dec 2026 03:51:28 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 차량용 고속 충전기, 시가잭, USB-C타입, PD 30W, 1개(6490/무료) · 6,490원</title>
+      <link>https://toss.shopping/t/2804832507</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759826</guid>
+      <pubDate>Thu, 31 Dec 2026 03:47:43 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: 6,490원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [네이버페이] 쇼핑라이브 12시 1개 방송 중 (글은 잠시 후 폭파)</title>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 01:00:55 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 33,160원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [KB Pay] 오늘의 퀴즈 12/31일자 정답 (&amp; 쇼핑라이브 11시 3개, 12시 1개, 19시 1개)</title>
-      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
-      <guid isPermaLink="false">ppomppu-coupon:122537</guid>
-      <pubDate>Thu, 31 Dec 2026 01:00:40 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[기프티콘] [잘만테크] 잘만 ALPHA3 SE A36 (블랙) 룰렛! (~1/6)</title>
-      <link>https://event.danawa.com/zalmanc_261231</link>
-      <guid isPermaLink="false">danawa-official:51206</guid>
-      <pubDate>Thu, 31 Dec 2026 00:56:15 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>경품: CU 모바일 상품권 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/6 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [잘만테크] 잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛! (~1/6)</title>
-      <link>https://event.danawa.com/zalmanb_261231</link>
-      <guid isPermaLink="false">danawa-official:51205</guid>
-      <pubDate>Thu, 31 Dec 2026 00:56:15 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>경품: CU 모바일 상품권 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/6 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
