@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 01:36:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:46:15 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 놀부부대찌개 600g 3팩+라면사리 1봉 (17,070원/무료) · 17,070원</title>
+      <link>https://www.lotteon.com/m/product/LO2520030175</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759814</guid>
+      <pubDate>Thu, 31 Dec 2026 01:44:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,070원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 국내산 부사사과 단하루 특가 5kg (9,920원/무배) · 9,920원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4928048676</link>
+      <guid isPermaLink="false">dealbada-domestic:573645</guid>
+      <pubDate>Thu, 31 Dec 2026 01:38:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,920원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
     <item>
       <title>[핫딜] [옥션] 한돈 양념 왕구이 1kg+1kg(총2kg) (15,920원/무료) · 15,920원</title>
       <link>https://itempage3.auction.co.kr/detailview.aspx?ItemNo=C440411422</link>
@@ -31,14 +47,6 @@
       <pubDate>Thu, 31 Dec 2026 01:29:55 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 7,560원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 경북 부사 사과 소과 5kg (9,920원/무배) · 9,920원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4928048676</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759811</guid>
-      <pubDate>Thu, 31 Dec 2026 01:27:21 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [12/31 특가 시작] 하츠 티오람 미니 플러스 복합환풍기 신제품 특가! | 12/31까지</title>
@@ -79,6 +87,14 @@
       <pubDate>Thu, 31 Dec 2026 01:20:02 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 보도자료·기사 | 출처: 전국 기프티콘·설문 뉴스</description>
+    </item>
+    <item>
+      <title>[금융·코인] [디지털자산 거래소 소식] 빗썸, ‘테더 마켓’ 오픈⋯ 거래 수수료 무료 이벤트·주문 리워드 프로그램 진행 外</title>
+      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE12MU00c2NqU1BLdktLNnhxNG5ocVFLRFNFaEtHT1JxR01Va1Y4SGVPWnZXeWg5NjZvZkZlSElBVWZmUHprcGl0SlFBa2FLLW9IUzUyUndIeEZGZw?oc=5</link>
+      <guid isPermaLink="false">gnews-crypto-event:rcGl0SlFBa2FLLW9IUzUyUndIeEZGZw?oc=5</guid>
+      <pubDate>Thu, 31 Dec 2026 01:20:00 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>방식: 보도자료·기사 | 출처: 거래소 에어드랍·코인 이벤트</description>
     </item>
     <item>
       <title>[핫딜] 티멤버십 출석체크 오류나네요</title>
@@ -239,14 +255,6 @@
       <pubDate>Thu, 31 Dec 2026 00:33:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 2,480원 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[금융·코인] 빗썸, 내년 1월 테더마켓 오픈…오픈 기념 수수료 무료 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMiaEFVX3lxTE1vVVJqNmp1Yjc4N2d3R1NuVHJ1TFpWM3NrcDdHQVF4c3JtSlNVeURBa1RaMXJxMDQwOXdpcS1JSndVWnJfS2NFM01LTDU2eTJNMS1DdW9qUVlxUG9NMHdjamFLZVNQb2w5?oc=5</link>
-      <guid isPermaLink="false">gnews-crypto-event:S1DdW9qUVlxUG9NMHdjamFLZVNQb2w5?oc=5</guid>
-      <pubDate>Thu, 31 Dec 2026 00:29:14 GMT</pubDate>
-      <category>금융·코인</category>
-      <description>방식: 보도자료·기사 | 출처: 거래소 에어드랍·코인 이벤트</description>
     </item>
     <item>
       <title>[기프티콘] [제이씨현시스템] GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트! (~1/6)</title>
@@ -479,14 +487,6 @@
       <pubDate>Wed, 30 Dec 2026 17:06:15 GMT</pubDate>
       <category>포인트·지급</category>
       <description>경품: 네이버페이 5천원 | 가격: 52만원 | 방식: 웹페이지 응모 | 마감: ~12/31 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크 (~1/2)</title>
-      <link>https://event.danawa.com/dpg1_261218</link>
-      <guid isPermaLink="false">danawa-official:51154</guid>
-      <pubDate>Wed, 30 Dec 2026 17:06:15 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 마감: ~1/2 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
