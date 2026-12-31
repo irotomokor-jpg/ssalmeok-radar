@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 18:48:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:58:36 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 네이버페이 배달의민족 쿠폰</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551214</link>
+      <guid isPermaLink="false">ppomppu-money:551214</guid>
+      <pubDate>Thu, 31 Dec 2026 18:50:32 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>경품: 배달의민족 쿠폰 | 방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
     <item>
       <title>[금융·코인] 삼성카드 신규 캐시백 22년 4/1로 바뀌었네요.</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551213</link>
@@ -37,7 +45,7 @@
       <link>https://item.gmarket.co.kr/Item?spm=gmktpc.cart.all_cart0.ditem0.531832f1rjMscF&amp;goodsCode=4589707268&amp;utparam-url=%7B%22x_object_id%22%3A%224589707268%22%2C%22x_object_type%22%3A%22item%22%2C%22pvid%22%3A%226bfac8b0-0540-11f2-a0ed-73274349afd9%22%2C%22pvid</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759937</guid>
       <pubDate>Thu, 31 Dec 2026 17:36:45 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 13,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -77,7 +85,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110452</link>
       <guid isPermaLink="false">ppomppu-ali:110452</guid>
       <pubDate>Thu, 31 Dec 2026 17:00:25 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 42,553원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -89,7 +97,7 @@
       <description>무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[기프티콘] ASUS라우터($104.46/무료)Magcubic 프로젝터 M800($83.36/무료)이튼울프 S3 ($34.77/무료) · $104.46</title>
+      <title>[IT 초특가] ASUS라우터($104.46/무료)Magcubic 프로젝터 M800($83.36/무료)이튼울프 S3 ($34.77/무료) · $104.46</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110451</link>
       <guid isPermaLink="false">ppomppu-ali:110451</guid>
       <pubDate>Thu, 31 Dec 2026 16:36:06 GMT</pubDate>
@@ -173,7 +181,7 @@
       <link>https://item.gmarket.co.kr/Item?goodscode=4907494531</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759932</guid>
       <pubDate>Thu, 31 Dec 2026 15:56:34 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>핫딜</category>
       <description>가격: 15,660원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -197,7 +205,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110446</link>
       <guid isPermaLink="false">ppomppu-ali:110446</guid>
       <pubDate>Thu, 31 Dec 2026 15:45:39 GMT</pubDate>
-      <category>생활용품</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 405,550원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -225,7 +233,7 @@
       <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] [GSSHOP] 온더바디 발을 씻자 510ml 2개+리필형 500ml 2개(17,610원/무료) · 17,610원</title>
+      <title>[핫딜] [GSSHOP]온더바디 발을 씻자 510ml 2개+리필형 500ml 2개(17,610원/무료) · 17,610원</title>
       <link>https://m.gsshop.com/prd/prd.gs?prdid=1122230405&amp;shareType=url_copy</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759929</guid>
       <pubDate>Thu, 31 Dec 2026 15:41:51 GMT</pubDate>
@@ -245,11 +253,11 @@
       <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=C204148887</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759928</guid>
       <pubDate>Thu, 31 Dec 2026 15:37:23 GMT</pubDate>
-      <category>식품·음료</category>
+      <category>패션·뷰티</category>
       <description>가격: 11,560원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] AULA 독거미 F108pro 세이야축 기계식키보드(48,900원/무료) · 48,900원</title>
+      <title>[IT 초특가] AULA 독거미 F108pro 세이야축 기계식키보드(48,900원/무료) · 48,900원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4871773313</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759927</guid>
       <pubDate>Thu, 31 Dec 2026 15:36:06 GMT</pubDate>
@@ -261,7 +269,7 @@
       <link>https://smartstore.naver.com/voidone2026/products/13839886847</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759926</guid>
       <pubDate>Thu, 31 Dec 2026 15:35:33 GMT</pubDate>
-      <category>생활용품</category>
+      <category>쿠폰·혜택</category>
       <description>가격: 14,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
@@ -269,7 +277,7 @@
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110444</link>
       <guid isPermaLink="false">ppomppu-ali:110444</guid>
       <pubDate>Thu, 31 Dec 2026 15:32:54 GMT</pubDate>
-      <category>생활용품</category>
+      <category>쿠폰·혜택</category>
       <description>가격: $29 (약 4.2만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
@@ -393,7 +401,7 @@
       <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] Edifier MR3 46.8,M60 $73.35/ZEUSLAP 18.5인치 $71.88/경동나비엔 EMS550S 27.8만 · $73.35</title>
+      <title>[IT 초특가] Edifier MR3 46.8,M60 $73.35/ZEUSLAP 18.5인치 $71.88/경동나비엔 EMS550S 27.8만 · $73.35</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110443</link>
       <guid isPermaLink="false">ppomppu-ali:110443</guid>
       <pubDate>Thu, 31 Dec 2026 15:19:35 GMT</pubDate>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:11:07 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 39,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
-      <link>https://oqf.hanabank.com/oqf/oneqfirst.jsp?screenId=LFNL0401001501</link>
-      <guid isPermaLink="false">ppomppu-coupon:122563</guid>
-      <pubDate>Thu, 31 Dec 2026 15:10:53 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
