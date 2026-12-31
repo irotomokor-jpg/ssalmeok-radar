@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-31T20:18:20.992Z",
+  "updatedAt": "2026-12-31T20:28:20.982Z",
   "counts": {
-    "total": 866,
+    "total": 868,
     "ended": 99,
-    "noThumb": 113,
-    "withEntryUrl": 649,
-    "withSubLinks": 135,
+    "noThumb": 111,
+    "withEntryUrl": 651,
+    "withSubLinks": 136,
     "withAiNote": 202,
     "aiUntil": 2,
     "aiEnded": 3,
     "endDoubt": 6,
-    "groupOf": 3,
+    "groupOf": 4,
     "pastMatched": 84,
     "priceBadge": 9,
     "unitText": 198,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "ppomppu-coupon",
-      "count": 15
+      "count": 14
     },
     {
       "sourceId": "gnews-brand-it",
