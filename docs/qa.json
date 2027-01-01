@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T07:19:47.324Z",
+  "updatedAt": "2027-01-01T07:29:47.331Z",
   "counts": {
-    "total": 842,
-    "ended": 114,
-    "noThumb": 97,
-    "withEntryUrl": 617,
-    "withSubLinks": 139,
+    "total": 839,
+    "ended": 113,
+    "noThumb": 96,
+    "withEntryUrl": 613,
+    "withSubLinks": 141,
     "withAiNote": 235,
     "aiUntil": 6,
     "aiEnded": 6,
@@ -31,11 +31,11 @@
       "count": 9
     },
     {
-      "sourceId": "gnews-finance-event",
-      "count": 9
+      "sourceId": "gnews-pay-point",
+      "count": 8
     },
     {
-      "sourceId": "gnews-pay-point",
+      "sourceId": "gnews-finance-event",
       "count": 8
     },
     {
