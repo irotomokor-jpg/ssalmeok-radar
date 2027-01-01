@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1/4)</title>
+      <link>https://event.danawa.com/dndcoma_261229</link>
+      <guid isPermaLink="false">danawa-official:51191</guid>
+      <pubDate>Fri, 01 Jan 2027 06:49:47 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 쌤소나이트 레드 ORTEUN 백팩 (63,610원/무료) · 63,610원</title>
+      <link>https://on.lotteon.com/pa4rpio</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760006</guid>
+      <pubDate>Fri, 01 Jan 2027 06:40:47 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 63,610원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [마이클] 엔진오일 교체 2.3만원, 타이어 교체 5.3만원 쿠폰 · 2.3만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=pmarket&amp;no=304969</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304969</guid>
+      <pubDate>Fri, 01 Jan 2027 06:39:44 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>가격: 2.3만원 | 방식: 구매 후 응모 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 신세계푸드 치아바타 3입 3팩(총9개) 골라담기 (카드 21,620원/무료) · 21,620원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=2388764121</link>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 03:05:44 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 19,630원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [카카오뱅크] AI 퀴즈</title>
-      <link>https://kakaobank.onelink.me/ch/0qMi/jcwk0sbz</link>
-      <guid isPermaLink="false">ppomppu-coupon:122578</guid>
-      <pubDate>Fri, 01 Jan 2027 03:01:49 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 일리 커피캡슐 클래시코/인텐소/디카페인 108개입 (63,520원/무배) · 63,520원</title>
-      <link>https://www.lotteon.com/p/product/LO2824683268?sitmNo=LO2824683268_2824683269&amp;mall_no=1&amp;dp_infw_cd=SCH%5E%5E%EC%9D%BC%EB%A6%AC%20%EC%BB%A4%ED%94%BC%EC%BA%A1%EC%8A%90&amp;areaCode=SCH</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759979</guid>
-      <pubDate>Fri, 01 Jan 2027 02:58:39 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 63,520원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 카스 올제로 500ml 24캔 (19,710원/무료) · 19,710원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4687067108</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759978</guid>
-      <pubDate>Fri, 01 Jan 2027 02:56:24 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 19,710원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
