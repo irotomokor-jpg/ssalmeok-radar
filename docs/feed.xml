@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 23:58:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:05:01 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 삼성스토어 모바일, 트레이더스 20개점 동시 오픈…프로모션 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTFA1aEl2ZDZUYmxVbjRMeGE5bnVqTWwxSTJKOWxOdlJKc3JMWEYyZGRTSXBENjN2ZExFT1k3bnAyc0FtaDFRNzdhTEZDWjNlVkt0dWROQ2htR1E1R3pEanY5OXF4ams?oc=5</link>
+      <guid isPermaLink="false">gnews-brand-it:Vkt0dWROQ2htR1E1R3pEanY5OXF4ams?oc=5</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:06 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
+    </item>
     <item>
       <title>[금융·코인] 롯데카드 로카 쓰고 돌려받기 해보세요~</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551219</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:24:00 GMT</pubDate>
       <category>게임</category>
       <description>가격: 45,120원 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 타미힐피거(병행수입) 맨투맨 (17,500원/무배) · 17,500원</title>
-      <link>https://on.lotteon.com/lshxxho</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759923</guid>
-      <pubDate>Thu, 31 Dec 2026 15:23:35 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 17,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
