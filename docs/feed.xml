@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 04:28:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 04:38:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 삼탠바이미 M5 32인치 거치대 포함 (349,310원/무료) · 349,310원</title>
+      <link>https://naver.me/GB3Gck2P</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759993</guid>
+      <pubDate>Fri, 01 Jan 2027 04:32:55 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 349,310원 | 무료배송 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 미니PC 5종) FIREBAT R2 3501U($111) GMKtec G10 ($106) 3250U 8GB($186) · $111</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110473</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 01:38:21 GMT</pubDate>
       <category>이벤트·혜택</category>
       <description>방식: 웹페이지 응모 | 마감: ~01/09 | 출처: 이벤트코리아 경품·기프티콘</description>
-    </item>
-    <item>
-      <title>[핫딜] 샤카웨어 7.5oz 맥스 헤비웨이트 가먼트 다이드 티셔츠 White (7,960원/무료) · 7,960원</title>
-      <link>https://www.29cm.co.kr/products/4309354</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759961</guid>
-      <pubDate>Fri, 01 Jan 2027 01:33:08 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 7,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
