@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2027-01-01T15:39:47.666Z",
+  "updatedAt": "2027-01-01T15:49:47.367Z",
   "counts": {
     "total": 818,
     "ended": 91,
     "noThumb": 86,
     "withEntryUrl": 587,
-    "withSubLinks": 140,
-    "withAiNote": 254,
+    "withSubLinks": 141,
+    "withAiNote": 255,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 7,
     "groupOf": 4,
     "pastMatched": 88,
     "priceBadge": 5,
-    "unitText": 179,
+    "unitText": 180,
     "unitCheap": 13,
     "picksLive": 8
   },
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 17
+      "count": 16
     },
     {
       "sourceId": "gnews-it-sale",
@@ -35,6 +35,10 @@
       "count": 7
     },
     {
+      "sourceId": "meeco-price",
+      "count": 6
+    },
+    {
       "sourceId": "gnews-finance-event",
       "count": 6
     },
@@ -44,10 +48,6 @@
     },
     {
       "sourceId": "gnews-gifticon",
-      "count": 5
-    },
-    {
-      "sourceId": "meeco-price",
       "count": 5
     },
     {

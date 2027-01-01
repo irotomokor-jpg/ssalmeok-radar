@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 15:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 15:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [카카오뱅크] 매일 출석하고 현금 받기</title>
+      <link>https://kakaobank.onelink.me/0qMi/18lpi3ef</link>
+      <guid isPermaLink="false">ppomppu-coupon:122602</guid>
+      <pubDate>Fri, 01 Jan 2027 15:39:49 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] 상하목장 유기농 멸균 우유 125ml 48개 (32,640원/무료) · 32,640원</title>
       <link>https://www.lotteon.com/p/product/LO2592325834</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:45:32 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 1.2만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 크리넥스 안심 키친타올 140매 12롤 2팩 (20,400원 / 무료) · 20,400원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F384040924</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760065</guid>
-      <pubDate>Fri, 01 Jan 2027 14:20:18 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 20,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
