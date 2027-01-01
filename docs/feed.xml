@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 백화점 월첫세일 LG 트롬 워시타워 W20WANQ 초특가 / 217만원대 · 217만원대</title>
+      <link>https://item.gmarket.co.kr/Item?spm=gmktpc.searchlist_minishop.0.0.3a3652eaonImDo&amp;goodsCode=4886146415</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304974</guid>
+      <pubDate>Fri, 01 Jan 2027 17:41:04 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 217만원대 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 특가) 홈리아 BLDC 무선청소기(8만), 클린스테이션(12만) ,아이닉 자동먼지비움 BLDC 무선청소기 아이타워i50(18만)등 · 8만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110567</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:59:37 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 3.9만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 비데 7종 특가) 이누스 건조 방수 비데(11만) 아메라칸스탠다드 AI 아쿠아히트2 (16만) · 11만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110556</link>
-      <guid isPermaLink="false">ppomppu-ali:110556</guid>
-      <pubDate>Fri, 01 Jan 2027 14:59:27 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 11만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
