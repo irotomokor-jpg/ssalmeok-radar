@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 15:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 15:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 상하목장 유기농 멸균 우유 125ml 48개 (32,640원/무료) · 32,640원</title>
+      <link>https://www.lotteon.com/p/product/LO2592325834</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760076</guid>
+      <pubDate>Fri, 01 Jan 2027 15:36:04 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 32,640원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 베이스어스 45W 미니 보조배터리, 10000mAh ($18.14/무료) · $18.14</title>
+      <link>https://ko.aliexpress.com/item/1005010724501614.html</link>
+      <guid isPermaLink="false">ppomppu-ali:110563</guid>
+      <pubDate>Fri, 01 Jan 2027 15:33:34 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 혜택, 마이카 2원 받으세요</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_mycar_270102</link>
+      <guid isPermaLink="false">ppomppu-coupon:122601</guid>
+      <pubDate>Fri, 01 Jan 2027 15:30:36 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] 껍질째 먹는 꿀 세척사과 5kg (16,290원/무료) · 16,290원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4891671904</link>
@@ -289,7 +313,7 @@
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[핫딜] [네이버페이] 결제홈, 네페 13원 받으세요 (&amp; 혜택, 마이카)</title>
+      <title>[핫딜] [네이버페이] 결제홈, 네페 13원 받으세요</title>
       <link>https://home.pay.naver.com/?from=main_pay_icon</link>
       <guid isPermaLink="false">ppomppu-coupon:122586</guid>
       <pubDate>Fri, 01 Jan 2027 15:00:02 GMT</pubDate>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:20:18 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 20,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 비에프엘 기모내복 (7990원/무배) · 7,990원</title>
-      <link>https://on.lotteon.com/s0xpfjv</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760064</guid>
-      <pubDate>Fri, 01 Jan 2027 14:20:15 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 7,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 에디파이어 컴포베이스 이어버드($28), 유선 이어버드 C타입($8)외/무료 · $28</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110542</link>
-      <guid isPermaLink="false">ppomppu-ali:110542</guid>
-      <pubDate>Fri, 01 Jan 2027 14:17:00 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 토탈워: 워해머 3 최초 90% 할인 (6,000원/무료) · 6,000원</title>
-      <link>https://store.steampowered.com/app/1142710/Total_War_WARHAMMER_III/</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760063</guid>
-      <pubDate>Fri, 01 Jan 2027 14:10:54 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 6,000원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
