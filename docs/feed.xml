@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 13:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [행사] 올독큐브 iPlay 80 ($137), 샤오신패드11 ($132), GMKtec G3S 8G/128G($138)/무료 · $137</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110534</link>
+      <guid isPermaLink="false">ppomppu-ali:110534</guid>
+      <pubDate>Fri, 01 Jan 2027 13:26:58 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $137 (약 19.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[IT 초특가] [특가 9종]버니플라이 알루미늄 캐리어 18인치 ($51)GMKtec G10($102.37/무료) ASUS BE6500 라우터($102.22/무료) DEWALT 전동드라이버($32.85/무료) · $51</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110533</link>
+      <guid isPermaLink="false">ppomppu-ali:110533</guid>
+      <pubDate>Fri, 01 Jan 2027 13:24:52 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $51 (약 7.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] [라우터+보배] Vention 45W 2만 $13.63/샤오미 BE6500 $54.67/ASUS BE6500 $102.3 · $13.63</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110532</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 10:11:05 GMT</pubDate>
       <category>음향·이어폰</category>
       <description>가격: $74 (약 10.7만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 올반키친 얇은피 인생 왕교자 210g 10봉 (12,900원/무료) · 12,900원</title>
-      <link>https://www.lotteon.com/p/product/LO2594630406</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110334</guid>
-      <pubDate>Fri, 01 Jan 2027 10:07:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,900원 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내산 1등급 돈마호크 120g 10개 총 1.2kg (14,900원/무료) · 14,900원</title>
-      <link>https://smartstore.naver.com/king_sj/products/13987117994</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760034</guid>
-      <pubDate>Fri, 01 Jan 2027 10:01:27 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 14,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
