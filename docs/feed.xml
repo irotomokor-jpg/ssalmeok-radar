@@ -6,15 +6,31 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 05:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] 미니PC 5종) FIREBAT R2 3501U($111.17/무료) GMKtec G3S ($129.36) 3250U 8GB($186.48/무료)) · $111.17</title>
+      <title>[핫딜] [특가 UGREEN 160W GaN 고속충전기 KR플러그($32), 100W($28), 200W($45), 300W($77) 등 · $32</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110483</link>
+      <guid isPermaLink="false">ppomppu-ali:110483</guid>
+      <pubDate>Fri, 01 Jan 2027 06:09:47 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: $32 (약 4.6만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] HP 스토어 연말연시 할인, 3% 쿠폰 또는 지정 제품 최대 50만원 할인 | is보험 토크</title>
+      <link>https://news.google.com/rss/articles/CBMiYkFVX3lxTFBQUGpyUkpzRjVESE1USl9pMC1kRmt6SG0xU2VWbnVoaVZ4RnBVVDFneFdBZDhfQzBZVHhpT3pUUlJidmYtRTBjb3RCU3dwX3lIQWoyMmxCSWRRbS1uMXdiNkNR?oc=5</link>
+      <guid isPermaLink="false">gnews-it-sale:3dwX3lIQWoyMmxCSWRRbS1uMXdiNkNR?oc=5</guid>
+      <pubDate>Fri, 01 Jan 2027 06:05:27 GMT</pubDate>
+      <category>쿠폰·혜택</category>
+      <description>방식: 보도자료·기사 | 출처: IT·전자 특가 뉴스</description>
+    </item>
+    <item>
+      <title>[핫딜] 가격인하) GMKtec G3S ($129.36) FIREBAT R2 3501U($111.17/무료) 3250U 8GB($186.48/무료)) · $129.36</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110482</link>
       <guid isPermaLink="false">ppomppu-ali:110482</guid>
       <pubDate>Fri, 01 Jan 2027 05:58:22 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $111.17 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <category>핫딜</category>
+      <description>가격: $129.36 (약 18.8만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [ok케시백] gs25 퀴즈 15p</title>
@@ -57,12 +73,12 @@
       <description>가격: 8만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 블랙야크 귀달이 패딩캡 2BYHTF4911 (18,550원/무료) · 18,550원</title>
+      <title>[핫딜] 블랙야크 귀달이 패딩캡 2BYHTF4911 (18,550원/3,000원) · 18,550원</title>
       <link>https://www.lotteon.com/p/product/PD71250033</link>
       <guid isPermaLink="false">ppomppu-hotdeal:760000</guid>
       <pubDate>Fri, 01 Jan 2027 05:30:50 GMT</pubDate>
       <category>패션·뷰티</category>
-      <description>가격: 18,550원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <description>가격: 18,550원 | 배송비 +3,000원 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[IT 초특가] 독거미 AULA KUNLUN L5 듀얼8K 블루투스 햅틱 무선 게이밍 마우스(52,900원/무료) · 52,900원</title>
@@ -97,7 +113,7 @@
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
-      <title>[기프티콘] KB모바일 리브랜딩 기념 응원댓글 이벤트</title>
+      <title>[기프티콘] [KB모바일] 리브랜딩 기념 응원댓글 이벤트</title>
       <link>https://m.kbmobile.com/biz/event/ongoing-detailed/01/EVT0001959/684a0c1b8a00</link>
       <guid isPermaLink="false">ppomppu-event:108738</guid>
       <pubDate>Fri, 01 Jan 2027 05:04:43 GMT</pubDate>
@@ -135,6 +151,14 @@
       <pubDate>Fri, 01 Jan 2027 04:58:21 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [미니PC] FIREBAT R2 3501U($111), GMKtec G10 ($106)/무료 · $111</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110475</link>
+      <guid isPermaLink="false">ppomppu-ali:110475</guid>
+      <pubDate>Fri, 01 Jan 2027 04:56:35 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $111 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 더미식 밥향이 살아있는 백미밥 190g 24개 (9,980원/무료) · 9,980원</title>
@@ -199,14 +223,6 @@
       <pubDate>Fri, 01 Jan 2027 04:32:55 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 349,310원 | 무료배송 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 미니PC 5종) FIREBAT R2 3501U($111) GMKtec G10 ($106) 3250U 8GB($186) · $111</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110473</link>
-      <guid isPermaLink="false">ppomppu-ali:110473</guid>
-      <pubDate>Fri, 01 Jan 2027 04:21:27 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $111 (약 16.1만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 특대 나주배 가정용 5kg (5-7과) (14,160원/무료) · 14,160원</title>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 02:36:05 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 20,207원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 삼성전자 비스포크 2026 ai스팀 로봇청소기 (990,994원/무료) · 990,994원</title>
-      <link>https://smartstore.naver.com/ecot/products/13326306844</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759974</guid>
-      <pubDate>Fri, 01 Jan 2027 02:33:49 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 990,994원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 삼겹살 1kg 구이용/수육용 (9,980원/네멤무료) · 9,980원</title>
-      <link>https://smartstore.naver.com/kmeatstore/products/8326841043</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759973</guid>
-      <pubDate>Fri, 01 Jan 2027 02:31:52 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,980원 | 네멤 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
