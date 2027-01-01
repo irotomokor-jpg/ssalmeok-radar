@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2027. 01. 02. 07:19` · 수집 소스 `37/37` 정상 · 라이브 `825건` (IT 초특가 `26` · 기프티콘 `49` · 금융·코인 `25`)
+> **실시간 현황** · 마지막 갱신: `2027. 01. 02. 07:29` · 수집 소스 `37/37` 정상 · 라이브 `822건` (IT 초특가 `26` · 기프티콘 `48` · 금융·코인 `25`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -26,10 +26,10 @@
 | 이벤트명 | 경품 · 방식 | 마감 |
 |---|---|---|
 | [[Seagate] Seagate Expansion Desktop USB-C 댓글 이벤트! (~](https://event.danawa.com/seagate1_261231) | 네이버페이 포인트 1만원권 | ~1/6 |
-| [[카카오페이] 선착순 2천원 할인 타겟쿠폰 (12/30)](https://bbs.ruliweb.com/market/board/1020/read/110273) | 웹페이지 응모 | 진행중 |
 | [[잘만테크] 잘만 ALPHA3 SE A36 (블랙) 룰렛! (~1/6)](https://event.danawa.com/zalmanc_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
 | [[잘만테크] 잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛! (~1/6](https://event.danawa.com/zalmanb_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
 | [[잘만테크] 잘만 CHRONIX V3 (블랙) 룰렛! (~1/6)](https://event.danawa.com/zalmana_261231) | CU 모바일 상품권 1만원권 | ~1/6 |
+| [[디지털에볼루션] [질병청 #이벤트] 성장일기 10부 OX 퀴즈 이벤트 (~01/07)](https://youtu.be/Uo72zpqwnMk?si=cvVouxOaEGJcyfIn) | 20명 추첨 · 크리스피 크림 (오리지널 글레이즈드+아메리카노) | ~01/07 |
 <!-- LIVE_BOARD_END -->
 
 ---
