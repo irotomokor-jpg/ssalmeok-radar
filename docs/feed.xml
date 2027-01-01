@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 05:08:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 05:26:06 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 미국내수용 테라브레스 마일드 민트 473ml 6병 (68,920원/무료) · 68,920원</title>
+      <link>https://www.lotteon.com/p/product/LO2665208024</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759998</guid>
+      <pubDate>Fri, 01 Jan 2027 05:17:25 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 68,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[IT 초특가] 알리특가) 프로젝터 M800($83.36) 아수스 공유기($104.46) 이튼울프 S3($34.77) · $83.36</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110478</link>
@@ -17,12 +25,20 @@
       <description>가격: $83.36 (약 12.1만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
-      <title>[핫딜] 스파클 생수, 무라벨, 2L 24개 (9592원/무료) · 9,592원</title>
+      <title>[핫딜] 스파클 생수, 무라벨, 2L 24개 (9,592원/무료) · 9,592원</title>
       <link>https://toss.shopping/t/56199215</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759997</guid>
       <pubDate>Fri, 01 Jan 2027 05:07:07 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 9,592원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 매일 브랜드뽑기 10원(14시 오픈)</title>
+      <link>https://campaign2.naver.com/npay/branddraw/?from=pointtab</link>
+      <guid isPermaLink="false">ppomppu-coupon:122580</guid>
+      <pubDate>Fri, 01 Jan 2027 05:06:55 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
       <title>[기프티콘] KB모바일 리브랜딩 기념 응원댓글 이벤트</title>
@@ -50,7 +66,7 @@
     </item>
     <item>
       <title>[IT 초특가] UM2 200W PPS 접지 초고속 멀티 충전기(3.8만), 65W 초고속 멀티 충전기(1.9만), 200W LED 디스플레이 접지 멀티 충전기(6.9만) /무배 · 3.8만원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3x5wLFn</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110476</link>
       <guid isPermaLink="false">ppomppu-ali:110476</guid>
       <pubDate>Fri, 01 Jan 2027 04:58:45 GMT</pubDate>
       <category>모바일·충전</category>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 02:22:31 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 2,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 젝시믹스 새해 운동복 기획전, 10% 쿠폰과 카카오페이머니 할인 | is보험 토크</title>
-      <link>https://news.google.com/rss/articles/CBMiYkFVX3lxTE5WNlRQd0ItRWVTN1lFOEhBdEY4MXNOaVRVY0dPdkI4eXZpV1cwaHVScjNreDhydVlXakxndV9pbUlIUkZUbDRGSWtINURBckl5NHlHTFdwX25JN3lTa1lxek9B?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:URBckl5NHlHTFdwX25JN3lTa1lxek9B?oc=5</guid>
-      <pubDate>Fri, 01 Jan 2027 02:17:01 GMT</pubDate>
-      <category>쿠폰·혜택</category>
-      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 지마켓) 난각번호1번 무항생제 유정란 60구(18,940원,무배) · 18,940원</title>
-      <link>https://link.gmarket.co.kr/OSBq0brfEB</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759969</guid>
-      <pubDate>Fri, 01 Jan 2027 02:13:39 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 18,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
