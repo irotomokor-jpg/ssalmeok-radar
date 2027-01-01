@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T03:38:21.047Z",
+  "updatedAt": "2027-01-01T03:48:21.651Z",
   "counts": {
-    "total": 851,
-    "ended": 108,
+    "total": 854,
+    "ended": 109,
     "noThumb": 102,
-    "withEntryUrl": 626,
-    "withSubLinks": 137,
-    "withAiNote": 221,
-    "aiUntil": 4,
+    "withEntryUrl": 628,
+    "withSubLinks": 139,
+    "withAiNote": 223,
+    "aiUntil": 5,
     "aiEnded": 4,
     "endDoubt": 8,
     "groupOf": 3,
@@ -56,7 +56,7 @@
     },
     {
       "sourceId": "ppomppu-event",
-      "count": 5
+      "count": 4
     }
   ],
   "issues": {
