@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T10:09:47.327Z",
+  "updatedAt": "2027-01-01T10:19:47.339Z",
   "counts": {
     "total": 823,
     "ended": 106,
     "noThumb": 94,
     "withEntryUrl": 600,
-    "withSubLinks": 136,
-    "withAiNote": 243,
+    "withSubLinks": 137,
+    "withAiNote": 245,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 9,
@@ -28,7 +28,7 @@
     },
     {
       "sourceId": "ppomppu-coupon",
-      "count": 10
+      "count": 9
     },
     {
       "sourceId": "gnews-pay-point",
