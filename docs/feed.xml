@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 18:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [신한슈퍼SOL] 출석 퀴즈 정답 1/2</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122603</link>
+      <guid isPermaLink="false">ppomppu-coupon:122603</guid>
+      <pubDate>Fri, 01 Jan 2027 18:00:15 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] 백화점 월첫세일 LG 트롬 워시타워 W20WANQ 초특가 / 217만원대 · 217만원대</title>
       <link>https://item.gmarket.co.kr/Item?spm=gmktpc.searchlist_minishop.0.0.3a3652eaonImDo&amp;goodsCode=4886146415</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:59:44 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $13 (약 1.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 최저가) 27년형 일월 극세사 초절전형 탄소 카본 전기매트(3.9만), 일월 카본 탐소 밍크 온열 블랭킷(5.3만) 2개(8.4만) · 3.9만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110557</link>
-      <guid isPermaLink="false">ppomppu-ali:110557</guid>
-      <pubDate>Fri, 01 Jan 2027 14:59:37 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 3.9만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
