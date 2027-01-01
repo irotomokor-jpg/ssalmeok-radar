@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T16:19:47.379Z",
+  "updatedAt": "2027-01-01T16:29:47.484Z",
   "counts": {
     "total": 823,
     "ended": 91,
     "noThumb": 87,
-    "withEntryUrl": 595,
-    "withSubLinks": 141,
+    "withEntryUrl": 594,
+    "withSubLinks": 142,
     "withAiNote": 256,
     "aiUntil": 8,
     "aiEnded": 7,

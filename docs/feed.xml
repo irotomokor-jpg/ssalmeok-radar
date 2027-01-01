@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [요기요] 랜덤포인트 최대 만원(0/0)</title>
+      <link>https://ws.yogiyo.co.kr/vwgmbih</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760080</guid>
+      <pubDate>Fri, 01 Jan 2027 16:29:42 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[IT 초특가] [이어폰 특가] 베이스어스 MC2 Air ($23) XC1 오픈형 ($62) XH1 헤드폰 ($66) · $23</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110565</link>
@@ -18,7 +26,7 @@
     </item>
     <item>
       <title>[IT 초특가] [역대급] 베이스어스 45W 미니 보조배터리, 10000mAh ($18.14) 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료 · $18.14</title>
-      <link>https://s.click.aliexpress.com/e/./_c3AvLaKs</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110564</link>
       <guid isPermaLink="false">ppomppu-ali:110564</guid>
       <pubDate>Fri, 01 Jan 2027 16:12:21 GMT</pubDate>
       <category>모바일·충전</category>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:56:42 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 4.6만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] LED 차이슨 BLDC 13단계 온도조절 드라이기(31,700원/무료) · 31,700원</title>
-      <link>https://itempage3.auction.co.kr/detailview.aspx?itemno=F748963159</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760066</guid>
-      <pubDate>Fri, 01 Jan 2027 14:55:08 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 31,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
