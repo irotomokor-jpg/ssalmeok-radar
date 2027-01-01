@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T14:59:47.366Z",
+  "updatedAt": "2027-01-01T15:09:47.425Z",
   "counts": {
-    "total": 821,
-    "ended": 106,
-    "noThumb": 94,
-    "withEntryUrl": 593,
+    "total": 816,
+    "ended": 90,
+    "noThumb": 90,
+    "withEntryUrl": 587,
     "withSubLinks": 142,
-    "withAiNote": 263,
+    "withAiNote": 256,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 7,
     "groupOf": 4,
-    "pastMatched": 89,
+    "pastMatched": 86,
     "priceBadge": 5,
-    "unitText": 178,
+    "unitText": 177,
     "unitCheap": 13,
     "picksLive": 8
   },
@@ -27,20 +27,16 @@
       "count": 10
     },
     {
-      "sourceId": "ppomppu-coupon",
-      "count": 9
-    },
-    {
       "sourceId": "gnews-pay-point",
       "count": 8
     },
     {
-      "sourceId": "ruliweb-hotdeal",
+      "sourceId": "ppomppu-coupon",
       "count": 7
     },
     {
-      "sourceId": "ppomppu-money",
-      "count": 6
+      "sourceId": "ruliweb-hotdeal",
+      "count": 7
     },
     {
       "sourceId": "gnews-finance-event",
@@ -55,7 +51,11 @@
       "count": 5
     },
     {
-      "sourceId": "ppomppu-event",
+      "sourceId": "ppomppu-money",
+      "count": 5
+    },
+    {
+      "sourceId": "gnews-crypto-event",
       "count": 3
     }
   ],
