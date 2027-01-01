@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 아산스파비스 1인 종일권 (23,800원/무료) · 23,800원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2845069885</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760038</guid>
+      <pubDate>Fri, 01 Jan 2027 10:55:54 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 23,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 윤기봉 농가 대추방울토마토 2kg (8,280원/무료) · 8,280원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4780838614</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 07:43:42 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 11만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] ABIR 무선 진공청소기($77), 창문 청소기($72), K30 로봇청소기($141)/무료 · $77</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110496</link>
-      <guid isPermaLink="false">ppomppu-ali:110496</guid>
-      <pubDate>Fri, 01 Jan 2027 07:42:33 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: $77 (약 11.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
