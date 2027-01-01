@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2027-01-01T10:29:47.336Z",
+  "updatedAt": "2027-01-01T10:39:47.370Z",
   "counts": {
-    "total": 819,
+    "total": 820,
     "ended": 106,
-    "noThumb": 93,
+    "noThumb": 94,
     "withEntryUrl": 595,
     "withSubLinks": 138,
-    "withAiNote": 242,
+    "withAiNote": 244,
     "aiUntil": 7,
     "aiEnded": 7,
-    "endDoubt": 9,
+    "endDoubt": 8,
     "groupOf": 4,
     "pastMatched": 90,
     "priceBadge": 6,
-    "unitText": 182,
+    "unitText": 181,
     "unitCheap": 10,
-    "picksLive": 7
+    "picksLive": 8
   },
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 15
+      "count": 16
     },
     {
       "sourceId": "gnews-it-sale",
