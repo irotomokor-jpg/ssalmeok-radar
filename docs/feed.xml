@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [비데 7종] 이누스 건조 방수 비데(11만) 아메라칸스탠다드 AI 아쿠아히트2(16만)/무료 · 11만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110495</link>
+      <guid isPermaLink="false">ppomppu-ali:110495</guid>
+      <pubDate>Fri, 01 Jan 2027 07:39:00 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 11만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [홈플러스 익스] 만감류 각 5천원 할인 (해풍맞고자란밀감 2.5kg 9,900원 / 3만원 무배) · 9,900원</title>
+      <link>https://mfront.homeplus.co.kr/exhibit?promoNo=21256&amp;storeType=EXP</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760008</guid>
+      <pubDate>Fri, 01 Jan 2027 07:36:29 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[IT 초특가] 배터리 특가) 벤션 CCC인증 45W 2만mAh($13) 베이스어스 미니 45W 1만mAh($18) · $13</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110494</link>
+      <guid isPermaLink="false">ppomppu-ali:110494</guid>
+      <pubDate>Fri, 01 Jan 2027 07:35:51 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $13 (약 1.9만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] [샥즈특가] SHOKZ OpenRun Air($71), SHOKZ T511 Openfit Air($69), 오픈런 프로2($117),무료 · $71</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110493</link>
@@ -39,14 +63,6 @@
       <pubDate>Fri, 01 Jan 2027 06:59:47 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] 비데 7종 특가) 이누스 건조 방수 비데(11만) 아메라칸스탠다드 AI 아쿠아히트2 (16만) · 11만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110490</link>
-      <guid isPermaLink="false">ppomppu-ali:110490</guid>
-      <pubDate>Fri, 01 Jan 2027 06:55:43 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 11만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) 숨 각티슈 280매 12각(12,773원)/무료 · 16,998원</title>
@@ -201,14 +217,6 @@
       <description>가격: 21,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[IT 초특가] [역대급] 벤션 CCC인증 45W 2만mAh ($13) 베이스어스 미니 45W 1만mAh ($18) /무료 · $13</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110480</link>
-      <guid isPermaLink="false">ppomppu-ali:110480</guid>
-      <pubDate>Fri, 01 Jan 2027 05:40:59 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $13 (약 1.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
       <title>[핫딜] 청소기 특가) 유원트 Uwant V500 Ultra 자동먼지비움($111) 홈리아 BLDC 무선청소기(8만) 클린스테이션(12만) · 8만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110479</link>
       <guid isPermaLink="false">ppomppu-ali:110479</guid>
@@ -247,6 +255,14 @@
       <pubDate>Fri, 01 Jan 2027 05:08:04 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: $83.36 (약 12.1만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 스파클 생수, 무라벨, 2L 24개 (9,592원/무료) · 9,592원</title>
+      <link>https://toss.shopping/t/56199215</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759997</guid>
+      <pubDate>Fri, 01 Jan 2027 05:07:07 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 9,592원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] [네이버페이] 매일 브랜드뽑기 10원(14시 오픈)</title>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 03:26:46 GMT</pubDate>
       <category>생활용품</category>
       <description>출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 대천김 곱창김 캔김 25g 8캔 선물세트 (30,990원/무료) · 30,990원</title>
-      <link>https://www.lotteon.com/p/product/LO2792319059</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759985</guid>
-      <pubDate>Fri, 01 Jan 2027 03:24:57 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 30,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 모둠순대 (토종 김치 두부) 450g 1+1(총 2팩) (9,490원/무배) · 9,490원</title>
-      <link>https://m.gmarket.co.kr/vi/product/3491150081</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759984</guid>
-      <pubDate>Fri, 01 Jan 2027 03:22:48 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,490원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
