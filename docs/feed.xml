@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 04:18:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 04:28:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 미니PC 5종) FIREBAT R2 3501U($111) GMKtec G10 ($106) 3250U 8GB($186) · $111</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110473</link>
+      <guid isPermaLink="false">ppomppu-ali:110473</guid>
+      <pubDate>Fri, 01 Jan 2027 04:21:27 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $111 (약 16.1만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 특대 나주배 가정용 5kg (5-7과) (14,160원/무료) · 14,160원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4953202623</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759992</guid>
+      <pubDate>Fri, 01 Jan 2027 04:19:22 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 14,160원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] CJ 비비고 얇은피 큰채소가득 만두 고기양배추 1KG 2개 + 고기꽈리고추1개 (21,300원/무료) · 21,300원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4801052706</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 01:33:08 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 7,960원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 벌교 새꼬막 3kg + 3kg (12,650원/무료배송) · 12,650원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4954147173</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759960</guid>
-      <pubDate>Fri, 01 Jan 2027 01:32:23 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,650원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [ZEUSLAP+이어폰] 18.5인치 $71.8, 16인치 2.5K $100/ETENWOLF V4 $29/Baseus Mc2 $23.8 · $71.8</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110457</link>
-      <guid isPermaLink="false">ppomppu-ali:110457</guid>
-      <pubDate>Fri, 01 Jan 2027 01:25:41 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $71.8 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
