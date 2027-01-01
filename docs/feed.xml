@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 14:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 에디파이어 컴포베이스 이어버드($28), 유선 이어버드 C타입($8)외/무료 · $28</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110542</link>
+      <guid isPermaLink="false">ppomppu-ali:110542</guid>
+      <pubDate>Fri, 01 Jan 2027 14:17:00 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 토탈워: 워해머 3 최초 90% 할인 (6,000원/무료) · 6,000원</title>
+      <link>https://store.steampowered.com/app/1142710/Total_War_WARHAMMER_III/</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760063</guid>
+      <pubDate>Fri, 01 Jan 2027 14:10:54 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 6,000원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [샥즈특가] SHOKZ OpenRun Air($71), SHOKZ T511 Openfit Air($69), 오픈런 프로2($117),무료 · $71</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110541</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 10:34:33 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 7.6만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 2027년 신년 가전 할인…하이마트·삼성전자 어디서 사면 더 저렴할까</title>
-      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE9oazQyLUdfVjVNVlo2NWN4blhlaVVnLXV6NFZva2Ytd1NwQ3hET2lSOFRWRXBWd2xoc2JvSmhpOWVCS2xZM3RFRF9tcllOSFQ5Sldtd3JBYzU1NnUwRDVyTjA2aXV0Rzd2WUhNNzRjSQ?oc=5</link>
-      <guid isPermaLink="false">gnews-brand-it:1NnUwRDVyTjA2aXV0Rzd2WUhNNzRjSQ?oc=5</guid>
-      <pubDate>Fri, 01 Jan 2027 10:34:20 GMT</pubDate>
-      <category>핫딜</category>
-      <description>방식: 보도자료·기사 | 출처: 브랜드 IT 프로모션 뉴스</description>
-    </item>
-    <item>
-      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
-      <link>https://event.danawa.com/dpg1_261223</link>
-      <guid isPermaLink="false">danawa-official:51180</guid>
-      <pubDate>Fri, 01 Jan 2027 10:29:47 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
