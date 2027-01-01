@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T15:19:47.371Z",
+  "updatedAt": "2027-01-01T15:29:47.384Z",
   "counts": {
-    "total": 819,
-    "ended": 88,
-    "noThumb": 88,
-    "withEntryUrl": 590,
+    "total": 816,
+    "ended": 91,
+    "noThumb": 85,
+    "withEntryUrl": 586,
     "withSubLinks": 140,
-    "withAiNote": 258,
+    "withAiNote": 253,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 7,
     "groupOf": 4,
-    "pastMatched": 87,
+    "pastMatched": 88,
     "priceBadge": 5,
-    "unitText": 177,
+    "unitText": 179,
     "unitCheap": 13,
     "picksLive": 8
   },
@@ -32,7 +32,7 @@
     },
     {
       "sourceId": "ruliweb-hotdeal",
-      "count": 6
+      "count": 7
     },
     {
       "sourceId": "gnews-finance-event",
@@ -51,12 +51,12 @@
       "count": 5
     },
     {
-      "sourceId": "ppomppu-coupon",
+      "sourceId": "meeco-price",
       "count": 4
     },
     {
-      "sourceId": "meeco-price",
-      "count": 4
+      "sourceId": "gnews-crypto-event",
+      "count": 3
     }
   ],
   "issues": {
