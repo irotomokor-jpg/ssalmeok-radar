@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 윤기봉 농가 대추방울토마토 2kg (8,280원/무료) · 8,280원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4780838614</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760037</guid>
+      <pubDate>Fri, 01 Jan 2027 10:44:42 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 8,280원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [특가총정리]FIREBAT R2 3501U($103),UWANT침구청소기($35), UWANT V500 Ultra($114),GMKtec G3S 8G/128G($135), /무료 · $103</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110517</link>
+      <guid isPermaLink="false">ppomppu-ali:110517</guid>
+      <pubDate>Fri, 01 Jan 2027 10:41:02 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: $103 (약 14.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[기프티콘] [디지털에볼루션] [질병청 #이벤트] 성장일기 10부 OX 퀴즈 이벤트 (~01/07)</title>
       <link>https://youtu.be/Uo72zpqwnMk?si=cvVouxOaEGJcyfIn</link>
@@ -26,7 +42,7 @@
     </item>
     <item>
       <title>[핫딜] [코인딜]한예지 천열펄프 3겹 화장지 30롤 3팩 20m(2.2만),한예지 셰프 키친타월 130매 6롤 2팩(1만)/무료 · 2.2만원</title>
-      <link>https://s.click.aliexpress.com/e/./_c4TJnoMi</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110515</link>
       <guid isPermaLink="false">ppomppu-ali:110515</guid>
       <pubDate>Fri, 01 Jan 2027 10:38:30 GMT</pubDate>
       <category>생활용품</category>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 07:42:33 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: $77 (약 11.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [홈플러스 익스] 만감류 각 5천원 할인 (해풍맞고자란밀감 2.5kg 9,900원 / 3만원 무배) · 9,900원</title>
-      <link>https://mfront.homeplus.co.kr/exhibit?promoNo=21256&amp;storeType=EXP</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760008</guid>
-      <pubDate>Fri, 01 Jan 2027 07:36:29 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [샥즈특가] SHOKZ OpenRun Air($71), SHOKZ T511 Openfit Air($69), 오픈런 프로2($117),무료 · $71</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110493</link>
-      <guid isPermaLink="false">ppomppu-ali:110493</guid>
-      <pubDate>Fri, 01 Jan 2027 07:19:12 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $71 (약 10.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
