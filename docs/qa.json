@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T08:59:47.411Z",
+  "updatedAt": "2027-01-01T09:09:47.418Z",
   "counts": {
-    "total": 831,
-    "ended": 108,
-    "noThumb": 94,
-    "withEntryUrl": 604,
-    "withSubLinks": 141,
-    "withAiNote": 241,
+    "total": 827,
+    "ended": 106,
+    "noThumb": 95,
+    "withEntryUrl": 600,
+    "withSubLinks": 140,
+    "withAiNote": 240,
     "aiUntil": 7,
     "aiEnded": 6,
     "endDoubt": 9,
     "groupOf": 4,
     "pastMatched": 83,
     "priceBadge": 6,
-    "unitText": 180,
+    "unitText": 179,
     "unitCheap": 10,
     "picksLive": 8
   },
@@ -23,12 +23,12 @@
       "count": 15
     },
     {
-      "sourceId": "ppomppu-coupon",
+      "sourceId": "gnews-it-sale",
       "count": 10
     },
     {
-      "sourceId": "gnews-it-sale",
-      "count": 9
+      "sourceId": "ppomppu-coupon",
+      "count": 10
     },
     {
       "sourceId": "gnews-pay-point",

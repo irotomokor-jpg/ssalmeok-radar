@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [미니PC] FIREBAT R2 3501U($111), GMKtec G10 ($106)/무료 · $111</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110505</link>
+      <guid isPermaLink="false">ppomppu-ali:110505</guid>
+      <pubDate>Fri, 01 Jan 2027 09:07:46 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $111 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 터치 고농축 아토캡파우치 라벤더 캡슐세제 8g 120개입 (6,900원/무배) · 6,900원</title>
       <link>https://store.kakao.com/honestone/products/493090647</link>
@@ -103,6 +111,14 @@
       <pubDate>Fri, 01 Jan 2027 08:15:42 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $6.52 (약 9,000원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 전남광주통합특별시, 지역사랑상품권 3조1000억원 발행…명절 최대 19% 할인</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE5ySUtzbEEyU0dTVVV1OUxqcHZhSEw1OURZeFhvUDFyZmo5ZHpWMkZhSE84enFxRW9PMTJqQU9HZ1cwR2VfYzhIX2hBVk5ia1BuS3lNRjcwWVQxWFlKTjNWSVpJMkxzZlViT3ZF?oc=5</link>
+      <guid isPermaLink="false">gnews-it-sale:jcwWVQxWFlKTjNWSVpJMkxzZlViT3ZF?oc=5</guid>
+      <pubDate>Fri, 01 Jan 2027 08:15:34 GMT</pubDate>
+      <category>핫딜</category>
+      <description>방식: 보도자료·기사 | 출처: IT·전자 특가 뉴스</description>
     </item>
     <item>
       <title>[핫딜] SNS대란템 때민듯 시원한 딜라이드일루이 샤워타월 (15,700원/무료) · 15,700원</title>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 05:07:07 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 9,592원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 매일 브랜드뽑기 10원(14시 오픈)</title>
-      <link>https://campaign2.naver.com/npay/branddraw/?from=pointtab</link>
-      <guid isPermaLink="false">ppomppu-coupon:122580</guid>
-      <pubDate>Fri, 01 Jan 2027 05:06:55 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[기프티콘] [KB모바일] 리브랜딩 기념 응원댓글 이벤트</title>
-      <link>https://m.kbmobile.com/biz/event/ongoing-detailed/01/EVT0001959/684a0c1b8a00</link>
-      <guid isPermaLink="false">ppomppu-event:108738</guid>
-      <pubDate>Fri, 01 Jan 2027 05:04:43 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>방식: 댓글·공유 응모 | 출처: 뽐뿌 이벤트</description>
     </item>
   </channel>
 </rss>
