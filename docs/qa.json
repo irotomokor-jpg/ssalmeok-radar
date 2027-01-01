@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-31T23:58:21.012Z",
+  "updatedAt": "2027-01-01T00:08:21.001Z",
   "counts": {
-    "total": 874,
+    "total": 877,
     "ended": 99,
     "noThumb": 111,
-    "withEntryUrl": 655,
-    "withSubLinks": 135,
-    "withAiNote": 206,
+    "withEntryUrl": 656,
+    "withSubLinks": 136,
+    "withAiNote": 207,
     "aiUntil": 2,
     "aiEnded": 4,
     "endDoubt": 9,
-    "groupOf": 3,
-    "pastMatched": 84,
+    "groupOf": 4,
+    "pastMatched": 82,
     "priceBadge": 9,
-    "unitText": 198,
+    "unitText": 196,
     "unitCheap": 8,
     "picksLive": 9
   },
   "topNoThumbSources": [
     {
-      "sourceId": "ppomppu-coupon",
+      "sourceId": "gnews-brand-it",
       "count": 14
     },
     {
-      "sourceId": "gnews-brand-it",
-      "count": 13
+      "sourceId": "ppomppu-coupon",
+      "count": 14
     },
     {
       "sourceId": "gnews-finance-event",
@@ -44,7 +44,7 @@
     },
     {
       "sourceId": "ppomppu-money",
-      "count": 8
+      "count": 7
     },
     {
       "sourceId": "eventskr-main",
