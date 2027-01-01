@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 지오다노 026952 퍼펙트 긴팔티. 10810원 무배 · 10,810원</title>
+      <link>https://link.gmarket.co.kr/6cuO2rxZx</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760019</guid>
+      <pubDate>Fri, 01 Jan 2027 08:30:45 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 10,810원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 컬럼비아 남성 그레이트 하트 마운틴 하프집 티셔츠 (30,150원/무료) · 30,150원</title>
       <link>https://www.lotteon.com/p/product/PD68851210?mall_no=1</link>
@@ -113,12 +121,12 @@
       <description>가격: 2,027원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[기프티콘] Magcubic 프로젝터 M800($85.8/무료) HY300 ($29.82/무료) 삭스 오픈닷 ONE E310($116.33/무료) · $85.8</title>
+      <title>[기프티콘] 실링팬 42 ($22.11/무료) Magcubic 프로젝터 M800($85.8/무료) HY300 ($29.82/무료) · $22.11</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110498</link>
       <guid isPermaLink="false">ppomppu-ali:110498</guid>
       <pubDate>Fri, 01 Jan 2027 08:03:57 GMT</pubDate>
       <category>기프티콘·응모</category>
-      <description>가격: $85.8 (약 12.4만원) | 무료배송 | 방식: 구매 후 응모 | 마감: ~1/7 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: $22.11 (약 3.2만원) | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 연육80% 부산 다대포 봉어묵 2kg (12,850원/무료) · 12,850원</title>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 04:56:35 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: $111 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 더미식 밥향이 살아있는 백미밥 190g 24개 (9,980원/무료) · 9,980원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4726267568</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759995</guid>
-      <pubDate>Fri, 01 Jan 2027 04:51:36 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 9,980원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
