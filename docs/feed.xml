@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] [이어폰 특가] 베이스어스 MC2 Air ($23) XC1 오픈형 ($62) XH1 헤드폰 ($66) · $23</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110565</link>
+      <guid isPermaLink="false">ppomppu-ali:110565</guid>
+      <pubDate>Fri, 01 Jan 2027 16:13:05 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[IT 초특가] [역대급] 베이스어스 45W 미니 보조배터리, 10000mAh ($18.14) 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료 · $18.14</title>
+      <link>https://s.click.aliexpress.com/e/./_c3AvLaKs</link>
+      <guid isPermaLink="false">ppomppu-ali:110564</guid>
+      <pubDate>Fri, 01 Jan 2027 16:12:21 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 국내산 한돈 뒷고기 500g 4팩 (16,440원/무배) · 16,440원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4901909647</link>
@@ -63,14 +79,6 @@
       <pubDate>Fri, 01 Jan 2027 15:36:04 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 32,640원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 베이스어스 45W 미니 보조배터리, 10000mAh ($18.14/무료) · $18.14</title>
-      <link>https://ko.aliexpress.com/item/1005010724501614.html</link>
-      <guid isPermaLink="false">ppomppu-ali:110563</guid>
-      <pubDate>Fri, 01 Jan 2027 15:33:34 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] [네이버페이] 혜택, 마이카 2원 받으세요</title>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:55:08 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 31,700원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 행운드림 화장지 3겹 30m 2팩 (16,998원) 고평량 물티슈 70매 10팩 (8,501원) 숨 각티슈 280매 12각(12,773원)/무료 · 16,998원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110548</link>
-      <guid isPermaLink="false">ppomppu-ali:110548</guid>
-      <pubDate>Fri, 01 Jan 2027 14:49:14 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
