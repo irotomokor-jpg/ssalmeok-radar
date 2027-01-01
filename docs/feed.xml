@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [비즈인] 알뜰요금제 평생 11GB+일2GB+3Mbps+밀리의서재(19,000원/무료) · 19,000원</title>
+      <link>https://bizinm.co.kr/view/plan/phone_plan_detail.aspx?AGCD=62b782cb0aed30a68ce8b3b1c16a5c17&amp;GDCD=100011</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760081</guid>
+      <pubDate>Fri, 01 Jan 2027 16:51:38 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 19,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] Split Fiction (33,600원, 40% 할인) · 33,600원</title>
       <link>https://store.steampowered.com/app/2001120/</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:58:24 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: $32 (약 4.6만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 롯데 23L 전자레인지 플랫형(7.6만), 아이닉 6L 올스텐 에어프라이어(6.6만), 홈리아 16L 올스텐 에어프라이어(7.3만) · 7.6만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110551</link>
-      <guid isPermaLink="false">ppomppu-ali:110551</guid>
-      <pubDate>Fri, 01 Jan 2027 14:57:52 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 7.6만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
