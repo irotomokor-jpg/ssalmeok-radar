@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 건국 멸균우유 200ml 48팩 (23,250원/무료) · 23,250원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=2394747590</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760002</guid>
+      <pubDate>Fri, 01 Jan 2027 06:24:37 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 23,250원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [특가 UGREEN 160W GaN 고속충전기 KR플러그($32), 100W($28), 200W($45), 300W($77) 등 · $32</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110483</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 02:41:14 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 3,860원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 보드레 구운계란 2판(20,207원)/보드레 촉촉 반숙란 30구 반숙란 1판(14,288원)/무료 · 20,207원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110461</link>
-      <guid isPermaLink="false">ppomppu-ali:110461</guid>
-      <pubDate>Fri, 01 Jan 2027 02:36:05 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 20,207원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
