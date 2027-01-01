@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T12:39:47.375Z",
+  "updatedAt": "2027-01-01T12:49:47.537Z",
   "counts": {
     "total": 817,
-    "ended": 109,
-    "noThumb": 95,
+    "ended": 110,
+    "noThumb": 94,
     "withEntryUrl": 591,
     "withSubLinks": 140,
-    "withAiNote": 247,
+    "withAiNote": 249,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 9,
     "groupOf": 4,
-    "pastMatched": 88,
+    "pastMatched": 89,
     "priceBadge": 5,
-    "unitText": 180,
+    "unitText": 181,
     "unitCheap": 13,
     "picksLive": 8
   },
@@ -55,8 +55,8 @@
       "count": 5
     },
     {
-      "sourceId": "gnews-crypto-event",
-      "count": 4
+      "sourceId": "ppomppu-event",
+      "count": 3
     }
   ],
   "issues": {
