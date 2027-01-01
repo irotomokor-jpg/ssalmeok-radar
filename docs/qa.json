@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2027-01-01T03:58:21.046Z",
+  "updatedAt": "2027-01-01T04:08:21.033Z",
   "counts": {
-    "total": 853,
-    "ended": 109,
-    "noThumb": 103,
-    "withEntryUrl": 627,
+    "total": 854,
+    "ended": 111,
+    "noThumb": 101,
+    "withEntryUrl": 630,
     "withSubLinks": 138,
-    "withAiNote": 223,
-    "aiUntil": 5,
+    "withAiNote": 224,
+    "aiUntil": 6,
     "aiEnded": 4,
     "endDoubt": 8,
     "groupOf": 3,
     "pastMatched": 88,
     "priceBadge": 9,
-    "unitText": 187,
-    "unitCheap": 6,
+    "unitText": 188,
+    "unitCheap": 9,
     "picksLive": 8
   },
   "topNoThumbSources": [
@@ -24,18 +24,18 @@
     },
     {
       "sourceId": "ppomppu-coupon",
-      "count": 12
-    },
-    {
-      "sourceId": "gnews-pay-point",
-      "count": 9
-    },
-    {
-      "sourceId": "gnews-it-sale",
-      "count": 8
+      "count": 10
     },
     {
       "sourceId": "gnews-finance-event",
+      "count": 9
+    },
+    {
+      "sourceId": "gnews-pay-point",
+      "count": 8
+    },
+    {
+      "sourceId": "gnews-it-sale",
       "count": 8
     },
     {
