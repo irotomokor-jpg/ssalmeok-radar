@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T07:39:47.334Z",
+  "updatedAt": "2027-01-01T07:49:47.348Z",
   "counts": {
-    "total": 841,
+    "total": 840,
     "ended": 111,
-    "noThumb": 96,
-    "withEntryUrl": 616,
-    "withSubLinks": 140,
-    "withAiNote": 233,
+    "noThumb": 95,
+    "withEntryUrl": 614,
+    "withSubLinks": 142,
+    "withAiNote": 235,
     "aiUntil": 6,
     "aiEnded": 6,
     "endDoubt": 9,
     "groupOf": 5,
     "pastMatched": 85,
     "priceBadge": 7,
-    "unitText": 189,
+    "unitText": 188,
     "unitCheap": 10,
     "picksLive": 8
   },
@@ -35,15 +35,15 @@
       "count": 8
     },
     {
-      "sourceId": "gnews-finance-event",
-      "count": 8
-    },
-    {
       "sourceId": "ruliweb-hotdeal",
       "count": 7
     },
     {
       "sourceId": "gnews-gifticon",
+      "count": 7
+    },
+    {
+      "sourceId": "gnews-finance-event",
       "count": 7
     },
     {

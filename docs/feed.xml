@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 비데특가) 이누스 직수건조 방수비데(11만), 아메리칸스탠다드 아쿠아2(15만), 아쿠아 히트2(17만) 등 · 11만원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110497</link>
+      <guid isPermaLink="false">ppomppu-ali:110497</guid>
+      <pubDate>Fri, 01 Jan 2027 07:43:42 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 11만원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] ABIR 무선 진공청소기($77), 창문 청소기($72), K30 로봇청소기($141)/무료 · $77</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110496</link>
+      <guid isPermaLink="false">ppomppu-ali:110496</guid>
+      <pubDate>Fri, 01 Jan 2027 07:42:33 GMT</pubDate>
+      <category>스마트가전·카메라</category>
+      <description>가격: $77 (약 11.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] [비데 7종] 이누스 건조 방수 비데(11만) 아메라칸스탠다드 AI 아쿠아히트2(16만)/무료 · 11만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110495</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 03:34:00 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: 122,280원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 커버낫 C 로고 숏 푸퍼 (76,500원/무료) · 76,500원</title>
-      <link>https://www.lotteon.com/p/product/LO2563872749</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759986</guid>
-      <pubDate>Fri, 01 Jan 2027 03:28:35 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 76,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [비데7종] 코나에코홈 노필터 9.2만/아메리칸스탠다드 AI 퓨어히트 17.8만</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110469</link>
-      <guid isPermaLink="false">ppomppu-ali:110469</guid>
-      <pubDate>Fri, 01 Jan 2027 03:26:46 GMT</pubDate>
-      <category>생활용품</category>
-      <description>출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
