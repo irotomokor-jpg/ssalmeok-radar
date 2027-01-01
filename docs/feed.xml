@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 21:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 21:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [WearOS] Vortex-Pro Hybrid Watch Face 일시 무료</title>
+      <link>https://play.google.com/store/apps/details?id=com.timecanvas.vortex.pro</link>
+      <guid isPermaLink="false">clien-jirum:19318639</guid>
+      <pubDate>Fri, 01 Jan 2027 21:47:44 GMT</pubDate>
+      <category>0원·무료</category>
+      <description>출처: 클리앙 알뜰구매</description>
+    </item>
     <item>
       <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크 (~1/2)</title>
       <link>https://event.danawa.com/dpg1_261218</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:00:00 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [행사] 올독큐브 iPlay 80 ($137), 샤오신패드11 ($132), GMKtec G3S 8G/128G($138)/무료 · $137</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110560</link>
-      <guid isPermaLink="false">ppomppu-ali:110560</guid>
-      <pubDate>Fri, 01 Jan 2027 14:59:57 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $137 (약 19.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
