@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] Split Fiction (33,600원, 40% 할인) · 33,600원</title>
+      <link>https://store.steampowered.com/app/2001120/</link>
+      <guid isPermaLink="false">steam:2001120</guid>
+      <pubDate>Fri, 01 Jan 2027 16:39:47 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 33,600원 | 마감: ~1/5 | 출처: 스팀 공식 대폭할인</description>
+    </item>
     <item>
       <title>[핫딜] [요기요] 랜덤포인트 최대 만원(0/0)</title>
       <link>https://ws.yogiyo.co.kr/vwgmbih</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:57:52 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 7.6만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 100%면 구스다운 이불($52), 국내산 대성쎌틱 탄소 전기요(4.6만)/무료 · 4.6만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110549</link>
-      <guid isPermaLink="false">ppomppu-ali:110549</guid>
-      <pubDate>Fri, 01 Jan 2027 14:56:42 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 4.6만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
