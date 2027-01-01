@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T18:29:47.373Z",
+  "updatedAt": "2027-01-01T18:39:47.393Z",
   "counts": {
     "total": 824,
     "ended": 90,
-    "noThumb": 87,
+    "noThumb": 86,
     "withEntryUrl": 594,
-    "withSubLinks": 143,
-    "withAiNote": 254,
+    "withSubLinks": 142,
+    "withAiNote": 253,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 7,
@@ -55,7 +55,7 @@
       "count": 5
     },
     {
-      "sourceId": "ppomppu-event",
+      "sourceId": "gnews-crypto-event",
       "count": 3
     }
   ],
