@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 11:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 덴티스테 플러스화이트프로치약 160g 3개+미니치약 1개 (24,160원/무료) · 24,160원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=1771421086</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760041</guid>
+      <pubDate>Fri, 01 Jan 2027 11:10:25 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 24,160원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 물에 녹는 휴지 3겹 롤 화장지 엠보싱 100% 천연펄프 30m 30롤 2팩 총 60롤 (13,900원/무료) · 13,900원</title>
       <link>https://www.11st.co.kr/products/9869612472</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 08:03:22 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 12,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 한촌 왕갈비탕 1kg 2팩 (21,290원/무료) · 21,290원</title>
-      <link>https://store.kakao.com/hanchon1982/products/245758521</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760011</guid>
-      <pubDate>Fri, 01 Jan 2027 08:02:19 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 21,290원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
