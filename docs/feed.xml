@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 01:18:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:28:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [ZEUSLAP] 18.5인치 $71.8, 15.6인치 $53.87,16인치 2.5K $100/ETENWOLF V4 $29 · $71.8</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110457</link>
+      <guid isPermaLink="false">ppomppu-ali:110457</guid>
+      <pubDate>Fri, 01 Jan 2027 01:25:41 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $71.8 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] [itch.io] Lord of Chaos (한국어 미지원) (0원 / 무료) · 무료</title>
       <link>https://hexnut-studios.itch.io/lord-of-chaos</link>
@@ -479,14 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 16:41:45 GMT</pubDate>
       <category>식품·음료</category>
       <description>무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[기프티콘] ASUS라우터($104.46/무료)Magcubic 프로젝터 M800($83.36/무료)이튼울프 S3 ($34.77/무료) · $104.46</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110451</link>
-      <guid isPermaLink="false">ppomppu-ali:110451</guid>
-      <pubDate>Thu, 31 Dec 2026 16:36:06 GMT</pubDate>
-      <category>기프티콘·응모</category>
-      <description>가격: $104.46 (약 15.1만원) | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
