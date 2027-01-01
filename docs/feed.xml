@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 고기고 곱하다 소곱창 160g+소스 30g (4,900원/무배) · 4,900원</title>
+      <link>https://store.kakao.com/gogigo0401/products/378395675</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760026</guid>
+      <pubDate>Fri, 01 Jan 2027 09:22:23 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 4,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 크리넥스 3겹 울트라클린 화이트 25MX30롤 2팩 화장지 (27,630원 / 무료) · 27,630원</title>
       <link>https://item.gmarket.co.kr/Item?goodsCode=1769391092</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 05:33:31 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 8만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 블랙야크 귀달이 패딩캡 2BYHTF4911 (18,550원/3,000원) · 18,550원</title>
-      <link>https://www.lotteon.com/p/product/PD71250033</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760000</guid>
-      <pubDate>Fri, 01 Jan 2027 05:30:50 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 18,550원 | 배송비 +3,000원 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
