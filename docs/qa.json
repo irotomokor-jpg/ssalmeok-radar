@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-01T08:09:47.385Z",
+  "updatedAt": "2027-01-01T08:19:47.331Z",
   "counts": {
-    "total": 832,
+    "total": 833,
     "ended": 109,
-    "noThumb": 94,
-    "withEntryUrl": 607,
-    "withSubLinks": 142,
-    "withAiNote": 240,
+    "noThumb": 93,
+    "withEntryUrl": 608,
+    "withSubLinks": 141,
+    "withAiNote": 242,
     "aiUntil": 7,
     "aiEnded": 6,
     "endDoubt": 10,
     "groupOf": 5,
-    "pastMatched": 85,
+    "pastMatched": 83,
     "priceBadge": 6,
-    "unitText": 184,
+    "unitText": 182,
     "unitCheap": 10,
     "picksLive": 8
   },
@@ -39,12 +39,12 @@
       "count": 7
     },
     {
-      "sourceId": "gnews-gifticon",
+      "sourceId": "eventskr-main",
       "count": 7
     },
     {
-      "sourceId": "eventskr-main",
-      "count": 7
+      "sourceId": "gnews-gifticon",
+      "count": 6
     },
     {
       "sourceId": "ppomppu-money",
