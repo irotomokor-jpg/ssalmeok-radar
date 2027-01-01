@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 22:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
+      <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6089600</link>
+      <guid isPermaLink="false">danawa-event:6089600</guid>
+      <pubDate>Fri, 01 Jan 2027 22:49:47 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
     <item>
       <title>[핫딜] 핫 홈 폴더블 스텝머신 실내 계단 오르기 운동기구 ($58)무배 · $58</title>
       <link>https://s.click.aliexpress.com/e/./_c3iWhcMG?aff_fcid=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;aff_fsk=_c43ZTv5&amp;aff_platform=api-new-link-generate&amp;sk=_c43ZTv5&amp;aff_trace_key=fa95f529f9eb4b7f9d567f3a3a2b5116-1775885332894-04464-_c43ZTv5&amp;terminal_id=b5d4d337f09b44b8bae43f5c32932b1f</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:00:48 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] SK T로밍, 크린터피아, 단꿈m 등 (&amp; 라이브, 운세, 보험, 랜덤)</title>
-      <link>https://ofw.adison.co/u/naverpay/ads/1323714</link>
-      <guid isPermaLink="false">ppomppu-coupon:122587</guid>
-      <pubDate>Fri, 01 Jan 2027 15:00:05 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
