@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T05:39:47.365Z",
+  "updatedAt": "2027-01-01T05:49:47.677Z",
   "counts": {
     "total": 852,
     "ended": 113,
-    "noThumb": 99,
+    "noThumb": 98,
     "withEntryUrl": 626,
-    "withSubLinks": 139,
-    "withAiNote": 232,
+    "withSubLinks": 140,
+    "withAiNote": 234,
     "aiUntil": 6,
     "aiEnded": 5,
     "endDoubt": 8,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 15
+      "count": 14
     },
     {
       "sourceId": "ppomppu-coupon",
