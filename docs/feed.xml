@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:18:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:28:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] BIOHAZARD requiem (45,490원, 43% 할인) · 45,490원</title>
+      <link>https://store.steampowered.com/app/3764200/</link>
+      <guid isPermaLink="false">steam:3764200</guid>
+      <pubDate>Fri, 01 Jan 2027 00:28:20 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 45,490원 | 마감: ~1/5 | 출처: 스팀 공식 대폭할인</description>
+    </item>
+    <item>
+      <title>[핫딜] [메가마트] 호주산 냉장 소 찜갈비 100g (1,990원/3,000원) · 1,990원</title>
+      <link>https://www.megamart.com/product/09005266</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759947</guid>
+      <pubDate>Fri, 01 Jan 2027 00:25:58 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 1,990원 | 배송비 +3,000원 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [요기요] 링크접속 할인 받기</title>
+      <link>https://ws.yogiyo.co.kr/ygmow97</link>
+      <guid isPermaLink="false">ppomppu-coupon:122573</guid>
+      <pubDate>Fri, 01 Jan 2027 00:18:13 GMT</pubDate>
+      <category>이벤트·혜택</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] 디스커버리 올리브 크롭 글로우 다운 숏패딩 (118,410원/무료) · 118,410원</title>
       <link>https://www.lotteon.com/p/product/LE1222887933</link>
@@ -321,14 +345,6 @@
       <description>가격: 9,820원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [에픽게임즈] PAYDAY 3 (0원 / 무료) · 무료</title>
-      <link>https://store.epicgames.com/p/payday-3</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759933</guid>
-      <pubDate>Thu, 31 Dec 2026 16:15:49 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
       <title>[IT 초특가] [역대급] 벤션 CCC인증 45W 2만mAh ($13) 베이스어스 미니 45W 1만mAh ($18) /무료 · $13</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110449</link>
       <guid isPermaLink="false">ppomppu-ali:110449</guid>
@@ -359,6 +375,14 @@
       <pubDate>Thu, 31 Dec 2026 16:07:22 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: $111 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [에픽게임즈] PAYDAY 3 (무료 배포)</title>
+      <link>https://store.epicgames.com/ko/p/payday-3</link>
+      <guid isPermaLink="false">epic-free:bc46e442de0b4d2aaf317a947e1c0ce1</guid>
+      <pubDate>Thu, 31 Dec 2026 16:00:00 GMT</pubDate>
+      <category>게임</category>
+      <description>마감: ~1/8 | 출처: 에픽게임즈 공식 무료</description>
     </item>
     <item>
       <title>[핫딜] [이마트24,세븐일레븐] 1월 주요 할인 행사 정리 (1/1~31)</title>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:35:33 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 14,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 특가) 유그린 160W GaN 고속충전기 KR플러그($29), 100W($24), 200W($45), 300W($77) 등 · $29</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110444</link>
-      <guid isPermaLink="false">ppomppu-ali:110444</guid>
-      <pubDate>Thu, 31 Dec 2026 15:32:54 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $29 (약 4.2만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 토스50%쿠폰 주문취소 반품 횟수여부</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551202</link>
-      <guid isPermaLink="false">ppomppu-money:551202</guid>
-      <pubDate>Thu, 31 Dec 2026 15:31:56 GMT</pubDate>
-      <category>쿠폰·혜택</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] [배달의민족] 네이버/카카오/토스페이/BC카드 더하기 할인 쿠폰 (1/1~10)</title>
-      <link>https://baemin.go.link/gateway/webview?webview_url=https%3A%2F%2Fevent-view.baemin.com%2Fapps%2F1c06336&amp;adj_t=1uh7wnwy&amp;adj_campaign=aff-kakaopay&amp;adj_adgroup=2608-kakaopay-mass&amp;adj_label=%EC%A0%9C%ED%9C%B4%EC%82%AC%EC%97%85%ED%8C%80_%EA%B6%8C%EC%88%9C%EC%B2%A0&amp;adj_deep_link=baemin%3A%2F%2Fgateway%2Fwebview%3Fwebview_url%3Dhttps%253A%252F%252Fevent-view.baemin.com%252Fapps%252F1c06336&amp;adj_deeplink_js</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110320</guid>
-      <pubDate>Thu, 31 Dec 2026 15:31:00 GMT</pubDate>
-      <category>쿠폰·혜택</category>
-      <description>방식: 선착순·즉시적립 | 마감: 1/1~10 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
