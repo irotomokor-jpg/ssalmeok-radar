@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:28:20 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:38:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] nh농협 신규캐시백 수혜이력 1년 바뀌었네요</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551223</link>
+      <guid isPermaLink="false">ppomppu-money:551223</guid>
+      <pubDate>Fri, 01 Jan 2027 00:32:57 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] 바세린 모이스처 바디로션 1078ml 2개 + 핸드크림 60ml (11,780원/무료) · 11,780원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4296868159</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759948</guid>
+      <pubDate>Fri, 01 Jan 2027 00:30:30 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 11,780원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] BIOHAZARD requiem (45,490원, 43% 할인) · 45,490원</title>
       <link>https://store.steampowered.com/app/3764200/</link>
@@ -471,22 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:37:23 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 11,560원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] AULA 독거미 F108pro 세이야축 기계식키보드(48,900원/무료) · 48,900원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4871773313</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759927</guid>
-      <pubDate>Thu, 31 Dec 2026 15:36:06 GMT</pubDate>
-      <category>키보드·마우스</category>
-      <description>가격: 48,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 보이드원 데오도라이저 고체 탈취제 230g (14,850원/무료) · 14,850원</title>
-      <link>https://smartstore.naver.com/voidone2026/products/13839886847</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759926</guid>
-      <pubDate>Thu, 31 Dec 2026 15:35:33 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 14,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
