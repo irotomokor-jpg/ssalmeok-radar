@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 14:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 크리넥스 안심 키친타올 140매 12롤 2팩 (20,400원 / 무료) · 20,400원</title>
+      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F384040924</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760065</guid>
+      <pubDate>Fri, 01 Jan 2027 14:20:18 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 20,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 비에프엘 기모내복 (7990원/무배) · 7,990원</title>
+      <link>https://on.lotteon.com/s0xpfjv</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760064</guid>
+      <pubDate>Fri, 01 Jan 2027 14:20:15 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 7,990원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 에디파이어 컴포베이스 이어버드($28), 유선 이어버드 C타입($8)외/무료 · $28</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110542</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 10:39:41 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [코인딜]한예지 천열펄프 3겹 화장지 30롤 3팩 20m(2.2만),한예지 셰프 키친타월 130매 6롤 2팩(1만)/무료 · 2.2만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110515</link>
-      <guid isPermaLink="false">ppomppu-ali:110515</guid>
-      <pubDate>Fri, 01 Jan 2027 10:38:30 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 2.2만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 롯데 23L 전자레인지 플랫형(7.6만), 아이닉 6L 올스텐 에어프라이어(6.6만), 홈리아 16L 올스텐 에어프라이어(7.3만) · 7.6만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110514</link>
-      <guid isPermaLink="false">ppomppu-ali:110514</guid>
-      <pubDate>Fri, 01 Jan 2027 10:34:33 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 7.6만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
