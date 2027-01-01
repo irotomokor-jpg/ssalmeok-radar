@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2027-01-01T10:59:47.356Z",
+  "updatedAt": "2027-01-01T11:09:47.349Z",
   "counts": {
     "total": 819,
     "ended": 107,
     "noThumb": 94,
     "withEntryUrl": 593,
     "withSubLinks": 139,
-    "withAiNote": 245,
+    "withAiNote": 244,
     "aiUntil": 7,
     "aiEnded": 7,
-    "endDoubt": 9,
+    "endDoubt": 8,
     "groupOf": 4,
     "pastMatched": 90,
     "priceBadge": 6,
-    "unitText": 182,
-    "unitCheap": 10,
+    "unitText": 181,
+    "unitCheap": 11,
     "picksLive": 8
   },
   "topNoThumbSources": [
