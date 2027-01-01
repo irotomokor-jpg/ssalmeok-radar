@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 15:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 국내산 한돈 뒷고기 500g 4팩 (16,440원/무배) · 16,440원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4901909647</link>
+      <guid isPermaLink="false">dealbada-domestic:573661</guid>
+      <pubDate>Fri, 01 Jan 2027 15:59:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 16,440원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
+    <item>
+      <title>[기프티콘] 요기요 1.2일 하루 랜덤 포인트 및 400원 추천인 링크 입니다 · 400원</title>
+      <link>https://ws.yogiyo.co.kr/hnq2e8t</link>
+      <guid isPermaLink="false">ppomppu-event:108739</guid>
+      <pubDate>Fri, 01 Jan 2027 15:58:21 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>가격: 400원 | 방식: 가입·미션 응모 | 마감: ~1/3 | 출처: 뽐뿌 이벤트</description>
+    </item>
     <item>
       <title>[핫딜] 쏘굿 위트빅스 아몬드 우유 1L X 3,키링증정포함 (9,270원/무료) · 9,270원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4481998272</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:49:14 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 16,998원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [역대가] 아이닉 AI습도조절 대용량 UV살균 복합식 가습기(9만), 4L 가열식 가습기(4만), UV살균 자동건조 올케어 복합식 가습기(6만) · 9만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110547</link>
-      <guid isPermaLink="false">ppomppu-ali:110547</guid>
-      <pubDate>Fri, 01 Jan 2027 14:48:19 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 9만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110546</link>
-      <guid isPermaLink="false">ppomppu-ali:110546</guid>
-      <pubDate>Fri, 01 Jan 2027 14:48:05 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
