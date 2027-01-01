@@ -615,10 +615,13 @@ function compactItem(item) {
   const nextPast = process.env.GITHUB_ACTIONS ? null : addPastDeals(pastDeals, liveItems);
   if (nextPast) await savePastDeals(PAST_PATH, nextPast);
   await fs.writeFile(DATA_PATH, JSON.stringify(payload), 'utf-8');
-  await fs.writeFile(VERSION_PATH, JSON.stringify({ updatedAt: nowIso, totalCount: liveItems.length, endedCount: endedItems.length }), 'utf-8');
   const qaReport = buildQaReport(payload);
-  await fs.writeFile(QA_PATH, JSON.stringify(qaReport, null, 2), 'utf-8');
-  await writeUiAssets(DOCS_DIR);
+  // GitHub Actions 워크플로우는 qa.json·version.json·app.*를 커밋하지 않으므로 PC에서만 써서 merge 충돌 방지
+  if (!process.env.GITHUB_ACTIONS) {
+    await fs.writeFile(VERSION_PATH, JSON.stringify({ updatedAt: nowIso, totalCount: liveItems.length, endedCount: endedItems.length }), 'utf-8');
+    await fs.writeFile(QA_PATH, JSON.stringify(qaReport, null, 2), 'utf-8');
+    await writeUiAssets(DOCS_DIR);
+  }
   await fs.writeFile(HTML_PATH, renderHtml(payload), 'utf-8');
   const qaIssues = Object.entries(qaReport.issues).filter(([, v]) => v.count > 0).map(([k, v]) => `${k}:${v.count}`);
   console.log(`  🩺 QA: 사진없음 ${qaReport.counts.noThumb}건 · 배지 ${qaReport.counts.priceBadge}건 · 묶음 ${qaReport.counts.groupOf}건 · AI종료 ${qaReport.counts.aiEnded}건 · 의심 ${qaIssues.length ? qaIssues.join(', ') : '0건'}`);

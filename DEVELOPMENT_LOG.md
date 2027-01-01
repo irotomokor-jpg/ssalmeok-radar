@@ -6,7 +6,7 @@
 
 **작업 중:** 없음
 
-**마지막으로 끝낸 일:** 2차 4-AI 합의 3건 + 시세 보기 강조 UI 완료(판매처 `토스터`/`카카오페이`·이벤트 지급액 오파싱 보정, 무료 배포 `무료 받기`·직행 링크 없는 글 `원문 보기`·375px 메타 줄 말줄임 정리, 지난 핫딜가 시세 칩·`시세` 버튼·`시세 DB` 버튼 강조, `auto_sync.mjs` 실질 내용 해시 + 60분 하트비트 커밋 억제). 고치다 만 코드는 없습니다.
+**마지막으로 끝낸 일:** GitHub Actions 병합 충돌 방지(`GITHUB_ACTIONS` 환경에서 미커밋 파일 `qa.json`·`version.json`·`app.*` 쓰기 생략), 2차 4-AI 합의 3건 + 시세 보기 강조 UI. 고치다 만 코드는 없습니다.
 
 **다음에 할 일 (효과가 큰 순서)**
 1. 며칠 지켜본 뒤 확인: `docs/qa.json` 추세와 "지난 핫딜보다 저렴" 배지, 같은 상품 묶기(`groupOf`), 본문 마감일(`aiUntil`, 1/3·1/8 이후 종료 여부), AI 종료(`endReason: ai`), 오늘의 추천이 맞는지
@@ -173,6 +173,7 @@
 - **시세 보기 UI 강조 (`src/ui/app.css`, `src/ui/app.js`):** 지난 핫딜가가 있는 카드의 시세 줄(`.offers-line.past`)을 차트 아이콘이 붙은 칩 버튼(`· 시세 ›`, 최저가 이하일 때 초록 강조)으로 바꾸고, 카드의 `시세`/`시세 보기` 버튼(`.price-peek`)과 툴바의 `시세 DB` 버튼(`.price-db`)에도 차트 아이콘과 색상 강조를 넣었습니다. 단일 카드 클릭 시 외부 링크 직행 규칙은 그대로 유지합니다.
 - **버튼 문구·모바일 메타 줄 정리:** 제목에 `무료`·`0원`·`100%`가 있는 무료 배포 게임은 `무료 받기`, 직행 링크가 없는 비기사 글은 `원문 보기`로 표시합니다. 375px 모바일 `.row-meta`는 `추천`을 숨길 때 남던 말미 `·`을 없애고 `display: block` + `text-overflow: ellipsis`로 깔끔하게 줄입니다.
 - **자동 커밋 폭증 억제 (`src/auto_sync.mjs`):** 수집 시각·추적 타임스탬프를 뺀 실질 내용 해시(`buildContentDigest`)가 바뀌었거나 마지막 자동 커밋 후 60분이 지났을 때만 커밋하고, 무변화 회차는 생성 파일을 `git checkout`으로 되돌려 다음 `git pull` 충돌을 막습니다.
+- **GitHub Actions 충돌 방지 (`src/update.mjs`):** 워크플로우 `git add` 목록에 없는 `docs/qa.json`·`docs/version.json`·`docs/app.css`·`docs/app.js`는 `past_deals.json`과 마찬가지로 `!process.env.GITHUB_ACTIONS`(PC)에서만 저장하도록 가드해 PC 자동 수집과 겹칠 때의 `git merge` 실패를 원천 차단했습니다.
 - **문서 (`AGENTS.md`):** 분리된 `src/ui/app.css`·`app.js`, `src/qa.mjs`, `auto_sync.mjs` 구조 설명을 최신화했습니다.
 
 ### 검증
