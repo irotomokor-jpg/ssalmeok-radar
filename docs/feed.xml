@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 22:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [카카오뱅크] AI 퀴즈</title>
+      <link>https://kakaobank.onelink.me/ch/0qMi/jcwk0sbz</link>
+      <guid isPermaLink="false">ppomppu-coupon:122604</guid>
+      <pubDate>Fri, 01 Jan 2027 23:00:43 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
       <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6089600</link>
@@ -476,14 +484,6 @@
       <title>[핫딜] [Epic Games Store] PAYDAY 3 (0원/무료) · 무료</title>
       <link>https://store.epicgames.com/p/payday-3</link>
       <guid isPermaLink="false">meeco-price:42664740</guid>
-      <pubDate>Fri, 01 Jan 2027 15:00:48 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 무료 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [에픽모바일] store.epicgames.com Mark of the Deep (무료/무료배송) · 무료</title>
-      <link>https://store.epicgames.com/p/mark-of-the-deep-android-ddf622</link>
-      <guid isPermaLink="false">meeco-price:42664743</guid>
       <pubDate>Fri, 01 Jan 2027 15:00:48 GMT</pubDate>
       <category>게임</category>
       <description>가격: 무료 | 무료배송 | 출처: 미코(미니기기) 특가</description>
