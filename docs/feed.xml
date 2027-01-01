@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 상하목장 유기농 아기치즈 8종 1~4단계 80매 (26,980원/무료) · 26,980원</title>
+      <link>https://www.lotteon.com/product/LO2592814783</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760009</guid>
+      <pubDate>Fri, 01 Jan 2027 07:52:11 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 26,980원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 락토바이오틱스맥스 프로바이오틱스 유산균 4개월분 (21,840원/무료) · 21,840원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=1164625471</link>
+      <guid isPermaLink="false">dealbada-domestic:573656</guid>
+      <pubDate>Fri, 01 Jan 2027 07:52:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 21,840원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
     <item>
       <title>[핫딜] 비데특가) 이누스 직수건조 방수비데(11만), 아메리칸스탠다드 아쿠아2(15만), 아쿠아 히트2(17만) 등 · 11만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110497</link>
@@ -433,7 +449,7 @@
       <description>가격: 16,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] [이마트몰앱] 마샬워번 2 검정 (400,000/무료 이마트몰지점배송) · 400,000원</title>
+      <title>[IT 초특가] [이마트몰앱] 마샬워번 2 검정 (400,000/무료 이마트몰지점배송) · 400,000원</title>
       <link>http://www.emart.com</link>
       <guid isPermaLink="false">ppomppu-hotdeal:759987</guid>
       <pubDate>Fri, 01 Jan 2027 04:00:17 GMT</pubDate>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 03:39:00 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: 175,860원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 10GB 이상 또는 페이백 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2027년 1월 · 월 1,000원</title>
-      <link>https://www.theonem.co.kr/view/eventboard/eventboard_detail.aspx?seq=32</link>
-      <guid isPermaLink="false">clien-jirum:19318378</guid>
-      <pubDate>Fri, 01 Jan 2027 03:38:39 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>가격: 월 1,000원 | 마감: ~1/6 | 출처: 클리앙 알뜰구매</description>
-    </item>
-    <item>
-      <title>[핫딜] LG전자 FHD 모니터 24MS500 (122,280원/무료) · 122,280원</title>
-      <link>https://link.coupang.com/a/jWK8WH72CO</link>
-      <guid isPermaLink="false">dealbada-domestic:573654</guid>
-      <pubDate>Fri, 01 Jan 2027 03:34:00 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: 122,280원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
