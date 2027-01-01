@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:08:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:18:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 디스커버리 올리브 크롭 글로우 다운 숏패딩 (118,410원/무료) · 118,410원</title>
+      <link>https://www.lotteon.com/p/product/LE1222887933</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759946</guid>
+      <pubDate>Fri, 01 Jan 2027 00:16:10 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 118,410원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 블랙야크 키즈 에어브레스 미들다운 자켓 (114,200원/무배) · 114,200원</title>
+      <link>https://www.musinsa.com/products/7597955</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759945</guid>
+      <pubDate>Fri, 01 Jan 2027 00:10:42 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 114,200원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 국내산 시나노골드 쥬스용 10kg (17,100원/무료) · 17,100원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4568696924</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759944</guid>
+      <pubDate>Fri, 01 Jan 2027 00:09:24 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,100원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 빙그레 심플리 커피 400ml 20펫 (17,900원/무료) · 17,900원</title>
       <link>https://www.lotteon.com/p/product/LO2817483183</link>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:31:00 GMT</pubDate>
       <category>쿠폰·혜택</category>
       <description>방식: 선착순·즉시적립 | 마감: 1/1~10 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [aldicom.com] 알디콤 PLUS 20포 (35,600원/무료배송) · 35,600원</title>
-      <link>https://aldicom.com/product/detail.html?product_no=537&amp;cate_no=1&amp;display_group=14</link>
-      <guid isPermaLink="false">meeco-price:42662448</guid>
-      <pubDate>Thu, 31 Dec 2026 15:30:21 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 35,600원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 일일적립, 클릭 43원, 라이브예고 1원</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110319</guid>
-      <pubDate>Thu, 31 Dec 2026 15:30:00 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 목우촌 국내산 허브갈릭 훈제오리 슬라이스 210g x 10팩 +떡갈비 증정 (27,370원/무료) · 27,370원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4205482503</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759925</guid>
-      <pubDate>Thu, 31 Dec 2026 15:29:14 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 27,370원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
