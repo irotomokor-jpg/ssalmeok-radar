@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-01T08:49:47.360Z",
+  "updatedAt": "2027-01-01T08:59:47.411Z",
   "counts": {
-    "total": 829,
+    "total": 831,
     "ended": 108,
     "noThumb": 94,
-    "withEntryUrl": 601,
-    "withSubLinks": 142,
-    "withAiNote": 242,
+    "withEntryUrl": 604,
+    "withSubLinks": 141,
+    "withAiNote": 241,
     "aiUntil": 7,
     "aiEnded": 6,
     "endDoubt": 9,
     "groupOf": 4,
-    "pastMatched": 82,
+    "pastMatched": 83,
     "priceBadge": 6,
     "unitText": 180,
     "unitCheap": 10,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 14
+      "count": 15
     },
     {
       "sourceId": "ppomppu-coupon",
@@ -43,16 +43,16 @@
       "count": 7
     },
     {
-      "sourceId": "gnews-gifticon",
-      "count": 6
-    },
-    {
       "sourceId": "ppomppu-money",
       "count": 6
     },
     {
       "sourceId": "gnews-finance-event",
       "count": 6
+    },
+    {
+      "sourceId": "gnews-gifticon",
+      "count": 5
     },
     {
       "sourceId": "gnews-crypto-event",
