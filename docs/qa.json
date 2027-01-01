@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T20:39:47.397Z",
+  "updatedAt": "2027-01-01T20:49:47.412Z",
   "counts": {
     "total": 824,
     "ended": 89,
-    "noThumb": 86,
-    "withEntryUrl": 594,
+    "noThumb": 87,
+    "withEntryUrl": 593,
     "withSubLinks": 142,
     "withAiNote": 253,
     "aiUntil": 7,
@@ -24,7 +24,7 @@
     },
     {
       "sourceId": "gnews-it-sale",
-      "count": 10
+      "count": 11
     },
     {
       "sourceId": "gnews-pay-point",
