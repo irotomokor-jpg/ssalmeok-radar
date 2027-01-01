@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[금융·코인] 안쓰는 국민카드 정리하려고하는데</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551262</link>
+      <guid isPermaLink="false">ppomppu-money:551262</guid>
+      <pubDate>Fri, 01 Jan 2027 17:03:46 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] [megamart.com] 호주산 냉장 소 찜갈비 100g (1,990원/배송비 3,000원) · 1,990원</title>
+      <link>https://www.megamart.com/product/09005266</link>
+      <guid isPermaLink="false">meeco-price:42664950</guid>
+      <pubDate>Fri, 01 Jan 2027 17:01:48 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 1,990원 | 배송비 +3,000원 | 출처: 미코(미니기기) 특가</description>
+    </item>
+    <item>
+      <title>[핫딜] Npay 커넥트 QR/페이스사인 추가 적립 시작</title>
+      <link>https://mkt-npay.naver.com/npay/npay_membership/</link>
+      <guid isPermaLink="false">ppomppu-money:551261</guid>
+      <pubDate>Fri, 01 Jan 2027 17:00:48 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
     <item>
       <title>[핫딜] [비즈인] 알뜰요금제 평생 11GB+일2GB+3Mbps+밀리의서재(19,000원/무료) · 19,000원</title>
       <link>https://bizinm.co.kr/view/plan/phone_plan_detail.aspx?AGCD=62b782cb0aed30a68ce8b3b1c16a5c17&amp;GDCD=100011</link>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 14:59:06 GMT</pubDate>
       <category>포인트·지급</category>
       <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 롯데 써큘레이터형 펫필터 5단계정화 UVC살균 공기청정기(15만), 미지아 스마트 공기청정기4($78) · 15만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110554</link>
-      <guid isPermaLink="false">ppomppu-ali:110554</guid>
-      <pubDate>Fri, 01 Jan 2027 14:58:49 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 15만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 커널스 시네마 믹스팝콘 30g 15개입 (11,152원) 카라멜맛 75g x 8개입 (11,534원) / 무료 · 11,152원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110553</link>
-      <guid isPermaLink="false">ppomppu-ali:110553</guid>
-      <pubDate>Fri, 01 Jan 2027 14:58:29 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 11,152원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 특가) 유그린 160W GaN 고속충전기 KR플러그($32), 100W($2), 200W($45), 300W($77) 등 · $32</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110552</link>
-      <guid isPermaLink="false">ppomppu-ali:110552</guid>
-      <pubDate>Fri, 01 Jan 2027 14:58:24 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $32 (약 4.6만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
