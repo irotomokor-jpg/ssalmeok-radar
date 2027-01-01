@@ -6,10 +6,26 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] 진드기방지 방수 베개커버 2장 (8,800원/무료) · 8,800원</title>
+      <title>[핫딜] 올반키친 얇은피 인생 왕교자 210g 10봉 (12,900원/무료) · 12,900원</title>
+      <link>https://www.lotteon.com/p/product/LO2594630406</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110334</guid>
+      <pubDate>Fri, 01 Jan 2027 10:07:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 국내산 1등급 돈마호크 120g 10개 총 1.2kg (14,900원/무료) · 14,900원</title>
+      <link>https://smartstore.naver.com/king_sj/products/13987117994</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760034</guid>
+      <pubDate>Fri, 01 Jan 2027 10:01:27 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 14,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 진드기방지 방수 베개커버 2장 (8,800원/무배) · 8,800원</title>
       <link>http://www.11st.co.kr/products/3308544677</link>
       <guid isPermaLink="false">ppomppu-hotdeal:760033</guid>
       <pubDate>Fri, 01 Jan 2027 09:59:46 GMT</pubDate>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 06:32:53 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 13,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [Dole 직영] 파인애플 대과 3개(10,763원) 아보카도 중소과 10개(7,666원) 바나나 3송이 (7,666원) 화이트 용과 10개 (24,100원) / 무료 · 10,763원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110484</link>
-      <guid isPermaLink="false">ppomppu-ali:110484</guid>
-      <pubDate>Fri, 01 Jan 2027 06:32:48 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 송월타월 호텔수건 10장 (75,660원/무배) · 75,660원</title>
-      <link>https://link.gmarket.co.kr/bjwqUArr2</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760003</guid>
-      <pubDate>Fri, 01 Jan 2027 06:32:32 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 75,660원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
