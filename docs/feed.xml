@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:38:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:48:20 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 남성 쉐르파 방한 점프수트 (29,750원/무료) · 29,750원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2724037182</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759949</guid>
+      <pubDate>Fri, 01 Jan 2027 00:47:39 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 29,750원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 펩시 제로 라임or제로카페인 210ml 60캔 (22,870원/무료) · 22,870원</title>
+      <link>https://www.lotteon.com/p/product/LO2826153225</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110329</guid>
+      <pubDate>Fri, 01 Jan 2027 00:46:00 GMT</pubDate>
+      <category>게임</category>
+      <description>가격: 22,870원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] [OK캐시백] 종근당 퀴즈 15P</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122574</link>
+      <guid isPermaLink="false">ppomppu-coupon:122574</guid>
+      <pubDate>Fri, 01 Jan 2027 00:43:22 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[핫딜] nh농협 신규캐시백 수혜이력 1년 바뀌었네요</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=money&amp;no=551223</link>
@@ -463,30 +487,6 @@
       <pubDate>Thu, 31 Dec 2026 15:42:40 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [GSSHOP] 온더바디 발을 씻자 510ml 2개+리필형 500ml 2개(17,610원/무료) · 17,610원</title>
-      <link>https://m.gsshop.com/prd/prd.gs?prdid=1122230405&amp;shareType=url_copy</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759929</guid>
-      <pubDate>Thu, 31 Dec 2026 15:41:51 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 17,610원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 혜택, 삼성페이, 코카콜라, CJ웰케어 4원 받으세요</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_spay_270101</link>
-      <guid isPermaLink="false">ppomppu-coupon:122567</guid>
-      <pubDate>Thu, 31 Dec 2026 15:40:37 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 오레오 씬즈 말차크림 84g 12개 (11,560원/무료) · 11,560원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=C204148887</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759928</guid>
-      <pubDate>Thu, 31 Dec 2026 15:37:23 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 11,560원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
