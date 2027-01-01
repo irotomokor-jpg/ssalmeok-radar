@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 04:08:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 04:18:21 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] CJ 비비고 얇은피 큰채소가득 만두 고기양배추 1KG 2개 + 고기꽈리고추1개 (21,300원/무료) · 21,300원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4801052706</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:759991</guid>
+      <pubDate>Fri, 01 Jan 2027 04:09:12 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 21,300원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 오리온 미쯔 황치즈 6P+미쯔 6P+오뜨 쇼콜라 12P+오뜨 치즈 12P (14,730원/무료) · 14,730원</title>
       <link>https://www.lotteon.com/p/product/LO2741046966</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 01:25:41 GMT</pubDate>
       <category>음향·이어폰</category>
       <description>가격: $71.8 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [itch.io] Lord of Chaos (한국어 미지원) (0원 / 무료) · 무료</title>
-      <link>https://hexnut-studios.itch.io/lord-of-chaos</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:759959</guid>
-      <pubDate>Fri, 01 Jan 2027 01:15:49 GMT</pubDate>
-      <category>0원·무료</category>
-      <description>가격: 무료 | 무료배송 | 마감: ~1/6 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
