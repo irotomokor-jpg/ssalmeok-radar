@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 케라시스 퍼퓸 샴푸/린스 3종 1L 3개 (12,900원/무료배송) · 12,900원</title>
+      <link>https://link.gmarket.co.kr/qHvpVZdyz</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760165</guid>
+      <pubDate>Sat, 02 Jan 2027 12:52:30 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 오리온 통크 초코 45g 20개 (티멤13,460원/무료) · 13,460원</title>
+      <link>http://www.11st.co.kr/products/6785934242</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760164</guid>
+      <pubDate>Sat, 02 Jan 2027 12:51:47 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 13,460원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[기프티콘] [디지털에볼루션] [질병청 #이벤트] 성장일기 10부 OX 퀴즈 이벤트 (~01/07)</title>
       <link>https://youtu.be/Uo72zpqwnMk?si=cvVouxOaEGJcyfIn</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 08:10:22 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 13,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 포차우동 사누끼우동면+소스 10인분 (10,900원/무료) · 10,900원</title>
-      <link>https://store.kakao.com/chamdoggaebi/products/117323721</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760134</guid>
-      <pubDate>Sat, 02 Jan 2027 08:10:09 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 10,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 염색가인 샴푸형 천연 염색제 15회분 (19,900원/무료) · 19,900원</title>
-      <link>https://store.kakao.com/hoodist/products/812818374</link>
-      <guid isPermaLink="false">dealbada-domestic:573665</guid>
-      <pubDate>Sat, 02 Jan 2027 08:09:00 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 19,900원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
