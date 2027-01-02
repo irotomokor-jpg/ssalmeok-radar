@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-02T12:09:47.430Z",
+  "updatedAt": "2027-01-02T12:19:47.424Z",
   "counts": {
-    "total": 727,
-    "ended": 83,
-    "noThumb": 77,
+    "total": 725,
+    "ended": 82,
+    "noThumb": 76,
     "withEntryUrl": 508,
-    "withSubLinks": 132,
-    "withAiNote": 249,
+    "withSubLinks": 131,
+    "withAiNote": 248,
     "aiUntil": 6,
     "aiEnded": 8,
     "endDoubt": 6,
     "groupOf": 7,
     "pastMatched": 80,
     "priceBadge": 3,
-    "unitText": 154,
+    "unitText": 155,
     "unitCheap": 10,
     "picksLive": 7
   },
@@ -55,7 +55,7 @@
       "count": 3
     },
     {
-      "sourceId": "danawa-event",
+      "sourceId": "clien-jirum",
       "count": 2
     }
   ],
