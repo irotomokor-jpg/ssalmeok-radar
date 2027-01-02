@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-02T15:19:45.117Z",
+  "updatedAt": "2027-01-02T15:29:45.069Z",
   "counts": {
-    "total": 729,
-    "ended": 75,
-    "noThumb": 82,
-    "withEntryUrl": 506,
+    "total": 732,
+    "ended": 77,
+    "noThumb": 84,
+    "withEntryUrl": 507,
     "withSubLinks": 130,
-    "withAiNote": 264,
+    "withAiNote": 266,
     "aiUntil": 7,
     "aiEnded": 8,
-    "endDoubt": 7,
+    "endDoubt": 6,
     "groupOf": 7,
     "pastMatched": 84,
     "priceBadge": 4,
-    "unitText": 157,
+    "unitText": 159,
     "unitCheap": 11,
     "picksLive": 7
   },
@@ -47,16 +47,16 @@
       "count": 5
     },
     {
+      "sourceId": "meeco-price",
+      "count": 5
+    },
+    {
       "sourceId": "gnews-crypto-event",
       "count": 4
     },
     {
       "sourceId": "ppomppu-money",
       "count": 4
-    },
-    {
-      "sourceId": "meeco-price",
-      "count": 3
     }
   ],
   "issues": {
