@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] [코인딜]Baseus 스크린 라이트 램프($20),KEMIGLEAM 모니터 라이트 바($18)/무료 · $20</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110610</link>
+      <guid isPermaLink="false">ppomppu-ali:110610</guid>
+      <pubDate>Sat, 02 Jan 2027 07:42:22 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $20 (약 2.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [미니PC] FIREBAT R2 3501U($111), GMKtec G10 ($106)/무료 · $111</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110609</link>
+      <guid isPermaLink="false">ppomppu-ali:110609</guid>
+      <pubDate>Sat, 02 Jan 2027 07:39:49 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $111 (약 16.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[IT 초특가] [이어폰 특가] 베이스어스 XC1 오픈형 ($72) XH1 헤드폰 ($79) 에디파이어 컴포 베이스 ($27) · $72</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110608</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 02:43:19 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 52,110원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내산 전라도 봄동 겉절이 2kg (11,180원/무료) · 11,180원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4939746979</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760103</guid>
-      <pubDate>Sat, 02 Jan 2027 02:42:59 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 11,180원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [특가 9종]버니플라이 알루미늄 캐리어 18인치 ($51)GMKtec G10($102.37/무료) ASUS BE6500 라우터($102.22/무료) DEWALT 전동드라이버($32.85/무료) · $51</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110588</link>
-      <guid isPermaLink="false">ppomppu-ali:110588</guid>
-      <pubDate>Sat, 02 Jan 2027 02:35:39 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $51 (약 7.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
