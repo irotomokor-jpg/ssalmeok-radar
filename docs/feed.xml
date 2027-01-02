@@ -6,11 +6,27 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 02:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
+      <title>[IT 초특가] [특가 9종]버니플라이 알루미늄 캐리어 18인치 ($51)GMKtec G10($102.37/무료) ASUS BE6500 라우터($102.22/무료) DEWALT 전동드라이버($32.85/무료) · $51</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110588</link>
+      <guid isPermaLink="false">ppomppu-ali:110588</guid>
+      <pubDate>Sat, 02 Jan 2027 02:35:39 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $51 (약 7.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 나이키 애슬레틱스 남성 프렌치 테리 쇼츠 (21,320원/무료) · 21,320원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2747127309</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760102</guid>
+      <pubDate>Sat, 02 Jan 2027 02:34:24 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 21,320원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
       <title>[핫딜] 청소기 특가) 유원트 Uwant V500 Ultra 자동먼지비움($111) 홈리아 BLDC 무선청소기(8만) 클린스테이션(12만) · 8만원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3rD6mlA?aff_fcid=cba648cf4e0f4f7d8c7ce80ebf401185</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110587</link>
       <guid isPermaLink="false">ppomppu-ali:110587</guid>
       <pubDate>Sat, 02 Jan 2027 02:26:24 GMT</pubDate>
       <category>생활용품</category>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 17:01:48 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 1,990원 | 배송비 +3,000원 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] Npay 커넥트(오프라인 카드 단말기) QR/페이스사인 추가 적립 시작</title>
-      <link>https://mkt-npay.naver.com/npay/npay_membership/</link>
-      <guid isPermaLink="false">ppomppu-money:551261</guid>
-      <pubDate>Fri, 01 Jan 2027 17:00:48 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] Split Fiction (33,600원, 40% 할인) · 33,600원</title>
-      <link>https://store.steampowered.com/app/2001120/</link>
-      <guid isPermaLink="false">steam:2001120</guid>
-      <pubDate>Fri, 01 Jan 2027 16:39:47 GMT</pubDate>
-      <category>게임</category>
-      <description>가격: 33,600원 | 마감: ~1/5 | 출처: 스팀 공식 대폭할인</description>
     </item>
   </channel>
 </rss>
