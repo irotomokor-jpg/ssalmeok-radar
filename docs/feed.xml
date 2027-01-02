@@ -6,11 +6,27 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 03:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
+      <title>[핫딜] 이너홈 식품용 니트릴장갑 200매(12,900원/무료배송) · 12,900원</title>
+      <link>https://brand.naver.com/innerhome/products/8772998789</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760112</guid>
+      <pubDate>Sat, 02 Jan 2027 03:19:31 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 12,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 아산맑은쌀 삼광미 특등급 10kg (33,200원/무료) 삼카 30,880원 · 33,200원</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=760111</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760111</guid>
+      <pubDate>Sat, 02 Jan 2027 03:15:06 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 33,200원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
       <title>[핫딜] 특가) 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) /무배 · 42,553원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3rfYWoZ</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110592</link>
       <guid isPermaLink="false">ppomppu-ali:110592</guid>
       <pubDate>Sat, 02 Jan 2027 03:08:32 GMT</pubDate>
       <category>식품·음료</category>
@@ -25,12 +41,12 @@
       <description>가격: 21,070원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] 2026년산 수향미 (특등급) 10kg (38,600원/무료) · 38,600원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?itemno=F532580205</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760109</guid>
-      <pubDate>Sat, 02 Jan 2027 03:04:20 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 38,600원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+      <title>[핫딜] [카카오뱅크] AI 퀴즈</title>
+      <link>https://kakaobank.onelink.me/ch/0qMi/jcwk0sbz</link>
+      <guid isPermaLink="false">ppomppu-coupon:122609</guid>
+      <pubDate>Sat, 02 Jan 2027 03:05:34 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
     <item>
       <title>[핫딜] 고기듬뿍 우거지 감자탕 5kg + 라면사리 (17,600원/무료) · 17,600원</title>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 23:58:45 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 새해 가전 교체는 삼성페스타에서 / 사다리차 무료 / 쿠팡캐시 5만원 적립 등~</title>
-      <link>https://www.coupang.com/mlp/web/mlp-landing-page?landingld=6356</link>
-      <guid isPermaLink="false">ppomppu-pmarket:304975</guid>
-      <pubDate>Fri, 01 Jan 2027 23:38:43 GMT</pubDate>
-      <category>생활용품</category>
-      <description>출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [하나머니] 1월 꿀머니 포인트 받아가세요</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122605</link>
-      <guid isPermaLink="false">ppomppu-coupon:122605</guid>
-      <pubDate>Fri, 01 Jan 2027 23:23:15 GMT</pubDate>
-      <category>이벤트·혜택</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
