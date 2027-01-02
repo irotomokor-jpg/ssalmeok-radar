@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 01:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 01:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [행사] 올독큐브 iPlay 80($137) 샤오신패드11($124) GMKtec G3S 8G/128G($129)/무료 · $137</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110573</link>
+      <guid isPermaLink="false">ppomppu-ali:110573</guid>
+      <pubDate>Sat, 02 Jan 2027 01:37:01 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $137 (약 19.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] [구글] 플레이포인트 교환비율 축소</title>
+      <link>https://play.google.com/store/points/use</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110341</guid>
+      <pubDate>Sat, 02 Jan 2027 01:32:00 GMT</pubDate>
+      <category>게임</category>
+      <description>출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 로렌조 엑스트라 버진 올리브오일 500ml No.1/No.3 2병 (56,400원/무료) · 56,400원</title>
+      <link>https://www.lotteon.com/p/product/LO2848003978</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760092</guid>
+      <pubDate>Sat, 02 Jan 2027 01:31:17 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 56,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [롯데아이몰] 유라픽 K굿즈 라이브 예고 (가격다양/무료)</title>
       <link>https://lotteimall.soylive.net/?bdct_id=6b29c61d861b06ff1fd60c97&amp;sy_id=6b29c61d861b06ff1fd60c97&amp;sy_type=broadcast</link>
@@ -281,7 +305,7 @@
       <description>가격: 1,990원 | 배송비 +3,000원 | 출처: 미코(미니기기) 특가</description>
     </item>
     <item>
-      <title>[핫딜] Npay 커넥트 QR/페이스사인 추가 적립 시작</title>
+      <title>[핫딜] Npay 커넥트(오프라인 카드 단말기) QR/페이스사인 추가 적립 시작</title>
       <link>https://mkt-npay.naver.com/npay/npay_membership/</link>
       <guid isPermaLink="false">ppomppu-money:551261</guid>
       <pubDate>Fri, 01 Jan 2027 17:00:48 GMT</pubDate>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:17:00 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 12,900원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [카카오뱅크] OX 퀴즈 1/2 정답</title>
-      <link>https://kakaobank.onelink.me/0qMi/ysxkqbud</link>
-      <guid isPermaLink="false">ppomppu-coupon:122596</guid>
-      <pubDate>Fri, 01 Jan 2027 15:16:56 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 펩시 제로슈거 라임 또는 제로카페인 210ml 60캔 (22,870원/무료배송) · 22,870원</title>
-      <link>https://www.lotteon.com/p/product/LO2826153225</link>
-      <guid isPermaLink="false">meeco-price:42664812</guid>
-      <pubDate>Fri, 01 Jan 2027 15:16:48 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 22,870원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] 락토바이오틱스맥스 프로바이오틱스 유산균 4개월분 (21,840원/무료배송) · 21,840원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=1164625471</link>
-      <guid isPermaLink="false">meeco-price:42664815</guid>
-      <pubDate>Fri, 01 Jan 2027 15:16:48 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 21,840원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
     </item>
   </channel>
 </rss>
