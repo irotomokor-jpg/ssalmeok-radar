@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-02T08:09:47.435Z",
+  "updatedAt": "2027-01-02T08:19:47.421Z",
   "counts": {
-    "total": 741,
-    "ended": 91,
-    "noThumb": 75,
-    "withEntryUrl": 522,
-    "withSubLinks": 133,
+    "total": 747,
+    "ended": 90,
+    "noThumb": 76,
+    "withEntryUrl": 528,
+    "withSubLinks": 132,
     "withAiNote": 251,
     "aiUntil": 8,
     "aiEnded": 8,
     "endDoubt": 7,
-    "groupOf": 3,
-    "pastMatched": 81,
-    "priceBadge": 4,
-    "unitText": 166,
+    "groupOf": 5,
+    "pastMatched": 84,
+    "priceBadge": 3,
+    "unitText": 168,
     "unitCheap": 11,
     "picksLive": 8
   },
@@ -28,7 +28,7 @@
     },
     {
       "sourceId": "gnews-pay-point",
-      "count": 8
+      "count": 9
     },
     {
       "sourceId": "eventskr-main",
