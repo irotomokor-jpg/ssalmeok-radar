@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 14:29:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 14:39:45 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] UGREEN 100W GaN 충전기($28), UGREEN 150W 차량용 충전기($25),160W 초고속 충전기($29), 200W GaN($40)/무료 · $28</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110642</link>
+      <guid isPermaLink="false">ppomppu-ali:110642</guid>
+      <pubDate>Sat, 02 Jan 2027 14:33:50 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[IT 초특가] [코인딜]Baseus 스크린 라이트 램프($20),KEMIGLEAM 모니터 라이트 바($18)/무료 · $20</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110641</link>
+      <guid isPermaLink="false">ppomppu-ali:110641</guid>
+      <pubDate>Sat, 02 Jan 2027 14:30:17 GMT</pubDate>
+      <category>PC·모니터·공유기</category>
+      <description>가격: $20 (약 2.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 361 Degrees Rain-block 남성 쿠셔닝 운동화($33.89/무료) · $33.89</title>
       <link>https://s.click.aliexpress.com/e/_c2vv17Yo</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 09:31:35 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 24,380원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 30cm내외 국내산 왕 고갈비 5미 손질 고등어 (17,520원/무료) · 17,520원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4932206259</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760143</guid>
-      <pubDate>Sat, 02 Jan 2027 09:31:30 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 17,520원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 아무두 15.6인치 ($34.98/무료) GMKtec G10 ($102.37/무료) 실링팬 42($22.11/무료) · $34.98</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110615</link>
-      <guid isPermaLink="false">ppomppu-ali:110615</guid>
-      <pubDate>Sat, 02 Jan 2027 09:30:51 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: $34.98 (약 5.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
