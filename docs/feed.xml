@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [이마트]스위치 타이틀 할인/가격다양</title>
+      <link>https://bbs.ruliweb.com/market/board/1020/read/110345</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110345</guid>
+      <pubDate>Sat, 02 Jan 2027 07:19:00 GMT</pubDate>
+      <category>게임</category>
+      <description>출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] [테슬라캠핑패션] 테슬라 모델YL 도어 실 가드(47,900원) GO PEAK 36L 웜박스(45,507원) 남성 겨울 트레이닝복 3종(25,150원) · 47,900원</title>
+      <link>https://s.click.aliexpress.com/e/./_c37Rc35E</link>
+      <guid isPermaLink="false">ppomppu-ali:110607</guid>
+      <pubDate>Sat, 02 Jan 2027 07:14:33 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 47,900원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[기프티콘] [필립스] 필립스 에브니아 27M4N5500PT QHD 트리플 모드 540 지싱크 Ai HDR 멀티 게이밍 무결점 룰렛! (~1/5)</title>
       <link>https://event.danawa.com/philipsa_261230</link>
@@ -26,7 +42,7 @@
     </item>
     <item>
       <title>[핫딜] 롯데 써큘레이터형 펫필터 5단계정화 UVC살균 공기청정기(15만), 미지아 스마트 공기청정기4($78) · 15만원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3PSHP9i</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110605</link>
       <guid isPermaLink="false">ppomppu-ali:110605</guid>
       <pubDate>Sat, 02 Jan 2027 07:08:01 GMT</pubDate>
       <category>스마트가전·카메라</category>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 02:26:24 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 8만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 코드할인) 테슬라 모델 Y 주니퍼 TPE 3PCS 플로어 매트 러기지 매트($34.32) · $34.32</title>
-      <link>https://s.click.aliexpress.com/e/./_c4KBlSR3</link>
-      <guid isPermaLink="false">ppomppu-ali:110586</guid>
-      <pubDate>Sat, 02 Jan 2027 02:23:14 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $34.32 (약 5만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 제주 고당도 효돈감귤 (월첫특가) 로얄과 10kg (13,480원/무배) · 13,480원</title>
-      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F735734653&amp;frm3=V2</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760101</guid>
-      <pubDate>Sat, 02 Jan 2027 02:22:16 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 13,480원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
