@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T13:29:45.081Z",
+  "updatedAt": "2027-01-02T13:39:45.077Z",
   "counts": {
-    "total": 718,
+    "total": 721,
     "ended": 80,
-    "noThumb": 79,
-    "withEntryUrl": 501,
+    "noThumb": 81,
+    "withEntryUrl": 503,
     "withSubLinks": 128,
-    "withAiNote": 251,
-    "aiUntil": 6,
+    "withAiNote": 252,
+    "aiUntil": 7,
     "aiEnded": 8,
     "endDoubt": 6,
     "groupOf": 7,
@@ -32,7 +32,7 @@
     },
     {
       "sourceId": "gnews-finance-event",
-      "count": 6
+      "count": 7
     },
     {
       "sourceId": "eventskr-main",
@@ -55,7 +55,7 @@
       "count": 4
     },
     {
-      "sourceId": "danawa-event",
+      "sourceId": "ppomppu-event",
       "count": 2
     }
   ],
