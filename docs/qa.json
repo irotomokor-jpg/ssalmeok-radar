@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T07:19:47.424Z",
+  "updatedAt": "2027-01-02T07:29:47.423Z",
   "counts": {
-    "total": 751,
+    "total": 750,
     "ended": 92,
-    "noThumb": 75,
-    "withEntryUrl": 531,
+    "noThumb": 76,
+    "withEntryUrl": 529,
     "withSubLinks": 135,
     "withAiNote": 250,
     "aiUntil": 8,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 14
+      "count": 15
     },
     {
       "sourceId": "gnews-it-sale",
