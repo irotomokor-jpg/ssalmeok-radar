@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 11:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 네파 데일리 슬링백 (21,090원 / 무료배송) · 21,090원</title>
+      <link>https://mobile.auction.co.kr/ego.aspx?t=vp&amp;p=F295929506</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760155</guid>
+      <pubDate>Sat, 02 Jan 2027 11:11:59 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 21,090원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 폴햄 남여 따뜻한 팬츠 5종 택1 (13,640원/2장이상무료) · 13,640원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4883670845</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760154</guid>
+      <pubDate>Sat, 02 Jan 2027 11:10:36 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 13,640원 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 푸마 바디웨어 남녀 웜웨어 상하의 세트 (13,310원/무료) · 13,310원</title>
       <link>https://www.lotteon.com/p/product/LO2844490361</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 06:59:47 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[기프티콘] [알파스캔디스플레이] 알파스캔 AOC 27B36XE 게이밍 144 IPS 시력보호 무결점 룰렛! (~1/5)</title>
-      <link>https://event.danawa.com/alphascana_261230</link>
-      <guid isPermaLink="false">danawa-official:51195</guid>
-      <pubDate>Sat, 02 Jan 2027 06:59:47 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 1만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
-    </item>
-    <item>
-      <title>[핫딜] 고래밥 핫 매콤양념맛, 56g, 5개 (4,450원 무료) · 4,450원</title>
-      <link>https://www.coupang.com/vp/products/9151761505?vendorItemId=88320175037&amp;sourceType=MyCoupang_my_orders_list_product_title</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110344</guid>
-      <pubDate>Sat, 02 Jan 2027 06:59:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 4,450원 | 출처: 루리웹 핫딜</description>
     </item>
   </channel>
 </rss>
