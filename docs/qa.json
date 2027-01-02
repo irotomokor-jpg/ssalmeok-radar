@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-02T19:09:45.103Z",
+  "updatedAt": "2027-01-02T19:19:45.101Z",
   "counts": {
-    "total": 734,
+    "total": 737,
     "ended": 80,
-    "noThumb": 85,
-    "withEntryUrl": 512,
-    "withSubLinks": 130,
+    "noThumb": 87,
+    "withEntryUrl": 514,
+    "withSubLinks": 131,
     "withAiNote": 268,
     "aiUntil": 7,
     "aiEnded": 8,
@@ -28,11 +28,15 @@
     },
     {
       "sourceId": "gnews-it-sale",
-      "count": 11
+      "count": 12
     },
     {
       "sourceId": "eventskr-main",
       "count": 6
+    },
+    {
+      "sourceId": "ruliweb-hotdeal",
+      "count": 5
     },
     {
       "sourceId": "gnews-finance-event",
@@ -48,10 +52,6 @@
     },
     {
       "sourceId": "gnews-crypto-event",
-      "count": 4
-    },
-    {
-      "sourceId": "ruliweb-hotdeal",
       "count": 4
     },
     {
