@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 05:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 농심 볶음너구리 16봉 (18,940원/무료) · 18,940원</title>
+      <link>https://www.lotteon.com/product/LO2575210118</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110343</guid>
+      <pubDate>Sat, 02 Jan 2027 05:54:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,940원 | 무료배송 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 나이키 코트 비전 로 넥스트 네이처 (56,920원/무료) · 56,920원</title>
+      <link>https://www.lotteon.com/product/LE1213889017</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760125</guid>
+      <pubDate>Sat, 02 Jan 2027 05:50:43 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 56,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 눈영양제 캐나다 프리미엄 루테인 6개월분 대용량 (15,310원/무배) · 15,310원</title>
       <link>http://itempage3.auction.co.kr/DetailView.aspx?ItemNo=A623334542</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 01:57:17 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 24,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 알루미늄캐리어 18($51.09/무료) 유원트V500울트라($111.96/무료).AULA F108 Pro V2($47.19/무료) · $51.09</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110580</link>
-      <guid isPermaLink="false">ppomppu-ali:110580</guid>
-      <pubDate>Sat, 02 Jan 2027 01:53:22 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $51.09 (약 7.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [이어폰 특가] 베이스어스 MC2 Air ($23) XC1 오픈형 ($62) XH1 헤드폰 ($66) · $23</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110579</link>
-      <guid isPermaLink="false">ppomppu-ali:110579</guid>
-      <pubDate>Sat, 02 Jan 2027 01:50:04 GMT</pubDate>
-      <category>음향·이어폰</category>
-      <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
