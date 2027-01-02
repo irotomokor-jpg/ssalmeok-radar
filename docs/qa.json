@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T14:59:45.174Z",
+  "updatedAt": "2027-01-02T15:09:45.086Z",
   "counts": {
-    "total": 728,
-    "ended": 80,
-    "noThumb": 82,
-    "withEntryUrl": 507,
-    "withSubLinks": 130,
-    "withAiNote": 257,
-    "aiUntil": 8,
+    "total": 718,
+    "ended": 76,
+    "noThumb": 78,
+    "withEntryUrl": 499,
+    "withSubLinks": 128,
+    "withAiNote": 262,
+    "aiUntil": 7,
     "aiEnded": 8,
     "endDoubt": 7,
     "groupOf": 7,
@@ -43,19 +43,19 @@
       "count": 5
     },
     {
-      "sourceId": "ppomppu-money",
-      "count": 5
-    },
-    {
       "sourceId": "gnews-crypto-event",
       "count": 4
     },
     {
-      "sourceId": "ruliweb-hotdeal",
+      "sourceId": "ppomppu-money",
       "count": 4
     },
     {
-      "sourceId": "ppomppu-event",
+      "sourceId": "ruliweb-hotdeal",
+      "count": 3
+    },
+    {
+      "sourceId": "clien-jirum",
       "count": 2
     }
   ],
