@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T13:19:47.457Z",
+  "updatedAt": "2027-01-02T13:29:45.081Z",
   "counts": {
-    "total": 722,
+    "total": 718,
     "ended": 80,
-    "noThumb": 80,
-    "withEntryUrl": 504,
+    "noThumb": 79,
+    "withEntryUrl": 501,
     "withSubLinks": 128,
     "withAiNote": 251,
     "aiUntil": 6,
@@ -32,7 +32,7 @@
     },
     {
       "sourceId": "gnews-finance-event",
-      "count": 7
+      "count": 6
     },
     {
       "sourceId": "eventskr-main",
