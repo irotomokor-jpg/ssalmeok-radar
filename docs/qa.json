@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T01:39:47.418Z",
+  "updatedAt": "2027-01-02T01:49:47.413Z",
   "counts": {
     "total": 814,
     "ended": 87,
     "noThumb": 84,
-    "withEntryUrl": 587,
-    "withSubLinks": 141,
-    "withAiNote": 259,
+    "withEntryUrl": 586,
+    "withSubLinks": 142,
+    "withAiNote": 260,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 7,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 14
+      "count": 15
     },
     {
       "sourceId": "gnews-it-sale",
@@ -32,7 +32,7 @@
     },
     {
       "sourceId": "gnews-pay-point",
-      "count": 8
+      "count": 7
     },
     {
       "sourceId": "meeco-price",
