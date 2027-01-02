@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 17:29:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 17:39:45 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[IT 초특가] 버니플라이 알루미늄 캐리어 18인치 ($48) 독거미 F108 pro ($34) Etenwolf S3 에어펌프 ($33.35) AULA F108 pro v2 ($43.36) GMKtec G10($102.37/무료) ASUS BE6500 라우터($102.22/무료) DEWALT 전동드라이버($32.85/무료) · $48</title>
@@ -223,6 +223,14 @@
       <pubDate>Sat, 02 Jan 2027 15:15:20 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 38,346원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 일일적립, 클릭 2원</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_event_0103</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110349</guid>
+      <pubDate>Sat, 02 Jan 2027 15:15:00 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:46:27 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 10,763원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 단톤 싱글 숄더 크로스 바디 백 일본 ($28.88/무료) · $28.88</title>
-      <link>https://s.click.aliexpress.com/e/_c3TsPO96</link>
-      <guid isPermaLink="false">ppomppu-ali:110644</guid>
-      <pubDate>Sat, 02 Jan 2027 14:45:27 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $28.88 (약 4.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
