@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 11:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 탑텐키즈 맨투맨 티셔츠 (7,460원/4장이상무배) · 7,460원</title>
+      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F666450489</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760157</guid>
+      <pubDate>Sat, 02 Jan 2027 11:29:00 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 7,460원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 천연펄프 화장지 30롤 2팩 (13,900원/무료) · 13,900원</title>
+      <link>https://www.11st.co.kr/products/9869612472</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760156</guid>
+      <pubDate>Sat, 02 Jan 2027 11:27:30 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 13,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 특가) 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) /무배 · 42,553원</title>
+      <link>https://s.click.aliexpress.com/e/./_c3rfYWoZ</link>
+      <guid isPermaLink="false">ppomppu-ali:110626</guid>
+      <pubDate>Sat, 02 Jan 2027 11:20:14 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 42,553원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 네파 데일리 슬링백 (21,090원 / 무료배송) · 21,090원</title>
       <link>https://mobile.auction.co.kr/ego.aspx?t=vp&amp;p=F295929506</link>
@@ -329,14 +353,6 @@
       <description>가격: 17,680원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) · 42,553원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110611</link>
-      <guid isPermaLink="false">ppomppu-ali:110611</guid>
-      <pubDate>Sat, 02 Jan 2027 08:10:39 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 42,553원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
       <title>[핫딜] 모나리자 소프트리 미용티슈 230매 12개 (13,900원/무료) · 13,900원</title>
       <link>https://item.gmarket.co.kr/Item?goodsCode=4147349857</link>
       <guid isPermaLink="false">ppomppu-hotdeal:760135</guid>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 07:02:29 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 8,720원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] 유원트 M500 침구청소기($35), ABIR 무선 진공청소기($77), 창문 청소기($72), K30 로봇청소기($141)/무료 · $35</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110604</link>
-      <guid isPermaLink="false">ppomppu-ali:110604</guid>
-      <pubDate>Sat, 02 Jan 2027 07:00:21 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: $35 (약 5.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[기프티콘] [이엠텍] PALIT 지포스 RTX 5070 Ti GAMINGPRO-S D7 16GB 이엠텍 룰렛! (~1/5)</title>
-      <link>https://event.danawa.com/emteka_261230</link>
-      <guid isPermaLink="false">danawa-official:51194</guid>
-      <pubDate>Sat, 02 Jan 2027 06:59:47 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/5 | 출처: 다나와 공식 이벤트·체험단</description>
     </item>
   </channel>
 </rss>
