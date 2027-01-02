@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-02T12:19:47.424Z",
+  "updatedAt": "2027-01-02T12:29:47.419Z",
   "counts": {
-    "total": 725,
+    "total": 724,
     "ended": 82,
-    "noThumb": 76,
-    "withEntryUrl": 508,
-    "withSubLinks": 131,
+    "noThumb": 78,
+    "withEntryUrl": 504,
+    "withSubLinks": 132,
     "withAiNote": 248,
     "aiUntil": 6,
     "aiEnded": 8,
@@ -13,7 +13,7 @@
     "groupOf": 7,
     "pastMatched": 80,
     "priceBadge": 3,
-    "unitText": 155,
+    "unitText": 156,
     "unitCheap": 10,
     "picksLive": 7
   },
@@ -23,12 +23,12 @@
       "count": 15
     },
     {
-      "sourceId": "gnews-it-sale",
+      "sourceId": "gnews-pay-point",
       "count": 11
     },
     {
-      "sourceId": "gnews-pay-point",
-      "count": 10
+      "sourceId": "gnews-it-sale",
+      "count": 11
     },
     {
       "sourceId": "gnews-finance-event",
@@ -55,7 +55,7 @@
       "count": 3
     },
     {
-      "sourceId": "clien-jirum",
+      "sourceId": "danawa-event",
       "count": 2
     }
   ],

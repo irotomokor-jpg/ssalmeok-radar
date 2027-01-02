@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2027. 01. 02. 21:19` · 수집 소스 `37/37` 정상 · 라이브 `725건` (IT 초특가 `29` · 기프티콘 `48` · 금융·코인 `24`)
+> **실시간 현황** · 마지막 갱신: `2027. 01. 02. 21:29` · 수집 소스 `37/37` 정상 · 라이브 `724건` (IT 초특가 `29` · 기프티콘 `47` · 금융·코인 `25`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -15,11 +15,11 @@
 
 | 상품명 | 가격 · 할인 | 출처 |
 |---|---|---|
-| [[역대급] 벤션 CCC인증 45W 2만mAh ($14) 베이스어스 미니 45W 1만mAh ($](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110621) | $14 · 무료배송 | 알리뽐뿌 |
 | [[역대급] 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110558) | $13 · 무료배송 | 알리뽐뿌 |
 | [[지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료)](https://jigooinshop.com/product/wiz020bt/145) | 419,000원 · 무료배송 | 루리웹 |
+| [[역대급] 벤션 CCC인증 45W 2만mAh ($14) 베이스어스 미니 45W 1만mAh ($](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110621) | $14 · 무료배송 | 알리뽐뿌 |
 | [LED 차이슨 BLDC 13단계 온도조절 드라이기(31,700원/무료)](https://itempage3.auction.co.kr/detailview.aspx?itemno=F748963159) | 31,700원 · 무료배송 | 옥션 |
-| [로지텍 MX Master 3S (68,800원/무료)](https://link.gmarket.co.kr/fXEpEmmUv) | 68,800원 · 무료배송 | 지마켓 |
+| [[이어폰 특가] 베이스어스 XC1 오픈형 ($72) XH1 헤드폰 ($79) 에디파이어 컴포](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110608) | $72 | 알리뽐뿌 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 

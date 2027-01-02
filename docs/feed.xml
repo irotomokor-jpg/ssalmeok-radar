@@ -6,11 +6,27 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
+      <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
+      <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6091312</link>
+      <guid isPermaLink="false">danawa-event:6091312</guid>
+      <pubDate>Sat, 02 Jan 2027 12:29:47 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 비타민C 1000mg 100정 (3,990원/네멤무배) · 3,990원</title>
+      <link>https://smartstore.naver.com/nutritionmate/products/7120901712</link>
+      <guid isPermaLink="false">dealbada-domestic:573667</guid>
+      <pubDate>Sat, 02 Jan 2027 12:27:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 3,990원 | 네멤 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
+    <item>
       <title>[핫딜] [CPU게임기CD플레이어] AMD 라이젠7 9700X(290,800원) 앤버닉 RG476H 게임기(229,700원) 빈티지 CD 플레이어(39,974원) · 290,800원</title>
-      <link>https://s.click.aliexpress.com/e/./_c4oYb4Iu</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110627</link>
       <guid isPermaLink="false">ppomppu-ali:110627</guid>
       <pubDate>Sat, 02 Jan 2027 12:16:10 GMT</pubDate>
       <category>PC·모니터·공유기</category>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 08:00:19 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 109,910원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] 갤럭시탭 S12 플러스 WiFi 256GB 체감가 약 128만 원대 · 128만원대</title>
-      <link>https://naver.me/5reSxFv5</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760130</guid>
-      <pubDate>Sat, 02 Jan 2027 07:57:36 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: 128만원대 | 방식: 네이버폼 응모 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [코인딜]Baseus 스크린 라이트 램프($20),KEMIGLEAM 모니터 라이트 바($18)/무료 · $20</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110610</link>
-      <guid isPermaLink="false">ppomppu-ali:110610</guid>
-      <pubDate>Sat, 02 Jan 2027 07:42:22 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $20 (약 2.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
