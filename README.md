@@ -17,9 +17,9 @@
 |---|---|---|
 | [[역대급] 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110558) | $13 · 무료배송 | 알리뽐뿌 |
 | [[지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료)](https://jigooinshop.com/product/wiz020bt/145) | 419,000원 · 무료배송 | 루리웹 |
+| [[이어폰 특가] 베이스어스 MC2 Air ($23) XC1 오픈형 ($62) XH1 헤드폰 (](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110579) | $23 | 알리뽐뿌 |
 | [LED 차이슨 BLDC 13단계 온도조절 드라이기(31,700원/무료)](https://itempage3.auction.co.kr/detailview.aspx?itemno=F748963159) | 31,700원 · 무료배송 | 옥션 |
 | [[역대급] 벤션 CCC인증 45W 2만mAh ($14) 베이스어스 미니 45W 1만mAh ($](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110645) | $14 · 무료배송 | 알리뽐뿌 |
-| [로지텍 MX Master 3S (68,800원/무료)](https://link.gmarket.co.kr/fXEpEmmUv) | 68,800원 · 무료배송 | 지마켓 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
