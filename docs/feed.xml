@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
+      <link>https://event.danawa.com/dpg1_261223</link>
+      <guid isPermaLink="false">danawa-official:51180</guid>
+      <pubDate>Sat, 02 Jan 2027 12:39:47 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 마이크로닉스 워프 WK3 마닉축 블루투스 RGB 텐키리스 게이밍 기계식 키보드(갈축) | 방식: 앱 퀴즈·출첵 | 마감: ~1/31 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
     <item>
       <title>[핫딜] [예고] 새해 첫 출석, 행운의 시작!</title>
       <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6091312</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 08:02:40 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 르무통 메이트 발 편한 메리노울 운동화 (109,910원/무료) · 109,910원</title>
-      <link>https://www.lotteon.com/p/product/bundle/LO2037283377</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760131</guid>
-      <pubDate>Sat, 02 Jan 2027 08:00:19 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 109,910원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
