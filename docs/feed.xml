@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 네이버ㅣ냄새 제거에 탁월한 프리미엄 야자 활성탄 탈취제(9,900원ㅣ무료배송) · 9,900원</title>
+      <link>https://smartstore.naver.com/sooteum/products/13977911456</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304980</guid>
+      <pubDate>Sat, 02 Jan 2027 08:41:31 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 롯데 23L 전자레인지 플랫형(7.6만), 아이닉 6L 올스텐 에어프라이어(6.6만), 홈리아 16L 올스텐 에어프라이어(7.3만) · 7.6만원</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110613</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 03:52:20 GMT</pubDate>
       <category>0원·무료</category>
       <description>가격: 무료 | 무료배송 | 마감: ~1/6 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [태블릿 특가] ZEUSLAP 18.5인치 ($71.88) 15.6인치 FHD($52) · $71.88</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110593</link>
-      <guid isPermaLink="false">ppomppu-ali:110593</guid>
-      <pubDate>Sat, 02 Jan 2027 03:48:56 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $71.88 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
