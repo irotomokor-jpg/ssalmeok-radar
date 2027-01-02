@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 01:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 01:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [롯데아이몰] 유라픽 K굿즈 라이브 예고 (가격다양/무료)</title>
+      <link>https://lotteimall.soylive.net/?bdct_id=6b29c61d861b06ff1fd60c97&amp;sy_id=6b29c61d861b06ff1fd60c97&amp;sy_type=broadcast</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760091</guid>
+      <pubDate>Sat, 02 Jan 2027 01:14:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 에센셜 세미와이드 스웨트팬츠 2팩 (33,970원/무배) · 33,970원</title>
       <link>https://www.lotteon.com/m/product/bundle/LO2667453787</link>
@@ -479,14 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:16:48 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 21,840원 | 무료배송 | 출처: 미코(미니기기) 특가</description>
-    </item>
-    <item>
-      <title>[핫딜] [KB스타뱅킹] 한국사 퀴즈 정답</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122595</link>
-      <guid isPermaLink="false">ppomppu-coupon:122595</guid>
-      <pubDate>Fri, 01 Jan 2027 15:16:37 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
