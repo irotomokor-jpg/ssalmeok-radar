@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 벤션 45W 20000mAh($14) Baseus 미니 45W 10000($22) 65W 2만mAh ($22) 등/ 무료 · $14</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110612</link>
+      <guid isPermaLink="false">ppomppu-ali:110612</guid>
+      <pubDate>Sat, 02 Jan 2027 08:21:11 GMT</pubDate>
+      <category>모바일·충전</category>
+      <description>가격: $14 (약 2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 국내산닭 찜닭 / 춘천닭갈비 500g 2팩 (11,900원~/무료) · 11,900원</title>
+      <link>https://store.kakao.com/jjtwo/products/275514420</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760138</guid>
+      <pubDate>Sat, 02 Jan 2027 08:21:04 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 11,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 지리산 물하나 무라벨 생수 2L 24병 (9,800원/무료) · 9,800원</title>
       <link>https://store.kakao.com/jcurve/products/567382176</link>
@@ -34,7 +50,7 @@
     </item>
     <item>
       <title>[핫딜] 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) · 42,553원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3rfYWoZ</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110611</link>
       <guid isPermaLink="false">ppomppu-ali:110611</guid>
       <pubDate>Sat, 02 Jan 2027 08:10:39 GMT</pubDate>
       <category>식품·음료</category>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 03:45:08 GMT</pubDate>
       <category>식품·음료</category>
       <description>가격: 17,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 오늘 밤 23:30 마감! 고향사랑기부제 위기브 네이버페이·상품권 추가 이벤트 40종 한눈에 보기 (지자체·제휴사 최종본)</title>
-      <link>https://news.google.com/rss/articles/CBMiVkFVX3lxTFBIVFk1U09fVnBrakdRejZocHIyS1RELWdxUXE5X0JMV3o5M2hueWxudWNrT2oyWXlmTnJIMTd1RXVJdzVSTGw4WGh4LUZ3X0pfU3o2TGNB?oc=5</link>
-      <guid isPermaLink="false">gnews-gifticon:XVJdzVSTGw4WGh4LUZ3X0pfU3o2TGNB?oc=5</guid>
-      <pubDate>Sat, 02 Jan 2027 03:26:13 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 전국 기프티콘·설문 뉴스</description>
-    </item>
-    <item>
-      <title>[핫딜] 이너홈 식품용 니트릴장갑 200매(12,900원/무료배송) · 12,900원</title>
-      <link>https://brand.naver.com/innerhome/products/8772998789</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760112</guid>
-      <pubDate>Sat, 02 Jan 2027 03:19:31 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 12,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
