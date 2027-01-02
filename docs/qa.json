@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T18:09:45.093Z",
+  "updatedAt": "2027-01-02T18:19:45.095Z",
   "counts": {
-    "total": 734,
+    "total": 738,
     "ended": 79,
-    "noThumb": 85,
-    "withEntryUrl": 512,
-    "withSubLinks": 130,
-    "withAiNote": 267,
+    "noThumb": 87,
+    "withEntryUrl": 515,
+    "withSubLinks": 131,
+    "withAiNote": 268,
     "aiUntil": 7,
     "aiEnded": 8,
     "endDoubt": 7,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 15
+      "count": 16
     },
     {
       "sourceId": "gnews-pay-point",
@@ -39,6 +39,10 @@
       "count": 6
     },
     {
+      "sourceId": "ruliweb-hotdeal",
+      "count": 5
+    },
+    {
       "sourceId": "gnews-gifticon",
       "count": 5
     },
@@ -48,10 +52,6 @@
     },
     {
       "sourceId": "gnews-crypto-event",
-      "count": 4
-    },
-    {
-      "sourceId": "ruliweb-hotdeal",
       "count": 4
     },
     {
