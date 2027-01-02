@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T04:09:47.428Z",
+  "updatedAt": "2027-01-02T04:19:47.420Z",
   "counts": {
     "total": 764,
     "ended": 94,
-    "noThumb": 77,
-    "withEntryUrl": 541,
+    "noThumb": 76,
+    "withEntryUrl": 542,
     "withSubLinks": 138,
-    "withAiNote": 254,
+    "withAiNote": 255,
     "aiUntil": 8,
     "aiEnded": 8,
     "endDoubt": 8,
@@ -31,16 +31,16 @@
       "count": 7
     },
     {
-      "sourceId": "gnews-gifticon",
-      "count": 6
-    },
-    {
       "sourceId": "gnews-finance-event",
       "count": 6
     },
     {
       "sourceId": "eventskr-main",
       "count": 6
+    },
+    {
+      "sourceId": "gnews-gifticon",
+      "count": 5
     },
     {
       "sourceId": "ppomppu-money",
