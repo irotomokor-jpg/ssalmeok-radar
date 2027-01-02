@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 05:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 투데이즈 트레이닝복 남여공용 (5,900원/무료) · 5,900원</title>
+      <link>https://smartstore.naver.com/samilplus/products/10980761980</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760123</guid>
+      <pubDate>Sat, 02 Jan 2027 05:17:17 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 5,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 백진미채 1kg 대용량 (17,290원/무료) · 17,290원</title>
+      <link>https://m.gmarket.co.kr/vi/product/4501162100</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760122</guid>
+      <pubDate>Sat, 02 Jan 2027 05:16:17 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 17,290원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [이데이몰] 베지밀 뼈에좋은 칼슘두유 검은콩깨쌀 두유/땅콩아몬드호두잣 두유 190mlx64팩 (28,900원/무료) · 28,900원</title>
+      <link>https://dedaymall.cafe24.com/product/list.html?cate_no=255</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760121</guid>
+      <pubDate>Sat, 02 Jan 2027 05:13:22 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 28,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 부사사과 중대과 10kg (17,960원/무료) · 17,960원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4835835546</link>
@@ -463,30 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 01:43:19 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: $137 (약 19.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [구글] 플레이포인트 교환비율 축소</title>
-      <link>https://play.google.com/store/points/use</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110341</guid>
-      <pubDate>Sat, 02 Jan 2027 01:32:00 GMT</pubDate>
-      <category>게임</category>
-      <description>출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 로렌조 엑스트라 버진 올리브오일 500ml No.1/No.3 2병 (56,400원/무료) · 56,400원</title>
-      <link>https://www.lotteon.com/p/product/LO2848003978</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760092</guid>
-      <pubDate>Sat, 02 Jan 2027 01:31:17 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 56,400원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [롯데아이몰] 유라픽 K굿즈 라이브 예고 (가격다양/무료)</title>
-      <link>https://lotteimall.soylive.net/?bdct_id=6b29c61d861b06ff1fd60c97&amp;sy_id=6b29c61d861b06ff1fd60c97&amp;sy_type=broadcast</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760091</guid>
-      <pubDate>Sat, 02 Jan 2027 01:14:00 GMT</pubDate>
-      <category>핫딜</category>
-      <description>무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>

@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-02T05:09:47.424Z",
+  "updatedAt": "2027-01-02T05:19:47.519Z",
   "counts": {
-    "total": 756,
-    "ended": 94,
-    "noThumb": 77,
-    "withEntryUrl": 534,
-    "withSubLinks": 137,
+    "total": 757,
+    "ended": 93,
+    "noThumb": 76,
+    "withEntryUrl": 535,
+    "withSubLinks": 138,
     "withAiNote": 251,
     "aiUntil": 8,
     "aiEnded": 8,
@@ -13,7 +13,7 @@
     "groupOf": 3,
     "pastMatched": 84,
     "priceBadge": 4,
-    "unitText": 167,
+    "unitText": 168,
     "unitCheap": 12,
     "picksLive": 8
   },
@@ -31,15 +31,15 @@
       "count": 8
     },
     {
-      "sourceId": "gnews-finance-event",
-      "count": 6
-    },
-    {
       "sourceId": "eventskr-main",
       "count": 6
     },
     {
       "sourceId": "gnews-gifticon",
+      "count": 5
+    },
+    {
+      "sourceId": "gnews-finance-event",
       "count": 5
     },
     {
