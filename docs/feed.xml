@@ -6,15 +6,39 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 15:29:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:39:45 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
+      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크</title>
       <link>https://event.danawa.com/dpg1_261218</link>
-      <guid isPermaLink="false">danawa-event:6089600</guid>
-      <pubDate>Sat, 02 Jan 2027 15:29:45 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51154</guid>
+      <pubDate>Sat, 02 Jan 2027 15:39:45 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 동학농민혁명기념재단 1월 소식지 퀴즈 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiXEFVX3lxTE9KSVVSQTgtOGtBUUxPWjhkSzhIUnlOY09HUW1kOGI4dklIdjVQdEVXWmEyeTNZSGJuNlJHVXo0R0VhRXFxZC1UUENxeWtkVXhUX1FwVG8wNEx1LWpF?oc=5</link>
+      <guid isPermaLink="false">gnews-sns-form:C1UUENxeWtkVXhUX1FwVG8wNEx1LWpF?oc=5</guid>
+      <pubDate>Sat, 02 Jan 2027 15:33:00 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 보도자료·기사 | 출처: 인스타·폼 응모 뉴스</description>
+    </item>
+    <item>
+      <title>[핫딜] 70평량 물티슈 아망떼 70매 20팩 (19,440원/무료) · 19,440원</title>
+      <link>https://m.gmarket.co.kr/vi/product/4609800000</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760185</guid>
+      <pubDate>Sat, 02 Jan 2027 15:32:24 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 19,440원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 키즈 멀티비타민 꾸미 어린이 비타민 영양제 2박스 + 증정 (21,390원/무료) · 21,390원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=2772504992</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760184</guid>
+      <pubDate>Sat, 02 Jan 2027 15:31:45 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 21,390원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 국산 면양말 모음 10켤레(6,340원/무료) · 6,340원</title>
@@ -31,6 +55,14 @@
       <pubDate>Sat, 02 Jan 2027 15:28:11 GMT</pubDate>
       <category>포인트·지급</category>
       <description>경품: 네이버페이 2천원 | 가격: 27,900원 | 무료배송 | 방식: 구매 후 응모 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] 한국교직원공제회, The-K 뉴스레터 제412호 퀴즈 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiXEFVX3lxTE5DQzZ0ZU9qMWNtamM2VzN0dGowbGpKZnFEWGxCbFRzM3ptdGdoWjI0OXdjOGp4Q0ctTElxdUJkZnhudUxuVlVYeWdZZWtZaG5HLTBMSmN5ZWhtaElz?oc=5</link>
+      <guid isPermaLink="false">gnews-sns-form:lVYeWdZZWtZaG5HLTBMSmN5ZWhtaElz?oc=5</guid>
+      <pubDate>Sat, 02 Jan 2027 15:27:00 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>방식: 보도자료·기사 | 출처: 인스타·폼 응모 뉴스</description>
     </item>
     <item>
       <title>[핫딜] 농협안심한돈 냉장 돼지고기 구이용/수육용 (21,040원/무료) · 21,040원</title>
@@ -455,38 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:22:38 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 27만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 스케처스 슬립인스($37), 워크($57), 아치핏 등산화($62), 에어 엔보이($71), 글라이드 스텝($70)/무료 · $37</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110637</link>
-      <guid isPermaLink="false">ppomppu-ali:110637</guid>
-      <pubDate>Sat, 02 Jan 2027 14:21:37 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $37 (약 5.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 진라면 매운맛 컵 65g, 12개 (8,080원/무료) · 8,080원</title>
-      <link>https://www.coupang.com/vp/products/3833856?itemId=648569380&amp;vendorItemId=84993756565&amp;sourceType=SDW_TOP_SELLING_WIDGET_V2&amp;searchId=ee0f6d6715735333&amp;q=%EC%BB%B5%EB%9D%BC%EB%A9%B4</link>
-      <guid isPermaLink="false">ruliweb-hotdeal:110347</guid>
-      <pubDate>Sat, 02 Jan 2027 14:18:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 8,080원 | 무료배송 | 출처: 루리웹 핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] 독거미 F108 pro ($34) Etenwolf S3 에어펌프 ($33.35) 버니플라이 알루미늄 캐리어 18인치 ($48) AULA F108 pro v2 ($43.36) GMKtec G10($102.37/무료) ASUS BE6500 라우터($102.22/무료) DEWALT 전동드라이버($32.85/무료) · $34</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110636</link>
-      <guid isPermaLink="false">ppomppu-ali:110636</guid>
-      <pubDate>Sat, 02 Jan 2027 14:12:45 GMT</pubDate>
-      <category>키보드·마우스</category>
-      <description>가격: $34 (약 4.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] KUULAA 5000mAh PD 20W Type-C 미니 보조배터리 ($7.33/무료) · $7.33</title>
-      <link>https://s.click.aliexpress.com/e/_c4lTASKg</link>
-      <guid isPermaLink="false">ppomppu-ali:110635</guid>
-      <pubDate>Sat, 02 Jan 2027 14:11:55 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $7.33 (약 1.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
