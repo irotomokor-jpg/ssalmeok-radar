@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 13:49:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:59:45 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] [이어폰 특가] 베이스어스 XC1 오픈형 ($72) XH1 헤드폰 ($79) 에디파이어 컴포 베이스 ($27) · $72</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110632</link>
+      <guid isPermaLink="false">ppomppu-ali:110632</guid>
+      <pubDate>Sat, 02 Jan 2027 13:57:33 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $72 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 미시간 남성 쉐르파 자켓 (16,900원/무료) · 16,900원</title>
       <link>https://www.lotteon.com/product/LO2844247887</link>
@@ -17,12 +25,12 @@
       <description>가격: 16,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
-      <title>[핫딜] HGFRTEE 16 터치($65.33/무료) 제우스랩16인치 165Hz($132.09/무료) AULA F108 ($33.94/무료) · $65.33</title>
+      <title>[핫딜] HGFRTEE 16 ($49.84/무료) 제우스랩16, 165Hz($132.09/무료) AULA F108 ($33.94/무료) · $49.84</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110631</link>
       <guid isPermaLink="false">ppomppu-ali:110631</guid>
       <pubDate>Sat, 02 Jan 2027 13:46:05 GMT</pubDate>
       <category>PC·모니터·공유기</category>
-      <description>가격: $65.33 (약 9.5만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
+      <description>가격: $49.84 (약 7.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 독거미 F108 pro $34.18/Etenwolf S3 에어펌프 $33.35/코나에코홈 방수비데 9.2만 · $34.18</title>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 08:41:31 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 9,900원 | 무료배송 | 출처: 뽐뿌 쇼핑뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 롯데 23L 전자레인지 플랫형(7.6만), 아이닉 6L 올스텐 에어프라이어(6.6만), 홈리아 16L 올스텐 에어프라이어(7.3만) · 7.6만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110613</link>
-      <guid isPermaLink="false">ppomppu-ali:110613</guid>
-      <pubDate>Sat, 02 Jan 2027 08:39:12 GMT</pubDate>
-      <category>스마트가전·카메라</category>
-      <description>가격: 7.6만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
