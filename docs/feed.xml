@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 17:09:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 17:19:45 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 샤오신 2025 정품 $127.6/버니플라이 캐리어 $48.23/Etenwolf S3 $33.35/아메리칸 스탠다드 퓨어히트 22만 · $127.6</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110656</link>
+      <guid isPermaLink="false">ppomppu-ali:110656</guid>
+      <pubDate>Sat, 02 Jan 2027 17:09:53 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $127.6 (약 18.5만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
       <link>https://dpg.danawa.com/bbs/view?boardSeq=186&amp;listSeq=6089600</link>
@@ -199,6 +207,14 @@
       <pubDate>Sat, 02 Jan 2027 15:15:20 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 38,346원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 일일적립, 클릭 2원</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_event_0103</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110349</guid>
+      <pubDate>Sat, 02 Jan 2027 15:15:00 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:45:27 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: $28.88 (약 4.2만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [블박] VIOFO A119 2K($80), A229 2K($126)/무료 · $80</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110643</link>
-      <guid isPermaLink="false">ppomppu-ali:110643</guid>
-      <pubDate>Sat, 02 Jan 2027 14:42:16 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: $80 (약 11.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] UGREEN 100W GaN 충전기($28), UGREEN 150W 차량용 충전기($25),160W 초고속 충전기($29), 200W GaN($40)/무료 · $28</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110642</link>
-      <guid isPermaLink="false">ppomppu-ali:110642</guid>
-      <pubDate>Sat, 02 Jan 2027 14:33:50 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
