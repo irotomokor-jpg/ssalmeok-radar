@@ -7,7 +7,7 @@
 한국 주요 커뮤니티와 공식 API **37개 소스**에서 **IT·전자 초특가 · 기프티콘·경품 · 금융·코인 이벤트 · 무료 혜택**을 실시간 수집하고, 토스 스타일 모바일 PWA 대시보드(`docs/index.html`)와 공식 RSS 피드(`docs/feed.xml`)로 자동 발행하는 제로 디펜던시(Node.js 22+) 프로젝트입니다.
 
 <!-- LIVE_BOARD_START -->
-> **실시간 현황** · 마지막 갱신: `2027. 01. 03. 03:29` · 수집 소스 `37/37` 정상 · 라이브 `735건` (IT 초특가 `30` · 기프티콘 `51` · 금융·코인 `27`)
+> **실시간 현황** · 마지막 갱신: `2027. 01. 03. 03:39` · 수집 소스 `37/37` 정상 · 라이브 `737건` (IT 초특가 `29` · 기프티콘 `51` · 금융·코인 `27`)
 >
 > 🔗 **[라이브 대시보드 바로가기](https://irotomokor-jpg.github.io/ssalmeok-radar/)** · 📡 **[RSS 피드 구독](https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml)**
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [[역대급] 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110558) | $13 · 무료배송 | 알리뽐뿌 |
 | [[지구인샵] 소니 WH-1000XM6 노이즈캔슬링 헤드폰 (419,000원/무료)](https://jigooinshop.com/product/wiz020bt/145) | 419,000원 · 무료배송 | 루리웹 |
+| [[휴대용모니터 특가] ZEUSLAP 18.5인치 ($71.88) 15.6인치 FHD($52)](https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=110651) | $71.88 | 알리뽐뿌 |
 | [LED 차이슨 BLDC 13단계 온도조절 드라이기(31,700원/무료)](https://itempage3.auction.co.kr/detailview.aspx?itemno=F748963159) | 31,700원 · 무료배송 | 옥션 |
 | [로지텍 MX Master 3S (68,800원/무료)](https://link.gmarket.co.kr/fXEpEmmUv) | 68,800원 · 무료배송 | 지마켓 |
-| [독거미 AULA KUNLUN L5 듀얼8K 블루투스 햅틱 무선 게이밍 마우스(52,900원/무](https://item.gmarket.co.kr/Item?goodscode=4907823711) | 52,900원 · 무료배송 | 지마켓 |
 
 ### 추천 기프티콘 · 경품 TOP 5
 
