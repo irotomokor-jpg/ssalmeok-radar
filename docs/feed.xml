@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 06:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 착즙 100% 유기농 레몬즙 스틱 1박스 100포 (21,270원/무료) · 21,270원</title>
+      <link>https://www.lotteon.com/p/product/LO2831277871</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760127</guid>
+      <pubDate>Sat, 02 Jan 2027 06:42:11 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 21,270원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] LG전자 코드제로 오브제컬렉션 A9S 청소기 + 올인원타워 세트 AX920BWE (599,740원/무료) · 599,740원</title>
       <link>https://link.coupang.com/a/jYHq2hnkzc</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 02:02:48 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: $37 (약 5.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [아임닭] 한입 볼 닭가슴살 100g 3종 21팩</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110581</link>
-      <guid isPermaLink="false">ppomppu-ali:110581</guid>
-      <pubDate>Sat, 02 Jan 2027 02:01:01 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
