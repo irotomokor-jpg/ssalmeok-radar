@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 05:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 눈영양제 캐나다 프리미엄 루테인 6개월분 대용량 (15,310원/무배) · 15,310원</title>
+      <link>http://itempage3.auction.co.kr/DetailView.aspx?ItemNo=A623334542</link>
+      <guid isPermaLink="false">dealbada-domestic:573664</guid>
+      <pubDate>Sat, 02 Jan 2027 05:33:00 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 15,310원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
     <item>
       <title>[핫딜] 듀록 삼겹살 500g 2팩 (10,900원/무배) · 10,900원</title>
       <link>https://item.gmarket.co.kr/Item?goodscode=4949841177</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 01:50:04 GMT</pubDate>
       <category>음향·이어폰</category>
       <description>가격: $23 (약 3.3만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [모니모]오늘의 영어 퀴즈</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122608</link>
-      <guid isPermaLink="false">ppomppu-coupon:122608</guid>
-      <pubDate>Sat, 02 Jan 2027 01:47:57 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>

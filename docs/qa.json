@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T05:29:47.440Z",
+  "updatedAt": "2027-01-02T05:39:47.417Z",
   "counts": {
-    "total": 758,
+    "total": 759,
     "ended": 92,
-    "noThumb": 77,
-    "withEntryUrl": 536,
-    "withSubLinks": 137,
-    "withAiNote": 249,
+    "noThumb": 76,
+    "withEntryUrl": 537,
+    "withSubLinks": 138,
+    "withAiNote": 250,
     "aiUntil": 8,
     "aiEnded": 8,
     "endDoubt": 8,
@@ -20,7 +20,7 @@
   "topNoThumbSources": [
     {
       "sourceId": "gnews-brand-it",
-      "count": 16
+      "count": 15
     },
     {
       "sourceId": "gnews-it-sale",
