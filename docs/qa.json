@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2027-01-02T15:09:45.086Z",
+  "updatedAt": "2027-01-02T15:19:45.117Z",
   "counts": {
-    "total": 718,
-    "ended": 76,
-    "noThumb": 78,
-    "withEntryUrl": 499,
-    "withSubLinks": 128,
-    "withAiNote": 262,
+    "total": 729,
+    "ended": 75,
+    "noThumb": 82,
+    "withEntryUrl": 506,
+    "withSubLinks": 130,
+    "withAiNote": 264,
     "aiUntil": 7,
     "aiEnded": 8,
     "endDoubt": 7,
     "groupOf": 7,
-    "pastMatched": 83,
+    "pastMatched": 84,
     "priceBadge": 4,
-    "unitText": 156,
-    "unitCheap": 10,
+    "unitText": 157,
+    "unitCheap": 11,
     "picksLive": 7
   },
   "topNoThumbSources": [
@@ -32,11 +32,15 @@
     },
     {
       "sourceId": "gnews-finance-event",
-      "count": 6
+      "count": 7
     },
     {
       "sourceId": "eventskr-main",
       "count": 6
+    },
+    {
+      "sourceId": "ruliweb-hotdeal",
+      "count": 5
     },
     {
       "sourceId": "gnews-gifticon",
@@ -51,12 +55,8 @@
       "count": 4
     },
     {
-      "sourceId": "ruliweb-hotdeal",
+      "sourceId": "meeco-price",
       "count": 3
-    },
-    {
-      "sourceId": "clien-jirum",
-      "count": 2
     }
   ],
   "issues": {
