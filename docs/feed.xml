@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] [이어폰 특가] 베이스어스 XC1 오픈형 ($72) XH1 헤드폰 ($79) 에디파이어 컴포 베이스 ($27) · $72</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110608</link>
+      <guid isPermaLink="false">ppomppu-ali:110608</guid>
+      <pubDate>Sat, 02 Jan 2027 07:35:13 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $72 (약 10.4만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 참프레 허브치즈스틱 400g 2봉 (10,200원/무료) · 10,200원</title>
+      <link>https://toss.shopping/t/2690436453</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760129</guid>
+      <pubDate>Sat, 02 Jan 2027 07:30:12 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,200원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [이마트]스위치 타이틀 할인/가격다양</title>
       <link>https://bbs.ruliweb.com/market/board/1020/read/110345</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 02:35:39 GMT</pubDate>
       <category>PC·모니터·공유기</category>
       <description>가격: $51 (약 7.4만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 나이키 애슬레틱스 남성 프렌치 테리 쇼츠 (21,320원/무료) · 21,320원</title>
-      <link>https://www.lotteon.com/p/product/bundle/LO2747127309</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760102</guid>
-      <pubDate>Sat, 02 Jan 2027 02:34:24 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 21,320원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 청소기 특가) 유원트 Uwant V500 Ultra 자동먼지비움($111) 홈리아 BLDC 무선청소기(8만) 클린스테이션(12만) · 8만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110587</link>
-      <guid isPermaLink="false">ppomppu-ali:110587</guid>
-      <pubDate>Sat, 02 Jan 2027 02:26:24 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 8만원 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
