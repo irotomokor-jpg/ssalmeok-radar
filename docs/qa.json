@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2027-01-02T02:49:47.415Z",
+  "updatedAt": "2027-01-02T02:59:47.428Z",
   "counts": {
-    "total": 808,
-    "ended": 87,
-    "noThumb": 83,
-    "withEntryUrl": 580,
-    "withSubLinks": 145,
-    "withAiNote": 261,
+    "total": 777,
+    "ended": 88,
+    "noThumb": 76,
+    "withEntryUrl": 551,
+    "withSubLinks": 142,
+    "withAiNote": 258,
     "aiUntil": 7,
     "aiEnded": 8,
     "endDoubt": 7,
     "groupOf": 4,
-    "pastMatched": 89,
+    "pastMatched": 87,
     "priceBadge": 4,
-    "unitText": 176,
-    "unitCheap": 13,
+    "unitText": 168,
+    "unitCheap": 12,
     "picksLive": 9
   },
   "topNoThumbSources": [
@@ -27,15 +27,11 @@
       "count": 11
     },
     {
-      "sourceId": "ruliweb-hotdeal",
-      "count": 8
-    },
-    {
       "sourceId": "gnews-pay-point",
       "count": 7
     },
     {
-      "sourceId": "meeco-price",
+      "sourceId": "gnews-finance-event",
       "count": 6
     },
     {
@@ -47,16 +43,20 @@
       "count": 5
     },
     {
-      "sourceId": "gnews-finance-event",
-      "count": 5
-    },
-    {
       "sourceId": "ppomppu-money",
       "count": 5
     },
     {
+      "sourceId": "ruliweb-hotdeal",
+      "count": 4
+    },
+    {
       "sourceId": "gnews-crypto-event",
       "count": 3
+    },
+    {
+      "sourceId": "danawa-event",
+      "count": 2
     }
   ],
   "issues": {
