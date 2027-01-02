@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 23:59:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:09:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 1+1 극세사 베개커버 40x60 (8,195원/무료) · 8,195원</title>
+      <link>https://store.ohou.se/goods/4220330</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760083</guid>
+      <pubDate>Sat, 02 Jan 2027 00:03:13 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 8,195원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 크린토피아 12원 받으세요 (08시)</title>
+      <link>https://ofw.adison.co/u/naverpay/ads/1318840</link>
+      <guid isPermaLink="false">ppomppu-coupon:122606</guid>
+      <pubDate>Fri, 01 Jan 2027 23:58:45 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 쿠폰·퀴즈</description>
+    </item>
     <item>
       <title>[기프티콘] 메가커피 아메리카노 외 금액권 및 다양 (1,360원~/무료) · 1,360원</title>
       <link>https://www.lotteon.com/p/product/bundle/LO2782626627</link>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:02:22 GMT</pubDate>
       <category>앱테크·퀴즈</category>
       <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 1/2일자 네이버페이 41원 + 랜덤포인트 모음</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010201_2701_02_1847</link>
-      <guid isPermaLink="false">ppomppu-money:551258</guid>
-      <pubDate>Fri, 01 Jan 2027 15:01:53 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] 마이카 아이나비 랜덤포</title>
-      <link>https://mycar.naver.com/?from=infoPush</link>
-      <guid isPermaLink="false">ppomppu-coupon:122590</guid>
-      <pubDate>Fri, 01 Jan 2027 15:01:46 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
