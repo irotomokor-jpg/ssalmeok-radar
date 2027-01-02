@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 16:29:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 16:39:45 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
+      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크</title>
       <link>https://event.danawa.com/dpg1_261218</link>
-      <guid isPermaLink="false">danawa-event:6089600</guid>
-      <pubDate>Sat, 02 Jan 2027 16:29:45 GMT</pubDate>
+      <guid isPermaLink="false">danawa-official:51154</guid>
+      <pubDate>Sat, 02 Jan 2027 16:39:45 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] 특가) 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) /무배 · 42,553원</title>
+      <link>https://s.click.aliexpress.com/e/./_c3rfYWoZ</link>
+      <guid isPermaLink="false">ppomppu-ali:110655</guid>
+      <pubDate>Sat, 02 Jan 2027 16:32:09 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 42,553원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
     <item>
       <title>[핫딜] 컬쳐랜드 상품권 5만원 (46,550) · 5만원</title>
@@ -25,7 +33,7 @@
       <description>가격: 5만원 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
-      <title>[핫딜] [모니모]오늘의 영어 퀴즈</title>
+      <title>[핫딜] [모니모] 오늘의 영어 퀴즈</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122627</link>
       <guid isPermaLink="false">ppomppu-coupon:122627</guid>
       <pubDate>Sat, 02 Jan 2027 16:23:56 GMT</pubDate>
@@ -191,6 +199,14 @@
       <pubDate>Sat, 02 Jan 2027 15:15:20 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 38,346원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 일일적립, 클릭 2원</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_event_0103</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110349</guid>
+      <pubDate>Sat, 02 Jan 2027 15:15:00 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
     </item>
     <item>
       <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:42:16 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: $80 (약 11.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] UGREEN 100W GaN 충전기($28), UGREEN 150W 차량용 충전기($25),160W 초고속 충전기($29), 200W GaN($40)/무료 · $28</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110642</link>
-      <guid isPermaLink="false">ppomppu-ali:110642</guid>
-      <pubDate>Sat, 02 Jan 2027 14:33:50 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [코인딜]Baseus 스크린 라이트 램프($20),KEMIGLEAM 모니터 라이트 바($18)/무료 · $20</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110641</link>
-      <guid isPermaLink="false">ppomppu-ali:110641</guid>
-      <pubDate>Sat, 02 Jan 2027 14:30:17 GMT</pubDate>
-      <category>PC·모니터·공유기</category>
-      <description>가격: $20 (약 2.9만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
