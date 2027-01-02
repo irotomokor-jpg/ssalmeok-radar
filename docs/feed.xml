@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 09:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[IT 초특가] 버니플라이 캐리어 $48.23/QCY buds $9.25/Vention 45W 2만 $14.73/ASUS BE3500 $68.4 · $48.23</title>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110614</link>
+      <guid isPermaLink="false">ppomppu-ali:110614</guid>
+      <pubDate>Sat, 02 Jan 2027 09:15:08 GMT</pubDate>
+      <category>음향·이어폰</category>
+      <description>가격: $48.23 (약 7만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
     <item>
       <title>[기프티콘] [얼티메이크] PCCOOLER CPS DV360 ARGB DISPLAY (화이트) 룰렛! (~1/4)</title>
       <link>https://event.danawa.com/ultimakea_261229</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 04:32:34 GMT</pubDate>
       <category>모바일·충전</category>
       <description>가격: 3.8만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[IT 초특가] UGREEN 100W GaN 충전기($28), UGREEN 150W 차량용 충전기($25),160W 초고속 충전기($29), 200W GaN($40)/무료 · $28</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110596</link>
-      <guid isPermaLink="false">ppomppu-ali:110596</guid>
-      <pubDate>Sat, 02 Jan 2027 04:21:40 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $28 (약 4.1만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
