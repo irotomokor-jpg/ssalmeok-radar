@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 00:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] (신선집중) 2026년산 햅쌀 푸드앤픽 새청무 특등급 단일품종 20kg 쌀 백미 (58,410원/무료) · 58,410원</title>
+      <link>https://link.gmarket.co.kr/Z0sUBr6I2</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760087</guid>
+      <pubDate>Sat, 02 Jan 2027 00:34:03 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 58,410원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 라방 랜덤 5원</title>
+      <link>https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110339</guid>
+      <pubDate>Sat, 02 Jan 2027 00:30:00 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 루리웹 핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 도브 뷰티너리싱 바디워시 1L 2개 + 샤워볼 증정 (11,900원/무료) · 11,900원</title>
+      <link>https://www.11st.co.kr/products/9000566970</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760086</guid>
+      <pubDate>Sat, 02 Jan 2027 00:29:58 GMT</pubDate>
+      <category>패션·뷰티</category>
+      <description>가격: 11,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 미닛메이드 자몽에이드 탄산 캔 355ml 24개 (티멤10,920원/무료) · 10,920원</title>
       <link>http://www.11st.co.kr/products/9087318893</link>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:06:56 GMT</pubDate>
       <category>핫딜</category>
       <description>가격: 19,900원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 서귀포 농장직송 제주감귤 중대과 10kg</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4885590615</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760069</guid>
-      <pubDate>Fri, 01 Jan 2027 15:06:45 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 제주 콜라비 정품 로얄과 5kg (8,100원/무료) · 8,100원</title>
-      <link>https://www.11st.co.kr/products/7848249715</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760068</guid>
-      <pubDate>Fri, 01 Jan 2027 15:05:44 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 8,100원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [네이버페이] KB손해보험 15원 받으세요</title>
-      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010201_2701_02_1847</link>
-      <guid isPermaLink="false">ppomppu-coupon:122593</guid>
-      <pubDate>Fri, 01 Jan 2027 15:03:22 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>

@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-02T00:29:47.449Z",
+  "updatedAt": "2027-01-02T00:39:47.407Z",
   "counts": {
-    "total": 820,
-    "ended": 89,
-    "noThumb": 84,
-    "withEntryUrl": 591,
-    "withSubLinks": 141,
-    "withAiNote": 255,
+    "total": 821,
+    "ended": 90,
+    "noThumb": 85,
+    "withEntryUrl": 593,
+    "withSubLinks": 140,
+    "withAiNote": 257,
     "aiUntil": 7,
     "aiEnded": 7,
     "endDoubt": 8,
     "groupOf": 4,
-    "pastMatched": 87,
+    "pastMatched": 86,
     "priceBadge": 5,
     "unitText": 178,
     "unitCheap": 13,
@@ -27,12 +27,12 @@
       "count": 11
     },
     {
-      "sourceId": "gnews-pay-point",
+      "sourceId": "ruliweb-hotdeal",
       "count": 8
     },
     {
-      "sourceId": "ruliweb-hotdeal",
-      "count": 7
+      "sourceId": "gnews-pay-point",
+      "count": 8
     },
     {
       "sourceId": "meeco-price",
