@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 06:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] [공식몰] 젖산 마그네슘 트리플 3X 30정 29,900원 특가 · 29,900원</title>
+      <link>https://pudition.com/product/ǻ���-����-���׳׽�-���ķ�-ǻ��/37/</link>
+      <guid isPermaLink="false">ppomppu-pmarket:304979</guid>
+      <pubDate>Sat, 02 Jan 2027 06:22:13 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 29,900원 | 출처: 뽐뿌 쇼핑뽐뿌</description>
+    </item>
     <item>
       <title>[핫딜] 농심 볶음너구리 16봉 (18,940원/무료) · 18,940원</title>
       <link>https://www.lotteon.com/product/LO2575210118</link>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 01:59:16 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 10,080원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 그린비아 영양케어 구수한 맛 200ml 24팩 (24,500원/무료) · 24,500원</title>
-      <link>https://www.lotteon.com/p/product/LO2766295272</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760093</guid>
-      <pubDate>Sat, 02 Jan 2027 01:57:17 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 24,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
