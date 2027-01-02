@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:39:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:49:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [디지털에볼루션] [질병청 #이벤트] 성장일기 10부 OX 퀴즈 이벤트 (~01/07)</title>
+      <link>https://youtu.be/Uo72zpqwnMk?si=cvVouxOaEGJcyfIn</link>
+      <guid isPermaLink="false">eventskr:405</guid>
+      <pubDate>Sat, 02 Jan 2027 12:49:47 GMT</pubDate>
+      <category>기프티콘·응모</category>
+      <description>경품: 20명 추첨 · 크리스피 크림 (오리지널 글레이즈드+아메리카노) | 방식: 유튜브 구독·응모 | 마감: ~01/07 | 출처: 이벤트코리아 경품·기프티콘</description>
+    </item>
+    <item>
+      <title>[핫딜] 닥스셔츠 체크, 플레인 레귤러핏 등 (36,270원/무료) · 36,270원</title>
+      <link>https://www.lotteon.com/p/product/bundle/LO2845754728</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760163</guid>
+      <pubDate>Sat, 02 Jan 2027 12:46:18 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 36,270원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[기프티콘] [커넥트웨이브] 1월 모바일 출석체크 새해 첫 출석, 행운의 시작! (~1/31)</title>
       <link>https://event.danawa.com/dpg1_261223</link>
@@ -337,6 +353,14 @@
       <description>가격: 9,170원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
+      <title>[금융·코인] 빗썸, 내년 ‘테더마켓’ 연다…&quot;미체결 주문에도 리워드&quot;</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE42djR2Sm8yZzAyQV8wVXNabExaYTN1dmJXTGxLeDJ5SHI5bGN2Q29rUG9RdUxDQVRUdGx4V0VQMlpwQTBqOExrVHh0bjBVMUl1SktXNkZlRHUtTlRXTmNSOThDUjlTaDJOWFE?oc=5</link>
+      <guid isPermaLink="false">gnews-crypto-event:NkZlRHUtTlRXTmNSOThDUjlTaDJOWFE?oc=5</guid>
+      <pubDate>Sat, 02 Jan 2027 09:27:00 GMT</pubDate>
+      <category>금융·코인</category>
+      <description>방식: 보도자료·기사 | 출처: 거래소 에어드랍·코인 이벤트</description>
+    </item>
+    <item>
       <title>[IT 초특가] 버니플라이 캐리어 $48.23/AULA F108 pro v2 $43.36/QCY buds $9.25 · $48.23</title>
       <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110614</link>
       <guid isPermaLink="false">ppomppu-ali:110614</guid>
@@ -463,30 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 08:09:00 GMT</pubDate>
       <category>패션·뷰티</category>
       <description>가격: 19,900원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
-    </item>
-    <item>
-      <title>[핫딜] [톡딜] 오즈랜드 리얼 생감자스틱 20gX18봉 (8,500원/무료) · 8,500원</title>
-      <link>https://store.kakao.com/peoplen/products/769949890</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760133</guid>
-      <pubDate>Sat, 02 Jan 2027 08:07:55 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 8,500원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] 메종미네드 코트/자켓/데님 100종 (10,830원~/무배) · 10,830원</title>
-      <link>https://store.kakao.com/aflowstock/products/818876278</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760132</guid>
-      <pubDate>Sat, 02 Jan 2027 08:07:25 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 10,830원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] LG전자 공식몰 1월 네이버페이 행사, 100만원 이상 결제 시 7% 포인트 추가 적립 | is보험 토크</title>
-      <link>https://news.google.com/rss/articles/CBMiYkFVX3lxTE82ckxnUWhBbEpNUVdTYWZoM211ZUllcVZqRERQRHJaUm1LLWlvYUhUNmdSN0VoWlVYNTE1a09BY0U1ZndueE45MkREbGphejdZWVc5MVM5T3Z4Y3RSTThhR1lB?oc=5</link>
-      <guid isPermaLink="false">gnews-pay-point:GphejdZWVc5MVM5T3Z4Y3RSTThhR1lB?oc=5</guid>
-      <pubDate>Sat, 02 Jan 2027 08:02:40 GMT</pubDate>
-      <category>포인트·지급</category>
-      <description>방식: 보도자료·기사 | 출처: 네페·토스·페이 혜택 뉴스</description>
     </item>
   </channel>
 </rss>
