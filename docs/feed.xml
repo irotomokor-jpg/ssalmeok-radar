@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 20:29:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 20:39:45 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[IT 초특가] 갤럭시 아이폰 2장 슬라이드 카드수납 투명케이스 1+1 (6,890원/무료) · 6,890원</title>
@@ -249,6 +249,14 @@
       <description>가격: 38,346원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
+      <title>[핫딜] [네이버페이] 일일적립, 클릭 2원</title>
+      <link>https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_event_0103</link>
+      <guid isPermaLink="false">ruliweb-hotdeal:110349</guid>
+      <pubDate>Sat, 02 Jan 2027 15:15:00 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>방식: 선착순·즉시적립 | 출처: 루리웹 핫딜</description>
+    </item>
+    <item>
       <title>[핫딜] [하나원큐] 축구 play 퀴즈 HANA 정답</title>
       <link>https://oqf.hanabank.com/oqf/oneqfirst.jsp?screenId=LFNL0401001501</link>
       <guid isPermaLink="false">ppomppu-coupon:122622</guid>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:51:38 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 9만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] GMKtec G3S $136.94/COMET 10X25 포켓 HD 쌍안경 $13.89 · $136.94</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110648</link>
-      <guid isPermaLink="false">ppomppu-ali:110648</guid>
-      <pubDate>Sat, 02 Jan 2027 14:49:18 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: $136.94 (약 19.9만원) | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
