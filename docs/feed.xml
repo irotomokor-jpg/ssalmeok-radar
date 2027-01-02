@@ -6,7 +6,7 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 23:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
       <title>[기프티콘] 메가커피 아메리카노 외 금액권 및 다양 (1,360원~/무료) · 1,360원</title>
@@ -143,14 +143,6 @@
       <pubDate>Fri, 01 Jan 2027 17:00:48 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
-    </item>
-    <item>
-      <title>[핫딜] [비즈인] 알뜰요금제 평생 11GB+일2GB+3Mbps+밀리의서재(19,000원/무료) · 19,000원</title>
-      <link>https://bizinm.co.kr/view/plan/phone_plan_detail.aspx?AGCD=62b782cb0aed30a68ce8b3b1c16a5c17&amp;GDCD=100011</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760081</guid>
-      <pubDate>Fri, 01 Jan 2027 16:51:38 GMT</pubDate>
-      <category>핫딜</category>
-      <description>가격: 19,000원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] Split Fiction (33,600원, 40% 할인) · 33,600원</title>
@@ -487,6 +479,14 @@
       <pubDate>Fri, 01 Jan 2027 15:01:53 GMT</pubDate>
       <category>포인트·지급</category>
       <description>방식: 선착순·즉시적립 | 출처: 뽐뿌 재테크(선별)</description>
+    </item>
+    <item>
+      <title>[핫딜] [네이버페이] 마이카 아이나비 랜덤포</title>
+      <link>https://mycar.naver.com/?from=infoPush</link>
+      <guid isPermaLink="false">ppomppu-coupon:122590</guid>
+      <pubDate>Fri, 01 Jan 2027 15:01:46 GMT</pubDate>
+      <category>포인트·지급</category>
+      <description>출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
