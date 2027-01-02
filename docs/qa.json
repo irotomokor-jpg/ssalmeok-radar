@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:19:47.402Z",
+  "updatedAt": "2027-01-02T00:29:47.449Z",
   "counts": {
     "total": 820,
     "ended": 89,
@@ -9,7 +9,7 @@
     "withAiNote": 255,
     "aiUntil": 7,
     "aiEnded": 7,
-    "endDoubt": 7,
+    "endDoubt": 8,
     "groupOf": 4,
     "pastMatched": 87,
     "priceBadge": 5,
