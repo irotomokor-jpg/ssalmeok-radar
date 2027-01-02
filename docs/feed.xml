@@ -6,8 +6,16 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 11:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:39:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 통영 돌문어 당일바리 1kg (18,850원/무료) · 18,850원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4940000901</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760158</guid>
+      <pubDate>Sat, 02 Jan 2027 11:37:02 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 18,850원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 탑텐키즈 맨투맨 티셔츠 (7,460원/4장이상무배) · 7,460원</title>
       <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F666450489</link>
@@ -26,7 +34,7 @@
     </item>
     <item>
       <title>[핫딜] 특가) 하루견과 정도견과 100봉(42,553원), 골든하루견과 호두앤아몬드 90봉(46,365원), 골든하루견과 시그니처 90봉(57,161원) /무배 · 42,553원</title>
-      <link>https://s.click.aliexpress.com/e/./_c3rfYWoZ</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110626</link>
       <guid isPermaLink="false">ppomppu-ali:110626</guid>
       <pubDate>Sat, 02 Jan 2027 11:20:14 GMT</pubDate>
       <category>식품·음료</category>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 07:08:01 GMT</pubDate>
       <category>스마트가전·카메라</category>
       <description>가격: 15만원 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [컬리] 70평량 고평량 물티슈 프렌즈 70매 10팩/20팩 (8,720원~/무료) · 8,720원</title>
-      <link>https://www.kurly.com/goods/1001464260</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760128</guid>
-      <pubDate>Sat, 02 Jan 2027 07:02:29 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 8,720원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
