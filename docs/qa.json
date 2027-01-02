@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-02T15:39:45.081Z",
+  "updatedAt": "2027-01-02T15:49:45.095Z",
   "counts": {
-    "total": 737,
-    "ended": 76,
+    "total": 735,
+    "ended": 77,
     "noThumb": 85,
-    "withEntryUrl": 511,
+    "withEntryUrl": 510,
     "withSubLinks": 130,
     "withAiNote": 267,
-    "aiUntil": 8,
+    "aiUntil": 7,
     "aiEnded": 8,
-    "endDoubt": 7,
+    "endDoubt": 6,
     "groupOf": 7,
-    "pastMatched": 85,
+    "pastMatched": 86,
     "priceBadge": 4,
-    "unitText": 160,
+    "unitText": 161,
     "unitCheap": 11,
     "picksLive": 7
   },
@@ -81,14 +81,8 @@
       "samples": []
     },
     "pastDeadlineAlive": {
-      "count": 1,
-      "samples": [
-        {
-          "id": "ruliweb-hotdeal:110292",
-          "title": "[배달의민족] 오전 11시 처갓집 반반치킨 선착순 10500원 할인(12/31)",
-          "detail": "2026-12-31T14:59:59.000Z"
-        }
-      ]
+      "count": 0,
+      "samples": []
     },
     "zeroPriceBadged": {
       "count": 0,

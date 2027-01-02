@@ -6,15 +6,23 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 15:39:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:49:45 GMT</lastBuildDate>
     <ttl>30</ttl>
     <item>
-      <title>[기프티콘] [커넥트웨이브] 연말연시 특별 모바일 출석체크</title>
+      <title>[핫딜] [진행중] 연말연시 특별 모바일 출석체크</title>
       <link>https://event.danawa.com/dpg1_261218</link>
-      <guid isPermaLink="false">danawa-official:51154</guid>
-      <pubDate>Sat, 02 Jan 2027 15:39:45 GMT</pubDate>
+      <guid isPermaLink="false">danawa-event:6089600</guid>
+      <pubDate>Sat, 02 Jan 2027 15:49:45 GMT</pubDate>
       <category>앱테크·퀴즈</category>
-      <description>경품: 주연테크 긱스타 JK07 유무선 기계식 | 방식: 앱 퀴즈·출첵 | 출처: 다나와 공식 이벤트·체험단</description>
+      <description>방식: 앱 퀴즈·출첵 | 출처: 다나와 DPG 이벤트</description>
+    </item>
+    <item>
+      <title>[핫딜] 베베앙 프리미엄 73평량 클래스 캡형 70매 20팩 (16,920원/무배) · 16,920원</title>
+      <link>https://store.ohou.se/goods/2180249</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760186</guid>
+      <pubDate>Sat, 02 Jan 2027 15:42:09 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 16,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
     </item>
     <item>
       <title>[핫딜] 동학농민혁명기념재단 1월 소식지 퀴즈 이벤트 진행</title>
@@ -479,14 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 14:25:24 GMT</pubDate>
       <category>기프티콘·응모</category>
       <description>가격: $124.04 (약 18만원) | 무료배송 | 방식: 구매 후 응모 | 마감: ~1/7 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 경동나비엔 온수매트 퀸(27만), 킹($29만)/무료 · 27만원</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110638</link>
-      <guid isPermaLink="false">ppomppu-ali:110638</guid>
-      <pubDate>Sat, 02 Jan 2027 14:22:38 GMT</pubDate>
-      <category>생활용품</category>
-      <description>가격: 27만원 | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
     </item>
   </channel>
 </rss>
