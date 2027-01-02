@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 02:19:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:29:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 청소기 특가) 유원트 Uwant V500 Ultra 자동먼지비움($111) 홈리아 BLDC 무선청소기(8만) 클린스테이션(12만) · 8만원</title>
+      <link>https://s.click.aliexpress.com/e/./_c3rD6mlA?aff_fcid=cba648cf4e0f4f7d8c7ce80ebf401185</link>
+      <guid isPermaLink="false">ppomppu-ali:110587</guid>
+      <pubDate>Sat, 02 Jan 2027 02:26:24 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 8만원 | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 코드할인) 테슬라 모델 Y 주니퍼 TPE 3PCS 플로어 매트 러기지 매트($34.32) · $34.32</title>
+      <link>https://s.click.aliexpress.com/e/./_c4KBlSR3</link>
+      <guid isPermaLink="false">ppomppu-ali:110586</guid>
+      <pubDate>Sat, 02 Jan 2027 02:23:14 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: $34.32 (약 5만원) | 출처: 뽐뿌 알리뽐뿌</description>
+    </item>
+    <item>
+      <title>[핫딜] 제주 고당도 효돈감귤 (월첫특가) 로얄과 10kg (13,480원/무배) · 13,480원</title>
+      <link>https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F735734653&amp;frm3=V2</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760101</guid>
+      <pubDate>Sat, 02 Jan 2027 02:22:16 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 13,480원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] [자사몰] 아메리칸솔루션 그랜드마스터 카사벤토 6kg 2봉 (29,070원/무료) · 29,070원</title>
       <link>https://kcll.co.kr/event/read.html?no=39896&amp;board_no=8</link>
@@ -26,7 +50,7 @@
     </item>
     <item>
       <title>[핫딜] [마사지카메라다리미] 진카이루이 다리 마사지기(45,600원) 어린이 즉석 인화 카메라(19,450원) BALASHOV 스팀 다리미(18,068원) · 45,600원</title>
-      <link>https://s.click.aliexpress.com/e/./_c4WUoVNS</link>
+      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110584</link>
       <guid isPermaLink="false">ppomppu-ali:110584</guid>
       <pubDate>Sat, 02 Jan 2027 02:12:06 GMT</pubDate>
       <category>스마트가전·카메라</category>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 16:39:47 GMT</pubDate>
       <category>게임</category>
       <description>가격: 33,600원 | 마감: ~1/5 | 출처: 스팀 공식 대폭할인</description>
-    </item>
-    <item>
-      <title>[핫딜] [요기요] 랜덤포인트 최대 만원(0/0)</title>
-      <link>https://ws.yogiyo.co.kr/vwgmbih</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760080</guid>
-      <pubDate>Fri, 01 Jan 2027 16:29:42 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] [역대급] 베이스어스 45W 미니 보조배터리, 10000mAh ($18.14) 벤션 CCC인증 45W 2만mAh ($13) 22.5W 1만mAh ($9) /무료 · $18.14</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110564</link>
-      <guid isPermaLink="false">ppomppu-ali:110564</guid>
-      <pubDate>Fri, 01 Jan 2027 16:12:21 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $18.14 (약 2.6만원) | 무료배송 | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] 국내산 한돈 뒷고기 500g 4팩 (16,440원/무배) · 16,440원</title>
-      <link>https://item.gmarket.co.kr/Item?goodscode=4901909647</link>
-      <guid isPermaLink="false">dealbada-domestic:573661</guid>
-      <pubDate>Fri, 01 Jan 2027 15:59:00 GMT</pubDate>
-      <category>식품·음료</category>
-      <description>가격: 16,440원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
     </item>
   </channel>
 </rss>
