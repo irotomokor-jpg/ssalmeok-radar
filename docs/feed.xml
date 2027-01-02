@@ -6,8 +6,32 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 00:09:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:19:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[핫딜] 미닛메이드 자몽에이드 탄산 캔 355ml 24개 (티멤10,920원/무료) · 10,920원</title>
+      <link>http://www.11st.co.kr/products/9087318893</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760085</guid>
+      <pubDate>Sat, 02 Jan 2027 00:18:52 GMT</pubDate>
+      <category>식품·음료</category>
+      <description>가격: 10,920원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
+    <item>
+      <title>[핫딜] [CJ온스타일] [특별기획패키지/2박/조식] 카시아속초 스위트 (599,000원/무료) · 599,000원</title>
+      <link>https://item.cjonstyle.com/nfront/item/2101466589</link>
+      <guid isPermaLink="false">dealbada-domestic:573662</guid>
+      <pubDate>Sat, 02 Jan 2027 00:12:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 599,000원 | 무료배송 | 출처: 딜바다 국내핫딜</description>
+    </item>
+    <item>
+      <title>[핫딜] 학교 가기 전 이것만은 꼭 구구단/달력 보기 외 선택 (7,940원/2권부터 무배) · 7,940원</title>
+      <link>https://item.gmarket.co.kr/Item?goodscode=4921664848</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760084</guid>
+      <pubDate>Sat, 02 Jan 2027 00:10:00 GMT</pubDate>
+      <category>핫딜</category>
+      <description>가격: 7,940원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 1+1 극세사 베개커버 40x60 (8,195원/무료) · 8,195원</title>
       <link>https://store.ohou.se/goods/4220330</link>
@@ -463,30 +487,6 @@
       <pubDate>Fri, 01 Jan 2027 15:03:22 GMT</pubDate>
       <category>포인트·지급</category>
       <description>출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] 골든 맥주 효모 샴푸 1000ml 2개+200ml (17,250원/무료) · 17,250원</title>
-      <link>https://m.gmarket.co.kr/vi/product/4201910011</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760067</guid>
-      <pubDate>Fri, 01 Jan 2027 15:02:45 GMT</pubDate>
-      <category>패션·뷰티</category>
-      <description>가격: 17,250원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[핫딜] [KB스타뱅킹] 스타퀴즈 1/2일자 정답</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=coupon&amp;no=122592</link>
-      <guid isPermaLink="false">ppomppu-coupon:122592</guid>
-      <pubDate>Fri, 01 Jan 2027 15:02:27 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
-    </item>
-    <item>
-      <title>[핫딜] [신한쏠] 야구상식 쏠퀴즈 1/2일자 정답</title>
-      <link>https://nsol.shinhan.com/link.html?pr_id=CO0101S0010F01</link>
-      <guid isPermaLink="false">ppomppu-coupon:122591</guid>
-      <pubDate>Fri, 01 Jan 2027 15:02:22 GMT</pubDate>
-      <category>앱테크·퀴즈</category>
-      <description>방식: 앱 퀴즈·출첵 | 출처: 뽐뿌 쿠폰·퀴즈</description>
     </item>
   </channel>
 </rss>
