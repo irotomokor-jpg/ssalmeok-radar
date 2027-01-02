@@ -6,8 +6,24 @@
     <atom:link href="https://irotomokor-jpg.github.io/ssalmeok-radar/feed.xml" rel="self" type="application/rss+xml" />
     <description>한국 주요 커뮤니티와 공식 API에서 실시간 수집하는 IT·전자 초특가, 기프티콘, 금융·코인 이벤트 피드</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:59:47 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[기프티콘] [디앤디컴] GAINWARD 지포스 RTX 5070 파이썬 III D7 12GB 룰렛! (~1/4)</title>
+      <link>https://event.danawa.com/dndcoma_261229</link>
+      <guid isPermaLink="false">danawa-official:51191</guid>
+      <pubDate>Sat, 02 Jan 2027 08:59:47 GMT</pubDate>
+      <category>앱테크·퀴즈</category>
+      <description>경품: 네이버페이 포인트 2만원권 | 방식: 앱 퀴즈·출첵 | 마감: ~1/4 | 출처: 다나와 공식 이벤트·체험단</description>
+    </item>
+    <item>
+      <title>[핫딜] [SK스토아] 듀오백 브라보 BR-200C 일반 베이스형 메쉬 등받이 사무용 의자 (삼성 농협 338,742원/무료) · 338,742원</title>
+      <link>https://m.skstoa.com/display/goods/73083213</link>
+      <guid isPermaLink="false">ppomppu-hotdeal:760139</guid>
+      <pubDate>Sat, 02 Jan 2027 08:51:21 GMT</pubDate>
+      <category>생활용품</category>
+      <description>가격: 338,742원 | 무료배송 | 출처: 뽐뿌 게시판</description>
+    </item>
     <item>
       <title>[핫딜] 네이버ㅣ냄새 제거에 탁월한 프리미엄 야자 활성탄 탈취제(9,900원ㅣ무료배송) · 9,900원</title>
       <link>https://smartstore.naver.com/sooteum/products/13977911456</link>
@@ -471,22 +487,6 @@
       <pubDate>Sat, 02 Jan 2027 03:59:12 GMT</pubDate>
       <category>생활용품</category>
       <description>가격: 8,800원 | 무료배송 | 출처: 뽐뿌 게시판</description>
-    </item>
-    <item>
-      <title>[IT 초특가] 특가) 벤션 CCC 45W 20000mAh 보조배터리($14), 유그린 100W 20000mAh($33), 벤션 CCC 165W 20000mAh($29) 등 · $14</title>
-      <link>https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&amp;no=110594</link>
-      <guid isPermaLink="false">ppomppu-ali:110594</guid>
-      <pubDate>Sat, 02 Jan 2027 03:58:46 GMT</pubDate>
-      <category>모바일·충전</category>
-      <description>가격: $14 (약 2만원) | 출처: 뽐뿌 알리뽐뿌</description>
-    </item>
-    <item>
-      <title>[핫딜] [itch.io] Fear Assessment (한국어 미지원) (0원/무료) · 무료</title>
-      <link>https://alexander-wiseman.itch.io/fear-assessment</link>
-      <guid isPermaLink="false">ppomppu-hotdeal:760114</guid>
-      <pubDate>Sat, 02 Jan 2027 03:52:20 GMT</pubDate>
-      <category>0원·무료</category>
-      <description>가격: 무료 | 무료배송 | 마감: ~1/6 | 출처: 뽐뿌 게시판</description>
     </item>
   </channel>
 </rss>
